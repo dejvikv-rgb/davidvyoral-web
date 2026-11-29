@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:02:06.839566+00:00",
+  "updatedAt": "2026-11-29T18:32:43.101857+00:00",
   "fxRate": 22.32,
   "prices": {
     "CSPX": 786.42,
@@ -16,40 +16,40 @@
   },
   "news": [
     {
-      "title": "Not Nvidia. Not AMD. This Is the Artificial Intelligence (AI) Chip Stock I'd Buy Before 2027.",
+      "title": "Nvidia, the OpenAI crystal ball, and a curiously strong US consumer: What to watch this week",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "This chipmaker is expecting AI revenue to double in both 2027 and 2028.",
+      "summary": "After a whirlwind week, a five-day stretch headlined by Friday's jobs report should prove a bit calmer for investors.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Musk Calls Cloud Giants ‘Slowpokes.’ What It Means for Amazon, Microsoft and Google.",
+      "title": "Microsoft (MSFT) Drawn Into US Air Force Cloud One Breach Questions",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Elon Musk just labeled Amazon, Microsoft and Alphabet slowpokes while selling SpaceX compute to their customers. Behind the swagger sit cancelable contracts, a permit dispute, and one number that will decide whether the ",
+      "summary": "Microsoft (NasdaqGS:MSFT) is part of the US Air Force's Cloud One platform that hackers recently breached, alongside Amazon, Oracle, and Alphabet infrastructure. The intrusion targeted Cloud One, which hosts sensitive Ai",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Why Is Nvidia (NVDA) Tied To A $44 Billion Space AI Build?",
+      "title": "Broadcom Is the Real Winner as TPUs Beat Nvidia on Performance per Dollar",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "NVIDIA (NasdaqGS: NVDA) is set to supply chips to SpaceX’s newly approved satellite based AI data center project, backed by US$44b from Apollo and Goldman Sachs. The FCC granted conditional approval for SpaceX to deploy ",
+      "summary": "Key TakeawaysTPUs from Alphabet’s Google and Amazon’s Trainium chips delivered 1. 2x to 2.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Dow Jones Futures Due After Big Market Rally; Nvidia CEO Jensen Huang Heads To Congress",
+      "title": "Dow Jones Futures Due, Does New Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
@@ -60,25 +60,25 @@
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia-Backed Neoclouds CoreWeave, Nebius Face Nasdaq 100 Axe",
+      "title": "A Once-in-a-Generation Opportunity: Here's Why I'm Buying Nvidia Stock Now",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "More bad news for the embattled neoclouds.",
+      "summary": "Nvidia's stock could be positioned for huge upside next year if all the issues facing the company are resolved in a positive way.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia Stock Fell Below $150 Again, Even With Jensen Huang Back. Is It a Bargain Buy?",
+      "title": "2 Stocks to Buy if a Market Crash Is Coming and Hold for 10 Years",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "The leadership question is largely settled, but the stock remains well below its October high.",
+      "summary": "These healthcare leaders can carry a portfolio through a downturn.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
