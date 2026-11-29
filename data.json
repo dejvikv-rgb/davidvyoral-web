@@ -1,0 +1,142 @@
+{
+  "updatedAt": "2026-11-29T15:02:06.839566+00:00",
+  "fxRate": 22.32,
+  "prices": {
+    "CSPX": 786.42,
+    "NOW": 92.8,
+    "NVDA": 150.49,
+    "NVO": 41.07,
+    "GOOGL": 274.96,
+    "MSFT": 492.85,
+    "AMZN": 254.12,
+    "UBER": 66.63,
+    "PLTR": 172.17,
+    "TSLA": 400.0,
+    "XAU": 3668.5
+  },
+  "news": [
+    {
+      "title": "Not Nvidia. Not AMD. This Is the Artificial Intelligence (AI) Chip Stock I'd Buy Before 2027.",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "This chipmaker is expecting AI revenue to double in both 2027 and 2028.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Musk Calls Cloud Giants ‘Slowpokes.’ What It Means for Amazon, Microsoft and Google.",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "Elon Musk just labeled Amazon, Microsoft and Alphabet slowpokes while selling SpaceX compute to their customers. Behind the swagger sit cancelable contracts, a permit dispute, and one number that will decide whether the ",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Why Is Nvidia (NVDA) Tied To A $44 Billion Space AI Build?",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "NVIDIA (NasdaqGS: NVDA) is set to supply chips to SpaceX’s newly approved satellite based AI data center project, backed by US$44b from Apollo and Goldman Sachs. The FCC granted conditional approval for SpaceX to deploy ",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Dow Jones Futures Due After Big Market Rally; Nvidia CEO Jensen Huang Heads To Congress",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "In a wild, powerful market week, Tesla stock leads new buys. Nvidia's Jensen Huang is heading to Capitol Hill.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Nvidia-Backed Neoclouds CoreWeave, Nebius Face Nasdaq 100 Axe",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "More bad news for the embattled neoclouds.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Nvidia Stock Fell Below $150 Again, Even With Jensen Huang Back. Is It a Bargain Buy?",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "The leadership question is largely settled, but the stock remains well below its October high.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    }
+  ],
+  "radar": [
+    {
+      "ticker": "NOW",
+      "name": "ServiceNow",
+      "status": "Příležitost",
+      "note": "Aktuální cena 92.8 USD — silný enterprise AI software."
+    },
+    {
+      "ticker": "CSPX",
+      "name": "iShares Core S&P 500",
+      "status": "Férová cena",
+      "note": "Aktuální cena 786.42 USD — jádro dlouhodobého DCA portfolia."
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "status": "Růstový lídr",
+      "note": "Aktuální cena 150.49 USD — sledovat marže a capex hyperscalerů."
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir",
+      "status": "Pozor na nadhodnocení",
+      "note": "Aktuální cena 172.17 USD — vysoký valuační násobek, hlídat velikost pozice."
+    }
+  ],
+  "whales": [
+    {
+      "investor": "Warren Buffett (Berkshire Hathaway)",
+      "topHoldings": [
+        "AAPL",
+        "AXP",
+        "BAC",
+        "KO"
+      ],
+      "recentMove": "Drží rekordní hotovost v pokladničních poukázkách (13F report s 45denním zpožděním)."
+    },
+    {
+      "investor": "Bill Ackman (Pershing Square)",
+      "topHoldings": [
+        "UBER",
+        "BN",
+        "GOOGL",
+        "AMZN"
+      ],
+      "recentMove": "Koncentrované portfolio 10–12 kvalitních firem s vysokým volným cash flow."
+    },
+    {
+      "investor": "Stanley Druckenmiller (Duquesne)",
+      "topHoldings": [
+        "NTRA",
+        "COHR",
+        "TEVA"
+      ],
+      "recentMove": "Aktivní rotace do AI infrastruktury a biotechnologií."
+    }
+  ]
+}
