@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David Vyoral | Beach Volleyball Athlete & Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
@@ -54,17 +55,24 @@
             height: 100vh;
             z-index: 15;
             overflow: hidden;
-            border-radius: 50%;
             pointer-events: none;
         }
-        #mikasa-embed iframe {
+        #mikasa-embed canvas {
             display: block;
-            width: 135%;
-            height: 135%;
-            margin-left: -17.5%;
-            margin-top: -17.5%;
-            border: 0;
             pointer-events: none;
+        }
+        #mikasa-controls {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: auto;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+        #mikasa-controls:active {
+            cursor: grabbing;
         }
         .bg-typo-layer {
             position: relative;
@@ -128,15 +136,9 @@
 
     <div class="noise-overlay"></div>
 
-    <!-- FIXED SKETCHFAB MIKASA BV550C MODEL -->
+    <!-- PROCEDURAL MIKASA BV550C BEACH VOLLEYBALL -->
     <div id="mikasa-embed">
-        <iframe
-            id="mikasa-frame"
-            title="Mikasa BV550C 3D model"
-            src="https://sketchfab.com/models/afe2e567cf2d445a9beb382a84a6a313/embed?autostart=1&amp;transparent=1&amp;ui_infos=0&amp;ui_controls=0&amp;ui_stop=0&amp;ui_hint=0&amp;ui_watermark=0&amp;scrollwheel=0"
-            allow="autoplay; fullscreen; xr-spatial-tracking"
-            allowfullscreen>
-        </iframe>
+        <div id="mikasa-controls" aria-label="Otáčejte míčem myší nebo prstem"></div>
     </div>
 
     <!-- NAVIGATION -->
@@ -650,84 +652,259 @@
     <script>
         lucide.createIcons();
 
-        const mikasaFrame = document.getElementById('mikasa-frame');
-        const mikasaClient = new Sketchfab('1.12.1', mikasaFrame);
-        const mikasaEmbedOptions = {
-            autostart: 1,
-            transparent: 1,
-            ui_infos: 0,
-            ui_controls: 0,
-            ui_stop: 0,
-            ui_hint: 0,
-            ui_watermark: 0,
-            scrollwheel: 0,
-            success(api) {
-                api.start();
-                api.addEventListener('viewerready', () => {
-                    api.getCameraLookAt((error, camera) => {
-                        if (error) {
-                            console.error('Unable to read Sketchfab camera position:', error);
-                            return;
-                        }
+        (function initMikasaBall() {
+            const container = document.getElementById('mikasa-embed');
+            const controlsElement = document.getElementById('mikasa-controls');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(0, 0, 7.5);
 
-                        const basePosition = camera.position;
-                        const target = camera.target;
-                        const dx = basePosition[0] - target[0];
-                        const dy = basePosition[1] - target[1];
-                        const dz = basePosition[2] - target[2];
-                        const radius = Math.hypot(dx, dy, dz);
-                        if (!Number.isFinite(radius) || radius === 0) {
-                            console.error('Sketchfab returned an invalid camera position.');
-                            return;
-                        }
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.1;
+            container.appendChild(renderer.domElement);
 
-                        const baseAngle = Math.atan2(dx, dz);
-                        const angleOffset = Math.PI / 2;
-                        const cameraRadius = radius / 2;
-                        const baseElevation = Math.asin(Math.max(-1, Math.min(1, dy / radius)));
-                        let mouseX = 0;
-                        let mouseY = 0;
-                        let updatePending = false;
+            scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 
-                        const updateCamera = () => {
-                            if (updatePending) return;
-                            updatePending = true;
-                            window.setTimeout(() => {
-                                updatePending = false;
-                                const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-                                const scrollProgress = scrollRange > 0 ? window.scrollY / scrollRange : 0;
-                                const angle = baseAngle + angleOffset + mouseX * 0.35 + scrollProgress * 0.75;
-                                const elevation = Math.max(-1.2, Math.min(1.2, baseElevation + mouseY * 0.18));
-                                const horizontalRadius = cameraRadius * Math.cos(elevation);
-                                const position = [
-                                    target[0] + horizontalRadius * Math.sin(angle),
-                                    target[1] + cameraRadius * Math.sin(elevation),
-                                    target[2] + horizontalRadius * Math.cos(angle)
-                                ];
+            const keyLight = new THREE.DirectionalLight(0xfff8e7, 2.2);
+            keyLight.position.set(-4, 5, 7);
+            scene.add(keyLight);
 
-                                api.setCameraLookAt(position, target, 0.2, (cameraError) => {
-                                    if (cameraError) {
-                                        console.error('Unable to move Sketchfab camera:', cameraError);
-                                    }
-                                });
-                            }, 80);
-                        };
+            const blueRimLight = new THREE.DirectionalLight(0x9ecbff, 1.25);
+            blueRimLight.position.set(5, -2, -4);
+            scene.add(blueRimLight);
 
-                        window.addEventListener('mousemove', (event) => {
-                            mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
-                            mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
-                            updateCamera();
-                        }, { passive: true });
-                        window.addEventListener('scroll', updateCamera, { passive: true });
-                        updateCamera();
-                    });
+            function createEnvironment() {
+                const faces = Array.from({ length: 6 }, (_, index) => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 256;
+                    canvas.height = 256;
+                    const context = canvas.getContext('2d');
+                    const gradient = context.createLinearGradient(0, 0, 0, 256);
+                    gradient.addColorStop(0, index % 2 ? '#a9c5e1' : '#f5ead0');
+                    gradient.addColorStop(0.5, '#46536a');
+                    gradient.addColorStop(1, '#101727');
+                    context.fillStyle = gradient;
+                    context.fillRect(0, 0, 256, 256);
+                    context.fillStyle = 'rgba(255,255,255,0.72)';
+                    context.fillRect(58 + index * 13, 46, 74, 8);
+                    context.fillStyle = 'rgba(50,150,210,0.45)';
+                    context.fillRect(170, 142 + index * 4, 16, 86);
+                    return canvas;
                 });
-            },
-            error() {
-                console.error('Sketchfab Viewer API failed to initialize the Mikasa model.');
+                const environment = new THREE.CubeTexture(faces);
+                environment.mapping = THREE.CubeReflectionMapping;
+                environment.needsUpdate = true;
+                return environment;
             }
-        };
-        mikasaClient.init('afe2e567cf2d445a9beb382a84a6a313', mikasaEmbedOptions);
+
+            scene.environment = createEnvironment();
+
+            function createPanelTexture() {
+                const width = 2048;
+                const height = 1024;
+                const panelWidth = width / 10;
+                const waveSize = panelWidth * 0.22;
+                const workCanvas = document.createElement('canvas');
+                workCanvas.width = width * 3;
+                workCanvas.height = height;
+                const context = workCanvas.getContext('2d');
+                const colors = ['#FFD100', '#0055A5', '#FFFFFF', '#FFD100', '#0055A5', '#FFFFFF', '#FFD100', '#0055A5', '#FFFFFF', '#FFD100'];
+                const boundaryX = (panel, y) => {
+                    const latitude = y / height;
+                    return panel * panelWidth + Math.sin(latitude * Math.PI * 2 + panel * Math.PI * 2 / 10) * waveSize;
+                };
+
+                for (let panel = -10; panel < 20; panel++) {
+                    const panelColor = colors[((panel % colors.length) + colors.length) % colors.length];
+                    context.beginPath();
+                    context.moveTo(boundaryX(panel, 0) + width, 0);
+                    for (let y = 0; y <= height; y += 16) {
+                        context.lineTo(boundaryX(panel, y) + width, y);
+                    }
+                    for (let y = height; y >= 0; y -= 16) {
+                        context.lineTo(boundaryX(panel + 1, y) + width, y);
+                    }
+                    context.closePath();
+                    context.fillStyle = panelColor;
+                    context.fill();
+                }
+
+                for (let panel = -10; panel <= 20; panel++) {
+                    context.beginPath();
+                    for (let y = 0; y <= height; y += 16) {
+                        const x = boundaryX(panel, y) + width;
+                        if (y === 0) context.moveTo(x, y);
+                        else context.lineTo(x, y);
+                    }
+                    context.strokeStyle = '#082f61';
+                    context.lineWidth = 7;
+                    context.stroke();
+
+                    context.beginPath();
+                    for (let y = 0; y <= height; y += 16) {
+                        const x = boundaryX(panel, y) + width;
+                        if (y === 0) context.moveTo(x - 4, y);
+                        else context.lineTo(x - 4, y);
+                    }
+                    context.strokeStyle = '#d52b3f';
+                    context.lineWidth = 2.5;
+                    context.stroke();
+                }
+
+                const logoX = width + panelWidth * 2.5 + Math.sin(Math.PI + 2.5 * Math.PI * 2 / 10) * waveSize;
+                context.save();
+                context.translate(logoX, height * 0.5);
+                context.textAlign = 'center';
+                context.textBaseline = 'middle';
+                context.fillStyle = '#073b77';
+                context.font = '800 43px Arial, sans-serif';
+                context.fillText('MIKASA', 0, -31);
+                context.fillStyle = '#d52b3f';
+                context.fillRect(-57, -1, 114, 3);
+                context.fillStyle = '#073b77';
+                context.font = '700 27px Arial, sans-serif';
+                context.fillText('BV550C', 0, 29);
+                context.font = '600 15px Arial, sans-serif';
+                context.fillText('FIVB OFFICIAL GAME BALL', 0, 53);
+                context.restore();
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                canvas.getContext('2d').drawImage(workCanvas, width, 0, width, height, 0, 0, width, height);
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+                texture.encoding = THREE.sRGBEncoding;
+                return texture;
+            }
+
+            function createLeatherTexture() {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1024;
+                canvas.height = 512;
+                const context = canvas.getContext('2d');
+                context.fillStyle = '#808080';
+                context.fillRect(0, 0, canvas.width, canvas.height);
+
+                let seed = 550;
+                const random = () => {
+                    seed = (seed * 1664525 + 1013904223) >>> 0;
+                    return seed / 4294967296;
+                };
+
+                for (let i = 0; i < 9000; i++) {
+                    const x = random() * canvas.width;
+                    const y = random() * canvas.height;
+                    const radius = 0.7 + random() * 1.1;
+                    context.beginPath();
+                    context.arc(x, y, radius, 0, Math.PI * 2);
+                    context.fillStyle = random() > 0.5 ? 'rgba(24,24,24,0.72)' : 'rgba(242,242,242,0.72)';
+                    context.fill();
+                }
+
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.wrapS = THREE.RepeatWrapping;
+                texture.wrapT = THREE.RepeatWrapping;
+                texture.repeat.set(4, 2);
+                return texture;
+            }
+
+            const ballMaterial = new THREE.MeshPhysicalMaterial({
+                map: createPanelTexture(),
+                bumpMap: createLeatherTexture(),
+                bumpScale: 0.018,
+                roughness: 0.45,
+                metalness: 0,
+                clearcoat: 0.04,
+                clearcoatRoughness: 0.7,
+                envMapIntensity: 0.3
+            });
+            const ball = new THREE.Mesh(new THREE.SphereGeometry(1.65, 64, 64), ballMaterial);
+            scene.add(ball);
+
+            const controls = new THREE.OrbitControls(camera, controlsElement);
+            controls.enableZoom = false;
+            controls.enablePan = false;
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.06;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 0.65;
+            controls.minPolarAngle = 0.2;
+            controls.maxPolarAngle = Math.PI - 0.2;
+
+            let lastTouchX = null;
+            let touchStartX = null;
+            let touchStartY = null;
+            let touchDirection = null;
+            controlsElement.addEventListener('touchstart', (event) => {
+                controls.enabled = false;
+                lastTouchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+                touchStartX = lastTouchX;
+                touchStartY = event.touches.length === 1 ? event.touches[0].clientY : null;
+                touchDirection = null;
+            }, { capture: true, passive: true });
+
+            controlsElement.addEventListener('touchmove', (event) => {
+                if (event.touches.length !== 1 || lastTouchX === null || touchStartY === null) return;
+
+                const touch = event.touches[0];
+                if (touchDirection === null) {
+                    const deltaX = touch.clientX - touchStartX;
+                    const deltaY = touch.clientY - touchStartY;
+                    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 8) return;
+                    touchDirection = Math.abs(deltaX) > Math.abs(deltaY) ? 'rotate' : 'scroll';
+                }
+                if (touchDirection !== 'rotate') return;
+
+                const touchX = touch.clientX;
+                const offset = camera.position.clone().sub(controls.target);
+                const spherical = new THREE.Spherical().setFromVector3(offset);
+                spherical.theta -= (touchX - lastTouchX) * 0.006;
+                camera.position.setFromSpherical(spherical).add(controls.target);
+                camera.lookAt(controls.target);
+                lastTouchX = touchX;
+            }, { capture: true, passive: true });
+
+            const finishTouch = (event) => {
+                if (event.touches.length === 0) {
+                    controls.enabled = true;
+                    lastTouchX = null;
+                    touchStartX = null;
+                    touchStartY = null;
+                    touchDirection = null;
+                }
+            };
+            controlsElement.addEventListener('touchend', finishTouch, { capture: true, passive: true });
+            controlsElement.addEventListener('touchcancel', finishTouch, { capture: true, passive: true });
+
+            function resizeScene() {
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+
+                const projectedRadius = height * ball.geometry.parameters.radius
+                    / (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+                const controlDiameter = Math.min(Math.max(projectedRadius * 2 + 24, 120), Math.min(width, height));
+                controlsElement.style.width = `${controlDiameter}px`;
+                controlsElement.style.height = `${controlDiameter}px`;
+            }
+
+            window.addEventListener('resize', resizeScene);
+            resizeScene();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+        })();
 
         gsap.registerPlugin(ScrollTrigger);
 
