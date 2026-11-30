@@ -706,77 +706,76 @@
             function createPanelTexture() {
                 const width = 2048;
                 const height = 1024;
-                const panelWidth = width / 10;
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const context = canvas.getContext('2d');
+                const panelCount = 9;
+                const panelWidth = width / panelCount;
                 const waveSize = panelWidth * 0.22;
-                const workCanvas = document.createElement('canvas');
-                workCanvas.width = width * 3;
-                workCanvas.height = height;
-                const context = workCanvas.getContext('2d');
-                const colors = ['#FFD100', '#0055A5', '#FFFFFF', '#FFD100', '#0055A5', '#FFFFFF', '#FFD100', '#0055A5', '#FFFFFF', '#FFD100'];
+                const colors = ['#0047AB', '#FFD100', '#F7F8FA'];
                 const boundaryX = (panel, y) => {
-                    const latitude = y / height;
-                    return panel * panelWidth + Math.sin(latitude * Math.PI * 2 + panel * Math.PI * 2 / 10) * waveSize;
+                    return panel * panelWidth
+                        + Math.sin(y / height * Math.PI * 2 + panel * Math.PI * 2 / 3) * waveSize;
                 };
 
-                for (let panel = -10; panel < 20; panel++) {
-                    const panelColor = colors[((panel % colors.length) + colors.length) % colors.length];
+                context.fillStyle = '#F7F8FA';
+                context.fillRect(0, 0, width, height);
+
+                for (let panel = -panelCount; panel < panelCount * 2; panel++) {
                     context.beginPath();
-                    context.moveTo(boundaryX(panel, 0) + width, 0);
+                    context.moveTo(boundaryX(panel, 0), 0);
                     for (let y = 0; y <= height; y += 16) {
-                        context.lineTo(boundaryX(panel, y) + width, y);
+                        context.lineTo(boundaryX(panel, y), y);
                     }
                     for (let y = height; y >= 0; y -= 16) {
-                        context.lineTo(boundaryX(panel + 1, y) + width, y);
+                        context.lineTo(boundaryX(panel + 1, y), y);
                     }
                     context.closePath();
-                    context.fillStyle = panelColor;
+                    context.fillStyle = colors[((panel % 3) + 3) % 3];
                     context.fill();
                 }
 
-                for (let panel = -10; panel <= 20; panel++) {
+                for (let panel = -panelCount; panel <= panelCount * 2; panel++) {
                     context.beginPath();
                     for (let y = 0; y <= height; y += 16) {
-                        const x = boundaryX(panel, y) + width;
+                        const x = boundaryX(panel, y);
                         if (y === 0) context.moveTo(x, y);
                         else context.lineTo(x, y);
                     }
-                    context.strokeStyle = '#082f61';
+                    context.strokeStyle = '#1E242B';
                     context.lineWidth = 7;
                     context.stroke();
 
                     context.beginPath();
                     for (let y = 0; y <= height; y += 16) {
-                        const x = boundaryX(panel, y) + width;
-                        if (y === 0) context.moveTo(x - 4, y);
-                        else context.lineTo(x - 4, y);
+                        const x = boundaryX(panel, y) + 5;
+                        if (y === 0) context.moveTo(x, y);
+                        else context.lineTo(x, y);
                     }
-                    context.strokeStyle = '#d52b3f';
+                    context.strokeStyle = '#D9232E';
                     context.lineWidth = 2.5;
                     context.stroke();
                 }
 
-                const logoX = width + panelWidth * 2.5 + Math.sin(Math.PI + 2.5 * Math.PI * 2 / 10) * waveSize;
-                context.save();
-                context.translate(logoX, height * 0.5);
-                context.textAlign = 'center';
-                context.textBaseline = 'middle';
-                context.fillStyle = '#073b77';
-                context.font = '800 43px Arial, sans-serif';
-                context.fillText('MIKASA', 0, -31);
-                context.fillStyle = '#d52b3f';
-                context.fillRect(-57, -1, 114, 3);
-                context.fillStyle = '#073b77';
-                context.font = '700 27px Arial, sans-serif';
-                context.fillText('BV550C', 0, 29);
-                context.font = '600 15px Arial, sans-serif';
-                context.fillText('FIVB OFFICIAL GAME BALL', 0, 53);
-                context.restore();
+                [0.25, 0.75].forEach((position) => {
+                    const x = width * position;
+                    const isBluePanel = colors[Math.floor(x / panelWidth) % 3] === '#0047AB';
+                    context.save();
+                    context.textAlign = 'center';
+                    context.textBaseline = 'middle';
+                    context.fillStyle = isBluePanel ? '#FFFFFF' : '#111827';
+                    context.font = 'bold 58px Arial, Helvetica, sans-serif';
+                    context.fillText('MIKASA', x, height * 0.48);
+                    context.fillStyle = '#D9232E';
+                    context.font = 'bold 30px Arial, Helvetica, sans-serif';
+                    context.fillText('BV550C', x, height * 0.535);
+                    context.restore();
+                });
 
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                canvas.getContext('2d').drawImage(workCanvas, width, 0, width, height, 0, 0, width, height);
                 const texture = new THREE.CanvasTexture(canvas);
+                texture.wrapS = THREE.RepeatWrapping;
+                texture.wrapT = THREE.ClampToEdgeWrapping;
                 texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
                 texture.encoding = THREE.sRGBEncoding;
                 return texture;
@@ -796,14 +795,11 @@
                     return seed / 4294967296;
                 };
 
-                for (let i = 0; i < 9000; i++) {
+                for (let i = 0; i < 22000; i++) {
                     const x = random() * canvas.width;
                     const y = random() * canvas.height;
-                    const radius = 0.7 + random() * 1.1;
-                    context.beginPath();
-                    context.arc(x, y, radius, 0, Math.PI * 2);
-                    context.fillStyle = random() > 0.5 ? 'rgba(24,24,24,0.72)' : 'rgba(242,242,242,0.72)';
-                    context.fill();
+                    context.fillStyle = random() > 0.5 ? '#9B9B9B' : '#656565';
+                    context.fillRect(x, y, 2, 2);
                 }
 
                 const texture = new THREE.CanvasTexture(canvas);
@@ -816,7 +812,7 @@
             const ballMaterial = new THREE.MeshPhysicalMaterial({
                 map: createPanelTexture(),
                 bumpMap: createLeatherTexture(),
-                bumpScale: 0.018,
+                bumpScale: 0.015,
                 roughness: 0.45,
                 metalness: 0,
                 clearcoat: 0.04,
