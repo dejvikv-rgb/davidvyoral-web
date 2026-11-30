@@ -632,14 +632,15 @@
                 const ctx = canvas.getContext('2d');
                 const panelCount = 9;
                 const panelWidth = width / panelCount;
-                const waveSize = panelWidth * 0.22;
-                const colors = ['#0047AB', '#FFD100', '#F7F8FA'];
+                const waveSize = panelWidth * 0.2;
+                const colors = ['#003DA5', '#F8F9FA', '#FFD000'];
                 const boundaryX = (panel, y) => panel * panelWidth
                     + Math.sin(y / height * Math.PI * 2 + panel * Math.PI * 2 / 3) * waveSize;
 
-                ctx.fillStyle = '#F7F8FA';
+                ctx.fillStyle = '#F8F9FA';
                 ctx.fillRect(0, 0, width, height);
 
+                // BV550C-style winding panel layout: royal blue, white and yellow.
                 for (let panel = -panelCount; panel < panelCount * 2; panel++) {
                     ctx.beginPath();
                     ctx.moveTo(boundaryX(panel, 0), 0);
@@ -654,6 +655,7 @@
                     ctx.fill();
                 }
 
+                // Dark panel seams with slim red accents only along blue-panel edges.
                 for (let panel = -panelCount; panel <= panelCount * 2; panel++) {
                     ctx.beginPath();
                     for (let y = 0; y <= height; y += 16) {
@@ -662,34 +664,143 @@
                         else ctx.lineTo(x, y);
                     }
                     ctx.strokeStyle = '#1E242B';
-                    ctx.lineWidth = 7;
+                    ctx.lineWidth = 8;
                     ctx.stroke();
 
-                    ctx.beginPath();
-                    for (let y = 0; y <= height; y += 16) {
-                        const x = boundaryX(panel, y) + 5;
-                        if (y === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
+                    const touchesBlue = [panel - 1, panel].some((index) =>
+                        colors[((index % 3) + 3) % 3] === '#003DA5');
+                    if (touchesBlue) {
+                        ctx.beginPath();
+                        for (let y = 0; y <= height; y += 16) {
+                            const x = boundaryX(panel, y) + 5;
+                            if (y === 0) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.strokeStyle = '#D9232E';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
                     }
-                    ctx.strokeStyle = '#D9232E';
-                    ctx.lineWidth = 2.5;
-                    ctx.stroke();
                 }
 
-                [0.25, 0.75].forEach((position) => {
-                    const x = width * position;
-                    const isBluePanel = colors[Math.floor(x / panelWidth) % 3] === '#0047AB';
+                // Red halftone fades on the blue panels, concentrated beside the seams.
+                let seed = 550;
+                const random = () => {
+                    seed = (seed * 1664525 + 1013904223) >>> 0;
+                    return seed / 4294967296;
+                };
+                for (let panel = -panelCount; panel < panelCount * 2; panel++) {
+                    if (colors[((panel % 3) + 3) % 3] !== '#003DA5') continue;
+                    for (let side = 0; side < 2; side++) {
+                        for (let i = 0; i < 420; i++) {
+                            const y = random() * height;
+                            const edgeX = boundaryX(panel + side, y);
+                            const distance = Math.pow(random(), 1.8) * panelWidth * 0.19;
+                            const x = edgeX + (side === 0 ? distance : -distance);
+                            const radius = 1.2 + random() * 2.2;
+                            ctx.globalAlpha = 0.12 + (1 - distance / (panelWidth * 0.19)) * 0.48;
+                            ctx.fillStyle = '#D9232E';
+                            ctx.beginPath();
+                            ctx.arc(x, y, radius, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                }
+                ctx.globalAlpha = 1;
+
+                const drawBrandPanel = (centerX) => {
+                    const panelWidth = width * 0.205;
+                    const left = centerX - panelWidth / 2;
+                    const right = centerX + panelWidth / 2;
+                    const top = height * 0.245;
+                    const bottom = height * 0.755;
+                    const curve = (x) => Math.sin((x - left) / panelWidth * Math.PI) * 13;
+                    const panelPath = (upper, lower) => {
+                        ctx.beginPath();
+                        ctx.moveTo(left, upper + curve(left));
+                        for (let x = left; x <= right; x += 12) ctx.lineTo(x, upper + curve(x));
+                        for (let x = right; x >= left; x -= 12) ctx.lineTo(x, lower + curve(x));
+                        ctx.closePath();
+                    };
+
                     ctx.save();
+                    panelPath(top, bottom);
+                    ctx.clip();
+                    ctx.fillStyle = '#F8F9FA';
+                    ctx.fillRect(left, top, panelWidth, height * 0.18);
+                    ctx.fillStyle = '#FFD000';
+                    ctx.fillRect(left, height * 0.415, panelWidth, height * 0.18);
+                    ctx.fillStyle = '#F8F9FA';
+                    ctx.fillRect(left, height * 0.585, panelWidth, height * 0.18);
+                    ctx.restore();
+
+                    // Outlined, gently curved panel edges and the two internal seams.
+                    ctx.save();
+                    ctx.strokeStyle = '#1E242B';
+                    ctx.lineWidth = 6;
+                    panelPath(top, bottom);
+                    ctx.stroke();
+                    [height * 0.415, height * 0.585].forEach((y) => {
+                        ctx.beginPath();
+                        ctx.moveTo(left, y + curve(left));
+                        for (let x = left; x <= right; x += 12) ctx.lineTo(x, y + curve(x));
+                        ctx.stroke();
+                    });
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillStyle = isBluePanel ? '#FFFFFF' : '#111827';
-                    ctx.font = 'bold 58px Arial, Helvetica, sans-serif';
-                    ctx.fillText('MIKASA', x, height * 0.48);
-                    ctx.fillStyle = '#D9232E';
-                    ctx.font = 'bold 30px Arial, Helvetica, sans-serif';
-                    ctx.fillText('BV550C', x, height * 0.535);
+
+                    // Arc lettering for the upper white panel.
+                    const arcText = 'BEACH PRO';
+                    const arcRadius = panelWidth * 0.34;
+                    const arcCenterY = height * 0.37;
+                    const startAngle = -Math.PI * 0.76;
+                    const angleStep = Math.PI * 0.76 / (arcText.length - 1);
+                    ctx.fillStyle = '#111820';
+                    ctx.font = '800 48px Arial, Helvetica, sans-serif';
+                    arcText.split('').forEach((character, index) => {
+                        const angle = startAngle + index * angleStep;
+                        ctx.save();
+                        ctx.translate(centerX + Math.sin(angle) * arcRadius, arcCenterY + Math.cos(angle) * arcRadius);
+                        ctx.rotate(-angle);
+                        ctx.fillText(character, 0, 0);
+                        ctx.restore();
+                    });
+                    ctx.font = 'italic 27px cursive';
+                    ctx.fillText('DAVIDKO', centerX, height * 0.397);
+
+                    // MiKASA wordmark and its small star above the i.
+                    ctx.fillStyle = '#00305F';
+                    ctx.font = '900 76px Arial, Helvetica, sans-serif';
+                    ctx.fillText('MiKASA', centerX, height * 0.505);
+                    const starX = centerX - 56;
+                    const starY = height * 0.453;
+                    ctx.beginPath();
+                    for (let point = 0; point < 10; point++) {
+                        const angle = -Math.PI / 2 + point * Math.PI / 5;
+                        const radius = point % 2 === 0 ? 8 : 3.5;
+                        const x = starX + Math.cos(angle) * radius;
+                        const y = starY + Math.sin(angle) * radius;
+                        if (point === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Simple original FIVB-style text mark, rule and ball descriptor.
+                    ctx.fillStyle = '#111820';
+                    ctx.font = '900 58px Arial, Helvetica, sans-serif';
+                    ctx.fillText('FIVB', centerX, height * 0.654);
+                    ctx.beginPath();
+                    ctx.moveTo(centerX - panelWidth * 0.31, height * 0.692);
+                    ctx.lineTo(centerX + panelWidth * 0.31, height * 0.692);
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.font = '700 17px Arial, Helvetica, sans-serif';
+                    ctx.fillText('OFFICIAL GAME BALL', centerX, height * 0.721);
                     ctx.restore();
-                });
+                };
+
+                // Repeat branding on the opposite longitude so it remains visible as the ball turns.
+                [0.25, 0.75].forEach((position) => drawBrandPanel(width * position));
 
                 const texture = new THREE.CanvasTexture(canvas);
                 texture.wrapS = THREE.RepeatWrapping;
@@ -712,9 +823,19 @@
                     seed = (seed * 1664525 + 1013904223) >>> 0;
                     return seed / 4294967296;
                 };
-                for (let i = 0; i < 22000; i++) {
-                    ctx.fillStyle = random() > 0.5 ? '#9B9B9B' : '#656565';
-                    ctx.fillRect(random() * canvas.width, random() * canvas.height, 2, 2);
+                // Dense, soft-edged depressions imitate the fine pebbling of synthetic leather.
+                for (let i = 0; i < 18000; i++) {
+                    const x = random() * canvas.width;
+                    const y = random() * canvas.height;
+                    const radius = 0.8 + random() * 1.8;
+                    const shade = random() > 0.5 ? '#707070' : '#909090';
+                    const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+                    gradient.addColorStop(0, shade);
+                    gradient.addColorStop(1, '#808080');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(x, y, radius, 0, Math.PI * 2);
+                    ctx.fill();
                 }
 
                 const texture = new THREE.CanvasTexture(canvas);
@@ -722,7 +843,6 @@
                 texture.wrapT = THREE.RepeatWrapping;
                 return texture;
             }
-
             const ballGeo = new THREE.SphereGeometry(1.65, 64, 64);
             const ballMat = new THREE.MeshStandardMaterial({
                 map: createBallColorTexture(),
