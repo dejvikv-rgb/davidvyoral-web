@@ -625,69 +625,111 @@
             emeraldRimLight.position.set(4, -5, 3);
             scene.add(emeraldRimLight);
 
-            // Create Procedural Beach Volleyball Texture (Mikasa-style Yellow/Blue + Grain)
-            function createVolleyballTexture() {
+            function createBallColorTexture() {
+                const canvas = document.createElement('canvas');
+                const width = canvas.width = 2048;
+                const height = canvas.height = 1024;
+                const ctx = canvas.getContext('2d');
+                const panelCount = 9;
+                const panelWidth = width / panelCount;
+                const waveSize = panelWidth * 0.22;
+                const colors = ['#0047AB', '#FFD100', '#F7F8FA'];
+                const boundaryX = (panel, y) => panel * panelWidth
+                    + Math.sin(y / height * Math.PI * 2 + panel * Math.PI * 2 / 3) * waveSize;
+
+                ctx.fillStyle = '#F7F8FA';
+                ctx.fillRect(0, 0, width, height);
+
+                for (let panel = -panelCount; panel < panelCount * 2; panel++) {
+                    ctx.beginPath();
+                    ctx.moveTo(boundaryX(panel, 0), 0);
+                    for (let y = 0; y <= height; y += 16) {
+                        ctx.lineTo(boundaryX(panel, y), y);
+                    }
+                    for (let y = height; y >= 0; y -= 16) {
+                        ctx.lineTo(boundaryX(panel + 1, y), y);
+                    }
+                    ctx.closePath();
+                    ctx.fillStyle = colors[((panel % 3) + 3) % 3];
+                    ctx.fill();
+                }
+
+                for (let panel = -panelCount; panel <= panelCount * 2; panel++) {
+                    ctx.beginPath();
+                    for (let y = 0; y <= height; y += 16) {
+                        const x = boundaryX(panel, y);
+                        if (y === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.strokeStyle = '#1E242B';
+                    ctx.lineWidth = 7;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    for (let y = 0; y <= height; y += 16) {
+                        const x = boundaryX(panel, y) + 5;
+                        if (y === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.strokeStyle = '#D9232E';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                }
+
+                [0.25, 0.75].forEach((position) => {
+                    const x = width * position;
+                    const isBluePanel = colors[Math.floor(x / panelWidth) % 3] === '#0047AB';
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = isBluePanel ? '#FFFFFF' : '#111827';
+                    ctx.font = 'bold 58px Arial, Helvetica, sans-serif';
+                    ctx.fillText('MIKASA', x, height * 0.48);
+                    ctx.fillStyle = '#D9232E';
+                    ctx.font = 'bold 30px Arial, Helvetica, sans-serif';
+                    ctx.fillText('BV550C', x, height * 0.535);
+                    ctx.restore();
+                });
+
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.wrapS = THREE.RepeatWrapping;
+                texture.wrapT = THREE.ClampToEdgeWrapping;
+                texture.anisotropy = 8;
+                texture.encoding = THREE.sRGBEncoding;
+                return texture;
+            }
+
+            function createLeatherBumpTexture() {
                 const canvas = document.createElement('canvas');
                 canvas.width = 1024;
                 canvas.height = 512;
                 const ctx = canvas.getContext('2d');
-
-                // Base vibrant beach yellow
-                ctx.fillStyle = '#FACC15';
+                ctx.fillStyle = '#808080';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // Curved royal blue & cyan-tinted panels
-                ctx.fillStyle = '#0284C7';
-                for (let i = 0; i < 4; i++) {
-                    const xOffset = i * 256;
-                    ctx.beginPath();
-                    ctx.moveTo(xOffset, 60);
-                    ctx.bezierCurveTo(xOffset + 85, 180, xOffset + 170, 20, xOffset + 256, 140);
-                    ctx.lineTo(xOffset + 256, 260);
-                    ctx.bezierCurveTo(xOffset + 170, 140, xOffset + 85, 300, xOffset, 180);
-                    ctx.closePath();
-                    ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.moveTo(xOffset, 340);
-                    ctx.bezierCurveTo(xOffset + 90, 440, xOffset + 170, 310, xOffset + 256, 410);
-                    ctx.lineTo(xOffset + 256, 485);
-                    ctx.bezierCurveTo(xOffset + 170, 395, xOffset + 85, 505, xOffset, 420);
-                    ctx.closePath();
-                    ctx.fill();
-                }
-
-                // Panel seam lines
-                ctx.strokeStyle = '#0F172A';
-                ctx.lineWidth = 4;
-                for (let i = 0; i <= 4; i++) {
-                    ctx.beginPath();
-                    ctx.moveTo(i * 256, 0);
-                    ctx.lineTo(i * 256, 512);
-                    ctx.stroke();
-                }
-
-                // Subtle micro-dimples for leather grip feel
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.08)';
-                for (let i = 0; i < 4500; i++) {
-                    const x = Math.random() * canvas.width;
-                    const y = Math.random() * canvas.height;
-                    ctx.fillRect(x, y, 2, 2);
+                let seed = 550;
+                const random = () => {
+                    seed = (seed * 1664525 + 1013904223) >>> 0;
+                    return seed / 4294967296;
+                };
+                for (let i = 0; i < 22000; i++) {
+                    ctx.fillStyle = random() > 0.5 ? '#9B9B9B' : '#656565';
+                    ctx.fillRect(random() * canvas.width, random() * canvas.height, 2, 2);
                 }
 
                 const texture = new THREE.CanvasTexture(canvas);
-                texture.anisotropy = 8;
+                texture.wrapS = THREE.RepeatWrapping;
+                texture.wrapT = THREE.RepeatWrapping;
                 return texture;
             }
 
-            const ballTexture = createVolleyballTexture();
             const ballGeo = new THREE.SphereGeometry(1.65, 64, 64);
             const ballMat = new THREE.MeshStandardMaterial({
-                map: ballTexture,
-                bumpMap: ballTexture,
+                map: createBallColorTexture(),
+                bumpMap: createLeatherBumpTexture(),
                 bumpScale: 0.015,
-                roughness: 0.42,
-                metalness: 0.08
+                roughness: 0.45,
+                metalness: 0
             });
 
             const ballGroup = new THREE.Group();
