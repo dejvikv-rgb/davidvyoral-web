@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-11-30T18:51:07.554611+00:00",
-  "fxRate": 22.37,
+  "updatedAt": "2026-12-01T08:00:51.154384+00:00",
+  "fxRate": 22.31,
   "prices": {
     "CSPX": 791.69,
-    "NOW": 91.37,
-    "NVDA": 151.0,
-    "NVO": 40.83,
-    "GOOGL": 292.41,
-    "MSFT": 486.91,
-    "AMZN": 258.04,
-    "UBER": 66.14,
-    "PLTR": 171.95,
-    "TSLA": 414.53,
-    "XAU": 3660.9
+    "NOW": 90.68,
+    "NVDA": 152.55,
+    "NVO": 41.14,
+    "GOOGL": 295.16,
+    "MSFT": 487.2,
+    "AMZN": 258.74,
+    "UBER": 65.84,
+    "PLTR": 168.39,
+    "TSLA": 413.73,
+    "XAU": 3674.2
   },
   "news": [
     {
-      "title": "AI stocks face an uncomfortable reality despite Wall Street's recent rally",
+      "title": "Huang to Answer Questions on Ties to Alleged Spy, Trump",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "The AI trade is still one of the most volatile in the game, with one month left in the year.",
+      "summary": "Nvidia's Jensen Huang heads to Congress today, as lawmakers examine the conduct by the chipmaker and its CEO. Republicans and Democrats are demanding answers following revelations of Huang's secret affair with an alleged",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Broadcom, AMD and Micron Offer Nvidia’s AI Exposure “Without All the Drama,” per Gil Luria",
+      "title": "Zacks Investment Ideas feature highlights: Nvidia",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Key TakeawaysD. A. Davidson’s Gil Luria says Broadcom, AMD and Micron give investors AI chip exposure similar to Nvidia’s, without Jensen Huang’s testimony before Congress this week.",
+      "summary": "NVDA faces intense Washington scrutiny over China chip exports and governance, but record revenue, soaring earnings and strong guidance keep its growth story in focus.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Tech Outages Are Disrupting Shoppers; Your Media Plan Might Be Next",
+      "title": "Move Over, Nvidia. This Top Wall Street Bank Thinks This Is the Best AI Stock To Buy Now",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "After disruptions to email, air travel and banking, more than a third of U.S. adults say recent outages have affected their purchasing or spending plans.",
+      "summary": "Morgan Stanley just named a new top pick in chip stocks.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "2 AI Stocks Down More Than 25% to Buy Instead of Rushing Into Nvidia",
+      "title": "NVDA Stock Faces A $150 Test, Analyst Warns — Here Are The Key Levels To Watch As Jensen Huang Heads To Congress",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia's business is still booming, but a cloud over its CEO and a pair of discounted rivals make the case for putting new money elsewhere in 2027.",
+      "summary": "Strategist Jay Woods sees $150 as the test for the rally and $125 as the recent floor.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Why Shopify Stock Is Down Today",
+      "title": "Did Nvidia’s AI Chips Reach China? Jensen Huang Faces Lawmakers Under Oath",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Shopify stock fell even though merchants sold a record $7.6 billion on Black Friday.",
+      "summary": "Nvidia Corp. (NASDAQ:NVDA) CEO Jensen Huang is set to face congressional questioning under oath on Tuesday as lawmakers investigate whether the company’s advanced AI chips reached China despite U.S. export restrictions. ",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia expands chip export controls to curb smuggling",
+      "title": "Nvidia Just Had Its Best Day Since 2003. History Says This Is What Happens Next.",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Chipmaker Nvidia is expanding restrictions on chip sales to foreign nations to protect American technology.",
+      "summary": "Nvidia is still undervalued from a historical standpoint.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,7 +87,7 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 91.37 USD — silný enterprise AI software."
+      "note": "Aktuální cena 90.68 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
@@ -99,13 +99,13 @@
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 151.0 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 152.55 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 171.95 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 168.39 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
