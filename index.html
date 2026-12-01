@@ -102,13 +102,14 @@
             -webkit-text-fill-color: transparent;
         }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body class="antialiased selection:bg-cyanVolt selection:text-midnight">
 
     <div class="noise-overlay"></div>
 
     <!-- FIXED REAL MIKASA BALL + PHOTO-BASED SCROLL TRANSFORM -->
-    <div id="webgl-container" aria-hidden="true"><img id="mikasa-ball" src="./mikasa.png" alt=""></div>
+    <div id="webgl-container" aria-hidden="true"></div>
 
     <!-- NAVIGATION -->
     <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-midnight/75 backdrop-blur-xl">
@@ -614,36 +615,251 @@
         lucide.createIcons();
 
         // =====================================================================
-        // 1. REAL MIKASA PHOTO + CSS SCROLL ROTATION
-        // =====================================================================
-        (function initBall() {
-            const ball = document.getElementById('webgl-container');
-            if (!ball) return;
+        // 1. 3D MIKASA BEACH PRO BV550C (THREE.JS PROCEDURAL 1:1 TEXTURE + BUMP)
+        (function init3DMikasa() {
+            const container = document.getElementById('webgl-container');
+            if (!container || typeof THREE === 'undefined') return;
 
-            const updateBall = () => {
+            container.innerHTML = '';
+            container.style.pointerEvents = 'none';
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+            camera.position.z = 4.3;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+            container.appendChild(renderer.domElement);
+
+            // Vykreslení přesné 1:1 textury Mikasa Beach Pro BV550C + reliéfní Bump mapy
+            function createMikasaTextures() {
+                const W = 2048, H = 1024;
+                const colorCanvas = document.createElement('canvas');
+                colorCanvas.width = W; colorCanvas.height = H;
+                const ctx = colorCanvas.getContext('2d');
+
+                const bumpCanvas = document.createElement('canvas');
+                bumpCanvas.width = W; bumpCanvas.height = H;
+                const bctx = bumpCanvas.getContext('2d');
+
+                // Základní výplň (sytě žlutý hlavní panel BV550C)
+                ctx.fillStyle = '#F6B800';
+                ctx.fillRect(0, 0, W, H);
+
+                // Základ bump mapy (střední šedá) + mikro-důlky (dimples)
+                bctx.fillStyle = '#808080';
+                bctx.fillRect(0, 0, W, H);
+                for (let i = 0; i < 18000; i++) {
+                    const dx = Math.random() * W;
+                    const dy = Math.random() * H;
+                    bctx.fillStyle = i % 2 === 0 ? 'rgba(40,40,40,0.32)' : 'rgba(210,210,210,0.25)';
+                    bctx.beginPath();
+                    bctx.arc(dx, dy, 1.4, 0, Math.PI * 2);
+                    bctx.fill();
+                }
+
+                // Pomocná funkce pro zakřivené panely a švy
+                function drawCurvedBand(yTopFn, yBotFn, fillColor, strokeRed, strokeBlue) {
+                    ctx.beginPath();
+                    for (let x = 0; x <= W; x += 8) {
+                        const y = yTopFn(x);
+                        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    for (let x = W; x >= 0; x -= 8) {
+                        ctx.lineTo(x, yBotFn(x));
+                    }
+                    ctx.closePath();
+                    ctx.fillStyle = fillColor;
+                    ctx.fill();
+
+                    // Švy na horní a dolní křivce
+                    [yTopFn, yBotFn].forEach(fn => {
+                        if (strokeBlue) {
+                            ctx.beginPath();
+                            for (let x = 0; x <= W; x += 8) {
+                                if (x === 0) ctx.moveTo(x, fn(x)); else ctx.lineTo(x, fn(x));
+                            }
+                            ctx.strokeStyle = '#14316B';
+                            ctx.lineWidth = 18;
+                            ctx.stroke();
+                        }
+                        if (strokeRed) {
+                            ctx.beginPath();
+                            for (let x = 0; x <= W; x += 8) {
+                                if (x === 0) ctx.moveTo(x, fn(x)); else ctx.lineTo(x, fn(x));
+                            }
+                            ctx.strokeStyle = '#D9232E';
+                            ctx.lineWidth = 7;
+                            ctx.stroke();
+                        }
+                        // Hluboký šev v bump mapě
+                        bctx.beginPath();
+                        for (let x = 0; x <= W; x += 8) {
+                            if (x === 0) bctx.moveTo(x, fn(x)); else bctx.lineTo(x, fn(x));
+                        }
+                        bctx.strokeStyle = '#181818';
+                        bctx.lineWidth = 8;
+                        bctx.stroke();
+                    });
+                }
+
+                // Horní bílý panel (BEACH PRO)
+                drawCurvedBand(
+                    x => 0,
+                    x => H * 0.30 + Math.sin((x / W) * Math.PI * 4) * 38,
+                    '#F7F9FC', true, true
+                );
+
+                // Dolní královsky modrý + bílý panel (FIVB)
+                drawCurvedBand(
+                    x => H * 0.70 + Math.sin((x / W) * Math.PI * 4 + 1.2) * 38,
+                    x => H,
+                    '#17377A', true, false
+                );
+
+                // Střední bílé diagonální akcentní panely (typický 10-panelový vzor BV550C)
+                for (let k = 0; k < 2; k++) {
+                    const offset = k * (W / 2);
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(offset + 620, H * 0.56);
+                    ctx.quadraticCurveTo(offset + 800, H * 0.48, offset + 980, H * 0.68);
+                    ctx.lineTo(offset + 980, H * 0.86);
+                    ctx.quadraticCurveTo(offset + 790, H * 0.76, offset + 620, H * 0.72);
+                    ctx.closePath();
+                    ctx.fillStyle = '#F7F9FC';
+                    ctx.fill();
+                    ctx.lineWidth = 6;
+                    ctx.strokeStyle = '#D9232E';
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Odpovídající šev v bump mapě
+                    bctx.save();
+                    bctx.beginPath();
+                    bctx.moveTo(offset + 620, H * 0.56);
+                    bctx.quadraticCurveTo(offset + 800, H * 0.48, offset + 980, H * 0.68);
+                    bctx.strokeStyle = '#181818';
+                    bctx.lineWidth = 7;
+                    bctx.stroke();
+                    bctx.restore();
+                }
+
+                // Vykreslení log na obě strany míče (x = 512 a x = 1536)
+                [W * 0.25, W * 0.75].forEach(cx => {
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+
+                    // Nápis BEACH PRO nahoře
+                    ctx.font = '900 44px "Arial Black", Impact, sans-serif';
+                    ctx.fillStyle = '#111827';
+                    ctx.fillText('BEACH PRO', cx, H * 0.20);
+
+                    // Hlavní logo MIKASA uprostřed na žlutém panelu
+                    ctx.font = '900 104px "Arial Black", Impact, sans-serif';
+                    ctx.fillStyle = '#14316B';
+                    ctx.fillText('MIKASA', cx, H * 0.50);
+
+                    // Červeno-modrá hvězdička nad písmenem I
+                    ctx.fillStyle = '#D9232E';
+                    ctx.font = 'bold 34px sans-serif';
+                    ctx.fillText('★', cx - 102, H * 0.425);
+
+                    // Logo FIVB dole
+                    ctx.font = '900 50px "Arial Black", Impact, sans-serif';
+                    ctx.fillStyle = '#F8FAFC';
+                    ctx.fillText('FIVB', cx + 220, H * 0.77);
+
+                    ctx.font = '700 16px Arial, sans-serif';
+                    ctx.fillStyle = '#CBD5E1';
+                    ctx.fillText('OFFICIAL GAME BALL', cx + 220, H * 0.815);
+                    ctx.restore();
+                });
+
+                const map = new THREE.CanvasTexture(colorCanvas);
+                map.encoding = THREE.sRGBEncoding;
+                map.anisotropy = 8;
+
+                const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+                bumpMap.anisotropy = 4;
+
+                return { map, bumpMap };
+            }
+
+            const { map, bumpMap } = createMikasaTextures();
+
+            const geometry = new THREE.SphereGeometry(1.18, 64, 64);
+            const material = new THREE.MeshStandardMaterial({
+                map: map,
+                bumpMap: bumpMap,
+                bumpScale: 0.014,
+                roughness: 0.44,
+                metalness: 0.04
+            });
+
+            const ballMesh = new THREE.Mesh(geometry, material);
+            ballMesh.rotation.set(0.18, -0.35, -0.14);
+            scene.add(ballMesh);
+
+            // Realistické 3-bodové studiové nasvícení (teplý hlavní + studený cyan rim-light)
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.DirectionalLight(0xfff8eb, 1.35);
+            keyLight.position.set(-3.5, 4.2, 4.5);
+            scene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0x06b6d4, 0.75);
+            rimLight.position.set(4.0, -2.5, 2.5);
+            scene.add(rimLight);
+
+            let scrollProgress = 0;
+
+            const updatePositionAndSize = () => {
                 const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-                const progress = Math.min(window.scrollY / maxScroll, 1);
+                scrollProgress = Math.min(window.scrollY / maxScroll, 1);
                 const mobile = window.innerWidth < 768;
-                const degrees = progress * 1080;
 
                 let x = '0px';
                 let y = '0px';
-                let size = mobile ? '52vw' : '29vw';
+                let size = mobile ? '56vw' : '31vw';
                 if (!mobile) {
-                    if (progress < 0.35) x = `${progress * 12}vw`;
-                    else if (progress < 0.68) x = `${-32 + (progress - 0.35) * 74}vw`;
-                    else x = `${-7 - (progress - 0.68) * 10}vw`;
+                    if (scrollProgress < 0.35) x = `${scrollProgress * 12}vw`;
+                    else if (scrollProgress < 0.68) x = `${-32 + (scrollProgress - 0.35) * 74}vw`;
+                    else x = `${-7 - (scrollProgress - 0.68) * 10}vw`;
                 }
 
-                ball.style.setProperty('--ball-x', x);
-                ball.style.setProperty('--ball-y', y);
-                ball.style.setProperty('--ball-size', size);
-                ball.style.transform = `translate(calc(-50% + var(--ball-x)), calc(-50% + var(--ball-y))) rotate(${degrees}deg)`;
+                container.style.setProperty('--ball-x', x);
+                container.style.setProperty('--ball-y', y);
+                container.style.setProperty('--ball-size', size);
+                container.style.transform = `translate(calc(-50% + var(--ball-x)), calc(-50% + var(--ball-y)))`;
+
+                const rect = container.getBoundingClientRect();
+                const dim = Math.max(rect.width, 220);
+                renderer.setSize(dim, dim, false);
+                renderer.domElement.style.width = '100%';
+                renderer.domElement.style.height = '100%';
             };
 
-            updateBall();
-            window.addEventListener('scroll', updateBall, { passive: true });
-            window.addEventListener('resize', updateBall);
+            updatePositionAndSize();
+            window.addEventListener('scroll', updatePositionAndSize, { passive: true });
+            window.addEventListener('resize', updatePositionAndSize);
+
+            // Plynulá 3D animační smyčka (jemný idle pohyb + rotace podle scrollu)
+            let idleAngle = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                idleAngle += 0.0045;
+                ballMesh.rotation.y = -0.35 + idleAngle + scrollProgress * Math.PI * 5;
+                ballMesh.rotation.x = 0.18 + Math.sin(idleAngle * 0.8) * 0.08 + scrollProgress * Math.PI * 1.4;
+                ballMesh.rotation.z = -0.14 + Math.cos(idleAngle * 0.6) * 0.05;
+                renderer.render(scene, camera);
+            }
+            animate();
         })();
 
         // =====================================================================
