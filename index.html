@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David Vyoral | Beach Volleyball Athlete & Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
@@ -49,13 +48,33 @@
         }
         /* Fixed 3D WebGL Canvas behind content */
         #webgl-container {
+            --ball-x: 0px;
+            --ball-y: 0px;
+            --ball-size: 29vw;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            top: 50%;
+            left: 68%;
+            width: var(--ball-size);
+            height: var(--ball-size);
             z-index: 1;
             pointer-events: none;
+            transform: translate(calc(-50% + var(--ball-x)), calc(-50% + var(--ball-y))) rotate(0deg);
+            transform-origin: 50% 50%;
+            will-change: transform;
+        }
+        #mikasa-ball {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.42));
+        }
+        @media (max-width: 767px) {
+            #webgl-container {
+                --ball-size: 52vw;
+                left: 50%;
+                top: 52%;
+            }
         }
         .content-layer {
             position: relative;
@@ -88,8 +107,8 @@
 
     <div class="noise-overlay"></div>
 
-    <!-- FIXED 3D BEACH VOLLEYBALL + SAND PARTICLES SCENE -->
-    <div id="webgl-container"></div>
+    <!-- FIXED REAL MIKASA BALL + PHOTO-BASED SCROLL TRANSFORM -->
+    <div id="webgl-container" aria-hidden="true"><img id="mikasa-ball" src="./mikasa.png" alt=""></div>
 
     <!-- NAVIGATION -->
     <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-midnight/75 backdrop-blur-xl">
@@ -595,378 +614,36 @@
         lucide.createIcons();
 
         // =====================================================================
-        // 1. THREE.JS PROCEDURAL 3D BEACH VOLLEYBALL + SAND PARTICLES + GSAP
+        // 1. REAL MIKASA PHOTO + CSS SCROLL ROTATION
         // =====================================================================
-        (function init3DScene() {
-            const container = document.getElementById('webgl-container');
-            const scene = new THREE.Scene();
+        (function initBall() {
+            const ball = document.getElementById('webgl-container');
+            if (!ball) return;
 
-            const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-            camera.position.set(0, 0, 7.5);
+            const updateBall = () => {
+                const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                const progress = Math.min(window.scrollY / maxScroll, 1);
+                const mobile = window.innerWidth < 768;
+                const degrees = progress * 1080;
 
-            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            container.appendChild(renderer.domElement);
-
-            // Dynamic Studio & Sun Rim Lighting
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
-            scene.add(ambientLight);
-
-            const sunLight = new THREE.DirectionalLight(0xfff5d6, 1.5);
-            sunLight.position.set(5, 6, 6);
-            scene.add(sunLight);
-
-            const cyanRimLight = new THREE.PointLight(0x06b6d4, 2.2, 20);
-            cyanRimLight.position.set(-5, -3, 4);
-            scene.add(cyanRimLight);
-
-            const emeraldRimLight = new THREE.PointLight(0x10b981, 1.8, 20);
-            emeraldRimLight.position.set(4, -5, 3);
-            scene.add(emeraldRimLight);
-
-            function createBallColorTexture() {
-                const canvas = document.createElement('canvas');
-                const width = canvas.width = 2048;
-                const height = canvas.height = 1024;
-                const ctx = canvas.getContext('2d');
-                const panelCount = 9;
-                const panelWidth = width / panelCount;
-                const waveSize = panelWidth * 0.2;
-                const colors = ['#003DA5', '#F8F9FA', '#FFD000'];
-                const boundaryX = (panel, y) => panel * panelWidth
-                    + Math.sin(y / height * Math.PI * 2 + panel * Math.PI * 2 / 3) * waveSize;
-
-                ctx.fillStyle = '#F8F9FA';
-                ctx.fillRect(0, 0, width, height);
-
-                // BV550C-style winding panel layout: royal blue, white and yellow.
-                for (let panel = -panelCount; panel < panelCount * 2; panel++) {
-                    ctx.beginPath();
-                    ctx.moveTo(boundaryX(panel, 0), 0);
-                    for (let y = 0; y <= height; y += 16) {
-                        ctx.lineTo(boundaryX(panel, y), y);
-                    }
-                    for (let y = height; y >= 0; y -= 16) {
-                        ctx.lineTo(boundaryX(panel + 1, y), y);
-                    }
-                    ctx.closePath();
-                    ctx.fillStyle = colors[((panel % 3) + 3) % 3];
-                    ctx.fill();
+                let x = '0px';
+                let y = '0px';
+                let size = mobile ? '52vw' : '29vw';
+                if (!mobile) {
+                    if (progress < 0.35) x = `${progress * 12}vw`;
+                    else if (progress < 0.68) x = `${-32 + (progress - 0.35) * 74}vw`;
+                    else x = `${-7 - (progress - 0.68) * 10}vw`;
                 }
 
-                // Dark panel seams with slim red accents only along blue-panel edges.
-                for (let panel = -panelCount; panel <= panelCount * 2; panel++) {
-                    ctx.beginPath();
-                    for (let y = 0; y <= height; y += 16) {
-                        const x = boundaryX(panel, y);
-                        if (y === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
-                    }
-                    ctx.strokeStyle = '#1E242B';
-                    ctx.lineWidth = 8;
-                    ctx.stroke();
+                ball.style.setProperty('--ball-x', x);
+                ball.style.setProperty('--ball-y', y);
+                ball.style.setProperty('--ball-size', size);
+                ball.style.transform = `translate(calc(-50% + var(--ball-x)), calc(-50% + var(--ball-y))) rotate(${degrees}deg)`;
+            };
 
-                    const touchesBlue = [panel - 1, panel].some((index) =>
-                        colors[((index % 3) + 3) % 3] === '#003DA5');
-                    if (touchesBlue) {
-                        ctx.beginPath();
-                        for (let y = 0; y <= height; y += 16) {
-                            const x = boundaryX(panel, y) + 5;
-                            if (y === 0) ctx.moveTo(x, y);
-                            else ctx.lineTo(x, y);
-                        }
-                        ctx.strokeStyle = '#D9232E';
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
-                    }
-                }
-
-                // Red halftone fades on the blue panels, concentrated beside the seams.
-                let seed = 550;
-                const random = () => {
-                    seed = (seed * 1664525 + 1013904223) >>> 0;
-                    return seed / 4294967296;
-                };
-                for (let panel = -panelCount; panel < panelCount * 2; panel++) {
-                    if (colors[((panel % 3) + 3) % 3] !== '#003DA5') continue;
-                    for (let side = 0; side < 2; side++) {
-                        for (let i = 0; i < 420; i++) {
-                            const y = random() * height;
-                            const edgeX = boundaryX(panel + side, y);
-                            const distance = Math.pow(random(), 1.8) * panelWidth * 0.19;
-                            const x = edgeX + (side === 0 ? distance : -distance);
-                            const radius = 1.2 + random() * 2.2;
-                            ctx.globalAlpha = 0.12 + (1 - distance / (panelWidth * 0.19)) * 0.48;
-                            ctx.fillStyle = '#D9232E';
-                            ctx.beginPath();
-                            ctx.arc(x, y, radius, 0, Math.PI * 2);
-                            ctx.fill();
-                        }
-                    }
-                }
-                ctx.globalAlpha = 1;
-
-                const drawBrandPanel = (centerX) => {
-                    const panelWidth = width * 0.205;
-                    const left = centerX - panelWidth / 2;
-                    const right = centerX + panelWidth / 2;
-                    const top = height * 0.245;
-                    const bottom = height * 0.755;
-                    const curve = (x) => Math.sin((x - left) / panelWidth * Math.PI) * 13;
-                    const panelPath = (upper, lower) => {
-                        ctx.beginPath();
-                        ctx.moveTo(left, upper + curve(left));
-                        for (let x = left; x <= right; x += 12) ctx.lineTo(x, upper + curve(x));
-                        for (let x = right; x >= left; x -= 12) ctx.lineTo(x, lower + curve(x));
-                        ctx.closePath();
-                    };
-
-                    ctx.save();
-                    panelPath(top, bottom);
-                    ctx.clip();
-                    ctx.fillStyle = '#F8F9FA';
-                    ctx.fillRect(left, top, panelWidth, height * 0.18);
-                    ctx.fillStyle = '#FFD000';
-                    ctx.fillRect(left, height * 0.415, panelWidth, height * 0.18);
-                    ctx.fillStyle = '#F8F9FA';
-                    ctx.fillRect(left, height * 0.585, panelWidth, height * 0.18);
-                    ctx.restore();
-
-                    // Outlined, gently curved panel edges and the two internal seams.
-                    ctx.save();
-                    ctx.strokeStyle = '#1E242B';
-                    ctx.lineWidth = 6;
-                    panelPath(top, bottom);
-                    ctx.stroke();
-                    [height * 0.415, height * 0.585].forEach((y) => {
-                        ctx.beginPath();
-                        ctx.moveTo(left, y + curve(left));
-                        for (let x = left; x <= right; x += 12) ctx.lineTo(x, y + curve(x));
-                        ctx.stroke();
-                    });
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-
-                    // Arc lettering for the upper white panel.
-                    const arcText = 'BEACH PRO';
-                    const arcRadius = panelWidth * 0.34;
-                    const arcCenterY = height * 0.37;
-                    const startAngle = -Math.PI * 0.76;
-                    const angleStep = Math.PI * 0.76 / (arcText.length - 1);
-                    ctx.fillStyle = '#111820';
-                    ctx.font = '800 48px Arial, Helvetica, sans-serif';
-                    arcText.split('').forEach((character, index) => {
-                        const angle = startAngle + index * angleStep;
-                        ctx.save();
-                        ctx.translate(centerX + Math.sin(angle) * arcRadius, arcCenterY + Math.cos(angle) * arcRadius);
-                        ctx.rotate(-angle);
-                        ctx.fillText(character, 0, 0);
-                        ctx.restore();
-                    });
-                    ctx.font = 'italic 27px cursive';
-                    ctx.fillText('DAVIDKO', centerX, height * 0.397);
-
-                    // MiKASA wordmark and its small star above the i.
-                    ctx.fillStyle = '#00305F';
-                    ctx.font = '900 76px Arial, Helvetica, sans-serif';
-                    ctx.fillText('MiKASA', centerX, height * 0.505);
-                    const starX = centerX - 56;
-                    const starY = height * 0.453;
-                    ctx.beginPath();
-                    for (let point = 0; point < 10; point++) {
-                        const angle = -Math.PI / 2 + point * Math.PI / 5;
-                        const radius = point % 2 === 0 ? 8 : 3.5;
-                        const x = starX + Math.cos(angle) * radius;
-                        const y = starY + Math.sin(angle) * radius;
-                        if (point === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
-                    }
-                    ctx.closePath();
-                    ctx.fill();
-
-                    // Simple original FIVB-style text mark, rule and ball descriptor.
-                    ctx.fillStyle = '#111820';
-                    ctx.font = '900 58px Arial, Helvetica, sans-serif';
-                    ctx.fillText('FIVB', centerX, height * 0.654);
-                    ctx.beginPath();
-                    ctx.moveTo(centerX - panelWidth * 0.31, height * 0.692);
-                    ctx.lineTo(centerX + panelWidth * 0.31, height * 0.692);
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
-                    ctx.font = '700 17px Arial, Helvetica, sans-serif';
-                    ctx.fillText('OFFICIAL GAME BALL', centerX, height * 0.721);
-                    ctx.restore();
-                };
-
-                // Repeat branding on the opposite longitude so it remains visible as the ball turns.
-                [0.25, 0.75].forEach((position) => drawBrandPanel(width * position));
-
-                const texture = new THREE.CanvasTexture(canvas);
-                texture.wrapS = THREE.RepeatWrapping;
-                texture.wrapT = THREE.ClampToEdgeWrapping;
-                texture.anisotropy = 8;
-                texture.encoding = THREE.sRGBEncoding;
-                return texture;
-            }
-
-            function createLeatherBumpTexture() {
-                const canvas = document.createElement('canvas');
-                canvas.width = 1024;
-                canvas.height = 512;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#808080';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                let seed = 550;
-                const random = () => {
-                    seed = (seed * 1664525 + 1013904223) >>> 0;
-                    return seed / 4294967296;
-                };
-                // Dense, soft-edged depressions imitate the fine pebbling of synthetic leather.
-                for (let i = 0; i < 18000; i++) {
-                    const x = random() * canvas.width;
-                    const y = random() * canvas.height;
-                    const radius = 0.8 + random() * 1.8;
-                    const shade = random() > 0.5 ? '#707070' : '#909090';
-                    const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-                    gradient.addColorStop(0, shade);
-                    gradient.addColorStop(1, '#808080');
-                    ctx.fillStyle = gradient;
-                    ctx.beginPath();
-                    ctx.arc(x, y, radius, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                const texture = new THREE.CanvasTexture(canvas);
-                texture.wrapS = THREE.RepeatWrapping;
-                texture.wrapT = THREE.RepeatWrapping;
-                return texture;
-            }
-            const ballGeo = new THREE.SphereGeometry(1.65, 64, 64);
-            const ballMat = new THREE.MeshStandardMaterial({
-                map: createBallColorTexture(),
-                bumpMap: createLeatherBumpTexture(),
-                bumpScale: 0.015,
-                roughness: 0.45,
-                metalness: 0
-            });
-
-            const ballGroup = new THREE.Group();
-            const ballMesh = new THREE.Mesh(ballGeo, ballMat);
-            ballGroup.add(ballMesh);
-
-            // Initial hero position (slightly right on desktop, centered on mobile)
-            const isMobile = window.innerWidth < 768;
-            ballGroup.position.set(isMobile ? 0 : 2.1, isMobile ? 0.4 : 0.1, 0);
-            ballGroup.rotation.set(0.3, -0.5, 0.2);
-            scene.add(ballGroup);
-
-            // Floating Sand & Light Particles
-            const particleCount = 180;
-            const particleGeo = new THREE.BufferGeometry();
-            const positions = new Float32Array(particleCount * 3);
-            for (let i = 0; i < particleCount * 3; i += 3) {
-                positions[i] = (Math.random() - 0.5) * 16;
-                positions[i + 1] = (Math.random() - 0.5) * 14;
-                positions[i + 2] = (Math.random() - 0.5) * 8;
-            }
-            particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            const particleMat = new THREE.PointsMaterial({
-                color: 0x38bdf8,
-                size: 0.045,
-                transparent: true,
-                opacity: 0.55
-            });
-            const particles = new THREE.Points(particleGeo, particleMat);
-            scene.add(particles);
-
-            // GSAP ScrollTrigger Choreography
-            gsap.registerPlugin(ScrollTrigger);
-
-            // Entrance animations
-            gsap.from('.gsap-reveal', {
-                y: 35,
-                opacity: 0,
-                duration: 0.9,
-                stagger: 0.15,
-                ease: 'power3.out'
-            });
-
-            // Scroll-driven ball movement across chapters
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: 'main',
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 1.2
-                }
-            });
-
-            tl.to(ballGroup.position, {
-                x: isMobile ? 0.6 : 2.4,
-                y: -0.2,
-                z: 0.8,
-                duration: 1
-            }, 0)
-            .to(ballMesh.rotation, {
-                y: Math.PI * 2.5,
-                x: Math.PI * 0.8,
-                duration: 1
-            }, 0)
-            .to(ballGroup.position, {
-                x: isMobile ? -0.6 : -2.4,
-                y: 0.1,
-                z: 0.5,
-                duration: 1
-            }, 1)
-            .to(ballMesh.rotation, {
-                y: Math.PI * 5,
-                x: Math.PI * 1.6,
-                duration: 1
-            }, 1)
-            .to(ballGroup.position, {
-                x: 0,
-                y: 0,
-                z: -1.8,
-                duration: 1.5
-            }, 2)
-            .to(ballMesh.rotation, {
-                y: Math.PI * 8,
-                x: Math.PI * 2.4,
-                duration: 1.5
-            }, 2);
-
-            // Subtle mouse parallax + idle float
-            let mouseX = 0, mouseY = 0;
-            window.addEventListener('mousemove', (e) => {
-                mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
-                mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
-            });
-
-            const clock = new THREE.Clock();
-            function animate() {
-                requestAnimationFrame(animate);
-                const elapsed = clock.getElapsedTime();
-
-                ballGroup.rotation.z = Math.sin(elapsed * 0.8) * 0.12 + mouseX * 0.3;
-                ballMesh.rotation.y += 0.0035;
-                particles.rotation.y = elapsed * 0.03;
-                particles.position.y = Math.sin(elapsed * 0.5) * 0.15;
-
-                camera.position.x += (mouseX - camera.position.x) * 0.04;
-                camera.position.y += (-mouseY - camera.position.y) * 0.04;
-                camera.lookAt(0, 0, 0);
-
-                renderer.render(scene, camera);
-            }
-            animate();
-
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
+            updateBall();
+            window.addEventListener('scroll', updateBall, { passive: true });
+            window.addEventListener('resize', updateBall);
         })();
 
         // =====================================================================
