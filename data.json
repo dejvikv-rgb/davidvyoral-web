@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-01T08:00:51.154384+00:00",
-  "fxRate": 22.31,
+  "updatedAt": "2026-12-01T19:40:48.543269+00:00",
+  "fxRate": 22.4,
   "prices": {
-    "CSPX": 791.69,
-    "NOW": 90.68,
-    "NVDA": 152.55,
-    "NVO": 41.14,
-    "GOOGL": 295.16,
-    "MSFT": 487.2,
-    "AMZN": 258.74,
-    "UBER": 65.84,
-    "PLTR": 168.39,
-    "TSLA": 413.73,
-    "XAU": 3674.2
+    "CSPX": 799.8,
+    "NOW": 89.79,
+    "NVDA": 157.18,
+    "NVO": 40.82,
+    "GOOGL": 299.4,
+    "MSFT": 477.88,
+    "AMZN": 259.99,
+    "UBER": 66.14,
+    "PLTR": 181.54,
+    "TSLA": 421.45,
+    "XAU": 3635.8
   },
   "news": [
     {
-      "title": "Huang to Answer Questions on Ties to Alleged Spy, Trump",
+      "title": "Amazon's AI chip rival to Nvidia is coming in 2027: AWS CEO Matt Garman",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia's Jensen Huang heads to Congress today, as lawmakers examine the conduct by the chipmaker and its CEO. Republicans and Democrats are demanding answers following revelations of Huang's secret affair with an alleged",
+      "summary": "Amazon is coming for Nvidia.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Zacks Investment Ideas feature highlights: Nvidia",
+      "title": "Nvidia CFO’s Endorsement Sends CoreWeave and Nebius Stocks Soaring",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "NVDA faces intense Washington scrutiny over China chip exports and governance, but record revenue, soaring earnings and strong guidance keep its growth story in focus.",
+      "summary": "Colette Kress, Nvidia’s chief financial officer, says the world needs neoclouds. The market appears to agree.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Move Over, Nvidia. This Top Wall Street Bank Thinks This Is the Best AI Stock To Buy Now",
+      "title": "Want to Survive the Stock Market Correction? You Need to Hold These 3 Ideas in Your Head at the Same Time",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Morgan Stanley just named a new top pick in chip stocks.",
+      "summary": "Having a long-term perspective on investing takes mental discipline and agility. These three seemingly conflicting ideas can all be true at the same time.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "NVDA Stock Faces A $150 Test, Analyst Warns — Here Are The Key Levels To Watch As Jensen Huang Heads To Congress",
+      "title": "Stock Market Today: Dow Up As Amazon Unveils Open AI Model; This Stock Soars On SpaceX Move (Live Coverage)",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Strategist Jay Woods sees $150 as the test for the rally and $125 as the recent floor.",
+      "summary": "Stock Market Today: The Dow Jones index gains Tuesday. Nvidia rises as Jensen Huang speaks on Capitol Hill. Amazon makes an AI move.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Did Nvidia’s AI Chips Reach China? Jensen Huang Faces Lawmakers Under Oath",
+      "title": "Jensen Huang tells US lawmakers he 'does not believe' he leaked secrets to suspected spy",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia Corp. (NASDAQ:NVDA) CEO Jensen Huang is set to face congressional questioning under oath on Tuesday as lawmakers investigate whether the company’s advanced AI chips reached China despite U.S. export restrictions. ",
+      "summary": "A senior Democrat accused the White House of a possible cover-up, while Trump continues to show support for the chipmaker's boss.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia Just Had Its Best Day Since 2003. History Says This Is What Happens Next.",
+      "title": "Update: Equities Rise Intraday as Markets Parse Nvidia CEO Huang's Remarks",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia is still undervalued from a historical standpoint.",
+      "summary": "(Updates with latest market prices and developments.) US benchmark equity indexes were higher int",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,25 +87,25 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 90.68 USD — silný enterprise AI software."
+      "note": "Aktuální cena 89.79 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
       "name": "iShares Core S&P 500",
       "status": "Férová cena",
-      "note": "Aktuální cena 791.69 USD — jádro dlouhodobého DCA portfolia."
+      "note": "Aktuální cena 799.8 USD — jádro dlouhodobého DCA portfolia."
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 152.55 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 157.18 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 168.39 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 181.54 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
