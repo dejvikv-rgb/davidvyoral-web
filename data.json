@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-01T19:40:48.543269+00:00",
-  "fxRate": 22.4,
+  "updatedAt": "2026-12-02T07:59:21.558131+00:00",
+  "fxRate": 22.41,
   "prices": {
     "CSPX": 799.8,
-    "NOW": 89.79,
-    "NVDA": 157.18,
-    "NVO": 40.82,
-    "GOOGL": 299.4,
-    "MSFT": 477.88,
-    "AMZN": 259.99,
-    "UBER": 66.14,
-    "PLTR": 181.54,
-    "TSLA": 421.45,
-    "XAU": 3635.8
+    "NOW": 90.58,
+    "NVDA": 156.67,
+    "NVO": 40.78,
+    "GOOGL": 299.98,
+    "MSFT": 475.46,
+    "AMZN": 262.48,
+    "UBER": 65.96,
+    "PLTR": 180.55,
+    "TSLA": 424.46,
+    "XAU": 3637.4
   },
   "news": [
     {
-      "title": "Amazon's AI chip rival to Nvidia is coming in 2027: AWS CEO Matt Garman",
+      "title": "Nvidia to double Israeli workforce in run-up to 2030 ambition",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Amazon is coming for Nvidia.",
+      "summary": "Nvidia plans to double its Israeli workforce alongside a $20bn push with neo-cloud partners to build domestic AI data centres through 2030, EMEA Vice President Paolo Guglielmini told Calcalist. This comes after the US te",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia CFO’s Endorsement Sends CoreWeave and Nebius Stocks Soaring",
+      "title": "Should You Buy Nvidia Stock as CEO Jensen Huang Testifies Before Congress?",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Colette Kress, Nvidia’s chief financial officer, says the world needs neoclouds. The market appears to agree.",
+      "summary": "Nvidia could face serious problems if Huang is found to have compromised secrets.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Want to Survive the Stock Market Correction? You Need to Hold These 3 Ideas in Your Head at the Same Time",
+      "title": "LMT Stock In Focus: Lockheed Martin CEO Says US Defense Needs A Tech Makeover, And Nvidia Is Already In The Picture",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Having a long-term perspective on investing takes mental discipline and agility. These three seemingly conflicting ideas can all be true at the same time.",
+      "summary": "Jim Taiclet wants deeper tech partnerships to modernize defense, citing rising geopolitical risks.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Stock Market Today: Dow Up As Amazon Unveils Open AI Model; This Stock Soars On SpaceX Move (Live Coverage)",
+      "title": "Zacks Investment Ideas feature highlights: Advanced Energy, Nvidia and Taiwan Semi",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Stock Market Today: The Dow Jones index gains Tuesday. Nvidia rises as Jensen Huang speaks on Capitol Hill. Amazon makes an AI move.",
+      "summary": "AEIS offers AI-driven growth, rising earnings estimates and roughly 70% upside potential as strong demand for semiconductor and data-center power systems fuels its expansion.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Jensen Huang tells US lawmakers he 'does not believe' he leaked secrets to suspected spy",
+      "title": "SEW.AI and NVIDIA Enter into Strategic Partnership to Accelerate Vertical Agentic AI for Energy, Water, and Billions of People",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "A senior Democrat accused the White House of a possible cover-up, while Trump continues to show support for the chipmaker's boss.",
+      "summary": "LAS VEGAS, December 02, 2026--At the WE3 Global AI Summit 2026, SEW.AI, the global #1 Vertical AI platform for energy and water, announced a strategic partnership with NVIDIA, world's leading technology company, to accel",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Update: Equities Rise Intraday as Markets Parse Nvidia CEO Huang's Remarks",
+      "title": "Nvidia reportedly subpoenaed by DOJ as lawmakers flag ’robust’ investigation",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "(Updates with latest market prices and developments.) US benchmark equity indexes were higher int",
+      "summary": "Investing.com-- The U.S. Department of Justice sent subpoenas to Nvidia in recent weeks over smuggling chips to China, Bloomberg reported on Wednesday.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,7 +87,7 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 89.79 USD — silný enterprise AI software."
+      "note": "Aktuální cena 90.58 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
@@ -99,13 +99,13 @@
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 157.18 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 156.67 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 181.54 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 180.55 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
