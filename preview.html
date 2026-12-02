@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David Vyoral | Beach Volleyball Athlete & Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
@@ -57,22 +55,30 @@
             overflow: hidden;
             pointer-events: none;
         }
-        #mikasa-embed canvas {
-            display: block;
-            pointer-events: none;
-        }
-        #mikasa-controls {
+        #mikasa-model {
             position: absolute;
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            border-radius: 50%;
+            width: min(78vmin, 720px);
+            height: min(78vmin, 720px);
+            max-width: 96vw;
+            background: transparent;
             pointer-events: auto;
-            touch-action: pan-y;
-            cursor: grab;
+            --poster-color: transparent;
         }
-        #mikasa-controls:active {
-            cursor: grabbing;
+        #mikasa-load-error {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 100;
+            max-width: min(28rem, calc(100vw - 2rem));
+            padding: 0.85rem 1rem;
+            border: 1px solid rgba(248, 113, 113, 0.6);
+            border-radius: 0.75rem;
+            background: rgba(69, 10, 10, 0.95);
+            color: #fee2e2;
+            font: 500 0.875rem/1.4 Inter, sans-serif;
         }
         .bg-typo-layer {
             position: relative;
@@ -137,9 +143,52 @@
     <div class="noise-overlay"></div>
 
     <!-- PROCEDURAL MIKASA BV550C BEACH VOLLEYBALL -->
-    <div id="mikasa-embed">
-        <div id="mikasa-controls" aria-label="Otáčejte míčem myší nebo prstem"></div>
+    <div id="mikasa-embed" aria-label="Interaktivní 3D model volejbalového míče">
+        <model-viewer id="mikasa-model" src="mikasa.glb" alt="3D model volejbalového míče Mikasa" auto-rotate camera-controls disable-zoom camera-target="auto auto auto" bounds="tight" shadow-intensity="1" exposure="1.2" environment-image="neutral"></model-viewer>
     </div>
+    <div id="mikasa-load-error" role="alert" aria-live="assertive" hidden></div>
+    <script>
+        (() => {
+            const modelViewer = document.getElementById('mikasa-model');
+            const errorNotice = document.getElementById('mikasa-load-error');
+
+            const reportModelProblem = (message, error) => {
+                errorNotice.textContent = message;
+                errorNotice.hidden = false;
+                console.error('[Mikasa model]', message, error || '');
+            };
+
+            modelViewer.addEventListener('error', (event) => {
+                const detail = event.detail || {};
+                const reason = detail.sourceError?.message || detail.type || 'neznámá chyba';
+                reportModelProblem(`3D model Mikasa se nepodařilo načíst (${reason}).`, detail.sourceError || event);
+            });
+
+            modelViewer.addEventListener('load', () => {
+                const dimensions = modelViewer.getDimensions();
+                const hasGeometry = dimensions &&
+                    [dimensions.x, dimensions.y, dimensions.z].every(value => Number.isFinite(value) && value > 0);
+
+                if (!hasGeometry) {
+                    reportModelProblem('Soubor mikasa.glb se načetl, ale neobsahuje viditelnou 3D geometrii.', dimensions);
+                    return;
+                }
+
+                try {
+                    if (typeof modelViewer.updateFraming === 'function') {
+                        modelViewer.updateFraming();
+                    } else {
+                        // model-viewer 3.3.0 has no updateFraming(); use its supported camera API.
+                        modelViewer.cameraTarget = 'auto auto auto';
+                        modelViewer.cameraOrbit = '0deg 75deg 105%';
+                        modelViewer.jumpCameraToGoal();
+                    }
+                } catch (error) {
+                    reportModelProblem('Model se načetl, ale nepodařilo se nastavit záběr kamery.', error);
+                }
+            });
+        })();
+    </script>
 
     <!-- NAVIGATION -->
     <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-midnight/80 backdrop-blur-xl">
@@ -491,7 +540,7 @@
                     <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white uppercase tracking-tight">3D Skauting</h2>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-                    Přepínej mezi reálnými záběry ze hry a interaktivním 3D modelem hráče.
+                    Prohlédni si herní záběry, statistiky a profil hráče.
                 </p>
             </div>
 
@@ -541,19 +590,14 @@
                     </div>
                 </div>
 
-                <!-- Right: 3D Player Avatar Model -->
+                <!-- Right: Player Profile -->
                 <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-emeraldVolt/25">
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">3D ATHLETE AVATAR</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">INTERAKTIVNÍ</span>
+                            <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
                         </div>
                         <h3 class="font-display text-2xl font-bold text-white">Fyzický profil hráče</h3>
-                        <p class="text-xs text-slate-400 mt-1">Otáčej modelem myší nebo prstem • 185 cm • Pravák</p>
-                    </div>
-
-                    <div class="my-4 rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-deepOcean to-midnight h-80 sm:h-96 relative">
-                        <model-viewer src="avatar.glb" alt="3D Avatar David Vyoral" auto-rotate camera-controls shadow-intensity="1" style="width: 100%; height: 100%; background-color: transparent;"></model-viewer>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3 text-xs">
@@ -567,7 +611,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -651,256 +694,6 @@
 
     <script>
         lucide.createIcons();
-
-        (function initMikasaBall() {
-            const container = document.getElementById('mikasa-embed');
-            const controlsElement = document.getElementById('mikasa-controls');
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-            camera.position.set(0, 0, 7.5);
-
-            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-            renderer.outputEncoding = THREE.sRGBEncoding;
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.1;
-            container.appendChild(renderer.domElement);
-
-            scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-
-            const keyLight = new THREE.DirectionalLight(0xfff8e7, 2.2);
-            keyLight.position.set(-4, 5, 7);
-            scene.add(keyLight);
-
-            const blueRimLight = new THREE.DirectionalLight(0x9ecbff, 1.25);
-            blueRimLight.position.set(5, -2, -4);
-            scene.add(blueRimLight);
-
-            function createEnvironment() {
-                const faces = Array.from({ length: 6 }, (_, index) => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 256;
-                    canvas.height = 256;
-                    const context = canvas.getContext('2d');
-                    const gradient = context.createLinearGradient(0, 0, 0, 256);
-                    gradient.addColorStop(0, index % 2 ? '#a9c5e1' : '#f5ead0');
-                    gradient.addColorStop(0.5, '#46536a');
-                    gradient.addColorStop(1, '#101727');
-                    context.fillStyle = gradient;
-                    context.fillRect(0, 0, 256, 256);
-                    context.fillStyle = 'rgba(255,255,255,0.72)';
-                    context.fillRect(58 + index * 13, 46, 74, 8);
-                    context.fillStyle = 'rgba(50,150,210,0.45)';
-                    context.fillRect(170, 142 + index * 4, 16, 86);
-                    return canvas;
-                });
-                const environment = new THREE.CubeTexture(faces);
-                environment.mapping = THREE.CubeReflectionMapping;
-                environment.needsUpdate = true;
-                return environment;
-            }
-
-            scene.environment = createEnvironment();
-
-            function createPanelTexture() {
-                const width = 2048;
-                const height = 1024;
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const context = canvas.getContext('2d');
-                const panelCount = 9;
-                const panelWidth = width / panelCount;
-                const waveSize = panelWidth * 0.22;
-                const colors = ['#0047AB', '#FFD100', '#F7F8FA'];
-                const boundaryX = (panel, y) => {
-                    return panel * panelWidth
-                        + Math.sin(y / height * Math.PI * 2 + panel * Math.PI * 2 / 3) * waveSize;
-                };
-
-                context.fillStyle = '#F7F8FA';
-                context.fillRect(0, 0, width, height);
-
-                for (let panel = -panelCount; panel < panelCount * 2; panel++) {
-                    context.beginPath();
-                    context.moveTo(boundaryX(panel, 0), 0);
-                    for (let y = 0; y <= height; y += 16) {
-                        context.lineTo(boundaryX(panel, y), y);
-                    }
-                    for (let y = height; y >= 0; y -= 16) {
-                        context.lineTo(boundaryX(panel + 1, y), y);
-                    }
-                    context.closePath();
-                    context.fillStyle = colors[((panel % 3) + 3) % 3];
-                    context.fill();
-                }
-
-                for (let panel = -panelCount; panel <= panelCount * 2; panel++) {
-                    context.beginPath();
-                    for (let y = 0; y <= height; y += 16) {
-                        const x = boundaryX(panel, y);
-                        if (y === 0) context.moveTo(x, y);
-                        else context.lineTo(x, y);
-                    }
-                    context.strokeStyle = '#1E242B';
-                    context.lineWidth = 7;
-                    context.stroke();
-
-                    context.beginPath();
-                    for (let y = 0; y <= height; y += 16) {
-                        const x = boundaryX(panel, y) + 5;
-                        if (y === 0) context.moveTo(x, y);
-                        else context.lineTo(x, y);
-                    }
-                    context.strokeStyle = '#D9232E';
-                    context.lineWidth = 2.5;
-                    context.stroke();
-                }
-
-                [0.25, 0.75].forEach((position) => {
-                    const x = width * position;
-                    const isBluePanel = colors[Math.floor(x / panelWidth) % 3] === '#0047AB';
-                    context.save();
-                    context.textAlign = 'center';
-                    context.textBaseline = 'middle';
-                    context.fillStyle = isBluePanel ? '#FFFFFF' : '#111827';
-                    context.font = 'bold 58px Arial, Helvetica, sans-serif';
-                    context.fillText('MIKASA', x, height * 0.48);
-                    context.fillStyle = '#D9232E';
-                    context.font = 'bold 30px Arial, Helvetica, sans-serif';
-                    context.fillText('BV550C', x, height * 0.535);
-                    context.restore();
-                });
-
-                const texture = new THREE.CanvasTexture(canvas);
-                texture.wrapS = THREE.RepeatWrapping;
-                texture.wrapT = THREE.ClampToEdgeWrapping;
-                texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-                texture.encoding = THREE.sRGBEncoding;
-                return texture;
-            }
-
-            function createLeatherTexture() {
-                const canvas = document.createElement('canvas');
-                canvas.width = 1024;
-                canvas.height = 512;
-                const context = canvas.getContext('2d');
-                context.fillStyle = '#808080';
-                context.fillRect(0, 0, canvas.width, canvas.height);
-
-                let seed = 550;
-                const random = () => {
-                    seed = (seed * 1664525 + 1013904223) >>> 0;
-                    return seed / 4294967296;
-                };
-
-                for (let i = 0; i < 22000; i++) {
-                    const x = random() * canvas.width;
-                    const y = random() * canvas.height;
-                    context.fillStyle = random() > 0.5 ? '#9B9B9B' : '#656565';
-                    context.fillRect(x, y, 2, 2);
-                }
-
-                const texture = new THREE.CanvasTexture(canvas);
-                texture.wrapS = THREE.RepeatWrapping;
-                texture.wrapT = THREE.RepeatWrapping;
-                texture.repeat.set(4, 2);
-                return texture;
-            }
-
-            const ballMaterial = new THREE.MeshPhysicalMaterial({
-                map: createPanelTexture(),
-                bumpMap: createLeatherTexture(),
-                bumpScale: 0.015,
-                roughness: 0.45,
-                metalness: 0,
-                clearcoat: 0.04,
-                clearcoatRoughness: 0.7,
-                envMapIntensity: 0.3
-            });
-            const ball = new THREE.Mesh(new THREE.SphereGeometry(1.65, 64, 64), ballMaterial);
-            scene.add(ball);
-
-            const controls = new THREE.OrbitControls(camera, controlsElement);
-            controls.enableZoom = false;
-            controls.enablePan = false;
-            controls.enableDamping = true;
-            controls.dampingFactor = 0.06;
-            controls.autoRotate = true;
-            controls.autoRotateSpeed = 0.65;
-            controls.minPolarAngle = 0.2;
-            controls.maxPolarAngle = Math.PI - 0.2;
-
-            let lastTouchX = null;
-            let touchStartX = null;
-            let touchStartY = null;
-            let touchDirection = null;
-            controlsElement.addEventListener('touchstart', (event) => {
-                controls.enabled = false;
-                lastTouchX = event.touches.length === 1 ? event.touches[0].clientX : null;
-                touchStartX = lastTouchX;
-                touchStartY = event.touches.length === 1 ? event.touches[0].clientY : null;
-                touchDirection = null;
-            }, { capture: true, passive: true });
-
-            controlsElement.addEventListener('touchmove', (event) => {
-                if (event.touches.length !== 1 || lastTouchX === null || touchStartY === null) return;
-
-                const touch = event.touches[0];
-                if (touchDirection === null) {
-                    const deltaX = touch.clientX - touchStartX;
-                    const deltaY = touch.clientY - touchStartY;
-                    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 8) return;
-                    touchDirection = Math.abs(deltaX) > Math.abs(deltaY) ? 'rotate' : 'scroll';
-                }
-                if (touchDirection !== 'rotate') return;
-
-                const touchX = touch.clientX;
-                const offset = camera.position.clone().sub(controls.target);
-                const spherical = new THREE.Spherical().setFromVector3(offset);
-                spherical.theta -= (touchX - lastTouchX) * 0.006;
-                camera.position.setFromSpherical(spherical).add(controls.target);
-                camera.lookAt(controls.target);
-                lastTouchX = touchX;
-            }, { capture: true, passive: true });
-
-            const finishTouch = (event) => {
-                if (event.touches.length === 0) {
-                    controls.enabled = true;
-                    lastTouchX = null;
-                    touchStartX = null;
-                    touchStartY = null;
-                    touchDirection = null;
-                }
-            };
-            controlsElement.addEventListener('touchend', finishTouch, { capture: true, passive: true });
-            controlsElement.addEventListener('touchcancel', finishTouch, { capture: true, passive: true });
-
-            function resizeScene() {
-                const width = window.innerWidth;
-                const height = window.innerHeight;
-                camera.aspect = width / height;
-                camera.updateProjectionMatrix();
-                renderer.setSize(width, height);
-
-                const projectedRadius = height * ball.geometry.parameters.radius
-                    / (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-                const controlDiameter = Math.min(Math.max(projectedRadius * 2 + 24, 120), Math.min(width, height));
-                controlsElement.style.width = `${controlDiameter}px`;
-                controlsElement.style.height = `${controlDiameter}px`;
-            }
-
-            window.addEventListener('resize', resizeScene);
-            resizeScene();
-
-            function animate() {
-                requestAnimationFrame(animate);
-                controls.update();
-                renderer.render(scene, camera);
-            }
-            animate();
-        })();
 
         gsap.registerPlugin(ScrollTrigger);
 
