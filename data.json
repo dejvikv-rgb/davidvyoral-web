@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-02T07:59:21.558131+00:00",
-  "fxRate": 22.41,
+  "updatedAt": "2026-12-02T19:42:36.931349+00:00",
+  "fxRate": 22.44,
   "prices": {
-    "CSPX": 799.8,
-    "NOW": 90.58,
-    "NVDA": 156.67,
-    "NVO": 40.78,
-    "GOOGL": 299.98,
-    "MSFT": 475.46,
-    "AMZN": 262.48,
-    "UBER": 65.96,
-    "PLTR": 180.55,
-    "TSLA": 424.46,
-    "XAU": 3637.4
+    "CSPX": 800.04,
+    "NOW": 89.6,
+    "NVDA": 152.62,
+    "NVO": 41.03,
+    "GOOGL": 292.64,
+    "MSFT": 476.76,
+    "AMZN": 262.03,
+    "UBER": 66.37,
+    "PLTR": 182.31,
+    "TSLA": 426.23,
+    "XAU": 3690.0
   },
   "news": [
     {
-      "title": "Nvidia to double Israeli workforce in run-up to 2030 ambition",
+      "title": "Jensen Huang Admitted There's \"Turmoil\" at Nvidia. Should Investors Worry?",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia plans to double its Israeli workforce alongside a $20bn push with neo-cloud partners to build domestic AI data centres through 2030, EMEA Vice President Paolo Guglielmini told Calcalist. This comes after the US te",
+      "summary": "There are bigger risks than Huang's personal life.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Should You Buy Nvidia Stock as CEO Jensen Huang Testifies Before Congress?",
+      "title": "Here's How Many Shares of Nvidia You'd Need for $10,000 in Dividends",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia could face serious problems if Huang is found to have compromised secrets.",
+      "summary": "Despite the company's payout getting a huge bump this year, collecting $10,000 in passive income would still take a seven-figure stake.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "LMT Stock In Focus: Lockheed Martin CEO Says US Defense Needs A Tech Makeover, And Nvidia Is Already In The Picture",
+      "title": "Microsoft (MSFT) Is Under Fresh Pressure In AI Office Software",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Jim Taiclet wants deeper tech partnerships to modernize defense, citing rising geopolitical risks.",
+      "summary": "Amazon launched its AI-powered Quick office suite, directly targeting Microsoft (NasdaqGS:MSFT) in cloud-based productivity tools. Quick introduces new word processing and spreadsheet apps that compete with Microsoft 365",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Zacks Investment Ideas feature highlights: Advanced Energy, Nvidia and Taiwan Semi",
+      "title": "Jensen Huang Makes Surprise Appearance at Nvidia Conference",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "AEIS offers AI-driven growth, rising earnings estimates and roughly 70% upside potential as strong demand for semiconductor and data-center power systems fuels its expansion.",
+      "summary": "Nvidia CEO Jensen Huang got a warm reception for his surprise appearance at the company's GTC Conference. Huang joked with the crowd, while apologizing for his absence.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "SEW.AI and NVIDIA Enter into Strategic Partnership to Accelerate Vertical Agentic AI for Energy, Water, and Billions of People",
+      "title": "Stock Market Today: Nasdaq Down Amid Nvidia's Huang News; Moderna Jumps (Live Coverage)",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "LAS VEGAS, December 02, 2026--At the WE3 Global AI Summit 2026, SEW.AI, the global #1 Vertical AI platform for energy and water, announced a strategic partnership with NVIDIA, world's leading technology company, to accel",
+      "summary": "The Dow Jones keeps rising on the stock market today, but the Nasdaq is down on tech earnings and lawmakers ripping Nvidia CEO Jensen Huang.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia reportedly subpoenaed by DOJ as lawmakers flag ’robust’ investigation",
+      "title": "Walmart, Not Nvidia, Is the Biggest Holding in This S&P 500 ETF. It Weights Companies by Sales",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Investing.com-- The U.S. Department of Justice sent subpoenas to Nvidia in recent weeks over smuggling chips to China, Bloomberg reported on Wednesday.",
+      "summary": "One S&P 500 fund owns the same 500 stocks as your index fund but sorts them by a very different rule, and it has beaten the giant over the past year. Before you switch, check what the fee and the tech gap could cost you.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,25 +87,25 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 90.58 USD — silný enterprise AI software."
+      "note": "Aktuální cena 89.6 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
       "name": "iShares Core S&P 500",
       "status": "Férová cena",
-      "note": "Aktuální cena 799.8 USD — jádro dlouhodobého DCA portfolia."
+      "note": "Aktuální cena 800.04 USD — jádro dlouhodobého DCA portfolia."
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 156.67 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 152.62 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 180.55 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 182.31 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
