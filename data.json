@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-03T08:01:01.708052+00:00",
-  "fxRate": 22.49,
+  "updatedAt": "2026-12-03T19:36:30.057627+00:00",
+  "fxRate": 22.48,
   "prices": {
-    "CSPX": 800.04,
-    "NOW": 90.04,
-    "NVDA": 151.72,
-    "NVO": 41.21,
-    "GOOGL": 291.63,
-    "MSFT": 476.54,
-    "AMZN": 262.47,
-    "UBER": 66.13,
-    "PLTR": 183.84,
-    "TSLA": 424.59,
-    "XAU": 3686.1
+    "CSPX": 799.86,
+    "NOW": 87.96,
+    "NVDA": 149.34,
+    "NVO": 41.68,
+    "GOOGL": 291.11,
+    "MSFT": 467.72,
+    "AMZN": 258.76,
+    "UBER": 64.98,
+    "PLTR": 182.84,
+    "TSLA": 425.1,
+    "XAU": 3784.1
   },
   "news": [
     {
-      "title": "Nvidia CEO Jensen Huang to testify publicly as US chip inquiry widens",
+      "title": "Nvidia CEO Jensen Huang faces bruising questions in chip smuggling testimony",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Jensen Huang is set to face the Senate Banking Committee on Thursday in his first public testimony since returning as Nvidia CEO. Nvidia's shares fell 3% on Wednesday amid concerns that the hearing could build support fo",
+      "summary": "Nvidia CEO Jensen Huang faced sharp questions from members of the Senate Banking Committee Thursday.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Jensen Huang, Nvidia General Counsel Testimonies Show ‘Alarming Cluelessness’ Over China Threats’; Cathie Wood Trims NVDA Stake",
+      "title": "Why Jensen Huang's 2 main defenses don't really add up",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "The House Select Committee on China said Tim Teter seemed unfamiliar with Chinese espionage threats and couldn't answer questions about Nvidia’s compliance with US export controls.",
+      "summary": "Nvidia (NVDA) CEO Jensen Huang testified before the Senate Banking Committee on Thursday, defending the chipmaker's export compliance. Yahoo Finance Breaking Business News Reporter Jake Conley outlines two key disconnect",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Asian tech firms lead markets higher as traders brush off Wall St swoon",
+      "title": "Senate committee votes to subpoena Commerce Sec. Howard Lutnick if he skips hearing",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Asian equities rose Thursday as investors ignored a wobble on Wall Street to push beaten-down tech giants higher again, though they kept a nervous eye on Jensen Huang's testimony to Congress.However, Asian investors rema",
+      "summary": "Nvidia (NVDA) CEO Jensen Huang testified before the Senate Banking Committee on Thursday, defending the chipmaker's export compliance. Additionally, the committee voted to authorize a subpoena of US Secretary of Commerce",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Iran Could Be ‘Emboldened and Enabled’ By Chips Sent to China, Says Richard Blumenthal Amid Nvidia Probe: ‘May Put At Risk Our Own Troops’",
+      "title": "Update: Nvidia CEO Jensen Huang Tells Senate Committee Alice Huang Affair Continued Despite US Megaspeed Probe, No-Sell Designation",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Sen. Richard Blumenthal (D-Conn.) said that chips sent to China may have emboldened Iran in its war with the U.S. and could put American troops at risk, as Congress questions Nvidia Corp. (NASDAQ:NVDA) over allegations t",
+      "summary": "(Updates with additional details in the last two paragraphs.) Nvidia (NVDA) Chief Executive Jense",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Asian stocks are mixed as the Nvidia inquiry widens in the US",
+      "title": "Jensen Huang Says He \"Did Not See Clearly Enough.\" Is Nvidia Stock Still a Buy?",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "HONG KONG (AP) — Asian shares were mostly higher Thursday, helped by buying of artificial intelligence -related stocks, after Wall Street closed mixed as the U. OpenAI investor SoftBank Group surged 12.",
+      "summary": "One lawmaker accused Jensen Huang of \"willful blindness\" on national security, even as Nvidia's sales keep climbing.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "DayOne Data Centers moves to cut ties with Megaspeed unit after U.S. blacklist",
+      "title": "Nvidia CEO Huang Faced a Grilling Over His Affair With a Suspected Chinese Spy. The Stock Dropped.",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Investing.com -- DayOne Data Centers is moving to terminate its contracts with a unit of Singapore-based Megaspeed International, becoming the latest data centre operator to distance itself from the company amid U.S. scr",
+      "summary": "Huang denied sharing sensitive information with Alice Huang during Senate testimony, acknowledged possible chip smuggling, and said Nvidia would investigate Megaspeed's alleged diversion links to China.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,25 +87,25 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 90.04 USD — silný enterprise AI software."
+      "note": "Aktuální cena 87.96 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
       "name": "iShares Core S&P 500",
       "status": "Férová cena",
-      "note": "Aktuální cena 800.04 USD — jádro dlouhodobého DCA portfolia."
+      "note": "Aktuální cena 799.86 USD — jádro dlouhodobého DCA portfolia."
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 151.72 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 149.34 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 183.84 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 182.84 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
