@@ -9,6 +9,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
@@ -64,7 +65,7 @@
             height: min(78vmin, 720px);
             max-width: 96vw;
             background: transparent;
-            pointer-events: auto;
+            pointer-events: none;
             --poster-color: transparent;
         }
         #mikasa-load-error {
@@ -144,7 +145,7 @@
 
     <!-- PROCEDURAL MIKASA BV550C BEACH VOLLEYBALL -->
     <div id="mikasa-embed" aria-label="Interaktivní 3D model volejbalového míče">
-        <model-viewer id="mikasa-model" src="mikasa.glb" alt="3D model volejbalového míče Mikasa" auto-rotate camera-controls disable-zoom camera-target="auto auto auto" bounds="tight" shadow-intensity="1" exposure="1.2" environment-image="neutral"></model-viewer>
+        <model-viewer id="mikasa-model" src="mikasa.glb" alt="3D model volejbalového míče Mikasa" disable-zoom interaction-prompt="none" camera-target="auto auto auto" bounds="tight" shadow-intensity="1" exposure="1.2" environment-image="neutral"></model-viewer>
     </div>
     <div id="mikasa-load-error" role="alert" aria-live="assertive" hidden></div>
     <script>
@@ -175,14 +176,26 @@
                 }
 
                 try {
-                    if (typeof modelViewer.updateFraming === 'function') {
-                        modelViewer.updateFraming();
-                    } else {
-                        // model-viewer 3.3.0 has no updateFraming(); use its supported camera API.
-                        modelViewer.cameraTarget = 'auto auto auto';
-                        modelViewer.cameraOrbit = '0deg 75deg 105%';
-                        modelViewer.jumpCameraToGoal();
-                    }
+                    modelViewer.cameraTarget = 'auto auto auto';
+                    modelViewer.cameraOrbit = '0deg 75deg 105%';
+                    modelViewer.jumpCameraToGoal();
+
+                    let frameRequest = 0;
+                    const updateBallFromScroll = () => {
+                        frameRequest = 0;
+                        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+                        const azimuth = 360 * 3 * progress;
+                        const elevation = 72 + Math.sin(progress * Math.PI * 2) * 8;
+                        modelViewer.cameraOrbit = `${azimuth.toFixed(2)}deg ${elevation.toFixed(2)}deg 105%`;
+                    };
+                    const scheduleBallRotation = () => {
+                        if (!frameRequest) frameRequest = window.requestAnimationFrame(updateBallFromScroll);
+                    };
+
+                    window.addEventListener('scroll', scheduleBallRotation, { passive: true });
+                    window.addEventListener('resize', scheduleBallRotation);
+                    updateBallFromScroll();
                 } catch (error) {
                     reportModelProblem('Model se načetl, ale nepodařilo se nastavit záběr kamery.', error);
                 }
@@ -224,7 +237,7 @@
 
             <div class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 border border-cyanVolt/25">
                 <div class="w-8 h-8 rounded-lg bg-cyanVolt/15 flex items-center justify-center text-cyanVolt">
-                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span class="text-sm font-bold" aria-label="Instagram">IG</span>
                 </div>
                 <div>
                     <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -673,7 +686,7 @@
                 </a>
                 <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 hover:border-emeraldVolt/50 transition-all block">
                     <div class="flex items-center justify-between text-emeraldVolt mb-2">
-                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                        <span class="text-sm font-bold" aria-label="Instagram">IG</span>
                         <span id="ig-card-badge" class="text-xs font-bold text-cyanVolt">36.5K</span>
                     </div>
                     <div class="text-xs text-slate-400">Instagram</div>
