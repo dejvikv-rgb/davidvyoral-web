@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-02T19:42:36.931349+00:00",
-  "fxRate": 22.44,
+  "updatedAt": "2026-12-03T08:01:01.708052+00:00",
+  "fxRate": 22.49,
   "prices": {
     "CSPX": 800.04,
-    "NOW": 89.6,
-    "NVDA": 152.62,
-    "NVO": 41.03,
-    "GOOGL": 292.64,
-    "MSFT": 476.76,
-    "AMZN": 262.03,
-    "UBER": 66.37,
-    "PLTR": 182.31,
-    "TSLA": 426.23,
-    "XAU": 3690.0
+    "NOW": 90.04,
+    "NVDA": 151.72,
+    "NVO": 41.21,
+    "GOOGL": 291.63,
+    "MSFT": 476.54,
+    "AMZN": 262.47,
+    "UBER": 66.13,
+    "PLTR": 183.84,
+    "TSLA": 424.59,
+    "XAU": 3686.1
   },
   "news": [
     {
-      "title": "Jensen Huang Admitted There's \"Turmoil\" at Nvidia. Should Investors Worry?",
+      "title": "Nvidia CEO Jensen Huang to testify publicly as US chip inquiry widens",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "There are bigger risks than Huang's personal life.",
+      "summary": "Jensen Huang is set to face the Senate Banking Committee on Thursday in his first public testimony since returning as Nvidia CEO. Nvidia's shares fell 3% on Wednesday amid concerns that the hearing could build support fo",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Here's How Many Shares of Nvidia You'd Need for $10,000 in Dividends",
+      "title": "Jensen Huang, Nvidia General Counsel Testimonies Show ‘Alarming Cluelessness’ Over China Threats’; Cathie Wood Trims NVDA Stake",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Despite the company's payout getting a huge bump this year, collecting $10,000 in passive income would still take a seven-figure stake.",
+      "summary": "The House Select Committee on China said Tim Teter seemed unfamiliar with Chinese espionage threats and couldn't answer questions about Nvidia’s compliance with US export controls.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Microsoft (MSFT) Is Under Fresh Pressure In AI Office Software",
+      "title": "Asian tech firms lead markets higher as traders brush off Wall St swoon",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Amazon launched its AI-powered Quick office suite, directly targeting Microsoft (NasdaqGS:MSFT) in cloud-based productivity tools. Quick introduces new word processing and spreadsheet apps that compete with Microsoft 365",
+      "summary": "Asian equities rose Thursday as investors ignored a wobble on Wall Street to push beaten-down tech giants higher again, though they kept a nervous eye on Jensen Huang's testimony to Congress.However, Asian investors rema",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Jensen Huang Makes Surprise Appearance at Nvidia Conference",
+      "title": "Iran Could Be ‘Emboldened and Enabled’ By Chips Sent to China, Says Richard Blumenthal Amid Nvidia Probe: ‘May Put At Risk Our Own Troops’",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia CEO Jensen Huang got a warm reception for his surprise appearance at the company's GTC Conference. Huang joked with the crowd, while apologizing for his absence.",
+      "summary": "Sen. Richard Blumenthal (D-Conn.) said that chips sent to China may have emboldened Iran in its war with the U.S. and could put American troops at risk, as Congress questions Nvidia Corp. (NASDAQ:NVDA) over allegations t",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Stock Market Today: Nasdaq Down Amid Nvidia's Huang News; Moderna Jumps (Live Coverage)",
+      "title": "Asian stocks are mixed as the Nvidia inquiry widens in the US",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "The Dow Jones keeps rising on the stock market today, but the Nasdaq is down on tech earnings and lawmakers ripping Nvidia CEO Jensen Huang.",
+      "summary": "HONG KONG (AP) — Asian shares were mostly higher Thursday, helped by buying of artificial intelligence -related stocks, after Wall Street closed mixed as the U. OpenAI investor SoftBank Group surged 12.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Walmart, Not Nvidia, Is the Biggest Holding in This S&P 500 ETF. It Weights Companies by Sales",
+      "title": "DayOne Data Centers moves to cut ties with Megaspeed unit after U.S. blacklist",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "One S&P 500 fund owns the same 500 stocks as your index fund but sorts them by a very different rule, and it has beaten the giant over the past year. Before you switch, check what the fee and the tech gap could cost you.",
+      "summary": "Investing.com -- DayOne Data Centers is moving to terminate its contracts with a unit of Singapore-based Megaspeed International, becoming the latest data centre operator to distance itself from the company amid U.S. scr",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,7 +87,7 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 89.6 USD — silný enterprise AI software."
+      "note": "Aktuální cena 90.04 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
@@ -99,13 +99,13 @@
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 152.62 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 151.72 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 182.31 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 183.84 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
