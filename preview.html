@@ -7,7 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <script type="importmap">
+        {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js"}}
+    </script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,13 +62,19 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            transform: translate(-50%, -50%);
             width: min(78vmin, 720px);
             height: min(78vmin, 720px);
             max-width: 96vw;
+            transform: translate(-50%, -50%);
             background: transparent;
             pointer-events: none;
-            --poster-color: transparent;
+            cursor: default;
+        }
+        #mikasa-model canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            pointer-events: none;
         }
         #mikasa-load-error {
             position: fixed;
@@ -143,63 +151,128 @@
 
     <div class="noise-overlay"></div>
 
-    <!-- PROCEDURAL MIKASA BV550C BEACH VOLLEYBALL -->
-    <div id="mikasa-embed" aria-label="Interaktivní 3D model volejbalového míče">
-        <model-viewer id="mikasa-model" src="mikasa.glb" alt="3D model volejbalového míče Mikasa" disable-zoom interaction-prompt="none" camera-target="auto auto auto" bounds="tight" shadow-intensity="1" exposure="1.2" environment-image="neutral"></model-viewer>
+    <!-- HLADKÁ MIKASA KOULÍ S NAHRANOU TEXTUROU -->
+    <div id="mikasa-embed" aria-label="3D model volejbalového míče">
+        <div id="mikasa-model" role="img" aria-label="Hladký 3D míč Mikasa"></div>
     </div>
     <div id="mikasa-load-error" role="alert" aria-live="assertive" hidden></div>
-    <script>
-        (() => {
-            const modelViewer = document.getElementById('mikasa-model');
-            const errorNotice = document.getElementById('mikasa-load-error');
+    <script type="module">
+        import * as THREE from 'three';
 
-            const reportModelProblem = (message, error) => {
+        (() => {
+            const mount = document.getElementById('mikasa-model');
+            const errorNotice = document.getElementById('mikasa-load-error');
+            if (!mount) return;
+
+            const reportProblem = (message, error) => {
                 errorNotice.textContent = message;
                 errorNotice.hidden = false;
-                console.error('[Mikasa model]', message, error || '');
+                console.error('[Mikasa texture]', message, error || '');
             };
 
-            modelViewer.addEventListener('error', (event) => {
-                const detail = event.detail || {};
-                const reason = detail.sourceError?.message || detail.type || 'neznámá chyba';
-                reportModelProblem(`3D model Mikasa se nepodařilo načíst (${reason}).`, detail.sourceError || event);
-            });
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            } catch (error) {
+                reportProblem('WebGL renderer se nepodařilo spustit.', error);
+                return;
+            }
 
-            modelViewer.addEventListener('load', () => {
-                const dimensions = modelViewer.getDimensions();
-                const hasGeometry = dimensions &&
-                    [dimensions.x, dimensions.y, dimensions.z].every(value => Number.isFinite(value) && value > 0);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.12;
+            renderer.setClearColor(0x000000, 0);
+            renderer.domElement.setAttribute('aria-hidden', 'true');
+            mount.appendChild(renderer.domElement);
 
-                if (!hasGeometry) {
-                    reportModelProblem('Soubor mikasa.glb se načetl, ale neobsahuje viditelnou 3D geometrii.', dimensions);
-                    return;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+            camera.position.set(0, 0.05, 4.4);
+
+            const textureLoader = new THREE.TextureLoader();
+            textureLoader.load('mikasa-texture.jpg.JPG', (map) => {
+                map.colorSpace = THREE.SRGBColorSpace;
+                map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+                map.wrapS = THREE.ClampToEdgeWrapping;
+                map.wrapT = THREE.ClampToEdgeWrapping;
+                map.minFilter = THREE.LinearMipmapLinearFilter;
+                map.magFilter = THREE.LinearFilter;
+                map.needsUpdate = true;
+
+                const geometry = new THREE.SphereGeometry(1.18, 128, 128);
+                geometry.computeVertexNormals();
+
+                const uv = geometry.attributes.uv;
+                for (let i = 0; i < uv.count; i++) {
+                    const u = Math.min(0.996, Math.max(0.004, uv.getX(i)));
+                    const v = Math.min(0.996, Math.max(0.004, uv.getY(i)));
+                    uv.setXY(i, u, v);
                 }
+                uv.needsUpdate = true;
 
-                try {
-                    modelViewer.cameraTarget = 'auto auto auto';
-                    modelViewer.cameraOrbit = '0deg 75deg 105%';
-                    modelViewer.jumpCameraToGoal();
+                const material = new THREE.MeshStandardMaterial({
+                    map,
+                    bumpMap: map,
+                    bumpScale: 0.015,
+                    roughness: 0.42,
+                    metalness: 0.05
+                });
+                const ball = new THREE.Mesh(geometry, material);
+                ball.rotation.set(-0.08, -0.12, -0.08);
+                scene.add(ball);
 
-                    let frameRequest = 0;
-                    const updateBallFromScroll = () => {
-                        frameRequest = 0;
-                        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-                        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-                        const azimuth = 360 * 3 * progress;
-                        const elevation = 72 + Math.sin(progress * Math.PI * 2) * 8;
-                        modelViewer.cameraOrbit = `${azimuth.toFixed(2)}deg ${elevation.toFixed(2)}deg 105%`;
-                    };
-                    const scheduleBallRotation = () => {
-                        if (!frameRequest) frameRequest = window.requestAnimationFrame(updateBallFromScroll);
-                    };
+                scene.add(new THREE.HemisphereLight(0xf8fbff, 0x07111f, 0.82));
+                const key = new THREE.DirectionalLight(0xfff8e8, 2.25);
+                key.position.set(-3.8, 5.2, 5.5);
+                scene.add(key);
 
-                    window.addEventListener('scroll', scheduleBallRotation, { passive: true });
-                    window.addEventListener('resize', scheduleBallRotation);
-                    updateBallFromScroll();
-                } catch (error) {
-                    reportModelProblem('Model se načetl, ale nepodařilo se nastavit záběr kamery.', error);
-                }
-            });
+                const fill = new THREE.DirectionalLight(0x9fdcff, 0.72);
+                fill.position.set(4.2, 0.8, 3.2);
+                scene.add(fill);
+
+                const rim = new THREE.DirectionalLight(0x72bfff, 1.55);
+                rim.position.set(4.2, 2.5, -4.5);
+                scene.add(rim);
+
+                let targetY = ball.rotation.y;
+                let targetX = ball.rotation.x;
+                let targetZ = ball.rotation.z;
+
+                const resize = () => {
+                    const rect = mount.getBoundingClientRect();
+                    const width = Math.max(rect.width, 1);
+                    const height = Math.max(rect.height, 1);
+                    renderer.setSize(width, height, false);
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+                };
+
+                const updateScroll = () => {
+                    const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                    const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
+                    targetY = -0.12 + Math.PI * 2 * 1.18 * progress;
+                    targetX = -0.08 + Math.sin(progress * Math.PI * 2) * 0.22;
+                    targetZ = -0.08 + Math.sin(progress * Math.PI) * 0.12;
+                };
+
+                const animate = () => {
+                    ball.rotation.y += (targetY - ball.rotation.y) * 0.075;
+                    ball.rotation.x += (targetX - ball.rotation.x) * 0.075;
+                    ball.rotation.z += (targetZ - ball.rotation.z) * 0.075;
+                    mount.dataset.rotationY = ball.rotation.y.toFixed(4);
+                    mount.dataset.rotationX = ball.rotation.x.toFixed(4);
+                    mount.dataset.rotationZ = ball.rotation.z.toFixed(4);
+                    renderer.render(scene, camera);
+                    requestAnimationFrame(animate);
+                };
+
+                resize();
+                updateScroll();
+                animate();
+                window.addEventListener('resize', () => { resize(); updateScroll(); });
+                window.addEventListener('scroll', updateScroll, { passive: true });
+            }, undefined, (error) => reportProblem('Texturu mikasa-texture.jpg.JPG se nepodařilo načíst.', error));
         })();
     </script>
 
