@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-03T19:36:30.057627+00:00",
-  "fxRate": 22.48,
+  "updatedAt": "2026-12-04T06:55:34.338600+00:00",
+  "fxRate": 22.52,
   "prices": {
-    "CSPX": 799.86,
-    "NOW": 87.96,
-    "NVDA": 149.34,
-    "NVO": 41.68,
-    "GOOGL": 291.11,
-    "MSFT": 467.72,
-    "AMZN": 258.76,
-    "UBER": 64.98,
-    "PLTR": 182.84,
-    "TSLA": 425.1,
-    "XAU": 3784.1
+    "CSPX": NaN,
+    "NOW": 87.75,
+    "NVDA": 150.57,
+    "NVO": 41.58,
+    "GOOGL": 291.71,
+    "MSFT": 467.11,
+    "AMZN": 258.78,
+    "UBER": 65.34,
+    "PLTR": 181.77,
+    "TSLA": 424.76,
+    "XAU": 3672.5
   },
   "news": [
     {
-      "title": "Nvidia CEO Jensen Huang faces bruising questions in chip smuggling testimony",
+      "title": "Stock Market: Will S&P 500 Open Up or Down Today?",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia CEO Jensen Huang faced sharp questions from members of the Senate Banking Committee Thursday.",
+      "summary": "U.S. stock futures are sliding sharply early Friday, led by a steep tech selloff, as Wall Street braces for November’s nonfarm payrolls report and digests intensifying political fallout from Nvidia Corp. (NASDAQ:NVDA) CE",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Why Jensen Huang's 2 main defenses don't really add up",
+      "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia (NVDA) CEO Jensen Huang testified before the Senate Banking Committee on Thursday, defending the chipmaker's export compliance. Yahoo Finance Breaking Business News Reporter Jake Conley outlines two key disconnect",
+      "summary": "BANGKOK (AP) — Asian shares and U. futures declined Friday after an unsettled day of trading on Wall Street as Nvidia zigzagged while its CEO faced tough questions from senators on Capitol Hill.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Senate committee votes to subpoena Commerce Sec. Howard Lutnick if he skips hearing",
+      "title": "SpaceX’s Week Brings An Nvidia Orbital Computer And Tesla Merger Talks — But RKLB, FLY And ASTS Leave It In The Dust",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia (NVDA) CEO Jensen Huang testified before the Senate Banking Committee on Thursday, defending the chipmaker's export compliance. Additionally, the committee voted to authorize a subpoena of US Secretary of Commerce",
+      "summary": "Rocket Lab has 16 Neutron flights booked before its debut. Deutsche Bank sees a launch opportunity for RKLB and FLY as SpaceX shifts to Starship.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Update: Nvidia CEO Jensen Huang Tells Senate Committee Alice Huang Affair Continued Despite US Megaspeed Probe, No-Sell Designation",
+      "title": "NVIDIA Partnership Could Be A Game Changer For Corsair Stock (CRSR)",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "(Updates with additional details in the last two paragraphs.) Nvidia (NVDA) Chief Executive Jense",
+      "summary": "Corsair Gaming announced that its CORSAIR PRO FlexGrid VisionStream 4U server platform has been validated within NVIDIA's RTX PRO ecosystem for enterprise extended reality and on premises AI deployments, supporting multi",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Jensen Huang Says He \"Did Not See Clearly Enough.\" Is Nvidia Stock Still a Buy?",
+      "title": "AP Top Extended Financial Headlines at 12:36 a.m. EST",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "One lawmaker accused Jensen Huang of \"willful blindness\" on national security, even as Nvidia's sales keep climbing.",
+      "summary": "Nvidia faces a host of challenges with CEO Jensen Huang's return",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia CEO Huang Faced a Grilling Over His Affair With a Suspected Chinese Spy. The Stock Dropped.",
+      "title": "AP Top Financial News at 12:36 a.m. EST",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Huang denied sharing sensitive information with Alice Huang during Senate testimony, acknowledged possible chip smuggling, and said Nvidia would investigate Megaspeed's alleged diversion links to China.",
+      "summary": "Nvidia faces challenges despite Huang's return, from congressional scrutiny to lack of successor",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,25 +87,25 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 87.96 USD — silný enterprise AI software."
+      "note": "Aktuální cena 87.75 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
       "name": "iShares Core S&P 500",
       "status": "Férová cena",
-      "note": "Aktuální cena 799.86 USD — jádro dlouhodobého DCA portfolia."
+      "note": "Aktuální cena nan USD — jádro dlouhodobého DCA portfolia."
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 149.34 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 150.57 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 182.84 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 181.77 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
