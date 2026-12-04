@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-04T06:55:34.338600+00:00",
+  "updatedAt": "2026-12-04T18:50:51.702354+00:00",
   "fxRate": 22.52,
   "prices": {
-    "CSPX": NaN,
-    "NOW": 87.75,
-    "NVDA": 150.57,
-    "NVO": 41.58,
-    "GOOGL": 291.71,
-    "MSFT": 467.11,
-    "AMZN": 258.78,
-    "UBER": 65.34,
-    "PLTR": 181.77,
-    "TSLA": 424.76,
-    "XAU": 3672.5
+    "CSPX": 791.26,
+    "NOW": 85.7,
+    "NVDA": 139.32,
+    "NVO": 41.3,
+    "GOOGL": 285.56,
+    "MSFT": 448.33,
+    "AMZN": 254.0,
+    "UBER": 64.96,
+    "PLTR": 179.17,
+    "TSLA": 412.99,
+    "XAU": 3786.3
   },
   "news": [
     {
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today?",
+      "title": "Why Jensen Huang will always be a 'lingering threat' to Nvidia",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "U.S. stock futures are sliding sharply early Friday, led by a steep tech selloff, as Wall Street braces for November’s nonfarm payrolls report and digests intensifying political fallout from Nvidia Corp. (NASDAQ:NVDA) CE",
+      "summary": "Kevin Kelly and his panel of experts weigh in on what Jensen Huang's presence means for Nvidia (NVDA) going forward, especially in light of this week's congressional testimonies.Today's panel includes Plancorp Wealth Man",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low",
+      "title": "Nvidia CEO Jensen Huang's rockstar swagger evaporated during brutal Senate hearing",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "BANGKOK (AP) — Asian shares and U. futures declined Friday after an unsettled day of trading on Wall Street as Nvidia zigzagged while its CEO faced tough questions from senators on Capitol Hill.",
+      "summary": "Nvidia's Jensen Huang lost his trademark swagger under scrutiny from lawmakers Thursday.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "SpaceX’s Week Brings An Nvidia Orbital Computer And Tesla Merger Talks — But RKLB, FLY And ASTS Leave It In The Dust",
+      "title": "Sector Update: Tech Stocks Fall Friday Afternoon",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Rocket Lab has 16 Neutron flights booked before its debut. Deutsche Bank sees a launch opportunity for RKLB and FLY as SpaceX shifts to Starship.",
+      "summary": "Tech stocks were lower Friday afternoon, with the State Street Technology Select Sector SPDR ETF (XL",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "NVIDIA Partnership Could Be A Game Changer For Corsair Stock (CRSR)",
+      "title": "3 Chip Stocks to Consider if Nvidia Has You Worried",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Corsair Gaming announced that its CORSAIR PRO FlexGrid VisionStream 4U server platform has been validated within NVIDIA's RTX PRO ecosystem for enterprise extended reality and on premises AI deployments, supporting multi",
+      "summary": "Leadership questions are prompting some investors to look for other ways to own the AI build-out. Here is what each alternative offers and what switching does not fix.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "AP Top Extended Financial Headlines at 12:36 a.m. EST",
+      "title": "Nvidia Stock Is Tumbling. Three Problems Are Weighing on the Chip Giant",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia faces a host of challenges with CEO Jensen Huang's return",
+      "summary": "Nvidia Loses Billions in Market Value as AI Fears and Governance Questions Mount",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "AP Top Financial News at 12:36 a.m. EST",
+      "title": "Nvidia Stocks Slide 7.85% as Missing Quarterly Filing Adds to Senate Heat",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia faces challenges despite Huang's return, from congressional scrutiny to lack of successor",
+      "summary": "No 10-Q for the October quarter appears on EDGAR yet, a day after Jensen Huang faced senators over chip diversion to China.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,25 +87,25 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 87.75 USD — silný enterprise AI software."
+      "note": "Aktuální cena 85.7 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
       "name": "iShares Core S&P 500",
       "status": "Férová cena",
-      "note": "Aktuální cena nan USD — jádro dlouhodobého DCA portfolia."
+      "note": "Aktuální cena 791.26 USD — jádro dlouhodobého DCA portfolia."
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 150.57 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 139.32 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 181.77 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 179.17 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
