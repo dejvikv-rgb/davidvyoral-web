@@ -427,26 +427,47 @@
         #uspechy .u-col .u-photo { border-top: 1px solid rgba(255,255,255,.45); box-shadow: 0 -12px 45px rgba(255,255,255,.08), 0 25px 50px rgba(0,0,0,.9); }
         #uspechy .u-photo { transition: box-shadow .3s ease; }
 
-        /* Galerijní lampy: scroll-driven rozsvěcování (--lit 0..1 nastavuje JS) */
+        /* Boční reflektory: stavy vypnuto -> probliknutí (.is-flick) -> rozsvíceno (.is-on); třídy nastavuje JS podle scrollu */
         #uspechy .u-hang figure { --lit: 0; }
-        #uspechy .u-hang figure::before {
-            top: -44px; height: 120%; opacity: calc(var(--lit) * .95);
-            filter: blur(20px); transition: none;
-            background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, transparent 156deg, rgba(255,236,200,.34) 168deg, rgba(255,246,228,.46) 180deg, rgba(255,236,200,.34) 192deg, transparent 204deg, transparent 360deg),
-                        radial-gradient(ellipse 45% 50% at 50% 40%, rgba(255,240,215,.18), transparent 70%);
-        }
-        #uspechy .u-hang figure:hover::before { opacity: calc(var(--lit) * .95); filter: blur(20px); }
-        #uspechy .u-hang .u-photo img { filter: grayscale(calc(.85 - .85 * var(--lit))) brightness(calc(.32 + .72 * var(--lit))) contrast(calc(.95 + .1 * var(--lit))); transition: transform .6s ease; }
+        #uspechy .u-hang figure.is-on { --lit: 1; }
+        #uspechy .u-hang figure::before { display: none; }
+        #uspechy .u-hang .u-photo img { filter: grayscale(85%) brightness(.3) contrast(.95); transition: transform .6s ease, filter .35s ease; }
+        #uspechy .u-hang figure.is-on .u-photo img { filter: grayscale(0%) brightness(1.05) contrast(1.05); }
         #uspechy .u-hang .u-card {
             border-top-color: rgba(255,255,255,calc(.08 + .37 * var(--lit)));
             background: rgb(calc(70 + 185 * var(--lit)), calc(69 + 184 * var(--lit)), calc(66 + 181 * var(--lit)));
-            box-shadow: 0 -12px 45px rgba(255,240,210,calc(.10 * var(--lit))), 0 25px 50px rgba(0,0,0,.9), 0 0 calc(60px * var(--lit)) rgba(255,230,185,calc(.22 * var(--lit)));
+            box-shadow: 0 -12px 45px rgba(255,240,210,calc(.10 * var(--lit))), 0 25px 50px rgba(0,0,0,.9), 0 0 calc(70px * var(--lit)) rgba(255,230,185,calc(.35 * var(--lit)));
+            transition: transform .5s cubic-bezier(.3,1.4,.5,1), background .4s ease, box-shadow .4s ease;
         }
         #uspechy .u-hang .u-pin { opacity: calc(.45 + .55 * var(--lit)); }
-        #uspechy .u-lamp { position: absolute; left: 50%; top: -92px; width: 70px; height: 52px; margin-left: -35px; z-index: 4; pointer-events: none; overflow: visible; }
-        #uspechy .u-lamp .l-bulb { fill: rgb(calc(62 + 193 * var(--lit)), calc(65 + 170 * var(--lit)), calc(72 + 100 * var(--lit))); }
-        #uspechy .u-lamp .l-glow { opacity: var(--lit); }
-        #uspechy .u-lamp .l-svg-wrap { filter: drop-shadow(0 0 calc(14px * var(--lit)) rgba(255,225,160,calc(.9 * var(--lit)))); }
+        #uspechy .u-spot { position: absolute; top: -50px; width: 0; height: 0; z-index: 4; pointer-events: none; }
+        #uspechy .u-spot.s-l { left: 5%; }
+        #uspechy .u-spot.s-r { right: 5%; }
+        #uspechy .u-spot-rot { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+        #uspechy .s-l .u-spot-rot { transform: rotate(-35deg); }
+        #uspechy .s-r .u-spot-rot { transform: rotate(35deg); }
+        #uspechy .u-spot svg { position: absolute; left: -30px; top: -54px; width: 60px; height: 72px; overflow: visible; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
+        #uspechy .u-spot .u-lens-lit { opacity: 0; filter: drop-shadow(0 0 7px rgba(255,235,170,.95)) drop-shadow(0 0 16px rgba(255,220,140,.8)); }
+        #uspechy .u-beam {
+            position: absolute; left: -120px; top: 0; width: 240px; height: min(540px, 85vw); opacity: 0; transform-origin: 50% 0;
+            clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+            background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, transparent 158deg, rgba(255,240,205,.55) 172deg, rgba(255,248,230,.75) 180deg, rgba(255,240,205,.55) 188deg, transparent 202deg, transparent 360deg),
+                        linear-gradient(180deg, rgba(255,244,215,.65), rgba(255,244,215,.18) 70%, transparent);
+            -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 100%); mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
+            filter: blur(14px); mix-blend-mode: screen;
+        }
+        #uspechy .u-hang figure.is-on .u-lens-lit { opacity: 1; }
+        #uspechy .u-hang figure.is-on .u-beam { opacity: .85; }
+        #uspechy .u-hang figure.is-flick .u-lens-lit { animation: spotFlickLens .45s steps(1, end) 1; }
+        #uspechy .u-hang figure.is-flick .u-beam { animation: spotFlickBeam .45s steps(1, end) 1; }
+        #uspechy .u-hang figure.is-flick .u-photo img { animation: spotFlickImg .45s steps(1, end) 1; }
+        @keyframes spotFlickLens { 0%{opacity:0} 12%{opacity:1} 26%{opacity:0} 42%{opacity:1} 54%{opacity:.1} 70%{opacity:1} 100%{opacity:1} }
+        @keyframes spotFlickBeam { 0%{opacity:0} 12%{opacity:.9} 26%{opacity:0} 42%{opacity:1} 54%{opacity:.15} 70%{opacity:.95} 100%{opacity:.85} }
+        @keyframes spotFlickImg {
+            0%{filter:grayscale(85%) brightness(.3) contrast(.95)} 12%{filter:grayscale(20%) brightness(1.2) contrast(1.05)}
+            26%{filter:grayscale(85%) brightness(.3) contrast(.95)} 42%{filter:grayscale(0%) brightness(1.25) contrast(1.05)}
+            54%{filter:grayscale(70%) brightness(.4) contrast(.95)} 70%{filter:grayscale(0%) brightness(1.1) contrast(1.05)}
+            100%{filter:grayscale(0%) brightness(1.05) contrast(1.05)} }
         #uspechy .u-cap { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #e2e8f0; }
         #uspechy .u-b .u-big, #uspechy .u-b h3 { color: #fff; }
         #uspechy .u-slide { opacity: 0; transform: translateX(48px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -528,21 +549,21 @@
 
                 <div class="u-hang">
                     <figure class="u-h1" data-par="0.10">
-                        <svg class="u-lamp" viewBox="0 0 70 52" aria-hidden="true"><g class="l-svg-wrap"><circle class="l-glow" cx="35" cy="40" r="15" fill="#ffe9b0" opacity="0"/><path d="M35 0 V10" stroke="#2b3240" stroke-width="2.5"/><path d="M12 30 Q14 12 35 11 Q56 12 58 30 Z" fill="#232a36" stroke="#3a4352" stroke-width="1.2"/><rect x="30" y="29" width="10" height="5" rx="1.5" fill="#3a4352"/><circle class="l-bulb" cx="35" cy="40" r="8.5" stroke="#4a5363" stroke-width="1"/><path d="M32 43 L33.5 38 L35 42 L36.5 38 L38 43" fill="none" stroke="#fff6d8" stroke-width="1" opacity="calc(var(--lit))" style="opacity:var(--lit)"/></g></svg>
+                        <div class="u-spot %s" aria-hidden="true"><div class="u-spot-rot"><div class="u-beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div></div><div class="u-spot %s" aria-hidden="true"><div class="u-spot-rot"><div class="u-beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg1)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/fivb-brno.jpg" alt="FIVB Futures Brno"></div>
                         </div>
                         <figcaption class="u-slide u-cap mt-4">FIVB Futures · Brno</figcaption>
                     </figure>
                     <figure class="u-h2" data-par="0.18">
-                        <svg class="u-lamp" viewBox="0 0 70 52" aria-hidden="true"><g class="l-svg-wrap"><circle class="l-glow" cx="35" cy="40" r="15" fill="#ffe9b0" opacity="0"/><path d="M35 0 V10" stroke="#2b3240" stroke-width="2.5"/><path d="M12 30 Q14 12 35 11 Q56 12 58 30 Z" fill="#232a36" stroke="#3a4352" stroke-width="1.2"/><rect x="30" y="29" width="10" height="5" rx="1.5" fill="#3a4352"/><circle class="l-bulb" cx="35" cy="40" r="8.5" stroke="#4a5363" stroke-width="1"/><path d="M32 43 L33.5 38 L35 42 L36.5 38 L38 43" fill="none" stroke="#fff6d8" stroke-width="1" opacity="calc(var(--lit))" style="opacity:var(--lit)"/></g></svg>
+                        <div class="u-spot %s" aria-hidden="true"><div class="u-spot-rot"><div class="u-beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div></div><div class="u-spot %s" aria-hidden="true"><div class="u-spot-rot"><div class="u-beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg2)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:1/1"><img src="images/mevza-kypr.jpg" alt="MEVZA Kypr" style="object-position:center 18%"></div>
                         </div>
                         <figcaption class="u-slide u-cap mt-4">MEVZA U20 · Kypr · stříbro</figcaption>
                     </figure>
                     <figure class="u-h3" data-par="0.12">
-                        <svg class="u-lamp" viewBox="0 0 70 52" aria-hidden="true"><g class="l-svg-wrap"><circle class="l-glow" cx="35" cy="40" r="15" fill="#ffe9b0" opacity="0"/><path d="M35 0 V10" stroke="#2b3240" stroke-width="2.5"/><path d="M12 30 Q14 12 35 11 Q56 12 58 30 Z" fill="#232a36" stroke="#3a4352" stroke-width="1.2"/><rect x="30" y="29" width="10" height="5" rx="1.5" fill="#3a4352"/><circle class="l-bulb" cx="35" cy="40" r="8.5" stroke="#4a5363" stroke-width="1"/><path d="M32 43 L33.5 38 L35 42 L36.5 38 L38 43" fill="none" stroke="#fff6d8" stroke-width="1" opacity="calc(var(--lit))" style="opacity:var(--lit)"/></g></svg>
+                        <div class="u-spot %s" aria-hidden="true"><div class="u-spot-rot"><div class="u-beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div></div><div class="u-spot %s" aria-hidden="true"><div class="u-spot-rot"><div class="u-beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg3)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/tym-slovensko.jpg" alt="Slovenská tour"></div>
                         </div>
@@ -603,13 +624,15 @@
                     const d = (b.top + b.height / 2 - vh / 2);
                     el.style.transform = `translateY(${(d * parseFloat(el.dataset.par)).toFixed(1)}px)`;
                 });
-                const lv = window.innerHeight;
                 pars.forEach(el => {
-                    const b = el.getBoundingClientRect();
-                    const cy = b.top + b.height / 2;
-                    const lit = Math.min(Math.max((lv * 0.92 - cy) / (lv * 0.38), 0), 1);
-                    const e = lit * lit * (3 - 2 * lit);
-                    el.style.setProperty('--lit', e.toFixed(3));
+                    const top = el.querySelector('.u-card').getBoundingClientRect().top;
+                    if (!el.classList.contains('is-on') && top < vh * 0.8) {
+                        el.classList.add('is-on', 'is-flick');
+                        clearTimeout(el._ft);
+                        el._ft = setTimeout(() => el.classList.remove('is-flick'), 500);
+                    } else if (el.classList.contains('is-on') && top > vh * 0.88) {
+                        el.classList.remove('is-on', 'is-flick');
+                    }
                 });
             };
             window.addEventListener('scroll', tick, { passive: true });
