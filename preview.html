@@ -191,7 +191,8 @@
             camera.position.set(0, 0.05, 4.4);
 
             const textureLoader = new THREE.TextureLoader();
-            textureLoader.load('mikasa-texture.jpg.JPG?v=79fb1696', (map) => {
+            textureLoader.load('mikasa-texture.jpg?v=aa953418', (map) => {
+                map.flipY = false;
                 map.colorSpace = THREE.SRGBColorSpace;
                 map.anisotropy = renderer.capabilities.getMaxAnisotropy();
                 map.wrapS = THREE.ClampToEdgeWrapping;
@@ -272,7 +273,7 @@
                 animate();
                 window.addEventListener('resize', () => { resize(); updateScroll(); });
                 window.addEventListener('scroll', updateScroll, { passive: true });
-            }, undefined, (error) => reportProblem('Texturu mikasa-texture.jpg.JPG?v=79fb1696 se nepodařilo načíst.', error));
+            }, undefined, (error) => reportProblem('Texturu mikasa-texture.jpg?v=aa953418 se nepodařilo načíst.', error));
         })();
     </script>
 
