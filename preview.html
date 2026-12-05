@@ -391,7 +391,7 @@
         #uspechy .u-row.in { opacity: 1; transform: translateX(0); }
         #uspechy .u-badge { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: #06B6D4; color: #050914; display: flex; align-items: center; justify-content: center; }
 
-        #uspechy .u-b { background: #13315C; color: #f1f5f9; border-top: 6px solid #06B6D4; padding: clamp(4rem, 9vw, 9rem) clamp(1.25rem, 5vw, 5rem); overflow: hidden; }
+        #uspechy .u-b { background: #050914; color: #f1f5f9; position: relative; padding: clamp(4rem, 9vw, 9rem) clamp(1.25rem, 5vw, 5rem); overflow: hidden; }
         #uspechy .u-b-inner { max-width: 80rem; margin: 0 auto; }
         #uspechy .u-hang { position: relative; display: flex; flex-direction: column; gap: 5rem; margin-top: 4rem; }
         #uspechy .u-hang figure { width: 100%; will-change: transform; }
@@ -412,6 +412,19 @@
         #uspechy .u-hang figure:hover .u-card { transform: scale(1.03) rotate(0deg); }
         #uspechy .u-card .u-photo { box-shadow: none; }
         #uspechy .u-pin { position: absolute; top: -14px; left: 50%; width: 30px; height: 38px; margin-left: -15px; z-index: 3; pointer-events: none; filter: drop-shadow(3px 5px 3px rgba(5,9,20,.45)); }
+
+        /* Síň slávy: dělicí linka + světelné kužely */
+        #uspechy .u-b::after { content:''; position:absolute; top:0; left:0; right:0; height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); pointer-events:none; }
+        #uspechy .u-hang figure, #uspechy .u-col { position: relative; isolation: isolate; }
+        #uspechy .u-hang figure::before, #uspechy .u-col::before {
+            content:''; position:absolute; z-index:-1; pointer-events:none; left:50%; top:-150px; width:130%; height:130%; transform:translateX(-50%);
+            background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, transparent 154deg, rgba(255,244,225,.30) 166deg, rgba(255,250,240,.38) 180deg, rgba(255,244,225,.30) 194deg, transparent 206deg, transparent 360deg),
+                        radial-gradient(ellipse 45% 55% at 50% 38%, rgba(255,245,230,.16), transparent 70%);
+            filter: blur(22px); mix-blend-mode: screen; opacity:.75; transition: opacity .5s ease, filter .5s ease;
+        }
+        #uspechy .u-hang figure:hover::before, #uspechy .u-col:hover::before { opacity:1; filter: blur(18px) brightness(1.35); }
+        #uspechy .u-card { border-top: 1px solid rgba(255,255,255,.45); box-shadow: 0 -12px 45px rgba(255,255,255,.08), 0 25px 50px rgba(0,0,0,.9); }
+        #uspechy .u-col .u-photo { border-top: 1px solid rgba(255,255,255,.45); box-shadow: 0 -12px 45px rgba(255,255,255,.08), 0 25px 50px rgba(0,0,0,.9); }
         #uspechy .u-photo { transition: box-shadow .3s ease; }
         #uspechy .u-cap { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #e2e8f0; }
         #uspechy .u-b .u-big, #uspechy .u-b h3 { color: #fff; }
@@ -668,7 +681,7 @@
         .mq-fill { color:#fff; }
         .mq-line { color: transparent; -webkit-text-stroke: 2px #06B6D4; }
         .mq-wrap { transform: skewX(var(--sk,0deg)); will-change: transform; }
-        #sezona-2027 { background:#0F294A; position:relative; overflow:hidden; }
+        #sezona-2027 { background:#050914; position:relative; overflow:hidden; }
         #sezona-2027::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 50% 60% at 85% 10%, rgba(6,182,212,.18), transparent 70%); pointer-events:none; }
         .tl-line { position:absolute; left:0; right:0; top:34px; height:2px; background: linear-gradient(90deg, transparent, rgba(6,182,212,.7), rgba(16,185,129,.7), transparent); }
         .pillar { background: rgba(5,9,20,.45); border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:1.6rem; position:relative; backdrop-filter: blur(8px); }
