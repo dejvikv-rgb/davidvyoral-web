@@ -364,189 +364,159 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- 3. ÚSPĚCHY & MEDAILE (VŠECH 5 KARET + KINETIC REVEAL)                    -->
     <!-- ======================================================================= -->
-    <section id="uspechy" class="curtain py-24 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+    <!-- 3. KLÍČOVÉ ÚSPĚCHY – část A (split-screen) + část B (editorial galerie)  -->
+    <!-- ======================================================================= -->
+    <style>
+        #uspechy .u-split { display: grid; grid-template-columns: 1fr; }
+        @media (min-width: 900px) { #uspechy .u-split { grid-template-columns: 1fr 1fr; } }
+        #uspechy .u-left { background: #050914; padding: clamp(2rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: 6rem; min-height: 170vh; }
+        @media (max-width: 899px) { #uspechy .u-left { min-height: 0; } }
+        #uspechy .u-right { background: #06B6D4; position: relative; }
+        #uspechy .u-right-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #06B6D4; }
+        @media (max-width: 899px) { #uspechy .u-right-sticky { position: relative; height: 70vh; } }
+        #uspechy .u-right-sticky img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transform: scale(1.02); will-change: transform; }
+        #uspechy .u-big { font-family: 'Anton','Space Grotesk',Impact,sans-serif; text-transform: uppercase; line-height: .95; letter-spacing: -0.01em; }
+        #uspechy .u-row { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.4rem 0; border-top: 1px solid rgba(255,255,255,.12); }
+        #uspechy .u-row:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
+        #uspechy .u-badge { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: #06B6D4; color: #050914; display: flex; align-items: center; justify-content: center; }
+
+        #uspechy .u-b { background: #EAF6F8; color: #050914; border-top: 6px solid #050914; padding: clamp(4rem, 9vw, 9rem) clamp(1.25rem, 5vw, 5rem); overflow: hidden; }
+        #uspechy .u-b-inner { max-width: 80rem; margin: 0 auto; }
+        #uspechy .u-hang { position: relative; display: flex; flex-direction: column; gap: 5rem; margin-top: 4rem; }
+        #uspechy .u-hang figure { width: 100%; will-change: transform; }
+        @media (min-width: 768px) {
+            #uspechy .u-hang { gap: 7rem; }
+            #uspechy .u-hang figure { width: 52%; }
+            #uspechy .u-h1 { align-self: flex-end; }
+            #uspechy .u-h2 { align-self: flex-start; margin-top: 4rem; }
+            #uspechy .u-h3 { align-self: flex-end; margin-top: 4rem; }
+        }
+        #uspechy .u-photo { overflow: hidden; background: #050914; }
+        #uspechy .u-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .6s ease; }
+        #uspechy .u-hang figure:hover .u-photo img, #uspechy .u-col:hover .u-photo img { transform: scale(1.07); }
+        #uspechy .u-hang figure:hover .u-photo { box-shadow: 12px 12px 0 #06B6D4; }
+        #uspechy .u-photo { transition: box-shadow .3s ease; }
+        #uspechy .u-cap { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #0e7490; }
+        #uspechy .u-pill { position: absolute; display: inline-block; font-family: 'Space Grotesk',sans-serif; font-weight: 800; font-size: clamp(.7rem, 1.4vw, 1.05rem); letter-spacing: .08em; padding: .35rem .9rem; border-radius: 9999px; box-shadow: 0 6px 18px rgba(5,9,20,.25); }
+        #uspechy .u-grid3 { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-top: 4rem; }
+        @media (min-width: 768px) { #uspechy .u-grid3 { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+        #uspechy .u-col { border-top: 2px solid #050914; padding-top: 1.25rem; display: flex; flex-direction: column; transition: transform .3s ease, background .3s ease; }
+        #uspechy .u-col:hover { transform: translateY(-6px); border-top-color: #06B6D4; }
+        #uspechy .u-num { display: inline-block; align-self: flex-start; background: #050914; color: #06B6D4; font-weight: 800; font-size: .75rem; padding: .25rem .7rem; border-radius: 9999px; letter-spacing: .1em; }
+        #uspechy .u-col .u-photo { aspect-ratio: 4/5; margin-top: auto; }
+    </style>
+    <section id="uspechy" class="curtain">
+
+        <!-- ČÁST A: 50/50 split-screen -->
+        <div class="u-split" id="u-split">
+            <div class="u-left">
+                <h2 class="u-big text-white" style="font-size: clamp(3.5rem, 8vw, 8rem);">Klíčové<br><span style="color:#06B6D4">úspěchy</span></h2>
+
                 <div>
-                    <div class="text-xs font-bold tracking-[0.25em] text-emeraldVolt uppercase mb-2">VÝSLEDKY & MEZINÁRODNÍ ZKUŠENOSTI</div>
-                    <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white uppercase tracking-tight">Klíčové úspěchy</h2>
+                    <div class="u-row">
+                        <div class="u-badge"><i data-lucide="medal" class="w-6 h-6"></i></div>
+                        <div><h3 class="font-display text-xl font-bold text-white">Vicemistr ČR U22 &amp; U20</h3>
+                        <p class="text-sm text-slate-400 mt-1">Dvě stříbrné medaile z mistrovství České republiky juniorů.</p></div>
+                    </div>
+                    <div class="u-row">
+                        <div class="u-badge"><i data-lucide="globe" class="w-6 h-6"></i></div>
+                        <div><h3 class="font-display text-xl font-bold text-white">MEVZA &amp; mezinárodní starty</h3>
+                        <p class="text-sm text-slate-400 mt-1">Stříbro MEVZA U20 na Kypru a vítězství na Slovenské tour.</p></div>
+                    </div>
+                    <div class="u-row">
+                        <div class="u-badge"><i data-lucide="trophy" class="w-6 h-6"></i></div>
+                        <div><h3 class="font-display text-xl font-bold text-white">Hlavní soutěž FIVB Brno</h3>
+                        <p class="text-sm text-slate-400 mt-1">Postup z kvalifikace do main draw světové Pro Tour.</p></div>
+                    </div>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-                    Medailová umístění z mistrovství republiky, středoevropské série MEVZA i start v hlavní soutěži světového okruhu FIVB.
-                </p>
+
+                <p class="u-big text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Žádné náhody.<br><span style="color:#06B6D4">Čistá dřina.</span></p>
             </div>
+            <div class="u-right">
+                <div class="u-right-sticky">
+                    <img id="u-zoom" src="images/akce-smec.jpg" alt="David Vyoral – beachvolejbal">
+                </div>
+            </div>
+        </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- ČÁST B: asymetrická galerie + 3sloupcová mřížka -->
+        <div class="u-b">
+            <div class="u-b-inner">
+                <h2 class="u-big" style="font-size: clamp(2.8rem, 7vw, 7rem);">Cesta za<br><span style="color:#0e7490">mezinárodní špičkou</span></h2>
 
-                <!-- 1. Vicemistr ČR U22 (posunutý cut výš pro obě tváře) -->
-                <div class="achievement-card glass-panel rounded-3xl p-6 flex flex-col items-center text-center justify-between hover:border-cyanVolt/50 transition-all">
-                    <div class="flex flex-col items-center">
-                        <div class="w-24 h-24 flex items-center justify-center mb-3">
-                            <svg viewBox="0 0 120 130" class="w-20 h-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">
-                                <defs>
-                                    <linearGradient id="silverGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#F8FAFC"/>
-                                        <stop offset="50%" stop-color="#CBD5E1"/>
-                                        <stop offset="100%" stop-color="#64748B"/>
-                                    </linearGradient>
-                                </defs>
-                                <polygon points="34,6 54,6 64,54 46,54" fill="#1D4ED8"/>
-                                <polygon points="86,6 66,6 56,54 74,54" fill="#DC2626"/>
-                                <circle cx="60" cy="54" r="6" fill="none" stroke="#CBD5E1" stroke-width="3"/>
-                                <circle cx="60" cy="86" r="34" fill="url(#silverGrad1)" stroke="#F8FAFC" stroke-width="2"/>
-                                <text x="60" y="83" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="16" text-anchor="middle">2.</text>
-                                <text x="60" y="98" fill="#1E293B" font-family="Inter, sans-serif" font-weight="700" font-size="8" text-anchor="middle">MČR U22</text>
-                            </svg>
+                <div class="u-hang">
+                    <figure class="u-h1" data-par="0.10">
+                        <div class="flex items-end gap-4 flex-row-reverse">
+                            <div class="u-photo flex-1" style="aspect-ratio:4/3"><img src="images/fivb-brno.jpg" alt="FIVB Futures Brno"></div>
+                            <figcaption class="u-cap" style="writing-mode:vertical-rl;transform:rotate(180deg)">FIVB Futures · Brno</figcaption>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-slate-300/15 text-slate-200 text-[11px] font-bold uppercase tracking-wider mb-2">
-                            STŘÍBRNÁ MEDAILE
-                        </span>
-                        <h3 class="font-display text-xl font-bold text-white">Vicemistr ČR U22</h3>
-                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                            Mistrovství České republiky juniorů do 22 let • ČVS
-                        </p>
-                    </div>
-                    <div class="w-full mt-4 rounded-xl overflow-hidden border border-cyanVolt/30 aspect-[16/9] bg-midnight">
-                        <img src="images/mcr-u22.jpg" alt="Vicemistr ČR U22" class="w-full h-full object-cover object-[center_12%]">
-                    </div>
+                    </figure>
+                    <figure class="u-h2" data-par="0.18">
+                        <div class="u-photo" style="aspect-ratio:1/1"><img src="images/mevza-kypr.jpg" alt="MEVZA Kypr" style="object-position:center 18%"></div>
+                        <figcaption class="u-cap mt-3">MEVZA U20 · Kypr · stříbro</figcaption>
+                    </figure>
+                    <figure class="u-h3" data-par="0.12">
+                        <figcaption class="u-cap mb-3 text-right">Niké Summer Beach Tour · 1. místo</figcaption>
+                        <div class="u-photo" style="aspect-ratio:4/3"><img src="images/tym-slovensko.jpg" alt="Slovenská tour"></div>
+                    </figure>
                 </div>
 
-                <!-- 2. Vicemistr ČR U20 -->
-                <div class="achievement-card glass-panel rounded-3xl p-6 flex flex-col items-center text-center justify-between hover:border-cyanVolt/50 transition-all">
-                    <div class="flex flex-col items-center">
-                        <div class="w-24 h-24 flex items-center justify-center mb-3">
-                            <svg viewBox="0 0 120 130" class="w-20 h-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">
-                                <defs>
-                                    <linearGradient id="silverGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#F8FAFC"/>
-                                        <stop offset="50%" stop-color="#94A3B8"/>
-                                        <stop offset="100%" stop-color="#E2E8F0"/>
-                                    </linearGradient>
-                                </defs>
-                                <polygon points="34,6 54,6 64,54 46,54" fill="#1E40AF"/>
-                                <polygon points="86,6 66,6 56,54 74,54" fill="#DC2626"/>
-                                <circle cx="60" cy="54" r="6" fill="none" stroke="#E2E8F0" stroke-width="3"/>
-                                <circle cx="60" cy="86" r="34" fill="url(#silverGrad2)" stroke="#FFFFFF" stroke-width="2"/>
-                                <text x="60" y="83" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="16" text-anchor="middle">2.</text>
-                                <text x="60" y="98" fill="#1E293B" font-family="Inter, sans-serif" font-weight="700" font-size="8" text-anchor="middle">MČR U20</text>
-                            </svg>
-                        </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-slate-300/15 text-slate-200 text-[11px] font-bold uppercase tracking-wider mb-2">
-                            STŘÍBRNÁ MEDAILE
-                        </span>
-                        <h3 class="font-display text-xl font-bold text-white">Vicemistr ČR U20</h3>
-                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                            Mistrovství České republiky juniorů do 20 let • ČVS
-                        </p>
-                    </div>
-                    <div class="w-full mt-4 rounded-xl overflow-hidden border border-cyanVolt/30 aspect-[16/9] bg-midnight">
-                        <img src="images/mcr-u20.jpg" alt="Vicemistr ČR U20" class="w-full h-full object-cover object-[center_18%]">
-                    </div>
+                <div class="text-center relative" style="margin-top: clamp(6rem, 12vw, 11rem);">
+                    <h2 class="u-big relative inline-block" style="font-size: clamp(2.8rem, 8vw, 8.5rem);">
+                        Každý turnaj<br>posouvá hranice
+                        <span class="u-pill" style="top:-6%;left:-4%;background:#06B6D4;color:#050914;transform:rotate(-8deg)">MČR U22</span>
+                        <span class="u-pill" style="top:42%;right:-6%;background:#050914;color:#06B6D4;transform:rotate(6deg)">MEVZA</span>
+                        <span class="u-pill" style="bottom:-8%;left:12%;background:#10B981;color:#050914;transform:rotate(-4deg)">PRO TOUR</span>
+                    </h2>
+                    <p class="max-w-xl mx-auto mt-10 text-slate-700 text-sm sm:text-base">Od juniorských mistrovství po světový okruh FIVB – každý start je další krok k pořádné špičce.</p>
                 </div>
 
-                <!-- 3. 1. místo Slovenská tour -->
-                <div class="achievement-card glass-panel-cyan rounded-3xl p-6 flex flex-col items-center text-center justify-between">
-                    <div class="flex flex-col items-center">
-                        <div class="w-24 h-24 flex items-center justify-center mb-3">
-                            <svg viewBox="0 0 120 130" class="w-20 h-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">
-                                <defs>
-                                    <linearGradient id="goldTrophyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#FEF08A"/>
-                                        <stop offset="50%" stop-color="#FACC15"/>
-                                        <stop offset="100%" stop-color="#D97706"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M35 28 C16 28 16 56 38 60" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
-                                <path d="M85 28 C104 28 104 56 82 60" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
-                                <path d="M34 18 L86 18 L80 56 C78 72 68 78 60 78 C52 78 42 72 40 56 Z" fill="url(#goldTrophyGrad)" stroke="#FEF9C3" stroke-width="1.5"/>
-                                <rect x="55" y="78" width="10" height="20" fill="#F59E0B"/>
-                                <path d="M42 98 L78 98 L82 106 L38 106 Z" fill="#FACC15"/>
-                                <rect x="32" y="106" width="56" height="14" rx="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
-                                <text x="60" y="50" fill="#451A03" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="18" text-anchor="middle">1.</text>
-                                <text x="60" y="116" fill="#FACC15" font-family="Inter, sans-serif" font-weight="700" font-size="7.5" text-anchor="middle">CHAMPION</text>
-                            </svg>
-                        </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2">
-                            ZLATÝ POHÁR
-                        </span>
-                        <h3 class="font-display text-xl font-bold text-white">1. místo – Slovenská tour</h3>
-                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                            Niké Summer Beach Tour • Vítězství v mužské kategorii
-                        </p>
-                    </div>
-                    <div class="w-full mt-4 rounded-xl overflow-hidden border border-cyanVolt/30 aspect-[16/9] bg-midnight">
-                        <img src="images/tym-slovensko.jpg" alt="1. místo Slovenská tour" class="w-full h-full object-cover">
-                    </div>
+                <div class="u-grid3">
+                    <article class="u-col">
+                        <span class="u-num">01</span>
+                        <h3 class="font-display text-2xl font-bold mt-4">Vicemistr ČR U22</h3>
+                        <p class="text-sm text-slate-700 mt-2 mb-5">Stříbro z mistrovství republiky juniorů do 22 let. Výsledek týmové práce a tvrdé přípravy.</p>
+                        <div class="u-photo"><img src="images/mcr-u22.jpg" alt="Vicemistr ČR U22" style="object-position:center 12%"></div>
+                    </article>
+                    <article class="u-col">
+                        <span class="u-num">02</span>
+                        <h3 class="font-display text-2xl font-bold mt-4">Vicemistr ČR U20</h3>
+                        <p class="text-sm text-slate-700 mt-2 mb-5">Druhé místo na MČR juniorů do 20 let. Další medaile a důkaz stabilní výkonnosti.</p>
+                        <div class="u-photo"><img src="images/mcr-u20.jpg" alt="Vicemistr ČR U20" style="object-position:center 18%"></div>
+                    </article>
+                    <article class="u-col">
+                        <span class="u-num">03</span>
+                        <h3 class="font-display text-2xl font-bold mt-4">Main draw FIVB Brno</h3>
+                        <p class="text-sm text-slate-700 mt-2 mb-5">Postup z kvalifikace do hlavní soutěže FIVB Beach Pro Tour Futures v Brně.</p>
+                        <div class="u-photo"><img src="images/fivb-brno.jpg" alt="FIVB Futures Brno"></div>
+                    </article>
                 </div>
-
-                <!-- 4. FIVB Futures Brno -->
-                <div class="achievement-card glass-panel rounded-3xl p-6 flex flex-col items-center text-center justify-between hover:border-emeraldVolt/50 transition-all">
-                    <div class="flex flex-col items-center">
-                        <div class="w-24 h-24 flex items-center justify-center mb-3">
-                            <svg viewBox="0 0 120 130" class="w-20 h-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">
-                                <defs>
-                                    <linearGradient id="fivbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#06B6D4"/>
-                                        <stop offset="100%" stop-color="#10B981"/>
-                                    </linearGradient>
-                                </defs>
-                                <polygon points="60,12 96,30 96,74 60,104 24,74 24,30" fill="#0F172A" stroke="url(#fivbGrad)" stroke-width="3.5"/>
-                                <circle cx="60" cy="52" r="16" fill="none" stroke="#10B981" stroke-width="2.2"/>
-                                <rect x="30" y="106" width="60" height="14" rx="3" fill="#0F172A" stroke="#06B6D4" stroke-width="1.5"/>
-                                <text x="60" y="116" fill="#06B6D4" font-family="Inter, sans-serif" font-weight="700" font-size="7.5" text-anchor="middle">MAIN DRAW</text>
-                            </svg>
-                        </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[11px] font-bold uppercase tracking-wider mb-2">
-                            SVĚTOVÁ TOUR FIVB
-                        </span>
-                        <h3 class="font-display text-xl font-bold text-white">Hlavní soutěž – FIVB Futures Brno</h3>
-                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                            FIVB Beach Pro Tour Futures Brno • Postup z kvalifikace
-                        </p>
-                    </div>
-                    <div class="w-full mt-4 rounded-xl overflow-hidden border border-emeraldVolt/30 aspect-[16/9] bg-midnight">
-                        <img src="images/fivb-brno.jpg" alt="FIVB Futures Brno" class="w-full h-full object-cover">
-                    </div>
-                </div>
-
-                <!-- 5. MEVZA U20 Kypr -->
-                <div class="achievement-card glass-panel rounded-3xl p-6 flex flex-col items-center text-center justify-between hover:border-cyanVolt/50 transition-all">
-                    <div class="flex flex-col items-center">
-                        <div class="w-24 h-24 flex items-center justify-center mb-3">
-                            <svg viewBox="0 0 120 130" class="w-20 h-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.6)]">
-                                <defs>
-                                    <linearGradient id="silverGradMevza" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#F8FAFC"/>
-                                        <stop offset="50%" stop-color="#CBD5E1"/>
-                                        <stop offset="100%" stop-color="#64748B"/>
-                                    </linearGradient>
-                                </defs>
-                                <polygon points="34,6 54,6 64,54 46,54" fill="#0284C7"/>
-                                <polygon points="86,6 66,6 56,54 74,54" fill="#10B981"/>
-                                <circle cx="60" cy="54" r="6" fill="none" stroke="#CBD5E1" stroke-width="3"/>
-                                <circle cx="60" cy="86" r="34" fill="url(#silverGradMevza)" stroke="#F8FAFC" stroke-width="2"/>
-                                <text x="60" y="83" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="16" text-anchor="middle">2.</text>
-                                <text x="60" y="98" fill="#1E293B" font-family="Inter, sans-serif" font-weight="700" font-size="7.5" text-anchor="middle">MEVZA U20</text>
-                            </svg>
-                        </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-cyanVolt/15 text-cyanVolt text-[11px] font-bold uppercase tracking-wider mb-2">
-                            STŘÍBRNÁ MEDAILE • CEV / MEVZA
-                        </span>
-                        <h3 class="font-display text-xl font-bold text-white">2. místo – MEVZA Kypr</h3>
-                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                            Středoevropský šampionát juniorů do 20 let • Kypr
-                        </p>
-                    </div>
-                    <div class="w-full mt-4 rounded-xl overflow-hidden border border-cyanVolt/30 aspect-[16/9] bg-midnight">
-                        <img src="images/mevza-kypr.jpg" alt="2. místo MEVZA Kypr" class="w-full h-full object-cover object-[center_18%]">
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
+    <script>
+        (() => {
+            const split = document.getElementById('u-split');
+            const zoom = document.getElementById('u-zoom');
+            const pars = [...document.querySelectorAll('#uspechy [data-par]')];
+            const tick = () => {
+                const vh = window.innerHeight;
+                const r = split.getBoundingClientRect();
+                const p = Math.min(Math.max(-r.top / Math.max(r.height - vh, 1), 0), 1);
+                zoom.style.transform = `scale(${(1.02 + p * 0.16).toFixed(3)}) translateY(${(-p * 3).toFixed(2)}%)`;
+                pars.forEach(el => {
+                    const b = el.getBoundingClientRect();
+                    const d = (b.top + b.height / 2 - vh / 2);
+                    el.style.transform = `translateY(${(d * parseFloat(el.dataset.par)).toFixed(1)}px)`;
+                });
+            };
+            window.addEventListener('scroll', tick, { passive: true });
+            window.addEventListener('resize', tick);
+            window.addEventListener('load', tick);
+            tick();
+        })();
+    </script>
 
     <!-- 3D SKAUTING (karty přesunuté pod úspěchy) -->
     <section id="skauting" class="fg-card-layer py-24 border-t border-white/10 bg-midnight">
