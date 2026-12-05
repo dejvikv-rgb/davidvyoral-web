@@ -137,6 +137,10 @@
         .journey-block.jb-left { left: 5vw; right: auto; text-align: left; }
         .journey-block.jb-right { left: auto; right: 5vw; text-align: right; }
         .journey-block.jb-center { left: 0; right: 0; text-align: center; }
+        .jp { position: absolute; top: 0; left: 0; width: clamp(110px, 13vw, 190px); background: #fffdf7; padding: 6px 6px 14px 6px; box-shadow: 0 10px 22px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.4); opacity: 0; will-change: transform; z-index: 6; pointer-events: none; }
+        .jp img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+        .jp .jp-pin { position: absolute; top: -9px; left: 50%; width: 18px; height: 23px; margin-left: -9px; filter: drop-shadow(2px 3px 2px rgba(0,0,0,.5)); }
+        @media (max-width: 639px) { .jp { display: none; } }
         .curtain { position: relative; z-index: 20; margin-top: -100vh; background: #050914; }
         .achievement-card {
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -363,6 +367,10 @@
                 <div class="display-condensed text-white">CÍL SEZÓNA 2027</div>
                 <div class="display-condensed" style="color:#06B6D4;">ELITNÍ ÚROVEŇ</div>
             </div>
+            <div class="jp" data-block="0" data-f="1.0" data-rot="-5" style="right:4vw; left:auto;"><img src="rev.jpg" alt="Příjem v obraně" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
+            <div class="jp" data-block="1" data-f="0.9" data-rot="4" style="left:4vw; right:auto;"><img src="hug.jpg" alt="Radost z výhry" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
+            <div class="jp" data-block="2" data-f="1.12" data-rot="-3.5" style="left:3vw; right:auto;"><img src="bagr.jpg" alt="Bagr v písku" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
+            <div class="jp" data-block="2" data-f="0.88" data-rot="5.5" style="right:3vw; left:auto;"><img src="svaly.jpg" alt="Příprava" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
         </div>
     </section>
 
@@ -401,6 +409,8 @@
             #uspechy .u-h1 { align-self: flex-end; }
             #uspechy .u-h2 { align-self: flex-start; margin-top: 4rem; }
             #uspechy .u-h3 { align-self: flex-end; margin-top: 4rem; }
+            #uspechy .u-h4 { align-self: flex-start; margin-top: 4rem; }
+            #uspechy .u-h5 { align-self: flex-end; margin-top: 4rem; }
         }
         #uspechy .u-photo { overflow: hidden; background: #050914; }
         #uspechy .u-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .6s ease; }
@@ -409,6 +419,8 @@
         #uspechy .u-h1 .u-card { transform: rotate(-4.5deg); }
         #uspechy .u-h2 .u-card { transform: rotate(3.8deg); }
         #uspechy .u-h3 .u-card { transform: rotate(-3deg); }
+        #uspechy .u-h4 .u-card { transform: rotate(4.2deg); }
+        #uspechy .u-h5 .u-card { transform: rotate(-3.6deg); }
         #uspechy .u-hang figure:hover .u-card { transform: scale(1.03) rotate(0deg); }
         #uspechy .u-card .u-photo { box-shadow: none; }
         #uspechy .u-pin { position: absolute; top: -14px; left: 50%; width: 30px; height: 38px; margin-left: -15px; z-index: 3; pointer-events: none; filter: drop-shadow(3px 5px 3px rgba(5,9,20,.45)); }
@@ -532,7 +544,7 @@
             </div>
             <div class="u-right">
                 <div class="u-right-sticky">
-                    <img id="u-zoom" src="images/akce-smec.jpg" alt="David Vyoral – beachvolejbal">
+                    <img id="u-zoom" src="u20hmcr.jpg" alt="David Vyoral – beachvolejbal">
                 </div>
             </div>
         </div>
@@ -564,6 +576,20 @@
                         </div>
                         <figcaption class="u-slide u-cap mt-4 text-right">Niké Summer Beach Tour · 1. místo</figcaption>
                     </figure>
+                    <figure class="u-h4" data-par="0.15">
+                        <div class="projector-left" aria-hidden="true"><div class="beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div><div class="projector-right" aria-hidden="true"><div class="beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div>
+                        <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg4)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
+                            <div class="u-photo" style="aspect-ratio:4/5"><img src="vyhra.jpg" alt="Medailové radosti" style="object-position:center 30%"></div>
+                        </div>
+                        <figcaption class="u-slide u-cap mt-4 ">MČR · bronz s parťákem</figcaption>
+                    </figure>
+                    <figure class="u-h5" data-par="0.10">
+                        <div class="projector-left" aria-hidden="true"><div class="beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div><div class="projector-right" aria-hidden="true"><div class="beam"></div><svg viewBox="0 0 60 72"><path d="M10 30 V8 Q10 3 15 3 H45 Q50 3 50 8 V30" fill="none" stroke="#1a2029" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="26" r="3" fill="#59647a"/><circle cx="50" cy="26" r="3" fill="#59647a"/><g fill="#10151d" stroke="#2c3647" stroke-width=".8"><rect x="20" y="2" width="3" height="16" rx="1"/><rect x="26" y="2" width="3" height="16" rx="1"/><rect x="32" y="2" width="3" height="16" rx="1"/><rect x="38" y="2" width="3" height="16" rx="1"/></g><path d="M16 16 H44 L49 46 H11 Z" fill="#1d2430" stroke="#3a465a" stroke-width="1"/><path d="M18 20 H24 L22 44 H15 Z" fill="#2a3444" opacity=".7"/><ellipse cx="30" cy="48" rx="21" ry="7" fill="#2a3341" stroke="#6b7893" stroke-width="1.6"/><ellipse cx="30" cy="48" rx="16" ry="5" fill="#0c1016" stroke="#3a465a" stroke-width="1"/><ellipse cx="30" cy="48" rx="14" ry="4.2" fill="#161d28"/><ellipse cx="26" cy="47" rx="5" ry="1.3" fill="#fff" opacity=".12"/><ellipse class="u-lens-lit" cx="30" cy="48" rx="14" ry="4.2" fill="#fff7dc"/></svg></div>
+                        <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg5" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg5)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
+                            <div class="u-photo" style="aspect-ratio:4/5"><img src="nahravka.jpg" alt="Nahrávka u sítě" style="object-position:center 25%"></div>
+                        </div>
+                        <figcaption class="u-slide u-cap mt-4 text-right">Útok u sítě · Prague Beach Team</figcaption>
+                    </figure>
                 </div>
 
                 <div class="text-center relative" style="margin-top: clamp(6rem, 12vw, 11rem);">
@@ -593,7 +619,7 @@
                         <span class="u-num u-slide">03</span>
                         <h3 class="u-slide font-display text-2xl font-bold mt-4">Main draw FIVB Brno</h3>
                         <p class="u-slide text-sm text-slate-700 mt-2 mb-5">Postup z kvalifikace do hlavní soutěže FIVB Beach Pro Tour Futures v Brně.</p>
-                        <div class="u-photo"><img src="images/fivb-brno.jpg" alt="FIVB Futures Brno"></div>
+                        <div class="u-photo"><img src="ryba.jpg" alt="Zákrok v poli na FIVB Brno" style="object-position:center 30%"></div>
                     </article>
                 </div>
             </div>
@@ -1177,6 +1203,7 @@
         (() => {
             const stage = document.getElementById('kinetic-journey');
             const blocks = [...stage.querySelectorAll('.journey-block')];
+            const jps = [...stage.querySelectorAll('.jp')];
             const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
             const update = () => {
                 const vh = window.innerHeight;
@@ -1189,6 +1216,13 @@
                     const y = (0.60 - 1.2 * k) * vh - bh / 2;   // od +60vh do -60vh kolem středu
                     b.style.opacity = 1;
                     b.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+                });
+                jps.forEach(p => {
+                    const k = (o - (+p.dataset.block) * S) / S, f = +p.dataset.f;
+                    if (k <= -0.12 || k >= 1.12) { p.style.opacity = 0; return; }
+                    const y = (0.62 - 1.24 * k) * vh * f - p.offsetHeight / 2;
+                    p.style.opacity = Math.min(1, (k + 0.12) / 0.1, (1.12 - k) / 0.1).toFixed(2);
+                    p.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${p.dataset.rot}deg)`;
                 });
             };
             window.addEventListener('scroll', update, { passive: true });
