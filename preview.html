@@ -970,104 +970,61 @@
                 </div>
             </div>
 
-            <!-- Player profile: biometric athlete card -->
+            <!-- Player profile: Jersey Sponsor Mockup -->
             <style>
-                .bp-card { margin-top:2.5rem; border-radius:1.5rem; border:1px solid rgba(16,185,129,.3); background:linear-gradient(160deg,rgba(16,185,129,.07),rgba(6,182,212,.04)); padding:1.25rem; perspective:1200px; }
-                .bp-tilt { transform:rotateX(var(--bx,0deg)) rotateY(var(--by,0deg)); transition:transform .25s ease-out; transform-style:preserve-3d; will-change:transform; }
-                .bp-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1rem; }
-                .bp-grid { display:grid; gap:1.25rem; }
-                @media(min-width:768px){ .bp-grid { grid-template-columns:1.25fr 1fr; align-items:center; } }
-                .bp-svg { width:100%; height:auto; display:block; border-radius:1rem; background:#050914; overflow:visible; }
-                .bp-line { fill:none; stroke:rgba(6,182,212,.3); stroke-width:2; transition:stroke .3s, filter .3s, stroke-width .3s; }
-                .bp-dot { fill:#06B6D4; transition:fill .3s; }
-                .bp-ring { fill:none; stroke:#06B6D4; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:bpPulse 1.8s ease-out infinite; }
-                .bp-hit { fill:transparent; cursor:pointer; }
-                .bp-node { fill:#0b1226; stroke:rgba(6,182,212,.5); stroke-width:2; transition:all .3s; }
-                .bp-num { fill:#cbd5e1; font:700 22px 'Anton',sans-serif; pointer-events:none; }
-                .bp-g { outline:none; cursor:pointer; }
-                .bp-g.on .bp-line { stroke:#10B981; stroke-width:3.5; filter:drop-shadow(0 0 6px #10B981); }
-                .bp-g.on .bp-dot { fill:#10B981; } .bp-g.on .bp-ring { stroke:#10B981; }
-                .bp-g.on .bp-node { fill:#10B981; stroke:#10B981; filter:drop-shadow(0 0 8px #10B981); }
-                .bp-g.on .bp-num { fill:#050914; }
-                @keyframes bpPulse { 0%{transform:scale(1);opacity:.9} 100%{transform:scale(3.2);opacity:0} }
-                .bp-list { display:flex; flex-direction:column; gap:.6rem; }
-                .bp-item { display:flex; gap:.8rem; text-align:left; padding:.8rem .9rem; border-radius:.9rem; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); transition:all .3s; color:#cbd5e1; }
-                .bp-item .bp-n { flex:none; width:1.7rem; height:1.7rem; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.75rem; border:1px solid rgba(6,182,212,.5); color:#06B6D4; }
-                .bp-part { display:block; font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:#94a3b8; }
-                .bp-t { display:block; font-weight:800; font-size:.8rem; color:#fff; letter-spacing:.04em; margin:.15rem 0; }
-                .bp-d { display:none; font-size:.75rem; line-height:1.5; }
-                .bp-item.on { border-color:#10B981; background:rgba(16,185,129,.1); box-shadow:0 0 18px rgba(16,185,129,.25); }
-                .bp-item.on .bp-n { background:#10B981; color:#050914; border-color:#10B981; }
-                .bp-item.on .bp-d, .bp-card.all .bp-d { display:block; }
-                .bp-card.all .bp-item { border-color:rgba(16,185,129,.5); }
-                .bp-card.all .bp-g .bp-line { stroke:#10B981; stroke-width:3.5; filter:drop-shadow(0 0 6px #10B981); }
-                .bp-card.all .bp-g .bp-dot, .bp-card.all .bp-g .bp-node { fill:#10B981; }
-                .bp-card.all .bp-g .bp-num { fill:#050914; }
-                .bp-card.all .bp-g .bp-ring { stroke:#10B981; }
-                .bp-card.all .bp-item .bp-n { background:#10B981; color:#050914; }
-                .bp-btn[aria-pressed="true"] { background:#10B981; color:#050914; }
+                .jm-card { margin-top:2.5rem; border-radius:1.5rem; border:1px solid rgba(16,185,129,.3); background:linear-gradient(160deg,rgba(16,185,129,.07),rgba(6,182,212,.04)); padding:1.25rem; }
+                .jm-head { margin-bottom:1rem; }
+                .jm-grid { display:grid; gap:1.25rem; }
+                @media(min-width:768px){ .jm-grid { grid-template-columns:1.1fr 1fr; align-items:start; } }
+                .jm-stage { position:relative; width:100%; aspect-ratio:698/766; border-radius:1rem; overflow:hidden; background:#050914; user-select:none; -webkit-user-select:none; }
+                .jm-stage > img.jm-photo, .jm-stage > canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+                .jm-stage > canvas { display:none; }
+                .jm-stage.done > canvas { display:block; }
+                .jm-stage.done > img.jm-photo { visibility:hidden; }
+                .jm-box { position:absolute; transform:translate(-50%,-50%); border:1.5px dashed #10B981; cursor:grab; touch-action:none; box-shadow:0 0 0 1px rgba(5,9,20,.4); }
+                .jm-box:active { cursor:grabbing; }
+                .jm-box img { width:100%; height:100%; display:block; pointer-events:none; object-fit:contain; -webkit-user-drag:none; }
+                .jm-handle { position:absolute; right:-9px; bottom:-9px; width:18px; height:18px; border-radius:50%; background:#10B981; border:2px solid #050914; cursor:nwse-resize; touch-action:none; }
+                .jm-stage.done .jm-box, .jm-stage.empty .jm-box { display:none; }
+                .jm-panel { display:flex; flex-direction:column; gap:1rem; }
+                .jm-drop { display:block; text-align:center; padding:1.25rem 1rem; border:2px dashed rgba(16,185,129,.5); border-radius:1rem; color:#10B981; font-weight:800; font-size:.75rem; letter-spacing:.12em; cursor:pointer; transition:all .25s; background:rgba(16,185,129,.05); }
+                .jm-drop:hover, .jm-drop.over { background:rgba(16,185,129,.15); border-color:#10B981; }
+                .jm-lbl { display:flex; justify-content:space-between; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:#94a3b8; margin-bottom:.35rem; }
+                .jm-panel input[type=range] { width:100%; accent-color:#10B981; }
+                .jm-btn { padding:.85rem 1rem; border-radius:.75rem; font-weight:800; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; transition:all .25s; border:1px solid #10B981; }
+                .jm-btn.pri { background:#10B981; color:#050914; }
+                .jm-btn.pri:hover { box-shadow:0 0 18px rgba(16,185,129,.5); }
+                .jm-btn.sec { color:#10B981; } .jm-btn.sec:hover { background:rgba(16,185,129,.12); }
+                .jm-btn:disabled { opacity:.35; cursor:not-allowed; box-shadow:none; }
+                .jm-preset { display:flex; align-items:center; gap:.75rem; padding:.6rem .8rem; border-radius:.8rem; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:#cbd5e1; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; }
+                .jm-preset img { height:2rem; width:auto; border-radius:.3rem; background:#7c5cc4; padding:.2rem .4rem; }
             </style>
-            <div id="pp-panel" class="bp-card">
-                <div class="bp-tilt" id="bp-tilt">
-                    <div class="bp-head">
-                        <div>
-                            <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PROFIL HRÁČE • BIOMETRIC ATHLETE CARD</span>
-                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">David Vyoral</h3>
-                            <div class="text-[11px] text-slate-400 mt-1">185 CM • PRAVÁK • DEFENDER (POLAŘ) • PRAGUE BEACH TEAM</div>
-                        </div>
-                        <button id="bp-all" type="button" aria-pressed="false" class="bp-btn px-5 py-3 rounded-xl border border-emeraldVolt text-emeraldVolt font-display font-extrabold tracking-[0.12em] text-xs uppercase transition-colors">ZOBRAZIT VŠECHNY BODY</button>
+            <div id="pp-panel" class="jm-card">
+                <div class="jm-head">
+                    <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PROFIL HRÁČE • JERSEY SPONSOR MOCKUP</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">David Vyoral</h3>
+                    <div class="text-[11px] text-slate-400 mt-1">Vyzkoušej si své logo přímo na dresu – nahraj, posuň, potvrď.</div>
+                </div>
+                <div class="jm-grid">
+                    <div class="jm-stage empty" id="jm-stage">
+                        <img class="jm-photo" id="jm-photo" src="images/hero-dres.jpg" alt="David Vyoral ve fialovém dresu">
+                        <canvas id="jm-canvas" width="698" height="766" aria-label="Náhled dresu s logem sponzora"></canvas>
+                        <div class="jm-box" id="jm-box"><img id="jm-logo" alt="Logo sponzora"><span class="jm-handle" id="jm-handle" aria-label="Změnit velikost"></span></div>
                     </div>
-                    <div class="bp-grid">
-                        <svg id="bp-svg" class="bp-svg" viewBox="-160 0 1018 766" role="img" aria-label="David Vyoral – interaktivní biometrická karta">
-                            <image href="images/hero-dres.jpg" x="0" y="0" width="698" height="766" preserveAspectRatio="xMidYMid slice"/>
-                            <g class="bp-g" data-f="1" tabindex="0" role="button" aria-label="Pravá ruka / rameno">
-                                <polyline class="bp-line" points="235,335 150,250 -110,250"/>
-                                <circle class="bp-hit" cx="235" cy="335" r="34"/>
-                                <circle class="bp-ring" cx="235" cy="335" r="10"/>
-                                <circle class="bp-dot" cx="235" cy="335" r="8"/>
-                                <circle class="bp-node" cx="-110" cy="250" r="22"/>
-                                <text class="bp-num" x="-110" y="258" text-anchor="middle">1</text>
-                            </g>
-                            <g class="bp-g" data-f="2" tabindex="0" role="button" aria-label="Nohy / odraz">
-                                <polyline class="bp-line" points="440,700 560,700 800,700"/>
-                                <circle class="bp-hit" cx="440" cy="700" r="34"/>
-                                <circle class="bp-ring" cx="440" cy="700" r="10"/>
-                                <circle class="bp-dot" cx="440" cy="700" r="8"/>
-                                <circle class="bp-node" cx="800" cy="700" r="22"/>
-                                <text class="bp-num" x="800" y="708" text-anchor="middle">2</text>
-                            </g>
-                            <g class="bp-g" data-f="3" tabindex="0" role="button" aria-label="Hlava / oči (brýle)">
-                                <polyline class="bp-line" points="340,195 560,150 800,150"/>
-                                <circle class="bp-hit" cx="340" cy="195" r="34"/>
-                                <circle class="bp-ring" cx="340" cy="195" r="10"/>
-                                <circle class="bp-dot" cx="340" cy="195" r="8"/>
-                                <circle class="bp-node" cx="800" cy="150" r="22"/>
-                                <text class="bp-num" x="800" y="158" text-anchor="middle">3</text>
-                            </g>
-                            <g class="bp-g" data-f="4" tabindex="0" role="button" aria-label="Střed těla / postoj">
-                                <polyline class="bp-line" points="340,520 120,520 -110,520"/>
-                                <circle class="bp-hit" cx="340" cy="520" r="34"/>
-                                <circle class="bp-ring" cx="340" cy="520" r="10"/>
-                                <circle class="bp-dot" cx="340" cy="520" r="8"/>
-                                <circle class="bp-node" cx="-110" cy="520" r="22"/>
-                                <text class="bp-num" x="-110" y="528" text-anchor="middle">4</text>
-                            </g>
-                            <g class="bp-g" data-f="5" tabindex="0" role="button" aria-label="Týmový dres / srdce">
-                                <polyline class="bp-line" points="395,375 600,375 800,375"/>
-                                <circle class="bp-hit" cx="395" cy="375" r="34"/>
-                                <circle class="bp-ring" cx="395" cy="375" r="10"/>
-                                <circle class="bp-dot" cx="395" cy="375" r="8"/>
-                                <circle class="bp-node" cx="800" cy="375" r="22"/>
-                                <text class="bp-num" x="800" y="383" text-anchor="middle">5</text>
-                            </g>
-                        </svg>
-                        <div class="bp-list">
-                        <button type="button" class="bp-item" data-f="1"><span class="bp-n">1</span><span><span class="bp-part">Pravá ruka / rameno</span><span class="bp-t">PRAVÁK • RYCHLÝ ŠVIH &amp; ÚDER</span><span class="bp-d">Silný útok z kůlu i ze středu, variabilní směrování podél lajny i do diagonály.</span></span></button>
-                        <button type="button" class="bp-item" data-f="2"><span class="bp-n">2</span><span><span class="bp-part">Nohy / odraz</span><span class="bp-t">EXPLOSIVNÍ ODRAZ &amp; POHYB V PÍSKU</span><span class="bp-d">Rychlý první krok v hlubokém písku a výbušný vertikální výskok nad síť.</span></span></button>
-                        <button type="button" class="bp-item" data-f="3"><span class="bp-n">3</span><span><span class="bp-part">Hlava / oči (brýle)</span><span class="bp-t">ČTENÍ HRY &amp; PŘEHLED NA SÍTI</span><span class="bp-d">Okamžité vyhodnocení postavení bloku a obrany soupeře ještě před úderem.</span></span></button>
-                        <button type="button" class="bp-item" data-f="4"><span class="bp-n">4</span><span><span class="bp-part">Střed těla / postoj</span><span class="bp-t">STABILITA &amp; OBRANA V POLI</span><span class="bp-d">Nízké těžiště pro bleskové reakce při tvrdých smečích a obětavé zákroky v poli.</span></span></button>
-                        <button type="button" class="bp-item" data-f="5"><span class="bp-n">5</span><span><span class="bp-part">Týmový dres / srdce</span><span class="bp-t">MENTALITA &amp; DUÁLNÍ KARIÉRA</span><span class="bp-d">Disciplína vrcholového sportovce propojená se studiem financí na VŠE v Praze.</span></span></button>
+                    <div class="jm-panel">
+                        <label class="jm-drop" id="jm-drop" for="jm-file">NAHRÁT LOGO FIRMY (PNG / SVG / JPG)
+                            <input type="file" id="jm-file" class="sr-only" accept="image/png, image/jpeg, image/svg+xml, image/webp">
+                        </label>
+                        <button type="button" id="jm-preset" class="jm-preset text-left"><img id="jm-preset-img" alt=""><span>Použít ukázkové logo „TVOJE LOGO“</span></button>
+                        <div><div class="jm-lbl"><span>Velikost loga</span><span id="jm-size-v"></span></div><input type="range" id="jm-size" min="30" max="400" value="120"></div>
+                        <div><div class="jm-lbl"><span>Náklon</span><span id="jm-rot-v">0°</span></div><input type="range" id="jm-rot" min="-20" max="20" step="0.5" value="0"></div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Logo přetáhni myší nebo prstem, velikost měníš posuvníkem nebo rohovým úchytem.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" id="jm-apply" class="jm-btn pri" disabled>POTVRDIT / APLIKOVAT NA DRES</button>
+                            <button type="button" id="jm-reset" class="jm-btn sec">UPRAVIT POZICI / RESET</button>
                         </div>
+                        <button type="button" id="jm-dl" class="jm-btn sec" disabled>STÁHNOUT NÁHLED DRESU (PNG)</button>
+                        <p id="jm-msg" class="text-xs text-slate-400" aria-live="polite"></p>
                     </div>
                 </div>
             </div>
@@ -1318,30 +1275,136 @@
         $$('.hs').forEach(b => { b.addEventListener('mouseenter', () => show(+b.dataset.i)); b.addEventListener('click', () => show(+b.dataset.i)); b.addEventListener('focus', () => show(+b.dataset.i)); });
         $$('.sc-chip').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
         (() => {
-            const card = $('#pp-panel'), tilt = $('#bp-tilt'), allBtn = $('#bp-all');
-            const els = f => card.querySelectorAll('[data-f="' + f + '"]');
-            let pinned = null;
-            const set = f => card.querySelectorAll('[data-f]').forEach(e => e.classList.toggle('on', e.dataset.f === f));
-            card.querySelectorAll('[data-f]').forEach(e => {
-                e.addEventListener('mouseenter', () => set(e.dataset.f));
-                e.addEventListener('focus', () => set(e.dataset.f));
-                e.addEventListener('mouseleave', () => set(pinned));
-                e.addEventListener('click', () => { pinned = pinned === e.dataset.f ? null : e.dataset.f; set(pinned); });
-                e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); e.click(); } });
+            const W = 698, H = 766;
+            const stage = $('#jm-stage'), photo = $('#jm-photo'), cv = $('#jm-canvas'), box = $('#jm-box'), logo = $('#jm-logo'), handle = $('#jm-handle');
+            const size = $('#jm-size'), rot = $('#jm-rot'), msg = $('#jm-msg');
+            const applyBtn = $('#jm-apply'), dlBtn = $('#jm-dl');
+            const sample = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="360" height="130" viewBox="0 0 360 130"><rect x="4" y="4" width="352" height="122" rx="18" fill="none" stroke="#fff" stroke-width="6"/><circle cx="62" cy="65" r="26" fill="#10B981"/><path d="M50 65l9 9 16-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="104" y="60" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#fff">TVOJE</text><text x="104" y="98" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#fff" letter-spacing="3">LOGO</text></svg>');
+            $('#jm-preset-img').src = sample;
+            const st = { x: 365, y: 540, w: 120, ar: 360 / 130, rot: 0, ready: false };
+            const say = t => msg.textContent = t || '';
+            const layout = () => {
+                box.style.left = (st.x / W * 100) + '%'; box.style.top = (st.y / H * 100) + '%';
+                box.style.width = (st.w / W * 100) + '%'; box.style.aspectRatio = String(st.ar);
+                box.style.transform = 'translate(-50%,-50%) rotate(' + st.rot + 'deg)';
+                size.value = Math.round(st.w); rot.value = st.rot;
+                $('#jm-size-v').textContent = Math.round(st.w) + ' px'; $('#jm-rot-v').textContent = st.rot + '°';
+            };
+            const unapply = () => { stage.classList.remove('done'); dlBtn.disabled = true; };
+            const setLogo = src => {
+                const im = new Image();
+                im.onload = () => {
+                    const nw = im.naturalWidth || 300, nh = im.naturalHeight || 150;
+                    st.ar = nw / nh; st.w = Math.min(160, Math.max(70, st.w)); st.rot = 0; st.x = 365; st.y = 540;
+                    logo.src = src; st.img = im; st.ready = true;
+                    stage.classList.remove('empty'); unapply(); applyBtn.disabled = false; layout(); say('');
+                };
+                im.onerror = () => say('Soubor se nepodařilo načíst. Zkus PNG, JPG, SVG nebo WebP.');
+                im.src = src;
+            };
+            const loadFile = f => {
+                if (!f || !/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type)) { say('Nepodporovaný formát souboru.'); return; }
+                const r = new FileReader(); r.onload = () => setLogo(r.result); r.readAsDataURL(f);
+            };
+            $('#jm-file').addEventListener('change', e => loadFile(e.target.files[0]));
+            $('#jm-preset').addEventListener('click', () => setLogo(sample));
+            const drop = $('#jm-drop');
+            ['dragenter', 'dragover'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add('over'); }));
+            ['dragleave', 'drop'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove('over'); }));
+            drop.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+            size.addEventListener('input', () => { st.w = +size.value; layout(); });
+            rot.addEventListener('input', () => { st.rot = +rot.value; layout(); });
+            const scale = () => W / stage.getBoundingClientRect().width;
+            let mode = null, sx, sy, ox, oy;
+            box.addEventListener('pointerdown', e => {
+                if (e.target === handle) return;
+                mode = 'move'; sx = e.clientX; sy = e.clientY; ox = st.x; oy = st.y; box.setPointerCapture(e.pointerId); e.preventDefault();
             });
-            allBtn.addEventListener('click', () => {
-                const on = card.classList.toggle('all');
-                allBtn.setAttribute('aria-pressed', String(on));
-                allBtn.textContent = on ? 'INTERAKTIVNÍ REŽIM' : 'ZOBRAZIT VŠECHNY BODY';
+            handle.addEventListener('pointerdown', e => { mode = 'size'; handle.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
+            box.addEventListener('pointermove', e => {
+                if (!mode) return;
+                if (mode === 'move') {
+                    const k = scale();
+                    st.x = Math.max(0, Math.min(W, ox + (e.clientX - sx) * k)); st.y = Math.max(0, Math.min(H, oy + (e.clientY - sy) * k));
+                } else {
+                    const r = stage.getBoundingClientRect(), k = scale();
+                    const dx = (e.clientX - r.left) * k - st.x, dy = (e.clientY - r.top) * k - st.y, a = -st.rot * Math.PI / 180;
+                    const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+                    st.w = Math.max(30, Math.min(400, 2 * Math.max(lx, ly * st.ar)));
+                }
+                layout();
             });
-            if (!matchMedia('(pointer: coarse)').matches) {
-                card.addEventListener('mousemove', e => {
-                    const r = card.getBoundingClientRect();
-                    tilt.style.setProperty('--by', (((e.clientX - r.left) / r.width - .5) * 8).toFixed(2) + 'deg');
-                    tilt.style.setProperty('--bx', ((.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + 'deg');
-                });
-                card.addEventListener('mouseleave', () => { tilt.style.setProperty('--bx', '0deg'); tilt.style.setProperty('--by', '0deg'); });
-            }
+            const end = () => { mode = null; };
+            box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+            handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+
+            const render = () => {
+                const ctx = cv.getContext('2d', { willReadFrequently: true });
+                ctx.clearRect(0, 0, W, H); ctx.drawImage(photo, 0, 0, W, H);
+                // vrstva s logem v nativním rozlišení fotky
+                const lc = document.createElement('canvas'); lc.width = W; lc.height = H;
+                const lx = lc.getContext('2d', { willReadFrequently: true });
+                lx.translate(st.x, st.y); lx.rotate(st.rot * Math.PI / 180);
+                lx.drawImage(st.img, -st.w / 2, -st.w / st.ar / 2, st.w, st.w / st.ar);
+                const base = ctx.getImageData(0, 0, W, H), bd = base.data;
+                // luminance fotky dresu + lehké vyhlazení (box blur 3x3)
+                const lum = new Float32Array(W * H);
+                for (let i = 0; i < W * H; i++) lum[i] = .299 * bd[i * 4] + .587 * bd[i * 4 + 1] + .114 * bd[i * 4 + 2];
+                const sm = new Float32Array(W * H);
+                for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+                    const i = y * W + x; sm[i] = (lum[i] * 4 + lum[i - 1] * 2 + lum[i + 1] * 2 + lum[i - W] * 2 + lum[i + W] * 2 + lum[i - W - 1] + lum[i - W + 1] + lum[i + W - 1] + lum[i + W + 1]) / 16;
+                }
+                const ld = lx.getImageData(0, 0, W, H).data, out = lx.createImageData(W, H), od = out.data;
+                // bounding box loga (s rezervou na posun)
+                const R = Math.hypot(st.w, st.w / st.ar) / 2 + 14;
+                const x0 = Math.max(2, Math.floor(st.x - R)), x1 = Math.min(W - 3, Math.ceil(st.x + R));
+                const y0 = Math.max(2, Math.floor(st.y - R)), y1 = Math.min(H - 3, Math.ceil(st.y + R));
+                let mean = 0, n = 0;
+                for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { mean += sm[y * W + x]; n++; }
+                mean = mean / Math.max(1, n) || 128;
+                const AMP = 0.16, AMP2 = 0.05;
+                for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+                    const i = y * W + x;
+                    // displacement map: gradient jasu + odchylka od průměru
+                    const dev = (sm[i] - mean) * AMP2;
+                    const dx = (sm[i + 2] - sm[i - 2]) * AMP + dev, dy = (sm[i + 2 * W] - sm[i - 2 * W]) * AMP + dev;
+                    const sxp = Math.max(0, Math.min(W - 1.001, x + dx)), syp = Math.max(0, Math.min(H - 1.001, y + dy));
+                    const ix = sxp | 0, iy = syp | 0, fx = sxp - ix, fy = syp - iy;
+                    const j00 = (iy * W + ix) * 4, j10 = j00 + 4, j01 = j00 + W * 4, j11 = j01 + 4;
+                    const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+                    const a = ld[j00 + 3] * w00 + ld[j10 + 3] * w10 + ld[j01 + 3] * w01 + ld[j11 + 3] * w11;
+                    if (a < 1) continue;
+                    let r = 0, g = 0, b = 0;   // premultiplikované vzorkování
+                    r = ld[j00] * ld[j00 + 3] * w00 + ld[j10] * ld[j10 + 3] * w10 + ld[j01] * ld[j01 + 3] * w01 + ld[j11] * ld[j11 + 3] * w11;
+                    g = ld[j00 + 1] * ld[j00 + 3] * w00 + ld[j10 + 1] * ld[j10 + 3] * w10 + ld[j01 + 1] * ld[j01 + 3] * w01 + ld[j11 + 1] * ld[j11 + 3] * w11;
+                    b = ld[j00 + 2] * ld[j00 + 3] * w00 + ld[j10 + 2] * ld[j10 + 3] * w10 + ld[j01 + 2] * ld[j01 + 3] * w01 + ld[j11 + 2] * ld[j11 + 3] * w11;
+                    r /= a; g /= a; b /= a;
+                    // snížení sytosti
+                    const gr = .299 * r + .587 * g + .114 * b;
+                    r += (gr - r) * .22; g += (gr - g) * .22; b += (gr - b) * .22;
+                    // stíny a světla ze záhybů dresu (původní jas, ne vyhlazený = zachová texturu látky)
+                    const sh = Math.max(.55, Math.min(1.3, 1 + (lum[i] - mean) / mean * 1.1));
+                    od[i * 4] = Math.min(255, r * sh); od[i * 4 + 1] = Math.min(255, g * sh); od[i * 4 + 2] = Math.min(255, b * sh); od[i * 4 + 3] = a;
+                }
+                lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, W, H); lx.putImageData(out, 0, 0);
+                // mírné rozostření a vložení do tkaniny
+                ctx.save(); ctx.filter = 'blur(0.4px)'; ctx.globalAlpha = .92; ctx.drawImage(lc, 0, 0); ctx.restore();
+            };
+            applyBtn.addEventListener('click', () => {
+                if (!st.ready) return;
+                try {
+                    render(); stage.classList.add('done'); dlBtn.disabled = false; say('Logo je aplikováno na dres.');
+                } catch (err) {
+                    console.error(err); say('Render se nezdařil (stránku je nutné otevřít přes http/https, ne přímo ze souboru).');
+                }
+            });
+            $('#jm-reset').addEventListener('click', () => { unapply(); if (st.ready) { st.x = 365; st.y = 540; st.rot = 0; st.w = Math.min(160, Math.max(70, st.w)); layout(); } say(''); });
+            dlBtn.addEventListener('click', () => {
+                try {
+                    cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'david-vyoral-dres-nahled.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
+                } catch (err) { say('Stažení se nezdařilo.'); }
+            });
+            layout();
         })();
         // první zobrazení až při vstupu do viewportu (animace čísel)
         const firstIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { show(0, true); firstIO.disconnect(); } }, { threshold: 0.3 });
