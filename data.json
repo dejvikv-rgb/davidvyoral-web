@@ -1,84 +1,84 @@
 {
-  "updatedAt": "2026-12-04T18:50:51.702354+00:00",
-  "fxRate": 22.52,
+  "updatedAt": "2026-12-05T06:50:27.432841+00:00",
+  "fxRate": 22.49,
   "prices": {
-    "CSPX": 791.26,
-    "NOW": 85.7,
-    "NVDA": 139.32,
-    "NVO": 41.3,
-    "GOOGL": 285.56,
-    "MSFT": 448.33,
-    "AMZN": 254.0,
-    "UBER": 64.96,
-    "PLTR": 179.17,
-    "TSLA": 412.99,
-    "XAU": 3786.3
+    "CSPX": NaN,
+    "NOW": 84.46,
+    "NVDA": 138.81,
+    "NVO": 41.23,
+    "GOOGL": 285.39,
+    "MSFT": 450.0,
+    "AMZN": 254.52,
+    "UBER": 64.56,
+    "PLTR": 177.92,
+    "TSLA": 410.65,
+    "XAU": 3783.3
   },
   "news": [
     {
-      "title": "Why Jensen Huang will always be a 'lingering threat' to Nvidia",
+      "title": "Jensen Huang Says He Communicates With Trump, Howard Lutnick As His Two Primary White House Contacts",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Kevin Kelly and his panel of experts weigh in on what Jensen Huang's presence means for Nvidia (NVDA) going forward, especially in light of this week's congressional testimonies.Today's panel includes Plancorp Wealth Man",
+      "summary": "Huang discussed his communication with the two officials during congressional testimony, where lawmakers questioned him about his interactions with the administration.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia CEO Jensen Huang's rockstar swagger evaporated during brutal Senate hearing",
+      "title": "Adobe and Microsoft Both Have to Answer Anthropic. Only 1 Looks Well Protected to Me.",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia's Jensen Huang lost his trademark swagger under scrutiny from lawmakers Thursday.",
+      "summary": "Anthropic is a rival to both software giants, and a paying customer of one.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Sector Update: Tech Stocks Fall Friday Afternoon",
+      "title": "Jensen Huang Reveals Nvidia’s New Chip-Tracking Technology Is Monitoring 100K GPUs Amid China Smuggling Concerns",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Tech stocks were lower Friday afternoon, with the State Street Technology Select Sector SPDR ETF (XL",
+      "summary": "Testifying before lawmakers, Huang discussed the challenges of tracking chips after they leave Nvidia's hands, while outlining steps the company has taken to strengthen oversight.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "3 Chip Stocks to Consider if Nvidia Has You Worried",
+      "title": "3 AI Chip Stocks Investors May Watch After Nvidia Control Weakness Disclosure",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Leadership questions are prompting some investors to look for other ways to own the AI build-out. Here is what each alternative offers and what switching does not fix.",
+      "summary": "Nvidia’s surprise disclosure of accounting control “material weaknesses” and an internal probe into senior leadership has cracked open a story that runs far beyond one ticker. When confidence wobbles around a market lead",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia Stock Is Tumbling. Three Problems Are Weighing on the Chip Giant",
+      "title": "3 AI Infrastructure Stocks Investors Are Watching Beyond Nvidia Stock",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia Loses Billions in Market Value as AI Fears and Governance Questions Mount",
+      "summary": "Nvidia’s latest governance and export-control headaches have turned one of the market’s biggest AI champions into a source of fresh questions. When a giant like Nvidia faces probes into internal controls and chip shipmen",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Nvidia Stocks Slide 7.85% as Missing Quarterly Filing Adds to Senate Heat",
+      "title": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q; Four Stocks In Buy Areas",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "No 10-Q for the October quarter appears on EDGAR yet, a day after Jensen Huang faced senators over chip diversion to China.",
+      "summary": "The major indexes essentially erased weekly stock market gains as Nvidia and OpenAI slammed AI stocks on Friday.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -87,25 +87,25 @@
       "ticker": "NOW",
       "name": "ServiceNow",
       "status": "Příležitost",
-      "note": "Aktuální cena 85.7 USD — silný enterprise AI software."
+      "note": "Aktuální cena 84.46 USD — silný enterprise AI software."
     },
     {
       "ticker": "CSPX",
       "name": "iShares Core S&P 500",
       "status": "Férová cena",
-      "note": "Aktuální cena 791.26 USD — jádro dlouhodobého DCA portfolia."
+      "note": "Aktuální cena nan USD — jádro dlouhodobého DCA portfolia."
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA",
       "status": "Růstový lídr",
-      "note": "Aktuální cena 139.32 USD — sledovat marže a capex hyperscalerů."
+      "note": "Aktuální cena 138.81 USD — sledovat marže a capex hyperscalerů."
     },
     {
       "ticker": "PLTR",
       "name": "Palantir",
       "status": "Pozor na nadhodnocení",
-      "note": "Aktuální cena 179.17 USD — vysoký valuační násobek, hlídat velikost pozice."
+      "note": "Aktuální cena 177.92 USD — vysoký valuační násobek, hlídat velikost pozice."
     }
   ],
   "whales": [
