@@ -398,6 +398,7 @@
         #uspechy .u-hang { gap: 0; }
         #uspechy .u-hang figure { margin-top: -40px; }
         #uspechy .u-hang figure.u-h1 { margin-top: 0; }
+        #uspechy .u-hang figure.u-h4 { margin-top: 50px; }
         #uspechy .u-h1, #uspechy .u-h3, #uspechy .u-h5 { align-self: flex-start; margin-left: 4%; }
         #uspechy .u-h2, #uspechy .u-h4 { align-self: flex-end; margin-right: 4%; }
         #uspechy .u-hang { align-items: stretch; }
@@ -405,7 +406,7 @@
         @media (min-width: 768px) {
             #uspechy .u-hang figure.u-h2 { margin-top: -80px; margin-right: 7%; }
             #uspechy .u-hang figure.u-h3 { margin-top: -70px; margin-left: 24%; }
-            #uspechy .u-hang figure.u-h4 { margin-top: -90px; margin-right: 22%; }
+            #uspechy .u-hang figure.u-h4 { margin-top: 0px; margin-right: 22%; }
             #uspechy .u-hang figure.u-h5 { margin-top: -70px; margin-left: 9%; }
             #uspechy .u-hang figure.u-h1 { margin-left: 12%; }
         }
@@ -563,17 +564,10 @@
                         <path id="trailBase" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>
                         <path id="trailActive" fill="none" stroke="url(#trailGrad)" stroke-width="3.5" stroke-linecap="round" filter="url(#trailGlow)"/>
                         <g id="trailBall">
-                            <circle r="34" fill="url(#ballAura)"/>
-                            <g id="trailBallSpin" clip-path="url(#ballClip)">
-                                <circle r="14" fill="#fcd400"/>
-                                <path d="M-15 -4 C-6 -12 6 -12 15 -4 L15 3 C6 -5 -6 -5 -15 3 Z" fill="#1d4ed8"/>
-                                <path d="M-15 3 C-6 -5 6 -5 15 3 L15 6 C6 -2 -6 -2 -15 6 Z" fill="#fff"/>
-                                <path d="M-15 6 C-6 -2 6 -2 15 6 L15 9 C6 1 -6 1 -15 9 Z" fill="#dc2626"/>
-                                <path d="M-15 9 C-6 1 6 1 15 9 L15 15 L-15 15 Z" fill="#1d4ed8"/>
-                                <path d="M-4 -15 C-9 -6 -9 6 -4 15 M5 -15 C10 -6 10 6 5 15" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"/>
-                                <circle r="14" fill="url(#ballShade)"/>
+                            <circle r="30" fill="url(#ballAura)"/>
+                            <g id="trailPlane" style="filter:drop-shadow(0 0 6px rgba(253,230,138,.95)) drop-shadow(0 0 14px rgba(34,211,238,.6))">
+                                <svg x="-14" y="-14" width="28" height="28" viewBox="0 0 24 24"><path fill="#fff" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
                             </g>
-                            <circle r="14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>
                         </g>
                     </svg>
                     <figure class="u-h1" data-par="0.10">
@@ -691,7 +685,10 @@
                 const s = targetY <= P[0].y ? 0 : (targetY >= P[P.length - 1].y ? L : lo);
                 trailActive.style.strokeDasharray = L; trailActive.style.strokeDashoffset = L - s;
                 const tip = trailActive.getPointAtLength(s);
+                const tip2 = trailActive.getPointAtLength(Math.min(s + 2, L)), tip1 = trailActive.getPointAtLength(Math.max(s - 2, 0));
+                const ang = Math.atan2(tip2.y - tip1.y, tip2.x - tip1.x) * 180 / Math.PI;
                 trailBall.setAttribute('transform', `translate(${tip.x.toFixed(1)} ${tip.y.toFixed(1)})`);
+                document.getElementById('trailPlane').setAttribute('transform', `rotate(${ang.toFixed(1)})`);
                 trailBall.style.opacity = (s <= 0 || targetY > H + 40) ? 0 : 1;
                 pars.forEach((el, i) => {
                     const hit = s > 0 && tip.y >= pts[i].y - 6;
@@ -1094,6 +1091,41 @@
         </div>
     </section>
 
+    <style>
+        .pf-panel{margin-top:4rem;background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.25rem;color:#e2e8f0}
+        .pf-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+        .pf-live{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.14em;font-size:.75rem;text-transform:uppercase}
+        .pf-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pfPulse 1.8s infinite}
+        @keyframes pfPulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+        .pf-id{font-size:.7rem;letter-spacing:.12em;color:#94a3b8;margin-top:.25rem}
+        .pf-btn{display:inline-block;padding:.7rem 1.2rem;border-radius:999px;background:#06B6D4;color:#04202a;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
+        .pf-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.4)}
+        .pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+        .pf-box{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1rem}
+        .pf-lbl{font-size:.65rem;font-weight:800;letter-spacing:.14em;color:#06B6D4;text-transform:uppercase}
+        .pf-big{font-size:2rem;font-weight:800;color:#fff;margin-top:.5rem;line-height:1.1}
+        .pf-sub{font-size:.75rem;color:#94a3b8;margin-top:.4rem;line-height:1.5}
+        .pf-badge{display:inline-block;margin-top:.5rem;padding:.25rem .7rem;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.1em;border:1px solid currentColor}
+        .pf-link{display:inline-block;margin-top:.6rem;font-size:.72rem;color:#67e8f9;text-decoration:none;font-weight:700}
+        .pf-link:hover{text-decoration:underline}
+    </style>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style="margin-top:-3rem;margin-bottom:4rem">
+        <div class="pf-panel" id="pf-panel">
+            <div class="pf-head">
+                <div>
+                    <div class="pf-live"><span class="pf-dot"></span>LIVE FIVB DATA • PLAYAFEED</div>
+                    <div class="pf-id">FIVB ID #202726 • CZE</div>
+                </div>
+                <a class="pf-btn" href="https://playafeed.com/p/202726" target="_blank" rel="noopener">OTEVŘÍT ŽIVÝ PROFIL &amp; ENTRY LISTY ↗</a>
+            </div>
+            <div class="pf-grid">
+                <div class="pf-box"><div class="pf-lbl">PRŮBĚŽNÉ FIVB BODY &amp; ŽEBŘÍČEK</div><div class="pf-big" id="pf-points"></div><div class="pf-sub" id="pf-rank"></div><div class="pf-sub">Oficiální evidence FIVB / PlayaFeed</div><a class="pf-link" href="https://playafeed.com/p/202726" target="_blank" rel="noopener">Rozpis turnajových bodů ↗</a></div>
+                <div class="pf-box"><div class="pf-lbl">AKTUÁLNÍ PŘIHLÁŠKA NA TURNAJ (ENTRY LIST)</div><div class="pf-big" style="font-size:1.1rem" id="pf-tour"></div><div class="pf-sub" id="pf-date"></div><span class="pf-badge" id="pf-status"></span></div>
+                <div class="pf-box"><div class="pf-lbl">MEZINÁRODNÍ AKTIVITA &amp; VÝSLEDKY</div><div class="pf-sub" style="color:#e2e8f0;font-size:.82rem" id="pf-activity"></div><a class="pf-link" href="https://playafeed.com/p/202726" target="_blank" rel="noopener">Kompletní historie zápasů ↗</a></div>
+            </div>
+        </div>
+    </div>
+
     <!-- PARTNERSTVÍ & KONTAKT PRO SPONZORY -->
     <section id="partnerstvi" class="fg-card-layer py-24 sm:py-32 border-t border-white/10 rc-scope">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1218,6 +1250,29 @@
     </footer>
 
     <script>
+    // ==========================================================================
+    // PLAYAFEED_STATUS – RYCHLÁ ÚPRAVA: přepiš texty podle aktuálního stavu na
+    // https://playafeed.com/p/202726 (stačí změnit hodnoty níže).
+    // statusText: MAIN DRAW | KVALIFIKACE | RESERVE / ČEKAČKA | PŘIPRAVUJE SE
+    // statusColor: barva odznaku (např. zelená #22c55e, modrá #38bdf8, oranžová #f59e0b, šedá #94a3b8)
+    // ==========================================================================
+    const PLAYAFEED_STATUS = {
+        points: '0 bodů',                               // aktuální FIVB body
+        rank: 'Mezinárodní status: Sezóna 2027 – start sběru bodů', // žebříček / status
+        tournament: 'FIVB Beach Pro Tour / MEVZA – Sezóna 2027',    // přihlášený turnaj
+        date: 'Termín: bude upřesněn',                  // termín turnaje
+        statusText: 'PŘIPRAVUJE SE',
+        statusColor: '#94a3b8',
+        activity: 'FIVB Futures Brno • MEVZA U20 Kypr (stříbro) • Niké Summer Beach Tour (1. místo)' // poslední starty
+    };
+    (() => {
+        const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+        set('pf-points', PLAYAFEED_STATUS.points); set('pf-rank', PLAYAFEED_STATUS.rank);
+        set('pf-tour', PLAYAFEED_STATUS.tournament); set('pf-date', PLAYAFEED_STATUS.date);
+        set('pf-activity', PLAYAFEED_STATUS.activity);
+        const b = document.getElementById('pf-status');
+        if (b) { b.textContent = PLAYAFEED_STATUS.statusText; b.style.color = PLAYAFEED_STATUS.statusColor; }
+    })();
     (() => {
         const $ = (s, r = document) => r.querySelector(s);
         const $$ = (s, r = document) => [...r.querySelectorAll(s)];
