@@ -715,6 +715,17 @@
         .hs.on .hs-label { background:#FFD400; color:#050914; border-color:#FFD400; }
         .court-path { stroke-dasharray: 600; stroke-dashoffset: 600; transition: opacity .3s; opacity:0; }
         .court-path.show { opacity:1; animation: dash 1.2s ease forwards; }
+        .court-path { filter: drop-shadow(0 0 1.5px #FFD400); }
+        .court-path.arrow { marker-end: none; }
+        .court-path.arrow.show { marker-end: url(#cp-arrow); }
+        .court-flow { stroke-dasharray: 3 5; opacity:0; transition: opacity .3s; }
+        .court-flow.show { opacity:.9; animation: flow 1s linear 1.2s infinite; }
+        @keyframes flow { to { stroke-dashoffset: -16; } }
+        .sc-pills { display:flex; flex-direction:column; gap:.5rem; margin-top:1rem; }
+        .sc-pill { display:flex; align-items:center; gap:.7rem; padding:.55rem .8rem; border-radius:12px; background:rgba(5,9,20,.6); border:1px solid rgba(6,182,212,.35); box-shadow: inset 0 0 14px rgba(6,182,212,.07); backdrop-filter: blur(6px); }
+        .sc-pill svg { flex:none; width:18px; height:18px; color:#06B6D4; }
+        .sc-pill b { font: 700 10px/1 'Space Grotesk',sans-serif; letter-spacing:.14em; color:#94a3b8; }
+        .sc-pill span { font: 800 11px/1.2 'Space Grotesk',sans-serif; letter-spacing:.1em; color:#fff; }
         @keyframes dash { to { stroke-dashoffset: 0; } }
         .sc-chip { padding: .55rem .9rem; border-radius: 10px; font: 700 .72rem/1 Inter,sans-serif; background: rgba(10,18,38,.8); color:#cbd5e1; border:1px solid rgba(255,255,255,.12); transition: all .25s; }
         .sc-chip:hover { color:#fff; border-color: rgba(6,182,212,.6); }
@@ -794,10 +805,13 @@
                                     <rect x="3" y="3" width="154" height="84"/>
                                     <line x1="80" y1="3" x2="80" y2="87" stroke-width="1.2"/>
                                     <g stroke="rgba(255,255,255,.12)" stroke-width=".3"><line x1="3" y1="31" x2="157" y2="31"/><line x1="3" y1="59" x2="157" y2="59"/><line x1="42" y1="3" x2="42" y2="87"/><line x1="118" y1="3" x2="118" y2="87"/></g>
-                                    <path id="cp-1" class="court-path" d="M30 58 C 40 40, 40 30, 50 22" stroke="#FFD400" stroke-width="1.2"/>
+                                    <defs><marker id="cp-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#FFD400"/></marker></defs>
+                                    <path id="cp-1" class="court-path arrow" d="M32 61 C 38 8, 70 8, 78.5 43" stroke="#FFD400" stroke-width="1.2" marker-end="url(#cp-arrow)"/>
+                                    <path id="cp-1f" class="court-flow" d="M32 61 C 38 8, 70 8, 78.5 43" stroke="#FFF3A0" stroke-width=".6"/>
                                     <path id="cp-2" class="court-path" d="M112 62 L 40 24" stroke="#FFD400" stroke-width="1.2" stroke-linecap="round"/>
                                     <path id="cp-3" class="court-path" d="M150 76 C 120 20, 100 20, 52 38" stroke="#FFD400" stroke-width="1.2"/>
-                                    <path id="cp-0" class="court-path" d="M26 62 C 40 50, 50 50, 60 44" stroke="#FFD400" stroke-width="1.2"/>
+                                    <path id="cp-0" class="court-path arrow" d="M48 23 Q 64 31, 78.5 43" stroke="#FFD400" stroke-width="1.2" stroke-linecap="round" marker-end="url(#cp-arrow)"/>
+                                    <path id="cp-0f" class="court-flow" d="M48 23 Q 64 31, 78.5 43" stroke="#FFF3A0" stroke-width=".6"/>
                                 </svg>
                                 <div class="court-net"></div>
                                 <button class="hs on" data-i="0" style="left:30%;top:26%"><span class="hs-dot"></span><span class="hs-label">ZÁKROK V POLI</span></button>
@@ -827,14 +841,11 @@
                             </div>
                         </div>
                         <div class="p-5 sm:p-6">
-                            <div class="flex items-end justify-between gap-4">
-                                <div>
-                                    <div id="sc-metric" class="text-xs font-bold text-slate-300 mb-1"></div>
-                                    <div class="font-display font-extrabold text-6xl text-white leading-none"><span id="sc-num">0</span><span class="text-cyanVolt text-3xl"> %</span></div>
-                                </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <div id="sc-metric" class="text-xs font-bold text-slate-300"></div>
                                 <span id="sc-tag" class="px-2.5 py-1 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold tracking-wider uppercase"></span>
                             </div>
-                            <div class="sc-bar mt-4"><i id="sc-bar"></i></div>
+                            <div id="sc-pills" class="sc-pills"></div>
                             <p id="sc-desc" class="text-sm text-slate-300 leading-relaxed mt-4"></p>
                         </div>
                     </div>
@@ -1038,28 +1049,24 @@
         $$('.slide-in').forEach(el => io.observe(el));
 
         /* ---- 3D SKAUTING ---- */
-        // Pozn.: hodnoty 'pct' u Útoku a Servisu jsou orientační – nahradit skutečnými daty.
-        const SC = [
-            { src: 'images/akce-rybicka.jpg', title: 'Zákrok v poli', sub: 'Čtení útoku soupeře za blokem', metric: 'Zákrok v poli & Čtení hry', pct: 94, tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
-            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pct: 91, tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
-            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Smečařský útok', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pct: 84, tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
-            { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pct: 80, tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
+                const SC = [
+            { src: 'images/akce-rybicka.jpg', title: 'Zákrok v poli', sub: 'Čtení útoku soupeře za blokem', metric: 'Zákrok v poli & Čtení hry', pills: [['DOSAH','EXTRÉMNÍ SKLUZ'],['ČTENÍ HRY','SMĚR ÚTOKU'],['CÍL','TRANSITION BALL']], tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
+            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pills: [['ZÓNA','STŘED SÍTĚ'],['TECHNIKA','BAGR / PRSTY'],['CÍL','PŘESNÝ SIDE-OUT']], tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
+            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Smečařský útok', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pills: [['VARIABILITA','LAJNA / DIAGONÁLA'],['ÚDER','RAZANCE & ULÍVKA'],['FÁZE','SIDE-OUT & BREAK']], tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
+            { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pills: [['TYP','PLACHTA / ROTACE'],['TAKTIKA','CÍLENÝ ZÁMĚR'],['EFEKT','ROZHOZENÍ PŘÍJMU']], tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
         ];
-        const card = $('#sc-card'), num = $('#sc-num'), bar = $('#sc-bar');
-        let cur = -1, raf = 0;
+        const card = $('#sc-card');
+        let cur = -1;
         const show = (i, instant) => {
             if (i === cur) return; cur = i;
             $$('.hs').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
             $$('.sc-chip').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-            $$('.court-path').forEach(p => { p.classList.remove('show'); }); void document.body.offsetWidth; $('#cp-' + i).classList.add('show');
+            $$('.court-path, .court-flow').forEach(p => { p.classList.remove('show'); }); void document.body.offsetWidth; $('#cp-' + i).classList.add('show'); const fl = $('#cp-' + i + 'f'); if (fl) fl.classList.add('show');
             const d = SC[i];
             const apply = () => {
                 const ph = $('#sc-photo'); ph.onerror = d.fb ? () => { ph.onerror = null; ph.src = d.fb; } : null; ph.src = d.src; $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
                 $('#sc-metric').textContent = d.metric; $('#sc-tag').textContent = d.tag; $('#sc-desc').textContent = d.desc;
-                bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = d.pct + '%';
-                cancelAnimationFrame(raf); const t0 = performance.now();
-                const step = t => { const k = Math.min((t - t0) / 1100, 1); num.textContent = Math.round(d.pct * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(step); };
-                raf = requestAnimationFrame(step);
+                $('#sc-pills').innerHTML = d.pills.map(([k, v]) => `<div class="sc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><div><b>${k}:</b> <span>${v}</span></div></div>`).join('');
                 card.classList.remove('swap');
             };
             if (instant) apply(); else { card.classList.add('swap'); setTimeout(apply, 220); }
