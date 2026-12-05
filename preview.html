@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs" class="scroll-smooth">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
     <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&family=Anton&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -38,6 +38,8 @@
     <style>
         body {
             background-color: #050914;
+            background-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(6,182,212,0.14), transparent 70%), radial-gradient(ellipse 60% 40% at 80% 100%, rgba(16,185,129,0.08), transparent 70%);
+            background-attachment: fixed;
             color: #F8FAFC;
             overflow-x: hidden;
         }
@@ -54,7 +56,7 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            z-index: 15;
+            z-index: 10;
             overflow: hidden;
             pointer-events: none;
         }
@@ -62,9 +64,8 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: min(78vmin, 720px);
-            height: min(78vmin, 720px);
-            max-width: 96vw;
+            width: 600px;
+            height: 600px;
             transform: translate(-50%, -50%);
             background: transparent;
             pointer-events: none;
@@ -118,37 +119,22 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* Pinned Kinetic Typography Stage */
-        .kinetic-stage {
-            height: 460vh;
-            position: relative;
+        .display-condensed {
+            font-family: 'Anton', 'Space Grotesk', Impact, sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
         }
-        .kinetic-sticky {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            width: 100%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* Průlet: sticky scéna, texty za míčem (z 5), míč fixní (z 10), úspěchy jako opona (z 20) */
+        .journey-stage { height: 400vh; position: relative; }
+        .journey-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 5; }
+        .journey-block {
+            position: absolute; top: 50%; right: 0; margin-top: 0;
+            font-size: clamp(2.6rem, 10.5vw, 12rem); line-height: .92;
+            white-space: nowrap; text-align: left; opacity: 0; will-change: transform;
+            transform: translate3d(0, 200vh, 0);
         }
-        .kinetic-slide {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1.5rem;
-            opacity: 0;
-            pointer-events: none;
-            will-change: transform, opacity, filter;
-        }
-        .kinetic-slide h2 { font-size: clamp(2rem, 5.2vw, 5rem) !important; }
-        .kinetic-slide.side-left  { align-items: flex-start; text-align: left;  padding-left: var(--pad-side, 40vw); }
-        .kinetic-slide.side-right { align-items: flex-end; text-align: right; padding-right: var(--pad-side, 40vw); padding-left: 1.5rem; }
+        .curtain { position: relative; z-index: 20; margin-top: -100vh; background: #050914; }
         .achievement-card {
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -156,38 +142,6 @@
             transform: translateY(-7px);
             border-color: rgba(6, 182, 212, 0.95) !important;
             box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.6), 0 10px 34px 2px rgba(6, 182, 212, 0.40), 0 0 60px 8px rgba(16, 185, 129, 0.18);
-        }
-        @media (max-width: 767px) {
-            .kinetic-slide.side-left, .kinetic-slide.side-right {
-                padding: var(--pad-top, 45vh) 1.5rem 1.5rem;
-                justify-content: flex-start;
-            }
-            .kinetic-slide h2 { font-size: clamp(1.75rem, 8vw, 2.5rem) !important; }
-        }
-        /* Scroll showcase (míč + typografie + skauting karty) */
-        .showcase-stage { height: 750vh; position: relative; }
-        .showcase-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
-        .showcase-word {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; text-align: center;
-            opacity: 0; pointer-events: none; will-change: transform, opacity;
-        }
-        .showcase-word h2 { font-size: clamp(3rem, 12vw, 11rem); white-space: nowrap; }
-        .showcase-kicker { font-size: .75rem; font-weight: 800; letter-spacing: .3em; margin-bottom: 1rem; }
-        .showcase-cards {
-            position: absolute; inset: 0; z-index: 25; pointer-events: none;
-            display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto;
-            gap: 1.25rem 2rem; padding: 6rem clamp(1rem, 3vw, 3rem) 2.5rem;
-        }
-        .sc-card { opacity: 0; pointer-events: auto; will-change: transform, opacity; }
-        .sc-a { grid-column: 1; grid-row: 1; align-self: start; }
-        .sc-b { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-width: 34rem; justify-self: end; width: 100%; }
-        .sc-c { grid-column: 1; grid-row: 2; align-self: end; }
-        @media (max-width: 767px) {
-            .showcase-cards { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: space-between; padding-top: 5rem; gap: .6rem; }
-            .sc-a, .sc-b, .sc-c { grid-column: 1; grid-row: auto; max-width: none; }
-            .sc-a, .sc-b, .sc-c { padding: .8rem !important; }
-            .sc-b p { display: none; }
         }
     </style>
 </head>
@@ -280,10 +234,13 @@
                 rim.position.set(4.2, 2.5, -4.5);
                 scene.add(rim);
 
-                let autoSpin = 0;
-                let tiltX = 0, tiltZ = 0, tgtOpacity = 1, showW = 0;
-                let spinBoost = 0, lastY = window.scrollY, hidden = true, q = 0;
-                let lastT = performance.now();
+                let autoSpin = 0, spinBoost = 0, sS = window.scrollY, lastY = sS;
+                let lastT = performance.now(), size = 600, startY = 0, hideAt = Infinity;
+                const smooth = (k) => k * k * (3 - 2 * k);
+                const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+                const BALL_RATIO = 0.44; // viditelný poloměr koule / šířka canvasu
+                const curtainEl = document.getElementById('uspechy');
+
                 const resize = () => {
                     const rect = mount.getBoundingClientRect();
                     const width = Math.max(rect.width, 1);
@@ -292,154 +249,53 @@
                     camera.aspect = width / height;
                     camera.updateProjectionMatrix();
                 };
-
-                // ---- Choreografie míče (t = jednotky timeline průletu, celkem JOURNEY_T) ----
-                const JOURNEY_T = 5;
-                // [t, x (−1 vlevo … +1 vpravo), y (0 = střed, 1 = pryč dolů)]
-                const path = [
-                    [0, 0, 0], [0.8, -1, 0], [2.2, -1, 0], [3.0, 1, 0],
-                    [4.3, 1, 0], [5, 0.4, 0]
-                ];
-                const smooth = (k) => k * k * (3 - 2 * k);
-                const samplePath = (t) => {
-                    if (t <= path[0][0]) return path[0];
-                    for (let i = 1; i < path.length; i++) {
-                        if (t <= path[i][0]) {
-                            const a = path[i - 1], b = path[i];
-                            const k = smooth((t - a[0]) / (b[0] - a[0]));
-                            return [t, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-                        }
-                    }
-                    return path[path.length - 1];
-                };
-
-                const stage = document.getElementById('kinetic-journey');
-                const slides = ['k-slide-1', 'k-slide-2'].map((id) => document.getElementById(id));
-                let layout = { offset: 0, scale: 1, mobileY: 0, size: 600 };
-                const cur = { x: 0, y: 0 };
-                let tgtX = 0, tgtY = 0, tgtScale = 1;
-                const ballRatio = 0.44; // viditelný poloměr koule / šířka canvasu
-
                 const computeLayout = () => {
                     const vw = window.innerWidth, vh = window.innerHeight;
-                    const size = Math.min(Math.min(vw, vh) * 0.78, 720, vw * 0.96);
-                    const r0 = ballRatio * size;
-                    const scale = Math.min(1, (0.2 * vw) / r0);
-                    const r = r0 * scale;
-                    const offset = Math.max(0, Math.min(0.30 * vw, vw / 2 - r - 12));
-                    const mobile = vw < 768;
-                    layout = { offset, scale, size, mobileY: mobile ? -0.28 * vh : 0, r, vw, vh, mobile };
-                    window.mikasaLayout = layout;
-                    // text začíná za pravým okrajem míče (vlevo) / končí před levým okrajem (vpravo)
-                    const pad = Math.round(vw / 2 - offset + r + 24);
-                    slides.forEach((el) => {
-                        if (!el) return;
-                        el.style.setProperty('--pad-side', pad + 'px');
-                        el.style.setProperty('--pad-top', Math.round(vh * 0.5 - 0.28 * vh + r + 20) + 'px');
-                    });
-                    window.dispatchEvent(new Event('mikasa-layout'));
+                    size = Math.min(vw * 0.78, vh * 0.95, 860);
+                    mount.style.width = mount.style.height = size + 'px';
+                    const r0 = BALL_RATIO * size;
+                    // střed míče 0.24 r nad spodní hranou => ~62 % výšky míče vyčnívá nad hranu
+                    startY = vh / 2 - 0.24 * r0;
+                    hideAt = curtainEl ? curtainEl.getBoundingClientRect().top + window.scrollY : Infinity;
+                    resize();
                 };
-
-                // x míče (−1…+1 × offset) podle postupu showcase sekce
-                const showPath = [[0, 0.4], [0.1, 0], [0.28, -0.9], [0.45, 0.9], [0.62, -0.7], [0.8, 0.6], [1, 0]];
-                const showX = (sp) => {
-                    for (let i = 1; i < showPath.length; i++) {
-                        if (sp <= showPath[i][0]) {
-                            const a = showPath[i - 1], b = showPath[i];
-                            return a[1] + (b[1] - a[1]) * smooth((sp - a[0]) / (b[0] - a[0]));
-                        }
-                    }
-                    return 0;
-                };
-                const showcase = document.getElementById('skauting');
-
-                const updateScroll = () => {
-                    const vh = window.innerHeight;
-                    const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-                    const span = Math.max(stage.offsetHeight - vh, 1);
-                    const jp = (window.scrollY - stageTop) / span; // <0 hero, 0–1 průlet, >1 dál
-                    const t = Math.min(Math.max(jp, 0), 1) * JOURNEY_T;
-                    const [, px, py] = samplePath(t);
-                    // q: 0 = scroll 0 (míč skrytý), 1 = míč v pracovní pozici
-                    q = stageTop > 0 ? Math.min(Math.max(window.scrollY / stageTop, 0), 1) : 1;
-                    hidden = window.scrollY <= 0;
-                    const e = smooth(q);
-                    // oblouk (kvadratická Bézierova křivka) z levého horního rohu přes střed dolů do pracovní pozice
-                    const ex = px * layout.offset;
-                    const ey = layout.mobileY * Math.abs(px) * (1 - py) + py * (vh * 0.75 + layout.size);
-                    const sx = -layout.vw * 0.45, sy = -vh * 0.42;
-                    const cx = layout.vw * 0.12, cy = -vh * 0.22;
-                    const o = 1 - e;
-                    tgtX = o * o * sx + 2 * o * e * cx + e * e * ex;
-                    tgtY = o * o * sy + 2 * o * e * cy + e * e * ey;
-                    tgtScale = hidden ? 0 : layout.scale * (0.06 + 0.94 * e);
-                    tgtOpacity = 1; showW = 0;
-                    // showcase: míč plachtí mezi stranami a na konci odletí do hloubky
-                    const shTop = showcase.getBoundingClientRect().top + window.scrollY;
-                    const sp = (window.scrollY - shTop) / Math.max(showcase.offsetHeight - vh, 1);
-                    if (sp > 0) {
-                        const spc = Math.min(sp, 1);
-                        const amp = Math.max(layout.offset, Math.min(0.3 * layout.vw, layout.vw / 2 - layout.r - 12));
-                        const sx2 = showX(spc) * amp;
-                        tgtX = sx2;
-                        tgtY = layout.mobileY * Math.abs(showX(spc));
-                        const out = smooth(Math.min(Math.max((spc - 0.84) / 0.11, 0), 1));
-                        tgtScale = layout.scale * (1 - 0.95 * out);
-                        tgtOpacity = 1 - out;
-                        showW = spc < 1 ? 1 : 0;
-                        if (out >= 1) tgtScale = 0;
-                    }
-                };
-
-                const easeOut = (k) => 1 - Math.pow(1 - k, 3);
 
                 const animate = () => {
                     const now = performance.now();
                     const dt = Math.min((now - lastT) / 1000, 0.05);
                     lastT = now;
-                    // idle spin + boost úměrný rychlosti scrollu (hladce doznívá)
+                    const vh = window.innerHeight;
                     const sy = window.scrollY;
-                    const sVel = (sy - lastY) / Math.max(dt, 0.001);
-                    const vel = Math.abs(sVel);
+                    sS += (sy - sS) * Math.min(dt * 9, 1);          // vyhlazený scroll
+                    const vel = Math.abs(sy - lastY) / Math.max(dt, 0.001);
                     lastY = sy;
-                    const targetBoost = Math.min(vel * 0.004, 14);
-                    spinBoost += (targetBoost - spinBoost) * Math.min(dt * 6, 1);
-                    autoSpin += dt * (0.35 + spinBoost);
-                    const vw = window.innerWidth, vh = window.innerHeight;
+                    spinBoost += (Math.min(vel * 0.003, 8) - spinBoost) * Math.min(dt * 6, 1);
+                    autoSpin += dt * (0.3 + spinBoost);
 
-                    // plachtění: dynamický náklon podle směru scrollu + jemné vznášení
-                    const tn = now / 1000;
-                    const wantX = (Math.max(-0.5, Math.min(0.5, sVel * 0.0004)) + Math.sin(tn * 0.8) * 0.06) * showW;
-                    const wantZ = (Math.max(-0.4, Math.min(0.4, -sVel * 0.0003)) + Math.cos(tn * 0.6) * 0.05) * showW;
-                    tiltX += (wantX - tiltX) * Math.min(dt * 4, 1);
-                    tiltZ += (wantZ - tiltZ) * Math.min(dt * 4, 1);
-                    ball.rotation.set(tiltX, autoSpin, tiltZ);
-                    const bob = Math.sin(tn * 1.1) * 14 * showW;
-                    cur.x += (tgtX - cur.x) * 0.11;
-                    cur.y += (tgtY - cur.y) * 0.11;
-                    if (hidden) { cur.x = tgtX; cur.y = tgtY; }
-                    const sc = parseFloat(mount.dataset.scale || tgtScale);
-                    const nsc = sc + (tgtScale - sc) * 0.11;
-                    mount.dataset.scale = nsc;
-                    mount.style.opacity = tgtOpacity.toFixed(3);
-                    mount.style.transform = `translate(calc(-50% + ${cur.x.toFixed(1)}px), calc(-50% + ${(cur.y + bob).toFixed(1)}px)) scale(${nsc.toFixed(4)})`;
+                    // e: 0 = hero (míč dole), 1 = míč ve středu (po jednom viewportu scrollu)
+                    const e = smooth(clamp01(sS / vh));
+                    const y = startY * (1 - e);
+                    const scale = 1 - 0.25 * e;
+                    // náklon osy ~25° + volné převalování ve všech osách při dalším scrollu
+                    const rotX = e * 0.3 + sS * 0.0011 * e;
+                    const rotZ = e * 0.44 + sS * 0.0007 * e;
+                    ball.rotation.set(rotX, autoSpin, rotZ);
+
+                    const gone = sS >= hideAt;
+                    mount.style.visibility = gone ? 'hidden' : 'visible';
+                    mount.style.transform = `translate(-50%, calc(-50% + ${y.toFixed(1)}px)) scale(${scale.toFixed(4)})`;
+                    mount.dataset.scale = scale.toFixed(4);
                     mount.dataset.rotationY = ball.rotation.y.toFixed(4);
-                    mount.dataset.rotationX = tiltX.toFixed(4);
-                    mount.dataset.rotationZ = tiltZ.toFixed(4);
-                    renderer.render(scene, camera);
-
+                    mount.dataset.rotationX = rotX.toFixed(4);
+                    mount.dataset.rotationZ = rotZ.toFixed(4);
+                    if (!gone) renderer.render(scene, camera);
                     requestAnimationFrame(animate);
                 };
 
                 computeLayout();
-                resize();
-                updateScroll();
-                cur.x = tgtX; cur.y = tgtY;
-                mount.dataset.scale = tgtScale;
                 animate();
-                window.addEventListener('resize', () => { computeLayout(); resize(); updateScroll(); });
-                window.addEventListener('load', () => { computeLayout(); updateScroll(); });
-                window.addEventListener('scroll', updateScroll, { passive: true });
+                window.addEventListener('resize', computeLayout);
+                window.addEventListener('load', computeLayout);
             }, undefined, (error) => reportProblem('Texturu mikasa-texture.jpg?v=aa953418 se nepodařilo načíst.', error));
         })();
     </script>
@@ -465,214 +321,44 @@
     </header>
 
     <!-- ======================================================================= -->
-    <!-- 1. HERO SECTION (GIANT HEADLINE BEHIND 3D MIKASA BV550C BALL)            -->
+    <!-- 1. HERO (100vh): obří jméno nahoře, míč vyčnívá zespodu, CTA vlevo dole  -->
     <!-- ======================================================================= -->
-    <section id="hero" class="min-h-screen flex flex-col justify-between pt-24 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
-
-        <!-- Top Status Pill + Live IG Views -->
-        <div class="fg-card-layer flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border-cyanVolt/30 text-xs font-bold tracking-wider text-cyanVolt uppercase">
-                <span class="w-2 h-2 rounded-full bg-emeraldVolt animate-pulse"></span>
-                PRAGUE BEACH TEAM • POLAŘ (185 CM) • ROČNÍK 2006
-            </div>
-
-            <div class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 border border-cyanVolt/25">
-                <div class="w-8 h-8 rounded-lg bg-cyanVolt/15 flex items-center justify-center text-cyanVolt">
-                    <span class="text-sm font-bold" aria-label="Instagram">IG</span>
-                </div>
-                <div>
-                    <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        <span>@d.vyoral</span>
-                        <span class="text-emeraldVolt">• LIVE</span>
-                    </div>
-                    <div class="font-display text-sm sm:text-base font-bold text-white leading-tight">
-                        <span id="ig-followers-val">36.5K</span> <span class="text-[11px] font-sans font-normal text-slate-400">Zhlédnutí Reels / měs.</span>
-                    </div>
-                </div>
-                <button onclick="loadInstagramStats(true)" title="Aktualizovat ze stats.json" class="p-1.5 rounded-lg hover:bg-white/10 text-cyanVolt transition-colors">
-                    <i id="sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                </button>
+    <section id="hero" class="relative" style="height:100vh; overflow:hidden;">
+        <div class="bg-typo-layer text-center select-none" style="padding-top:5.2rem;">
+            <h1 id="hero-name" class="display-condensed hero-gradient-text hero-stagger" style="white-space:nowrap; line-height:.86; display:inline-block;">DAVID VYORAL</h1>
+            <div class="hero-stagger mt-3 sm:mt-4 font-display font-bold text-[11px] sm:text-sm md:text-lg tracking-[0.28em] text-slate-200 uppercase">
+                BEACH VOLLEYBALL &bull; DEFENDER &amp; PLAYMAKER
             </div>
         </div>
 
-        <!-- Oversized Typography Layer (3D Mikasa passes directly in front of this text) -->
-        <div class="bg-typo-layer my-auto py-8 text-center select-none">
-            <div class="text-xs sm:text-sm font-bold tracking-[0.32em] text-emeraldVolt uppercase mb-2 hero-stagger">
-                BEACH VOLLEYBALL • PRAGUE • CZECH REPUBLIC
-            </div>
-            <h1 class="font-display font-extrabold text-6xl sm:text-8xl lg:text-[8.5rem] leading-[0.88] tracking-tighter uppercase hero-stagger">
-                <span class="block text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)]">DAVID</span>
-                <span class="block hero-gradient-text">VYORAL</span>
-            </h1>
-            <div class="mt-4 font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-[0.18em] outline-text uppercase hero-stagger">
-                DEFENDER & PLAYMAKER
-            </div>
-        </div>
-
-        <!-- Bottom CTA Bar -->
-        <div class="fg-card-layer flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-5">
-            <p class="text-xs sm:text-sm text-slate-300 max-w-lg text-center sm:text-left">
-                Specialista na hru v poli a obranu. Přechod do elitní mužské kategorie, starty na <strong>FIVB Beach Pro Tour</strong> & <strong>MEVZA</strong> a studium financí na <strong>VŠE v Praze</strong>.
+        <div class="hero-stagger absolute left-4 sm:left-8 lg:left-12 bottom-6 sm:bottom-10 max-w-[17rem] sm:max-w-xs" style="z-index:30;">
+            <p class="text-xs sm:text-sm text-slate-300 leading-snug mb-4">
+                Specialista na hru v poli a obranu.<br>
+                Prague Beach Team &bull; FIVB Beach Pro Tour &amp; MEVZA.
             </p>
-            <div class="flex items-center gap-3">
-                <a href="#kinetic-journey" class="px-5 py-3 rounded-xl bg-white text-midnight font-display font-bold text-xs uppercase tracking-wider hover:bg-cyanVolt transition-colors flex items-center gap-2">
-                    <span>Spustit 3D průlet</span>
-                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                </a>
-                <a href="#uspechy" class="px-5 py-3 rounded-xl glass-panel text-white font-display font-bold text-xs uppercase tracking-wider hover:border-cyanVolt transition-colors">
-                    Medaile
-                </a>
-            </div>
+            <a href="#kinetic-journey" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-midnight font-display font-bold text-xs uppercase tracking-wider hover:bg-cyanVolt transition-colors">
+                <span>Spustit 3D průlet</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
         </div>
     </section>
 
     <!-- ======================================================================= -->
-    <!-- 2. KINETIC SCROLL STORYTELLING (LIKE THE VIDEO: TEXTS FLY AROUND BALL)  -->
+    <!-- 2. PRŮLET: 3 typografické bloky za míčem (míč = fixní canvas, z-index 10) -->
     <!-- ======================================================================= -->
-    <section id="kinetic-journey" class="kinetic-stage">
-        <div class="kinetic-sticky">
-
-            <!-- Giant Marquee Background Stripes that slide horizontally on scroll -->
-            <div class="bg-typo-layer absolute inset-0 flex flex-col justify-between py-24 pointer-events-none opacity-25 select-none overflow-hidden">
-                <div id="marquee-top" class="font-display font-extrabold text-7xl sm:text-9xl whitespace-nowrap tracking-tighter text-cyanVolt">
-                    FIVB BEACH PRO TOUR • MEVZA • MČR • PRAGUE BEACH TEAM •
-                </div>
-                <div id="marquee-bottom" class="font-display font-extrabold text-7xl sm:text-9xl whitespace-nowrap tracking-tighter outline-text">
-                    DEFENSE • SPEED • PRECISION • MIKASA BV550C •
-                </div>
+    <section id="kinetic-journey" class="journey-stage">
+        <div class="journey-sticky">
+            <div class="journey-block" style="left:5vw;">
+                <div class="display-condensed text-white">OBRANA V POLI</div>
+                <div class="display-condensed hero-gradient-text">ROZHODUJE ZÁPASY</div>
             </div>
-
-            <!-- Slide 1: Flies in from bottom/scale while 3D Mikasa rotates in center -->
-            <div id="k-slide-1" class="kinetic-slide side-left bg-typo-layer">
-                <span class="px-3 py-1 rounded-full bg-cyanVolt/15 border border-cyanVolt/40 text-cyanVolt text-xs font-bold tracking-[0.25em] uppercase mb-4">
-                    01 / HERNÍ IDENTITA
-                </span>
-                <h2 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl uppercase leading-[0.9] tracking-tight text-white">
-                    OBRANA V POLI<br>
-                    <span class="hero-gradient-text">ROZHODUJE ZÁPASY</span>
-                </h2>
-                <p class="mt-6 text-sm sm:text-lg text-slate-200 max-w-xl glass-panel px-6 py-4 rounded-2xl">
-                    Rychlý první krok v hlubokém písku, čtení úderu přes blok a přesná nahrávka z pohybu pro okamžitý protiútok.
-                </p>
+            <div class="journey-block" style="left:16vw;">
+                <div class="display-condensed text-white">OD MČR AŽ NA</div>
+                <div class="display-condensed" style="color:#10B981;">SVĚTOVOU TOUR</div>
             </div>
-
-            <!-- Slide 2: Flies in diagonally as 3D Mikasa tilts and zooms -->
-            <div id="k-slide-2" class="kinetic-slide side-right bg-typo-layer">
-                <span class="px-3 py-1 rounded-full bg-emeraldVolt/15 border border-emeraldVolt/40 text-emeraldVolt text-xs font-bold tracking-[0.25em] uppercase mb-4">
-                    02 / MEZINÁRODNÍ SCÉNA
-                </span>
-                <h2 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl uppercase leading-[0.9] tracking-tight text-white">
-                    OD MČR AŽ NA<br>
-                    <span class="text-emeraldVolt">SVĚTOVOU TOUR</span>
-                </h2>
-                <div class="mt-6 grid grid-cols-3 gap-4 max-w-xl w-full glass-panel p-5 rounded-2xl">
-                    <div>
-                        <div class="font-display text-3xl sm:text-4xl font-extrabold text-cyanVolt">2× 2.</div>
-                        <div class="text-[11px] uppercase font-bold text-slate-300 mt-1">Vicemistr ČR</div>
-                    </div>
-                    <div>
-                        <div class="font-display text-3xl sm:text-4xl font-extrabold text-emeraldVolt">2.</div>
-                        <div class="text-[11px] uppercase font-bold text-slate-300 mt-1">MEVZA Kypr</div>
-                    </div>
-                    <div>
-                        <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">FIVB</div>
-                        <div class="text-[11px] uppercase font-bold text-slate-300 mt-1">Main Draw Brno</div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ======================================================================= -->
-    <!-- 2b. SCROLL SHOWCASE: míč plachtí přes typografii + 3D skauting karty      -->
-    <!-- ======================================================================= -->
-    <section id="skauting" class="showcase-stage">
-        <div class="showcase-sticky">
-
-            <!-- Kinetic typography (pod míčem) -->
-            <div class="showcase-word bg-typo-layer" data-from="0.00" data-to="0.19">
-                <span class="showcase-kicker text-cyanVolt">03 / ČTENÍ HRY</span>
-                <h2 class="font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-white">ČTENÍ HRY<br><span class="hero-gradient-text">&amp; OBRANA</span></h2>
-            </div>
-            <div class="showcase-word bg-typo-layer" data-from="0.15" data-to="0.34" data-dir="-1">
-                <span class="showcase-kicker text-emeraldVolt">04 / TRANZIT</span>
-                <h2 class="font-display font-extrabold uppercase tracking-tighter leading-[0.88] outline-text">RYCHLÝ PŘECHOD<br>DO ÚTOKU</h2>
-            </div>
-            <div class="showcase-word bg-typo-layer" data-from="0.30" data-to="0.56">
-                <span class="showcase-kicker text-cyanVolt">05 / HLAVA</span>
-                <h2 class="font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-white">MENTÁLNÍ<br><span class="text-emeraldVolt">ODOLNOST</span></h2>
-            </div>
-
-            <!-- 3D Skauting karty (nad míčem), asymetricky ze stran -->
-            <div class="showcase-cards">
-
-                <!-- A: zleva — Match Action Viewer -->
-                <div class="sc-card sc-a glass-panel-cyan rounded-3xl p-4 sm:p-6" data-side="-1" data-from="0.30" data-to="0.42" data-par="60">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span class="px-3 py-1 rounded-lg bg-midnight/85 border border-cyanVolt/30 text-[11px] font-bold text-cyanVolt tracking-wider">3D SKAUTING • MATCH ACTION VIEWER</span>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="selectAction(0)" id="tab-0" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-cyanVolt text-midnight transition-colors">Obrana v poli</button>
-                            <button onclick="selectAction(1)" id="tab-1" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Signál &amp; Příjem</button>
-                            <button onclick="selectAction(2)" id="tab-2" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Útok &amp; Smeč</button>
-                            <button onclick="selectAction(3)" id="tab-3" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Profil</button>
-                        </div>
-                    </div>
-                    <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-midnight aspect-[16/9] shadow-2xl">
-                        <img id="scouting-photo" src="images/akce-rybicka.jpg" alt="David Vyoral v akci" class="w-full h-full object-cover transition-opacity duration-200">
-                        <div class="absolute bottom-3 left-3 bg-midnight/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
-                            <div id="scouting-title" class="text-xs sm:text-sm font-bold text-white">Obrana v poli • Zákrok v písku</div>
-                            <div id="scouting-sub" class="text-[11px] text-cyanVolt">Čtení útoku soupeře za blokem</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- B: zprava — statistiky -->
-                <div class="sc-card sc-b glass-panel rounded-3xl p-5 sm:p-7 border border-cyanVolt/25" data-side="1" data-from="0.42" data-to="0.54" data-par="-90">
-                    <div class="text-xs font-bold tracking-[0.25em] text-cyanVolt uppercase mb-2">HRÁČSKÁ ANALYTIKA &amp; 3D MODEL</div>
-                    <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-2">3D Skauting</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 mb-5">Prohlédni si herní záběry, statistiky a profil hráče.</p>
-                    <div class="grid gap-4">
-                        <div class="bg-midnight/70 rounded-xl p-3.5 border border-white/10">
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
-                                <span class="text-slate-300">Obrana v poli &amp; Čtení hry</span>
-                                <span class="text-cyanVolt">94 / 100</span>
-                            </div>
-                            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-cyanVolt to-emeraldVolt w-[94%]"></div>
-                            </div>
-                        </div>
-                        <div class="bg-midnight/70 rounded-xl p-3.5 border border-white/10">
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
-                                <span class="text-slate-300">Příjem podání &amp; Nahrávka</span>
-                                <span class="text-emeraldVolt">91 / 100</span>
-                            </div>
-                            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-cyanVolt to-emeraldVolt w-[91%]"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- C: zleva — Player Profile -->
-                <div class="sc-card sc-c glass-panel rounded-3xl p-5 sm:p-6 border border-emeraldVolt/25" data-side="-1" data-from="0.54" data-to="0.66" data-par="40">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
-                    </div>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Fyzický profil hráče</h3>
-                    <div class="grid grid-cols-2 gap-3 text-xs">
-                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                            <span class="text-slate-400 block">Specializace</span>
-                            <span class="font-bold text-white">Defender (Polař)</span>
-                        </div>
-                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                            <span class="text-slate-400 block">Klub</span>
-                            <span class="font-bold text-cyanVolt">Prague Beach Team</span>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="journey-block" style="left:5vw;">
+                <div class="display-condensed text-white">CÍL SEZÓNA 2027</div>
+                <div class="display-condensed" style="color:#06B6D4;">ELITNÍ ÚROVEŇ</div>
             </div>
         </div>
     </section>
@@ -680,7 +366,7 @@
     <!-- ======================================================================= -->
     <!-- 3. ÚSPĚCHY & MEDAILE (VŠECH 5 KARET + KINETIC REVEAL)                    -->
     <!-- ======================================================================= -->
-    <section id="uspechy" class="fg-card-layer py-24 border-t border-white/10 bg-midnight/90 backdrop-blur-xl">
+    <section id="uspechy" class="curtain py-24 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
@@ -862,6 +548,80 @@
         </div>
     </section>
 
+    <!-- 3D SKAUTING (karty přesunuté pod úspěchy) -->
+    <section id="skauting" class="fg-card-layer py-24 border-t border-white/10 bg-midnight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-xs font-bold tracking-[0.25em] text-cyanVolt uppercase mb-2">HRÁČSKÁ ANALYTIKA</div>
+            <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white uppercase tracking-tight mb-10">3D Skauting</h2>
+            <div class="grid lg:grid-cols-5 gap-6">
+                <div class="lg:col-span-3 glass-panel-cyan rounded-3xl p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-midnight/85 border border-cyanVolt/30 text-[11px] font-bold text-cyanVolt tracking-wider">3D SKAUTING • MATCH ACTION VIEWER</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="selectAction(0)" id="tab-0" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-cyanVolt text-midnight transition-colors">Obrana v poli</button>
+                            <button onclick="selectAction(1)" id="tab-1" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Signál &amp; Příjem</button>
+                            <button onclick="selectAction(2)" id="tab-2" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Útok &amp; Smeč</button>
+                            <button onclick="selectAction(3)" id="tab-3" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Profil</button>
+                        </div>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-midnight aspect-[16/9] shadow-2xl">
+                        <img id="scouting-photo" src="images/akce-rybicka.jpg" alt="David Vyoral v akci" class="w-full h-full object-cover transition-opacity duration-200">
+                        <div class="absolute bottom-3 left-3 bg-midnight/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
+                            <div id="scouting-title" class="text-xs sm:text-sm font-bold text-white">Obrana v poli • Zákrok v písku</div>
+                            <div id="scouting-sub" class="text-[11px] text-cyanVolt">Čtení útoku soupeře za blokem</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B: zprava — statistiky -->
+                <div class="lg:col-span-2 glass-panel rounded-3xl p-5 sm:p-7 border border-cyanVolt/25">
+                    <div class="text-xs font-bold tracking-[0.25em] text-cyanVolt uppercase mb-2">HRÁČSKÁ ANALYTIKA &amp; 3D MODEL</div>
+                    <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-2">3D Skauting</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-5">Prohlédni si herní záběry, statistiky a profil hráče.</p>
+                    <div class="grid gap-4">
+                        <div class="bg-midnight/70 rounded-xl p-3.5 border border-white/10">
+                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                                <span class="text-slate-300">Obrana v poli &amp; Čtení hry</span>
+                                <span class="text-cyanVolt">94 / 100</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyanVolt to-emeraldVolt w-[94%]"></div>
+                            </div>
+                        </div>
+                        <div class="bg-midnight/70 rounded-xl p-3.5 border border-white/10">
+                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                                <span class="text-slate-300">Příjem podání &amp; Nahrávka</span>
+                                <span class="text-emeraldVolt">91 / 100</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyanVolt to-emeraldVolt w-[91%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C: zleva — Player Profile -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 border border-emeraldVolt/25">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Fyzický profil hráče</h3>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <span class="text-slate-400 block">Specializace</span>
+                            <span class="font-bold text-white">Defender (Polař)</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <span class="text-slate-400 block">Klub</span>
+                            <span class="font-bold text-cyanVolt">Prague Beach Team</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ======================================================================= -->
     <!-- 5. PLÁN SEZÓNY 2027                                                     -->
     <!-- ======================================================================= -->
@@ -953,109 +713,39 @@
             ease: 'power3.out'
         });
 
-        // Horizontal marquee text movement on scroll
-        gsap.to('#marquee-top', {
-            xPercent: -28,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '#kinetic-journey',
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1
-            }
-        });
-        gsap.to('#marquee-bottom', {
-            xPercent: 25,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '#kinetic-journey',
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1
-            }
-        });
-
-        // Pinned kinetic slides timeline
-        const kineticTl = gsap.timeline({
-            scrollTrigger: {
-                trigger: '#kinetic-journey',
-                start: 'top top',
-                end: 'bottom bottom',
-                scrub: 1
-            }
-        });
-
-        // Texty vyjíždějí přímo zpoza středu míče (míč má z-index nad nimi).
-        // side 'L' = míč vlevo (text roste doprava), 'R' = míč vpravo (text roste doleva).
-        const reveals = [];
-        const makeReveal = (id, side) => {
-            const el = document.getElementById(id);
-            const st = { p: 0 };
-            const apply = () => {
-                const L = window.mikasaLayout || { vw: innerWidth, vh: innerHeight, r: 200, offset: 300, mobile: false, mobileY: 0 };
-                const p = st.p;
-                let tx = 0, ty = 0, clip = 'none';
-                if (p < 1) {
-                    if (L.mobile) {
-                        ty = -(1 - p) * (L.r + 20);
-                        const ballCy = L.vh * 0.5 + L.mobileY;
-                        clip = `inset(${Math.max(ballCy - ty, 0).toFixed(0)}px 0 0 0)`;
-                    } else if (side === 'L') {
-                        tx = -(1 - p) * (L.r + 24);
-                        clip = `inset(0 0 0 ${Math.max(L.vw / 2 - L.offset - tx, 0).toFixed(0)}px)`;
-                    } else {
-                        tx = (1 - p) * (L.r + 24);
-                        clip = `inset(0 ${Math.max(L.vw - (L.vw / 2 + L.offset - tx), 0).toFixed(0)}px 0 0)`;
-                    }
-                }
-                el.style.opacity = Math.min(1, p * 4).toFixed(3);
-                el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
-                el.style.clipPath = clip;
-            };
-            apply();
-            reveals.push(apply);
-            return { st, apply };
+        // Hero: jméno přes celou šířku
+        const fitHero = () => {
+            const h = document.getElementById('hero-name');
+            h.style.fontSize = '100px';
+            const w = h.getBoundingClientRect().width;
+            h.style.fontSize = (100 * window.innerWidth * 0.97 / w).toFixed(1) + 'px';
         };
-        window.addEventListener('mikasa-layout', () => reveals.forEach((f) => f()));
-        const r1 = makeReveal('k-slide-1', 'L');
-        const r2 = makeReveal('k-slide-2', 'R');
-        const emerge = (r, time) => kineticTl.fromTo(r.st, { p: 0 }, { p: 1, duration: 0.7, ease: 'power2.out', onUpdate: r.apply }, time);
-        const retract = (r, time) => kineticTl.to(r.st, { p: 0, duration: 0.5, ease: 'power2.in', onUpdate: r.apply }, time);
-        // časy jsou shodné s dráhou míče (JOURNEY_T = 5)
-        emerge(r1, 0.9);   retract(r1, 1.7);   // míč vlevo
-        emerge(r2, 3.1);   retract(r2, 3.8);   // míč vpravo
-        kineticTl.to({}, { duration: 0.2 }, 4.8); // doplnění na délku 5
+        fitHero();
+        window.addEventListener('resize', fitHero);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
 
-        // Scroll showcase: typografie + asymetrické paralaxní karty
+        // Průlet: 3 bloky zespodu nahoru za míčem; oponu (#uspechy) řeší CSS (margin-top:-100vh, z-index 20)
         (() => {
+            const stage = document.getElementById('kinetic-journey');
+            const blocks = [...stage.querySelectorAll('.journey-block')];
             const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
-            const ease = (k) => 1 - Math.pow(1 - k, 3);
-            const words = [...document.querySelectorAll('.showcase-word')];
-            const cards = [...document.querySelectorAll('.sc-card')];
-            const apply = (sp) => {
-                words.forEach((w) => {
-                    const a = +w.dataset.from, b = +w.dataset.to, dir = +(w.dataset.dir || 1);
-                    const k = clamp01((sp - a) / (b - a));
-                    const op = Math.sin(Math.PI * k);
-                    w.style.opacity = Math.min(1, op * 2.2).toFixed(3);
-                    w.style.transform = `translateX(${(dir * (0.5 - k) * 30).toFixed(2)}vw) scale(${(0.92 + 0.12 * k).toFixed(3)})`;
-                });
-                const exit = ease(clamp01((sp - 0.80) / 0.10));
-                cards.forEach((c) => {
-                    const side = +c.dataset.side, par = +c.dataset.par;
-                    const a = +c.dataset.from, b = +c.dataset.to;
-                    const k = ease(clamp01((sp - a) / (b - a)));
-                    const drift = (0.5 - sp) * par;
-                    const x = side * (1 - k) * 70 - side * exit * 70;
-                    c.style.opacity = (k * (1 - exit)).toFixed(3);
-                    c.style.transform = `translate(${x.toFixed(2)}vw, ${drift.toFixed(1)}px)`;
+            const update = () => {
+                const vh = window.innerHeight;
+                const o = window.scrollY - (stage.getBoundingClientRect().top + window.scrollY);
+                const S = vh * 0.72; // scroll na jeden blok
+                blocks.forEach((b, i) => {
+                    const k = (o - i * S) / S;
+                    if (k <= 0 || k >= 1) { b.style.opacity = 0; b.style.transform = `translate3d(0, ${k <= 0 ? 200 : -200}vh, 0)`; return; }
+                    const bh = b.offsetHeight;
+                    const y = (0.60 - 1.2 * k) * vh - bh / 2;   // od +60vh do -60vh kolem středu
+                    b.style.opacity = 1;
+                    b.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
                 });
             };
-            ScrollTrigger.create({
-                trigger: '#skauting', start: 'top top', end: 'bottom bottom',
-                onUpdate: (self) => apply(self.progress), onRefresh: (self) => apply(self.progress)
-            });
-            apply(0);
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
         })();
 
         // =====================================================================
