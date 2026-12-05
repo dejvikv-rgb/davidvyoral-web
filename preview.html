@@ -970,24 +970,103 @@
                 </div>
             </div>
 
-            <!-- Player profile -->
-            <div class="mt-10 flex justify-center">
-                <button id="pp-btn" type="button" aria-expanded="false" aria-controls="pp-panel" class="px-8 py-4 rounded-2xl bg-emeraldVolt text-midnight font-display font-extrabold tracking-[0.15em] text-sm sm:text-base uppercase shadow-lg hover:scale-105 transition-transform">PROFIL HRÁČE</button>
-            </div>
-            <div id="pp-panel" class="hidden mt-6 glass-panel rounded-3xl overflow-hidden border border-emeraldVolt/25">
-                <div class="grid md:grid-cols-2">
-                    <div class="aspect-[4/3] md:aspect-auto bg-midnight"><img src="images/hero-dres.jpg" loading="lazy" decoding="async" alt="David Vyoral – profil hráče" class="w-full h-full object-cover"></div>
-                    <div class="p-5 sm:p-6">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
+            <!-- Player profile: biometric athlete card -->
+            <style>
+                .bp-card { margin-top:2.5rem; border-radius:1.5rem; border:1px solid rgba(16,185,129,.3); background:linear-gradient(160deg,rgba(16,185,129,.07),rgba(6,182,212,.04)); padding:1.25rem; perspective:1200px; }
+                .bp-tilt { transform:rotateX(var(--bx,0deg)) rotateY(var(--by,0deg)); transition:transform .25s ease-out; transform-style:preserve-3d; will-change:transform; }
+                .bp-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1rem; }
+                .bp-grid { display:grid; gap:1.25rem; }
+                @media(min-width:768px){ .bp-grid { grid-template-columns:1.25fr 1fr; align-items:center; } }
+                .bp-svg { width:100%; height:auto; display:block; border-radius:1rem; background:#050914; overflow:visible; }
+                .bp-line { fill:none; stroke:rgba(6,182,212,.3); stroke-width:2; transition:stroke .3s, filter .3s, stroke-width .3s; }
+                .bp-dot { fill:#06B6D4; transition:fill .3s; }
+                .bp-ring { fill:none; stroke:#06B6D4; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:bpPulse 1.8s ease-out infinite; }
+                .bp-hit { fill:transparent; cursor:pointer; }
+                .bp-node { fill:#0b1226; stroke:rgba(6,182,212,.5); stroke-width:2; transition:all .3s; }
+                .bp-num { fill:#cbd5e1; font:700 22px 'Anton',sans-serif; pointer-events:none; }
+                .bp-g { outline:none; cursor:pointer; }
+                .bp-g.on .bp-line { stroke:#10B981; stroke-width:3.5; filter:drop-shadow(0 0 6px #10B981); }
+                .bp-g.on .bp-dot { fill:#10B981; } .bp-g.on .bp-ring { stroke:#10B981; }
+                .bp-g.on .bp-node { fill:#10B981; stroke:#10B981; filter:drop-shadow(0 0 8px #10B981); }
+                .bp-g.on .bp-num { fill:#050914; }
+                @keyframes bpPulse { 0%{transform:scale(1);opacity:.9} 100%{transform:scale(3.2);opacity:0} }
+                .bp-list { display:flex; flex-direction:column; gap:.6rem; }
+                .bp-item { display:flex; gap:.8rem; text-align:left; padding:.8rem .9rem; border-radius:.9rem; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); transition:all .3s; color:#cbd5e1; }
+                .bp-item .bp-n { flex:none; width:1.7rem; height:1.7rem; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.75rem; border:1px solid rgba(6,182,212,.5); color:#06B6D4; }
+                .bp-part { display:block; font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:#94a3b8; }
+                .bp-t { display:block; font-weight:800; font-size:.8rem; color:#fff; letter-spacing:.04em; margin:.15rem 0; }
+                .bp-d { display:none; font-size:.75rem; line-height:1.5; }
+                .bp-item.on { border-color:#10B981; background:rgba(16,185,129,.1); box-shadow:0 0 18px rgba(16,185,129,.25); }
+                .bp-item.on .bp-n { background:#10B981; color:#050914; border-color:#10B981; }
+                .bp-item.on .bp-d, .bp-card.all .bp-d { display:block; }
+                .bp-card.all .bp-item { border-color:rgba(16,185,129,.5); }
+                .bp-card.all .bp-g .bp-line { stroke:#10B981; stroke-width:3.5; filter:drop-shadow(0 0 6px #10B981); }
+                .bp-card.all .bp-g .bp-dot, .bp-card.all .bp-g .bp-node { fill:#10B981; }
+                .bp-card.all .bp-g .bp-num { fill:#050914; }
+                .bp-card.all .bp-g .bp-ring { stroke:#10B981; }
+                .bp-card.all .bp-item .bp-n { background:#10B981; color:#050914; }
+                .bp-btn[aria-pressed="true"] { background:#10B981; color:#050914; }
+            </style>
+            <div id="pp-panel" class="bp-card">
+                <div class="bp-tilt" id="bp-tilt">
+                    <div class="bp-head">
+                        <div>
+                            <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PROFIL HRÁČE • BIOMETRIC ATHLETE CARD</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">David Vyoral</h3>
+                            <div class="text-[11px] text-slate-400 mt-1">185 CM • PRAVÁK • DEFENDER (POLAŘ) • PRAGUE BEACH TEAM</div>
                         </div>
-                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">David Vyoral</h3>
-                        <div class="grid sm:grid-cols-2 gap-3 text-xs">
-                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Specializace</span><span class="font-bold text-white">Defender (Polař)</span></div>
-                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Klub</span><span class="font-bold text-cyanVolt">Prague Beach Team</span></div>
-                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Výška</span><span class="font-bold text-white">185 cm</span></div>
-                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Hraje</span><span class="font-bold text-white">Pravák</span></div>
+                        <button id="bp-all" type="button" aria-pressed="false" class="bp-btn px-5 py-3 rounded-xl border border-emeraldVolt text-emeraldVolt font-display font-extrabold tracking-[0.12em] text-xs uppercase transition-colors">ZOBRAZIT VŠECHNY BODY</button>
+                    </div>
+                    <div class="bp-grid">
+                        <svg id="bp-svg" class="bp-svg" viewBox="-160 0 1018 766" role="img" aria-label="David Vyoral – interaktivní biometrická karta">
+                            <image href="images/hero-dres.jpg" x="0" y="0" width="698" height="766" preserveAspectRatio="xMidYMid slice"/>
+                            <g class="bp-g" data-f="1" tabindex="0" role="button" aria-label="Pravá ruka / rameno">
+                                <polyline class="bp-line" points="235,335 150,250 -110,250"/>
+                                <circle class="bp-hit" cx="235" cy="335" r="34"/>
+                                <circle class="bp-ring" cx="235" cy="335" r="10"/>
+                                <circle class="bp-dot" cx="235" cy="335" r="8"/>
+                                <circle class="bp-node" cx="-110" cy="250" r="22"/>
+                                <text class="bp-num" x="-110" y="258" text-anchor="middle">1</text>
+                            </g>
+                            <g class="bp-g" data-f="2" tabindex="0" role="button" aria-label="Nohy / odraz">
+                                <polyline class="bp-line" points="440,700 560,700 800,700"/>
+                                <circle class="bp-hit" cx="440" cy="700" r="34"/>
+                                <circle class="bp-ring" cx="440" cy="700" r="10"/>
+                                <circle class="bp-dot" cx="440" cy="700" r="8"/>
+                                <circle class="bp-node" cx="800" cy="700" r="22"/>
+                                <text class="bp-num" x="800" y="708" text-anchor="middle">2</text>
+                            </g>
+                            <g class="bp-g" data-f="3" tabindex="0" role="button" aria-label="Hlava / oči (brýle)">
+                                <polyline class="bp-line" points="340,195 560,150 800,150"/>
+                                <circle class="bp-hit" cx="340" cy="195" r="34"/>
+                                <circle class="bp-ring" cx="340" cy="195" r="10"/>
+                                <circle class="bp-dot" cx="340" cy="195" r="8"/>
+                                <circle class="bp-node" cx="800" cy="150" r="22"/>
+                                <text class="bp-num" x="800" y="158" text-anchor="middle">3</text>
+                            </g>
+                            <g class="bp-g" data-f="4" tabindex="0" role="button" aria-label="Střed těla / postoj">
+                                <polyline class="bp-line" points="340,520 120,520 -110,520"/>
+                                <circle class="bp-hit" cx="340" cy="520" r="34"/>
+                                <circle class="bp-ring" cx="340" cy="520" r="10"/>
+                                <circle class="bp-dot" cx="340" cy="520" r="8"/>
+                                <circle class="bp-node" cx="-110" cy="520" r="22"/>
+                                <text class="bp-num" x="-110" y="528" text-anchor="middle">4</text>
+                            </g>
+                            <g class="bp-g" data-f="5" tabindex="0" role="button" aria-label="Týmový dres / srdce">
+                                <polyline class="bp-line" points="395,375 600,375 800,375"/>
+                                <circle class="bp-hit" cx="395" cy="375" r="34"/>
+                                <circle class="bp-ring" cx="395" cy="375" r="10"/>
+                                <circle class="bp-dot" cx="395" cy="375" r="8"/>
+                                <circle class="bp-node" cx="800" cy="375" r="22"/>
+                                <text class="bp-num" x="800" y="383" text-anchor="middle">5</text>
+                            </g>
+                        </svg>
+                        <div class="bp-list">
+                        <button type="button" class="bp-item" data-f="1"><span class="bp-n">1</span><span><span class="bp-part">Pravá ruka / rameno</span><span class="bp-t">PRAVÁK • RYCHLÝ ŠVIH &amp; ÚDER</span><span class="bp-d">Silný útok z kůlu i ze středu, variabilní směrování podél lajny i do diagonály.</span></span></button>
+                        <button type="button" class="bp-item" data-f="2"><span class="bp-n">2</span><span><span class="bp-part">Nohy / odraz</span><span class="bp-t">EXPLOSIVNÍ ODRAZ &amp; POHYB V PÍSKU</span><span class="bp-d">Rychlý první krok v hlubokém písku a výbušný vertikální výskok nad síť.</span></span></button>
+                        <button type="button" class="bp-item" data-f="3"><span class="bp-n">3</span><span><span class="bp-part">Hlava / oči (brýle)</span><span class="bp-t">ČTENÍ HRY &amp; PŘEHLED NA SÍTI</span><span class="bp-d">Okamžité vyhodnocení postavení bloku a obrany soupeře ještě před úderem.</span></span></button>
+                        <button type="button" class="bp-item" data-f="4"><span class="bp-n">4</span><span><span class="bp-part">Střed těla / postoj</span><span class="bp-t">STABILITA &amp; OBRANA V POLI</span><span class="bp-d">Nízké těžiště pro bleskové reakce při tvrdých smečích a obětavé zákroky v poli.</span></span></button>
+                        <button type="button" class="bp-item" data-f="5"><span class="bp-n">5</span><span><span class="bp-part">Týmový dres / srdce</span><span class="bp-t">MENTALITA &amp; DUÁLNÍ KARIÉRA</span><span class="bp-d">Disciplína vrcholového sportovce propojená se studiem financí na VŠE v Praze.</span></span></button>
                         </div>
                     </div>
                 </div>
@@ -1015,23 +1094,23 @@
                 <div class="rm-item slide-in from-l" style="transition-delay:0.00s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="big">01</span>
-                        <span class="rm-tag">VSTUP DO SEZÓNY • ČESKÝ OKRUH</span>
-                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">01 • MUŽSKÝ HOMERUN</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Ostrý start nové sezóny v mužské kategorii na domácí půdě — herní prověrka pod tlakem proti nejlepším českým párům a sbírání bodů do celostátního žebříčku.</p>
+                        <span class="rm-tag">ÚNOR • HALOVÁ SEZÓNA</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">01 • MUŽSKÉ HALOVÉ MISTROVSTVÍ ČESKÉ REPUBLIKY</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Ostrý vstup do sezóny v mužské kategorii pod střechou — herní prověrka pod tlakem proti nejlepším českým párům hned na začátku roku.</p>
                     </div>
                 </div>
                 <div class="rm-item slide-in from-b" style="transition-delay:0.15s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="big">02</span>
-                        <span class="rm-tag">PŘEDSEZÓNNÍ KEMP • JADRAN</span>
+                        <span class="rm-tag">KONEC DUBNA • 10 DNÍ</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">02 • TÝMOVÉ SOUSTŘEDĚNÍ – PESCARA (ITÁLIE)</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Intenzivní týmový tréninkový blok přímo na italském pobřeží v Pescaře — dvoufázová příprava na písku, ladění taktiky se Simonem a sparing proti mezinárodním dvojicím.</p>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Intenzivní desetidenní týmový tréninkový blok přímo na italském pobřeží v Pescaře — dvoufázová příprava na písku a fyzická i herní akumulace před hlavní venkovní sezónou.</p>
                     </div>
                 </div>
                 <div class="rm-item slide-in from-b" style="transition-delay:0.30s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="big">03</span>
-                        <span class="rm-tag">MEZINÁRODNÍ OKRUH • FIVB PRO TOUR</span>
+                        <span class="rm-tag">BŘEZEN – SRPEN • MEZINÁRODNÍ OKRUH</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">03 • MEVZA, FUTURES &amp; CHALLENGE WORLD TOUR</h3>
                         <p class="text-xs text-slate-300 mt-3 leading-relaxed">Konfrontace se světovou a středoevropskou špičkou na turnajích MEVZA a světové sérii FIVB Beach Pro Tour (Futures &amp; Challenge) — posun herního tempa a sbírání mezinárodních zkušeností.</p>
                     </div>
@@ -1039,9 +1118,9 @@
                 <div class="rm-item final slide-in from-r" style="transition-delay:0.45s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="rm-badge">HLAVNÍ CÍL</span><span class="big">04</span>
-                        <span class="rm-tag">HLAVNÍ VRCHOL SEZÓNY • FINÁLE</span>
+                        <span class="rm-tag">SRPEN • HLAVNÍ VRCHOL SEZÓNY</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">04 • MČR U22 &amp; KVALIFIKACE NA ME DO 22 LET</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Útok na titul na Mistrovství České republiky do 22 let a boj o postup na Mistrovství Evropy U22 — hlavní cíl, ke kterému směřuje celoroční příprava.</p>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Útok na titul na Mistrovství České republiky do 22 let a boj o postup na Mistrovství Evropy U22 — hlavní srpnový vrchol, ke kterému směřuje celoroční příprava.</p>
                     </div>
                 </div>
             </div>
@@ -1238,7 +1317,32 @@
         };
         $$('.hs').forEach(b => { b.addEventListener('mouseenter', () => show(+b.dataset.i)); b.addEventListener('click', () => show(+b.dataset.i)); b.addEventListener('focus', () => show(+b.dataset.i)); });
         $$('.sc-chip').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
-        $('#pp-btn').addEventListener('click', e => { const o = $('#pp-panel').classList.toggle('hidden'); e.currentTarget.setAttribute('aria-expanded', String(!o)); });
+        (() => {
+            const card = $('#pp-panel'), tilt = $('#bp-tilt'), allBtn = $('#bp-all');
+            const els = f => card.querySelectorAll('[data-f="' + f + '"]');
+            let pinned = null;
+            const set = f => card.querySelectorAll('[data-f]').forEach(e => e.classList.toggle('on', e.dataset.f === f));
+            card.querySelectorAll('[data-f]').forEach(e => {
+                e.addEventListener('mouseenter', () => set(e.dataset.f));
+                e.addEventListener('focus', () => set(e.dataset.f));
+                e.addEventListener('mouseleave', () => set(pinned));
+                e.addEventListener('click', () => { pinned = pinned === e.dataset.f ? null : e.dataset.f; set(pinned); });
+                e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); e.click(); } });
+            });
+            allBtn.addEventListener('click', () => {
+                const on = card.classList.toggle('all');
+                allBtn.setAttribute('aria-pressed', String(on));
+                allBtn.textContent = on ? 'INTERAKTIVNÍ REŽIM' : 'ZOBRAZIT VŠECHNY BODY';
+            });
+            if (!matchMedia('(pointer: coarse)').matches) {
+                card.addEventListener('mousemove', e => {
+                    const r = card.getBoundingClientRect();
+                    tilt.style.setProperty('--by', (((e.clientX - r.left) / r.width - .5) * 8).toFixed(2) + 'deg');
+                    tilt.style.setProperty('--bx', ((.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + 'deg');
+                });
+                card.addEventListener('mouseleave', () => { tilt.style.setProperty('--bx', '0deg'); tilt.style.setProperty('--by', '0deg'); });
+            }
+        })();
         // první zobrazení až při vstupu do viewportu (animace čísel)
         const firstIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { show(0, true); firstIO.disconnect(); } }, { threshold: 0.3 });
         firstIO.observe(card);
