@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David Vyoral | Beach Volleyball Athlete & Portfolio</title>
+    <!-- hero se odhalí až synchronně s odjezdem preloaderu (pojistka: nejpozději za 4 s i bez JS knihoven) -->
+    <script>document.documentElement.classList.add('hero-intro'); setTimeout(function () { document.documentElement.classList.remove('hero-intro'); }, 4000);</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script type="importmap">
@@ -15,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&family=Anton&display=swap" rel="stylesheet">
     <script>
-        tailwind.config = {
+        if (window.tailwind) tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
@@ -55,7 +57,7 @@
             inset: -50%;
             pointer-events: none;
             z-index: 40;
-            opacity: 0.055;
+            opacity: 0.025;   /* ultrajemný filmový grain */
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
             background-size: 240px 240px;
             will-change: transform;
@@ -186,8 +188,166 @@
             box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.6), 0 10px 34px 2px rgba(6, 182, 212, 0.40), 0 0 60px 8px rgba(16, 185, 129, 0.18);
         }
     </style>
+    <style>
+        /* ================= AWWWARDS POLISH: preloader • kurzor • ambient • lightbox • dotyk • tisk ================= */
+        /* --- Filmový preloader (celkem 0.8 s, čisté CSS = funguje i bez JS) --- */
+        #preloader { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #050914; pointer-events: none;
+            will-change: transform; animation: plLift .34s cubic-bezier(.76,0,.24,1) .46s both; }
+        #preloader::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(103,232,249,.55), transparent); }
+        #preloader .pl-in { display: flex; flex-direction: column; align-items: center; gap: .95rem; animation: plOut .34s cubic-bezier(.76,0,.24,1) .46s both; }
+        #preloader .pl-mono { display: flex; align-items: center; gap: .75rem; color: #fff; animation: plIn .3s cubic-bezier(.2,.8,.2,1) both; }
+        #preloader .pl-mono b { font: 400 clamp(2.2rem, 6vw, 3.4rem)/1 'Anton', Impact, sans-serif; letter-spacing: .03em; }
+        #preloader .pl-mono i { font: 800 1rem/1 'Space Grotesk', sans-serif; font-style: normal; color: #06B6D4; }
+        #preloader .pl-mono span { font: 700 .7rem/1 'Space Grotesk', sans-serif; letter-spacing: .32em; color: #94a3b8; }
+        #preloader .pl-line { width: clamp(120px, 18vw, 210px); height: 1px; background: rgba(255,255,255,.08); overflow: hidden; }
+        #preloader .pl-line i { display: block; height: 100%; background: linear-gradient(90deg, #06B6D4, #10B981); transform-origin: left; transform: scaleX(0); animation: plLine .42s cubic-bezier(.65,0,.35,1) .05s both; }
+        @keyframes plIn { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+        @keyframes plLine { to { transform: scaleX(1); } }
+        @keyframes plOut { to { opacity: 0; transform: translate3d(0, -42px, 0); } }
+        @keyframes plLift { to { transform: translate3d(0, -101%, 0); visibility: hidden; } }
+        @keyframes plFade { to { opacity: 0; visibility: hidden; } }
+        .hero-intro #hero-name, .hero-intro .hero-stagger, .hero-intro #scroll-cue { opacity: 0; }
+        @media (prefers-reduced-motion: reduce) {
+            #preloader { animation: plFade .3s ease .2s both; }
+            #preloader .pl-in, #preloader .pl-mono, #preloader .pl-line i { animation: none; transform: none; }
+        }
+
+        /* --- Kontextový kurzor (jen myš / pointer: fine) --- */
+        #cursor { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 150; pointer-events: none; opacity: 0; transition: opacity .3s ease; will-change: transform; contain: layout style; }
+        #cursor.on { opacity: 1; }
+        #cursor .cr-ring { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(103,232,249,.55);
+            box-shadow: 0 0 14px rgba(34,211,238,.22), inset 0 0 8px rgba(34,211,238,.1); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease, border-color .3s ease; }
+        #cursor .cr-disc { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+            background: radial-gradient(circle at 50% 30%, rgba(34,211,238,.2), rgba(5,9,20,.3) 72%); border: 1px solid rgba(103,232,249,.6);
+            -webkit-backdrop-filter: blur(1.5px) saturate(1.25); backdrop-filter: blur(1.5px) saturate(1.25);
+            box-shadow: 0 0 26px rgba(34,211,238,.3), inset 0 1px 0 rgba(255,255,255,.18); opacity: 0; transform: scale(.3); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+        #cursor .cr-label { max-width: 74px; font: 800 8.5px/1.3 'Space Grotesk', sans-serif; letter-spacing: .16em; color: #ecfeff; text-shadow: 0 1px 6px rgba(0,0,0,.8);
+            opacity: 0; transform: translate3d(0, 4px, 0); transition: opacity .25s ease .06s, transform .35s ease .06s; }
+        #cursor.is-link .cr-ring { transform: scale(1.45); border-color: rgba(103,232,249,.9); }
+        #cursor.is-label .cr-ring { transform: scale(2.6); opacity: 0; }
+        #cursor.is-label .cr-disc { transform: scale(1); opacity: 1; }
+        #cursor.is-label .cr-label { opacity: 1; transform: none; }
+        #cursor.is-down .cr-ring { transform: scale(.78); opacity: 1; }
+        #cursor.is-down.is-label .cr-disc { transform: scale(.55); opacity: 0; }   /* při tažení loga nic nezakrývá */
+        @media (hover: none), (pointer: coarse) { #cursor { display: none !important; } }
+
+        /* --- Ambientní světelné odlesky na hranách sekcí (propojují web v jeden celek) --- */
+        .site-foot { overflow: hidden; }
+        #skauting::after, #sezona-2027::after, #partnerstvi::after, .site-foot::before {
+            content: ''; position: absolute; z-index: -1; left: -12%; right: -12%; top: 0; height: min(520px, 70vh); pointer-events: none;
+            background: linear-gradient(90deg, transparent 8%, rgba(103,232,249,.5) var(--ax, 50%), transparent 92%) top / 100% 1px no-repeat,
+                        radial-gradient(ellipse 34% 55% at var(--ax, 50%) 0%, rgba(6,182,212,.13), rgba(6,182,212,.035) 48%, transparent 72%),
+                        radial-gradient(ellipse 20% 32% at calc(var(--ax, 50%) + 16%) 0%, rgba(16,185,129,.09), transparent 70%);
+            will-change: transform, opacity; animation: ambDrift 18s ease-in-out infinite alternate; }
+        #skauting::after { --ax: 28%; }
+        #sezona-2027::after { --ax: 72%; animation-delay: -6s; }
+        #partnerstvi::after { --ax: 42%; animation-delay: -11s; }
+        .site-foot::before { --ax: 60%; height: 220px; }
+        @keyframes ambDrift { from { transform: translate3d(-5%, 0, 0); opacity: .7; } to { transform: translate3d(5%, 0, 0); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { #skauting::after, #sezona-2027::after, #partnerstvi::after, .site-foot::before { animation: none; } }
+
+        /* --- Lightbox „DETAIL“ pro fotky úspěchů --- */
+        #lightbox { position: fixed; inset: 0; z-index: 97; display: flex; align-items: center; justify-content: center; padding: clamp(1rem, 4vw, 3rem);
+            background: rgba(3,6,14,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .35s ease; }
+        #lightbox[hidden] { display: none; }
+        #lightbox.show { opacity: 1; }
+        #lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: min(92vw, 1100px);
+            transform: translate3d(0, 18px, 0) scale(.97); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+        #lightbox.show figure { transform: none; }
+        #lightbox img { display: block; max-width: 100%; max-height: 76vh; width: auto; height: auto; object-fit: contain; border-radius: 14px;
+            box-shadow: 0 40px 100px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.12), 0 0 60px rgba(6,182,212,.15); }
+        #lightbox figcaption { text-align: center; padding: 0 1rem; }
+        #lightbox .lb-t { font: 800 .9rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+        #lightbox .lb-s { font-size: .8rem; color: #94a3b8; margin-top: .3rem; }
+        #lb-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1rem; width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center;
+            color: #fff; font-size: 1.6rem; line-height: 1; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); transition: background .25s, border-color .25s, transform .25s; }
+        #lb-close:hover { background: rgba(34,211,238,.2); border-color: #67e8f9; transform: rotate(90deg); }
+        @media (prefers-reduced-motion: reduce) { #lightbox, #lightbox figure { transition: none; } }
+
+        /* --- Dotykové plochy ≥ 44 px (mobily, tablety) --- */
+        @media (pointer: coarse) {
+            .gn-logo { min-height: 44px; }
+            .gn-cta { min-height: 44px; display: inline-flex; align-items: center; }
+            .gn-links a { padding: 1rem 0; }
+            .sc-chip { min-height: 44px; }
+            .jm-btn { min-height: 48px; }
+            .jm-panel input[type=range] { height: 44px; }
+            .site-foot nav a { padding: .85rem .25rem; }
+            .site-foot > div > a { min-height: 44px; }
+            #vip-close, #tier-close { width: 44px; height: 44px; display: grid; place-items: center; margin: -.5rem -.5rem 0 0; }
+            .scroll-cue { padding: .5rem 1rem; }
+            #uspechy .us-dots { gap: .8rem; }
+            #uspechy .us-arrow { width: 2.75rem; height: 2.75rem; }
+        }
+
+        /* --- Tisková jednostránková prezentace (generuje JS do #print-sheet) --- */
+        #print-sheet { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm 11mm; }
+            html, body { background: #fff !important; color: #0b1220 !important; overflow: visible !important; height: auto !important; }
+            body::before { display: none !important; }
+            body > *:not(#print-sheet) { display: none !important; }
+            #print-sheet { display: block !important; }
+        }
+        #print-sheet { font: 8.6pt/1.42 Inter, Arial, sans-serif; color: #0b1220; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        #print-sheet * { box-sizing: border-box; }
+        .ps-head { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; padding-bottom: 3mm; border-bottom: .6mm solid #0b1220; }
+        .ps-head::after { content: ''; position: absolute; left: 0; bottom: -.6mm; width: 40mm; height: .6mm; background: linear-gradient(90deg, #06B6D4, #10B981); }
+        .ps-mono { font: 400 21pt/1 Anton, Impact, sans-serif; letter-spacing: .02em; white-space: nowrap; }
+        .ps-mono i { font-style: normal; color: #06B6D4; padding: 0 1.6mm; }
+        .ps-mono small { font: 700 8pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .24em; color: #475569; }
+        .ps-meta { text-align: right; font: 800 7.4pt/1.45 'Space Grotesk', Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+        .ps-meta span { display: block; color: #64748b; font-weight: 600; letter-spacing: .06em; text-transform: none; }
+        .ps-hero { display: grid; grid-template-columns: 52mm 1fr; gap: 6mm; margin-top: 5mm; }
+        .ps-hero figure { margin: 0; }
+        .ps-hero img { display: block; width: 100%; height: 66mm; object-fit: cover; object-position: center 30%; border-radius: 2.5mm; }
+        .ps-hero figcaption { font-size: 6.6pt; color: #64748b; margin-top: 1.2mm; letter-spacing: .03em; }
+        .ps-kick { font: 800 6.8pt/1.2 'Space Grotesk', Arial, sans-serif; letter-spacing: .22em; color: #0e7490; text-transform: uppercase; }
+        .ps-h1 { font: 400 30pt/1 Anton, Impact, sans-serif; text-transform: uppercase; margin: 1.8mm 0 2mm; letter-spacing: .005em; }
+        .ps-lead { font-size: 8.6pt; color: #334155; margin: 0 0 3.4mm; }
+        .ps-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2mm; }
+        .ps-stat { border: .3mm solid #cbd5e1; border-left: 1.2mm solid #06B6D4; border-radius: 1.5mm; padding: 2mm 2.6mm; break-inside: avoid; }
+        .ps-stat b { display: block; font: 400 17pt/1 Anton, Impact, sans-serif; }
+        .ps-stat b em { font: 800 7.4pt/1 'Space Grotesk', Arial, sans-serif; font-style: normal; letter-spacing: .12em; color: #0e7490; }
+        .ps-stat span { display: block; font: 800 7pt/1.2 'Space Grotesk', Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-top: 1mm; }
+        .ps-stat small { display: block; font-size: 6.7pt; color: #64748b; margin-top: .6mm; line-height: 1.35; }
+        .ps-h2 { font: 800 7.8pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #0e7490; margin: 0 0 2.2mm; padding-bottom: 1.4mm; border-bottom: .3mm solid #e2e8f0; }
+        .ps-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 5mm; }
+        .ps-sec { margin-top: 5mm; break-inside: avoid; }
+        #print-sheet ul, #print-sheet ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.5mm; }
+        .ps-list b { display: block; font-size: 8.2pt; }
+        .ps-list span { display: block; color: #64748b; font-size: 7.2pt; }
+        .ps-season li { display: grid; grid-template-columns: 6mm 1fr; gap: 2mm; align-items: start; }
+        .ps-season em { font: normal 400 11pt/1 Anton, Impact, sans-serif; color: #06B6D4; }
+        .ps-season small { display: block; color: #64748b; font-size: 6.6pt; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+        .ps-season b { font-size: 7.9pt; }
+        .ps-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+        .ps-tier { border: .3mm solid #cbd5e1; border-radius: 2mm; padding: 2.6mm 3mm; break-inside: avoid; }
+        .ps-tier.feat { border-color: #06B6D4; background: #ecfeff; }
+        .ps-tier h3 { font: 800 8.2pt/1.2 'Space Grotesk', Arial, sans-serif; letter-spacing: .08em; margin: 0 0 1.6mm; }
+        .ps-tier li { position: relative; padding-left: 3.2mm; font-size: 7.3pt; color: #334155; }
+        .ps-tier li::before { content: '✓'; position: absolute; left: 0; color: #10B981; font-weight: 800; }
+        .ps-ben { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+        .ps-ben div { font-size: 7.3pt; color: #334155; }
+        .ps-ben b { display: block; font-size: 8pt; color: #0b1220; margin-bottom: .4mm; }
+        .ps-cta { margin-top: 5mm; padding: 3mm 4mm; border-radius: 2mm; background: #0b1220; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 4mm;
+            font: 800 7.8pt/1.3 'Space Grotesk', Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+        .ps-cta span { color: #67e8f9; white-space: nowrap; }
+        .ps-foot { margin-top: 4mm; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 3mm; font-size: 7.6pt; }
+        .ps-foot b { display: block; font: 800 6.4pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .18em; color: #64748b; text-transform: uppercase; margin-bottom: 1mm; }
+    </style>
 </head>
 <body class="antialiased selection:bg-cyanVolt selection:text-midnight">
+
+    <!-- FILMOVÝ PRELOADER (0.8 s) – odjede nahoru do čisté scény s míčem -->
+    <div id="preloader" aria-hidden="true">
+        <div class="pl-in">
+            <div class="pl-mono"><b>DV</b><i>•</i><span>FIVB #202726</span></div>
+            <div class="pl-line"><i></i></div>
+        </div>
+    </div>
+    <!-- KONTEXTOVÝ KURZOR (jen desktop s myší) -->
+    <div id="cursor" aria-hidden="true"><i class="cr-ring"></i><span class="cr-disc"><b class="cr-label"></b></span></div>
 
     <div class="noise-overlay" aria-hidden="true"></div>
 
@@ -418,7 +578,8 @@
             transition: transform .75s cubic-bezier(.2,.8,.2,1), filter .6s ease, box-shadow .6s ease;
             box-shadow: 0 30px 60px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.08); filter: brightness(.55) saturate(.7); }
         #uspechy .us-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transform: scale(1.04); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-        #uspechy .us-card.front { cursor: default; filter: none;
+        #uspechy .us-stack { touch-action: pan-y; }   /* vodorovný swipe zůstane JS, svislý scroll prohlížeči */
+        #uspechy .us-card.front { cursor: zoom-in; filter: none;
             box-shadow: 0 40px 80px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.55), 0 0 26px rgba(103,232,249,.55), 0 0 70px rgba(6,182,212,.3); }
         #uspechy .us-card.front img { transform: scale(1); }
         #uspechy .us-card:not(.front):hover { filter: brightness(.75) saturate(.85); }
@@ -449,6 +610,9 @@
         #uspechy .us-dots { display: flex; gap: .5rem; }
         #uspechy .us-dot { width: .55rem; height: .55rem; border-radius: 999px; background: rgba(255,255,255,.35); transition: width .35s ease, background .35s ease, box-shadow .35s ease; }
         #uspechy .us-dot.on { width: 1.7rem; background: #67e8f9; box-shadow: 0 0 12px rgba(103,232,249,.8); }
+        #uspechy .us-dot { position: relative; }
+        #uspechy .us-dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 22px); height: 44px; transform: translate(-50%, -50%); }   /* neviditelná dotyková plocha */
+        #uspechy .u-hang figure, #uspechy .u-col { cursor: zoom-in; }
         /* propojené řádky vlevo */
         #uspechy .u-link { cursor: pointer; position: relative; }
         #uspechy .u-link h3 { transition: color .3s ease; }
@@ -985,7 +1149,14 @@
             }
 
             // ovládání: karty, šipky, tečky, řádky vlevo, swipe
-            cards.forEach((c, i) => c.addEventListener('click', () => go(i)));
+            let swipedAt = 0;
+            cards.forEach((c, i) => c.addEventListener('click', () => {
+                if (Date.now() - swipedAt < 450) return;          // klik vyvolaný koncem swipe nesmí kartu vrátit
+                if (i !== cur) { go(i); return; }
+                // přední karta → DETAIL (lightbox)
+                const im = c.querySelector('img'), t = c.querySelector('.us-badge b'), s = c.querySelector('.us-badge small');
+                if (window.dvLightbox && im) window.dvLightbox(im.currentSrc || im.src, im.alt, t && t.textContent, s && s.textContent);
+            }));
             document.getElementById('us-prev').addEventListener('click', () => go(cur - 1));
             document.getElementById('us-next').addEventListener('click', () => go(cur + 1));
             dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
@@ -997,7 +1168,8 @@
             });
             let sx = null;
             stack.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') sx = e.clientX; });
-            stack.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+            stack.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { swipedAt = Date.now(); go(cur + (dx < 0 ? 1 : -1)); } });
+            stack.addEventListener('pointercancel', () => { sx = null; });
             layout();
         })();
     </script>
@@ -1335,6 +1507,60 @@
         @keyframes fieldShake { 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
         .f-err { font-size:.72rem; color:#fca5a5; margin-top:-.35rem; min-height:0; }
         @media (prefers-reduced-motion: reduce) { .hs-dot::before, .hs-dot::after { animation:none; } .court-tilt, .pass { transition:none; } .pass .sweep { animation:none; display:none; } }
+
+        /* --- audit: dotykové plochy, tablety, klikatelné úrovně --- */
+        .hs::after { content:''; position:absolute; inset:-14px; border-radius:50%; }      /* hotspot ≥ 44 px pro prst */
+        @media (min-width:640px) and (max-width:1023px) { .rm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        .tier { cursor:pointer; }
+        .tier .btn-main { min-height:3rem; }
+
+        /* ===== B2B MEDIA KIT & DOSAH PARTNERSTVÍ ===== */
+        .mk { position:relative; margin-top:4.5rem; border-radius:1.5rem; padding:clamp(1.15rem,3vw,2.25rem); overflow:hidden; isolation:isolate;
+            background:linear-gradient(160deg, rgba(10,22,48,.92), rgba(5,9,20,.96)); border:1px solid rgba(103,232,249,.18);
+            box-shadow:0 40px 90px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); }
+        .mk::before { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg, transparent, #06B6D4 18%, #10B981 58%, #FFD400 84%, transparent); opacity:.9; }
+        .mk::after { content:''; position:absolute; z-index:-1; width:62%; height:150%; right:-16%; top:-70%; pointer-events:none; background:radial-gradient(closest-side, rgba(6,182,212,.17), transparent); }
+        .mk-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.25rem 2rem; margin-bottom:clamp(1.4rem,3vw,2.2rem); }
+        .mk-kicker { display:inline-flex; align-items:center; gap:.65rem; font:800 .66rem/1.35 'Space Grotesk',sans-serif; letter-spacing:.22em; color:#67e8f9; text-transform:uppercase; }
+        .mk-kicker::before { content:''; flex:none; width:.5rem; height:.5rem; border-radius:50%; background:#10B981; box-shadow:0 0 0 4px rgba(16,185,129,.18), 0 0 12px #10B981; }
+        .mk-title { font-family:'Anton','Space Grotesk',Impact,sans-serif; text-transform:uppercase; font-size:clamp(1.9rem,4.4vw,3.3rem); line-height:1.08; color:#fff; margin-top:.65rem; letter-spacing:-.005em; }
+        .mk-title span { color:#06B6D4; }
+        .mk-actions { display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; max-width:100%; }
+        .mk-dl { background:linear-gradient(90deg,#06B6D4,#10B981); color:#050914; padding:1rem 1.35rem; min-height:3.25rem; white-space:normal; text-align:left; line-height:1.3;
+            box-shadow:0 12px 32px -10px rgba(6,182,212,.6); }
+        .mk-dl svg { flex:none; width:1.15rem; height:1.15rem; }
+        .mk-dl:hover { box-shadow:0 16px 40px -10px rgba(16,185,129,.7); }
+        .mk-note { font-size:.68rem; color:#64748b; letter-spacing:.02em; }
+        .mk-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); border-radius:1.1rem; overflow:hidden; }
+        @media (min-width:1024px) { .mk-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+        @media (max-width:340px) { .mk-grid { grid-template-columns:1fr; } }
+        .mk-stat { position:relative; display:flex; flex-direction:column; gap:.5rem; min-width:0; padding:1.4rem 1.25rem 1.6rem; background:#060c1c; overflow:hidden; transition:background .35s ease; }
+        .mk-stat::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s ease; background:radial-gradient(120% 70% at 0% 0%, rgba(6,182,212,.14), transparent 60%); }
+        .mk-stat:hover::before { opacity:1; }
+        .mk-top { display:flex; justify-content:space-between; align-items:center; min-height:1.2rem; color:#64748b; font:800 .6rem/1 'Space Grotesk',sans-serif; letter-spacing:.2em; }
+        .mk-top svg { width:1.15rem; height:1.15rem; color:#06B6D4; }
+        .mk-live { display:inline-flex; align-items:center; gap:.35rem; padding:.25rem .45rem; border-radius:4px; background:#e11d48; color:#fff; font:800 .55rem/1 'Space Grotesk',sans-serif; letter-spacing:.14em; box-shadow:0 0 16px rgba(225,29,72,.4); }
+        .mk-live::before { content:''; width:5px; height:5px; border-radius:50%; background:#fff; animation:pfPulse 1.6s infinite; }
+        .mk-v { display:flex; flex-wrap:wrap; align-items:baseline; gap:.1em .18em; margin-top:.35rem; font-family:'Anton',Impact,sans-serif; font-size:clamp(2.5rem,5.2vw,4.2rem); line-height:1; color:#fff; letter-spacing:.005em; }
+        .mk-n { display:inline-block; min-width:calc(var(--d,2) * .44em); text-align:right; font-variant-numeric:tabular-nums;
+            background:linear-gradient(180deg,#fff 35%,#a5f3fc); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+        .mk-u { font:800 .3em/1 'Space Grotesk',sans-serif; letter-spacing:.14em; color:#FFD400; }
+        .mk-u.sym { font:400 .78em/1 'Anton',Impact,sans-serif; letter-spacing:0; color:#06B6D4; margin-left:-.12em; }
+        .mk-stat h4 { font:800 .82rem/1.25 'Space Grotesk',sans-serif; letter-spacing:.12em; color:#fff; overflow-wrap:anywhere; }
+        .mk-stat p { font-size:.78rem; line-height:1.5; color:#94a3b8; }
+        .mk-bar { position:absolute; left:0; bottom:0; width:100%; height:2px; background:linear-gradient(90deg,#06B6D4,#10B981); transform:scaleX(0); transform-origin:left; transition:transform 1.5s cubic-bezier(.2,.8,.2,1); }
+        .mk.counted .mk-stat:nth-child(1) .mk-bar { transform:scaleX(1); }
+        .mk.counted .mk-stat:nth-child(2) .mk-bar { transform:scaleX(1); transition-delay:.14s; }
+        .mk.counted .mk-stat:nth-child(3) .mk-bar { transform:scaleX(1); transition-delay:.28s; }
+        .mk.counted .mk-stat:nth-child(4) .mk-bar { transform:scaleX(1); transition-delay:.42s; }
+        .mk-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+        @media (max-width:639px) {
+            .mk-actions, .mk-dl { width:100%; }
+            .mk-dl { justify-content:center; text-align:center; }
+            .mk-stat { padding:1.1rem .95rem 1.3rem; }
+            .mk-stat p { font-size:.74rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .mk-bar { transition:none; } .mk-live::before { animation:none; } }
     </style>
 
     <!-- 3D SKAUTING -->
@@ -1669,6 +1895,53 @@
                 </div>
             </div>
 
+            <!-- B2B MEDIA KIT & DOSAH PARTNERSTVÍ – proč sponzorovat tým (count-up při scrollu) -->
+            <section class="mk slide-in from-b" id="media-kit" aria-labelledby="mk-title">
+                <div class="mk-head">
+                    <div>
+                        <span class="mk-kicker">PROČ SPONZOROVAT TÝM • MEDIA &amp; B2B METRIKY</span>
+                        <h3 class="mk-title" id="mk-title">B2B Media Kit &amp;<br><span>dosah partnerství</span></h3>
+                    </div>
+                    <div class="mk-actions">
+                        <button type="button" id="mk-print" class="btn-main mk-dl">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                            STÁHNOUT SPONZORSKÝ PŘEHLED (TISK / PDF)
+                        </button>
+                        <span class="mk-note">Jednostránkový přehled A4 – v dialogu tisku zvol „Uložit jako PDF“.</span>
+                    </div>
+                </div>
+                <div class="mk-grid">
+                    <article class="mk-stat">
+                        <div class="mk-top"><span>01</span><i data-lucide="calendar-range"></i></div>
+                        <div class="mk-v" aria-hidden="true"><span class="mk-n" data-to="25" style="--d:2">25</span><span class="mk-u sym">+</span></div>
+                        <h4><span class="mk-sr">25+ </span>TURNAJŮ ROČNĚ</h4>
+                        <p>Český okruh, MČR, MEVZA &amp; FIVB Beach Pro Tour</p>
+                        <i class="mk-bar" aria-hidden="true"></i>
+                    </article>
+                    <article class="mk-stat">
+                        <div class="mk-top"><span>02</span><span class="mk-live">LIVE</span></div>
+                        <div class="mk-v" aria-hidden="true"><span class="mk-n" data-to="3" style="--d:1">3</span><span class="mk-u">PLATFORMY</span></div>
+                        <h4><span class="mk-sr">3 platformy: </span>TV &amp; LIVE STREAMY</h4>
+                        <p>Přenosy ČT Sport, YouTube &amp; FIVB Beach Volleyball World</p>
+                        <i class="mk-bar" aria-hidden="true"></i>
+                    </article>
+                    <article class="mk-stat">
+                        <div class="mk-top"><span>03</span><i data-lucide="receipt"></i></div>
+                        <div class="mk-v" aria-hidden="true"><span class="mk-n" data-to="100" style="--d:3">100</span><span class="mk-u sym">%</span></div>
+                        <h4><span class="mk-sr">100% </span>DAŇOVÁ UZNATELNOST</h4>
+                        <p>Možnost smlouvy o reklamě a propagaci nebo darovací smlouvy</p>
+                        <i class="mk-bar" aria-hidden="true"></i>
+                    </article>
+                    <article class="mk-stat">
+                        <div class="mk-top"><span>04</span><i data-lucide="eye"></i></div>
+                        <div class="mk-v" aria-hidden="true"><span class="mk-n" data-to="12" style="--d:2">12</span><span class="mk-u">MĚSÍCŮ</span></div>
+                        <h4><span class="mk-sr">12 měsíců: </span>CELOROČNÍ VIDITELNOST</h4>
+                        <p>Zápasové dresy, tréninkové kempy Itálie/ČR, sociální sítě &amp; B2B eventy</p>
+                        <i class="mk-bar" aria-hidden="true"></i>
+                    </article>
+                </div>
+            </section>
+
             <div class="tiers" id="tiers">
                 <article class="tier slide-in from-l">
                     <h3>SUPPORTER</h3>
@@ -1697,7 +1970,8 @@
                 <div><div class="b-kicker mb-1">SPONZORSKÝ ONE-PAGER</div><h3 class="font-display font-extrabold text-white text-xl">Domluvme schůzku</h3></div>
                 <button id="vip-close" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="Zavřít">&times;</button>
             </div>
-            <p class="text-xs text-slate-400 mb-4">PDF one-pager zatím není ke stažení. Napiš nám a pošleme ti ho spolu s nabídkou spolupráce.</p>
+            <p class="text-xs text-slate-400 mb-3">Jednostránkový přehled si můžeš hned uložit jako PDF. Nebo nám napiš a pošleme ti ho spolu s nabídkou spolupráce na míru.</p>
+            <button type="button" id="vip-print" class="btn-main btn-ghost w-full mb-4" style="justify-content:center;min-height:3rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Uložit přehled jako PDF</button>
             <form id="vip-form" class="grid gap-3" novalidate>
                 <input name="name" placeholder="Jméno a příjmení" required>
                 <input name="company" placeholder="Firma">
@@ -1742,6 +2016,15 @@
     </div>
 
     <div id="toast" role="status" aria-live="polite"><span class="ti" aria-hidden="true">✓</span><span id="toast-t"></span></div>
+
+    <!-- Lightbox: DETAIL fotky úspěchu -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Detail fotografie" hidden>
+        <figure><img id="lb-img" alt=""><figcaption><div class="lb-t" id="lb-t"></div><div class="lb-s" id="lb-s"></div></figcaption></figure>
+        <button type="button" id="lb-close" aria-label="Zavřít detail">&times;</button>
+    </div>
+
+    <!-- Tisková jednostránková prezentace pro sponzory (plní JS při tisku) -->
+    <div id="print-sheet" aria-hidden="true"></div>
 
     <footer class="fg-card-layer border-t border-white/10 py-10 bg-midnight site-foot">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
@@ -1814,6 +2097,7 @@
             if (d.tournaments) { pfCount($e('pf-s-tour'), d.tournaments); $e('pf-s-tour-k').textContent = 'Turnaje' + (d.span ? ' ' + d.span : ''); }
             if (d.countries) pfCount($e('pf-s-cty'), d.countries);
         }
+        d.entries = Array.isArray(d.entries) ? d.entries : []; d.results = Array.isArray(d.results) ? d.results : [];   // starší / poškozená cache
         $e('pf-entries').innerHTML = d.entries.length ? d.entries.map(t => { const [lbl, col] = pfStatus(t.phase); const [tl, tc] = pfTier(t.name); return `<li style="--c:${col}"><div class="tx"><b>${pfEsc(t.name)}<span class="pf-tier" style="--c:${tc}">${tl}</span></b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(t.dates)} · ${pfEsc(t.country)}${t.seed ? ' · seed ' + pfEsc(t.seed) : ''}${t.seedPts ? ' · ' + t.seedPts + ' seed pts' : ''}</small><span class="pf-st" style="color:${col}">${lbl}</span></div></li>`; }).join('') : '<li class="pf-note">Aktuálně žádný zapsaný turnaj.</li>';
         const intl = d.results.filter(t => !/National Tour/i.test(t.name));
         const list = (intl.length ? intl : d.results).slice(0, 4);
@@ -1840,25 +2124,39 @@
         try { t = await tryFetch('https://api.allorigins.win/get?url=' + encodeURIComponent(PF_READER), true); } catch (e) {}
         return t;
     }
-    const PF_CACHE = 'pf-cache-202726';
-    try { const c = JSON.parse(localStorage.getItem(PF_CACHE) || 'null'); if (c && c.d) pfRender(c.d, { t: c.t, cached: true }); } catch (e) {}
-    async function syncPlayaFeedLive() {
+    const PF_CACHE = 'pf-cache-202726', PF_EVERY = 10 * 60 * 1000, PF_FRESH = 5 * 60 * 1000;
+    let pfLastSync = 0, pfBusy = false;
+    try {
+        const c = JSON.parse(localStorage.getItem(PF_CACHE) || 'null');
+        if (c && c.d && c.t) { const fresh = Date.now() - c.t < PF_FRESH; pfRender(c.d, { t: c.t, cached: !fresh }); if (fresh) pfLastSync = c.t; }
+    } catch (e) {}
+    const pfFail = (offline) => {
+        const p = document.getElementById('pf-points'); if (p && !p.classList.contains('ready')) p.textContent = 'AKTIVNÍ FIVB RANKING • OTEVŘI PROFIL';
+        ['pf-entries', 'pf-results'].forEach(id => { const u = document.getElementById(id); if (u && u.querySelector('.pf-shimmer')) u.innerHTML = '<li class="pf-note">' + (offline ? 'Jsi offline – živá data se načtou po připojení.' : 'Živá data se nepodařilo načíst – otevři profil na PlayaFeed.') + '</li>'; });
+        const up = document.getElementById('pf-upd'); if (up && /Synchron|nedostupné|Offline/.test(up.textContent)) up.textContent = offline ? 'Offline • čekám na připojení' : 'Živé spojení nedostupné';
+    };
+    async function syncPlayaFeedLive(force) {
+        if (pfBusy) return;
+        if (navigator.onLine === false) { pfFail(true); return; }                          // offline: žádný request = žádná chyba v konzoli
+        if (!force && (document.hidden || Date.now() - pfLastSync < PF_FRESH)) return;     // skrytá záložka / čerstvá data
+        pfBusy = true;
         try {
             const text = await pfFetchText();
             if (!text) throw 0;
             const d = pfParse(text);
             if (!d.points && !d.entries.length && !d.results.length) throw 0;
-            const t = Date.now();
+            const t = Date.now(); pfLastSync = t;
             pfRender(d, { t, cached: false });
             try { localStorage.setItem(PF_CACHE, JSON.stringify({ t, d })); } catch (e) {}
         } catch (e) {
-            const p = document.getElementById('pf-points'); if (p && !p.classList.contains('ready')) p.textContent = 'AKTIVNÍ FIVB RANKING • OTEVŘI PROFIL';
-            ['pf-entries', 'pf-results'].forEach(id => { const u = document.getElementById(id); if (u && u.querySelector('.pf-shimmer')) u.innerHTML = '<li class="pf-note">Živá data se nepodařilo načíst – otevři profil na PlayaFeed.</li>'; });
-            const up = document.getElementById('pf-upd'); if (up && /Synchron/.test(up.textContent)) up.textContent = 'Živé spojení nedostupné';
-        }
+            pfLastSync = Date.now();   // při výpadku nebombardovat API – další pokus až podle intervalu
+            pfFail(false);
+        } finally { pfBusy = false; }
     }
     syncPlayaFeedLive();
-    setInterval(syncPlayaFeedLive, 10 * 60 * 1000);
+    setInterval(syncPlayaFeedLive, PF_EVERY);
+    addEventListener('online', () => syncPlayaFeedLive(true));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - pfLastSync > PF_EVERY) syncPlayaFeedLive(); });
     (() => {
         const $ = (s, r = document) => r.querySelector(s);
         const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1958,13 +2256,34 @@
                     st.ar = nw / nh; st.w = Math.min(160, Math.max(70, st.w)); st.rot = 0; st.x = 365; st.y = 540;
                     logo.src = logo2.src = src; st.img = im; st.ready = true;
                     stage.classList.remove('empty'); unapply(); applyBtn.disabled = false; layout(); say('');
+                    whenPhoto(getMask);   // živý náhled hned ořezaný siluetou oblečení
                 };
                 im.onerror = () => say('Soubor se nepodařilo načíst. Zkus PNG, JPG, SVG nebo WebP.');
                 im.src = src;
             };
+            // SVG bez width/height (jen viewBox) má nulové vnitřní rozměry → canvas ho ve Firefoxu nevykreslí; doplníme je
+            const svgFix = txt => {
+                try {
+                    const doc = new DOMParser().parseFromString(txt, 'image/svg+xml'), s = doc.documentElement;
+                    if (!s || s.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) return null;
+                    const vb = (s.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+                    const aw = s.getAttribute('width') || '', ah = s.getAttribute('height') || '';
+                    let w = parseFloat(aw), h = parseFloat(ah);
+                    if (!(w > 0 && h > 0) || /%/.test(aw + ah)) { if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) { w = vb[2]; h = vb[3]; } else { w = 600; h = 300; } }
+                    if (!s.getAttribute('viewBox')) s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    const k = Math.max(1, 800 / Math.max(w, h));                          // rasterizace v ostrém rozlišení
+                    s.setAttribute('width', Math.round(w * k)); s.setAttribute('height', Math.round(h * k));
+                    if (!s.getAttribute('xmlns')) s.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s));
+                } catch (e) { return null; }
+            };
             const loadFile = f => {
                 if (!f || !/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type)) { say('Nepodporovaný formát souboru.'); return; }
-                const r = new FileReader(); r.onload = () => setLogo(r.result); r.readAsDataURL(f);
+                if (f.size > 15 * 1024 * 1024) { say('Soubor je příliš velký (max. 15 MB).'); return; }
+                const r = new FileReader();
+                r.onerror = () => say('Soubor se nepodařilo přečíst.');
+                if (f.type === 'image/svg+xml') { r.onload = () => { const t = String(r.result); setLogo(svgFix(t) || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t)); }; r.readAsText(f); }
+                else { r.onload = () => setLogo(r.result); r.readAsDataURL(f); }
             };
             $('#jm-file').addEventListener('change', e => loadFile(e.target.files[0]));
             $('#jm-preset').addEventListener('click', () => setLogo(sample));
@@ -2003,6 +2322,7 @@
             let maskCv = null, maskTried = false;
             const getMask = () => {
                 if (maskCv || maskTried) return maskCv;
+                if (!photo.complete || !photo.naturalWidth) return null;   // fotka ještě není → zkusit později (ne prázdná maska)
                 maskTried = true;
                 try {
                     const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -2011,7 +2331,7 @@
                     const d = x.getImageData(0, 0, W, H), p = d.data;
                     // polygon (s malou rezervou) → maska
                     const pc = document.createElement('canvas'); pc.width = W; pc.height = H;
-                    const px = pc.getContext('2d'); px.fillStyle = '#000'; px.beginPath();
+                    const px = pc.getContext('2d', { willReadFrequently: true }); px.fillStyle = '#000'; px.beginPath();
                     POLY.forEach((q, k) => k ? px.lineTo(q[0], q[1]) : px.moveTo(q[0], q[1])); px.closePath(); px.fill();
                     const pd = px.getImageData(0, 0, W, H).data;
                     const m = new Uint8Array(W * H);
@@ -2032,7 +2352,7 @@
                     x.putImageData(img, 0, 0);
                     // měkká hrana 1 px
                     const f = document.createElement('canvas'); f.width = W; f.height = H;
-                    const fx = f.getContext('2d'); fx.filter = 'blur(0.7px)'; fx.drawImage(c, 0, 0);
+                    const fx = f.getContext('2d', { willReadFrequently: true }); fx.filter = 'blur(0.7px)'; fx.drawImage(c, 0, 0);
                     maskCv = f;
                     const url = f.toDataURL('image/png');
                     clipLayer.style.webkitMaskImage = clipLayer.style.maskImage = 'url(' + url + ')';
@@ -2040,7 +2360,13 @@
                 } catch (err) { console.warn('Maska oděvu: použit polygon', err); }
                 return maskCv;
             };
-            if (photo.complete) getMask(); else photo.addEventListener('load', getMask);
+            // maska se počítá až v idle čase, když se konfigurátor blíží do obrazu – nezdržuje načtení stránky
+            const whenPhoto = fn => { if (photo.complete && photo.naturalWidth) fn(); else photo.addEventListener('load', fn, { once: true }); };
+            const maskIdle = () => (window.requestIdleCallback || (f => setTimeout(f, 60)))(() => getMask(), { timeout: 2000 });
+            if ('IntersectionObserver' in window) {
+                const mio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mio.disconnect(); whenPhoto(maskIdle); } }, { rootMargin: '900px 0px' });
+                mio.observe(stage);
+            } else whenPhoto(getMask);
 
             const render = () => {
                 const ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -2104,13 +2430,13 @@
                 try {
                     render(); stage.classList.add('done'); dlBtn.disabled = false; say('Logo je aplikováno na dres.');
                 } catch (err) {
-                    console.error(err); say('Render se nezdařil (stránku je nutné otevřít přes http/https, ne přímo ze souboru).');
+                    console.warn('Jersey mockup:', err && err.message); say('Render se nezdařil (stránku je nutné otevřít přes http/https, ne přímo ze souboru).');
                 }
             });
             $('#jm-reset').addEventListener('click', () => { unapply(); if (st.ready) { st.x = 365; st.y = 540; st.rot = 0; st.w = Math.min(160, Math.max(70, st.w)); layout(); } say(''); });
             dlBtn.addEventListener('click', () => {
                 try {
-                    cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'david-vyoral-dres-nahled.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
+                    cv.toBlob(b => { if (!b) { say('Stažení se nezdařilo.'); return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'david-vyoral-dres-nahled.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
                 } catch (err) { say('Stažení se nezdařilo.'); }
             });
             layout();
@@ -2281,7 +2607,8 @@
     </script>
 
     <script>
-        lucide.createIcons();
+        // CDN pojistka: výpadek lucide/GSAP nesmí shodit hero ani průlet
+        try { if (window.lucide) lucide.createIcons(); } catch (e) { console.warn('Lucide ikony:', e && e.message); }
 
 
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2301,13 +2628,17 @@
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
 
         // Hero entrance: jméno vyjede zpod masky s jemným doostřením, pak podtitul a CTA
-        if (!reduceMotion) {
+        // (navázáno na skutečný průběh 0.8s preloaderu: jméno vyjíždí přesně, když se opona začne zvedat)
+        const plAnim = (() => { const el = document.getElementById('preloader'); try { return el && el.getAnimations ? el.getAnimations().find(a => /plLift|plFade/.test(a.animationName)) : null; } catch (e) { return null; } })();
+        const heroDelay = plAnim ? Math.max(0.05, (500 - (plAnim.currentTime || 0)) / 1000) : 0.05;
+        document.documentElement.classList.remove('hero-intro');   // ve stejném tasku jako start tweenů → žádné probliknutí
+        if (!reduceMotion && window.gsap) {
             gsap.fromTo('#hero-name',
                 { yPercent: 38, opacity: 0, filter: 'blur(14px)', clipPath: 'inset(0% 0% 100% 0%)', letterSpacing: '0.04em' },
-                { yPercent: 0, opacity: 1, filter: 'blur(0px)', clipPath: 'inset(-20% -5% -20% -5%)', letterSpacing: '-0.01em', duration: 1.35, ease: 'expo.out', delay: .1,
+                { yPercent: 0, opacity: 1, filter: 'blur(0px)', clipPath: 'inset(-20% -5% -20% -5%)', letterSpacing: '-0.01em', duration: 1.35, ease: 'expo.out', delay: heroDelay,
                   onComplete: () => { const h = document.getElementById('hero-name'); h.style.clipPath = ''; h.style.filter = ''; fitHero(); } });
-            gsap.from('.hero-stagger', { y: 32, opacity: 0, filter: 'blur(6px)', duration: 1.05, stagger: 0.14, ease: 'power3.out', delay: .45, clearProps: 'filter' });
-            gsap.from('#scroll-cue', { opacity: 0, y: 16, duration: .9, delay: 1.2, ease: 'power2.out' });
+            gsap.from('.hero-stagger', { y: 32, opacity: 0, filter: 'blur(6px)', duration: 1.05, stagger: 0.14, ease: 'power3.out', delay: heroDelay + .33, clearProps: 'filter' });
+            gsap.from('#scroll-cue', { opacity: 0, y: 16, duration: .9, delay: heroDelay + .93, ease: 'power2.out' });
         }
 
         // Scroll indikace zmizí po prvním posunu
@@ -2401,6 +2732,198 @@
             }
         }
         loadInstagramStats(false);
+    </script>
+
+    <script>
+    /* ===================== AWWWARDS & B2B SPONSORSHIP POLISH ===================== */
+    (() => {
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const T = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+        const esc = s => T(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        /* ---- 1) Preloader: po odjetí nahoru zmizí z DOM (CSS ho schová i bez JS) ---- */
+        const pl = $('#preloader');
+        if (pl) {
+            const kill = () => { if (pl.isConnected) pl.remove(); };
+            pl.addEventListener('animationend', e => { if (e.target === pl) kill(); });
+            setTimeout(kill, 1600);
+        }
+
+        /* ---- 2) Lightbox DETAIL ---- */
+        const lb = $('#lightbox'), lbImg = $('#lb-img'), lbT = $('#lb-t'), lbS = $('#lb-s'), lbClose = $('#lb-close');
+        let lbRet = null, lbTimer = 0;
+        const openLb = (src, alt, title, sub) => {
+            if (!lb || !src) return;
+            clearTimeout(lbTimer); lbRet = document.activeElement;
+            lbImg.src = src; lbImg.alt = T(alt || title); lbT.textContent = T(title); lbS.textContent = T(sub);
+            lb.hidden = false; void lb.offsetWidth; lb.classList.add('show');
+            lbClose.focus({ preventScroll: true });
+        };
+        const closeLb = () => {
+            if (!lb || !lb.classList.contains('show')) return;
+            lb.classList.remove('show');
+            lbTimer = setTimeout(() => { lb.hidden = true; }, reduce ? 0 : 360);
+            if (lbRet && lbRet.focus) lbRet.focus({ preventScroll: true });
+        };
+        window.dvLightbox = openLb;
+        if (lb) {
+            lbClose.addEventListener('click', closeLb);
+            lb.addEventListener('click', e => { if (e.target !== lbImg) closeLb(); });
+            addEventListener('keydown', e => {
+                if (!lb.classList.contains('show')) return;
+                if (e.key === 'Escape') closeLb();
+                else if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }   // jediný ovládací prvek = focus trap
+            });
+        }
+        // síň slávy + mřížka: klik / Enter na fotku → detail
+        const wire = (host, focusEl, get) => {
+            if (!host || !focusEl) return;
+            const open = () => { const d = get(); openLb(d[0], d[1], d[2], d[3]); };
+            focusEl.setAttribute('tabindex', '0'); focusEl.setAttribute('role', 'button');
+            focusEl.setAttribute('aria-label', 'Zobrazit detail: ' + T(get()[2]));
+            host.addEventListener('click', open);
+            focusEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+        };
+        const src = im => im ? (im.currentSrc || im.src) : '';
+        $$('#uspechy .u-hang figure').forEach(f => wire(f, $('.u-card', f), () => { const im = $('.u-photo img', f); return [src(im), im && im.alt, $('.pq-t', f) && $('.pq-t', f).textContent, $$('.pq-l, .pq-s', f).map(x => T(x.textContent)).join(' • ')]; }));
+        $$('#uspechy .u-col').forEach(c => wire(c, $('.u-photo', c), () => { const im = $('.u-photo img', c); return [src(im), im && im.alt, $('h3', c) && $('h3', c).textContent, $('p', c) && $('p', c).textContent]; }));
+
+        /* ---- 3) Úrovně partnerství: celá karta = VYBRAT ---- */
+        $$('#tiers .tier').forEach(t => t.addEventListener('click', e => { if (e.target.closest('button, a')) return; const b = $('[data-tier]', t); if (b) b.click(); }));
+
+        /* ---- 4) Konfigurátor dresu: klik do náhledu = UPRAVIT LOGO ---- */
+        const jmStage = $('#jm-stage');
+        if (jmStage) jmStage.addEventListener('click', e => {
+            if (e.target.closest('.jm-box')) return;
+            if (jmStage.classList.contains('empty')) { const f = $('#jm-file'); if (f) f.click(); }
+            else if (jmStage.classList.contains('done')) {
+                jmStage.classList.remove('done');
+                const dl = $('#jm-dl'), m = $('#jm-msg'); if (dl) dl.disabled = true; if (m) m.textContent = 'Režim úprav – posuň logo a znovu potvrď.';
+            }
+        });
+
+        /* ---- 5) Kontextový kurzor: světelný kroužek s lerpem + mikro-štítky (jen myš) ---- */
+        const cur = $('#cursor');
+        if (cur && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            const lbl = $('.cr-label', cur);
+            [['#pp-panel .jm-stage, #jm-drop, #jm-preset', 'UPRAVIT LOGO'],
+             ['#uspechy .us-card, #uspechy .u-link, #uspechy .u-hang figure, #uspechy .u-col', 'DETAIL'],
+             ['#court-stage, #sc-chips .sc-chip', 'PROHLÉDNOUT'],
+             ['#tiers .tier', 'VYBRAT']].forEach(([sel, txt]) => $$(sel).forEach(n => { n.dataset.cursor = txt; }));
+            let tx = 0, ty = 0, x = 0, y = 0, raf = 0, last = 0, seen = false, label = '';
+            const loop = now => {
+                const dt = last ? Math.min(64, now - last) : 16.7; last = now;
+                const k = reduce ? 1 : 1 - Math.pow(1 - 0.2, dt / 16.7);          // lerp nezávislý na FPS
+                x += (tx - x) * k; y += (ty - y) * k;
+                cur.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+                if (Math.abs(tx - x) + Math.abs(ty - y) > 0.08) raf = requestAnimationFrame(loop); else { raf = 0; last = 0; }
+            };
+            const setTarget = el => {
+                const host = el && el.closest ? el.closest('[data-cursor]') : null;
+                const txt = host ? host.dataset.cursor : '';
+                if (txt !== label) { label = txt; if (txt) lbl.textContent = txt; cur.classList.toggle('is-label', !!txt); }
+                cur.classList.toggle('is-link', !txt && !!(el && el.closest && el.closest('a[href], button, [role="button"], label, input, select, textarea, summary')));
+            };
+            addEventListener('pointermove', e => {
+                if (e.pointerType !== 'mouse') return;
+                tx = e.clientX; ty = e.clientY;
+                if (!seen) { seen = true; x = tx; y = ty; }
+                cur.classList.add('on');
+                if (!raf) raf = requestAnimationFrame(loop);
+            }, { passive: true });
+            addEventListener('pointerover', e => { if (e.pointerType === 'mouse') setTarget(e.target); }, { passive: true });
+            document.addEventListener('mouseout', e => { if (!e.relatedTarget) cur.classList.remove('on'); });
+            addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') cur.classList.add('is-down'); }, { passive: true });
+            addEventListener('pointerup', () => cur.classList.remove('is-down'), { passive: true });
+            addEventListener('blur', () => cur.classList.remove('on', 'is-down'));
+            // scroll kolečkem mění prvek pod stojící myší → přepočítat štítek
+            let sr = 0;
+            addEventListener('scroll', () => { if (!seen || sr) return; sr = requestAnimationFrame(() => { sr = 0; setTarget(document.elementFromPoint(tx, ty)); }); }, { passive: true });
+        }
+
+        /* ---- 6) B2B Media Kit: count-up ukazatelů při scrollu ---- */
+        const mk = $('#media-kit');
+        if (mk) {
+            const nums = $$('.mk-n[data-to]', mk);
+            const fmt = v => v.toLocaleString('cs-CZ');
+            const run = () => {
+                mk.classList.add('counted');
+                nums.forEach((el, i) => {
+                    const to = +el.dataset.to;
+                    if (reduce) { el.textContent = fmt(to); return; }
+                    let t0 = 0; const D = 1600, delay = i * 140;
+                    const step = now => {
+                        if (!t0) t0 = now + delay;
+                        const k = Math.min(1, Math.max(0, (now - t0) / D));
+                        el.textContent = fmt(Math.round(to * (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k))));   // easeOutExpo
+                        if (k < 1) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                });
+            };
+            if ('IntersectionObserver' in window) {
+                if (!reduce) nums.forEach(el => { el.textContent = '0'; });
+                const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: 0.35 });
+                io.observe(mk);
+            } else run();
+        }
+
+        /* ---- 7) Sponzorský přehled: čistá jednostránková prezentace A4 → tisk / PDF ---- */
+        const sheet = $('#print-sheet');
+        const MAIL = 'david.vyoral@icloud.com', TEL = '+420 773 465 532';
+        const buildSheet = () => {
+            if (!sheet) return null;
+            const txt = (sel, root) => { const n = $(sel, root); return n ? n.textContent : ''; };
+            const stats = $$('#media-kit .mk-stat').map(s => {
+                const n = $('.mk-n', s), u = $('.mk-u', s), h = $('h4', s), sr = $('.mk-sr', h);
+                const unit = u ? (u.classList.contains('sym') ? esc(u.textContent) : ' <em>' + esc(u.textContent) + '</em>') : '';
+                return `<div class="ps-stat"><b>${esc(n && n.dataset.to)}${unit}</b><span>${esc(h ? h.textContent.replace(sr ? sr.textContent : '', '') : '')}</span><small>${esc(txt('p', s))}</small></div>`;
+            }).join('');
+            const ach = $$('#uspechy .u-left .u-row').map(r => `<li><b>${esc(txt('h3', r))}</b><span>${esc(txt('p', r))}</span></li>`).join('');
+            const season = $$('#sezona-2027 .rm-card').map((c, i) => `<li><em>0${i + 1}</em><div><small>${esc(txt('.rm-tag', c))}</small><b>${esc(T(txt('h3', c)).replace(/^\d+\s*•\s*/, ''))}</b></div></li>`).join('');
+            const tiers = $$('#tiers .tier').map(t => `<div class="ps-tier${t.classList.contains('feat') ? ' feat' : ''}"><h3>${esc(txt('h3', t))}${t.classList.contains('feat') ? ' ★' : ''}</h3><ul>${$$('li', t).map(li => `<li>${esc(li.textContent)}</li>`).join('')}</ul></div>`).join('');
+            const ben = $$('#partnerstvi .benefit').map(b => `<div><b>${esc(txt('h3', b))}</b>${esc(txt('p', b))}</div>`).join('');
+            const head = $('#partnerstvi .b-h'), lead = head && head.nextElementSibling ? head.nextElementSibling.textContent : '';
+            const ig = T(txt('#ig-card-badge')) || '36.5K';
+            let fivb = '';
+            try {
+                const c = JSON.parse(localStorage.getItem('pf-cache-202726') || 'null');
+                if (c && c.d && (c.d.points || c.d.rank)) fivb = [c.d.points ? Number(c.d.points).toLocaleString('cs-CZ') + ' entry pts' : '', c.d.rank ? 'rank #' + c.d.rank : ''].filter(Boolean).join(' • ') + ' (' + new Date(c.t).toLocaleDateString('cs-CZ') + ')';
+            } catch (e) {}
+            let img = 'images/hero-dres.jpg', cap = 'Zápasový dres – prostor pro logo partnera';
+            const cv = $('#jm-canvas');
+            if (jmStage && cv && jmStage.classList.contains('done')) { try { img = cv.toDataURL('image/jpeg', 0.92); cap = 'Váš náhled loga na zápasovém dresu'; } catch (e) {} }
+            const web = /^https?:$/.test(location.protocol) ? location.host + location.pathname : '';
+            const date = new Date().toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
+            sheet.innerHTML = `<div class="ps">
+                <header class="ps-head"><div class="ps-mono">DV<i>•</i><small>FIVB #202726</small></div><div class="ps-meta">Sponzorský přehled • Sezóna 2027<span>${esc(date)}${web ? ' • ' + esc(web) : ''}</span></div></header>
+                <section class="ps-hero">
+                    <figure><img src="${img.replace(/"/g, '&quot;')}" alt="David Vyoral – zápasový dres"><figcaption>${esc(cap)}</figcaption></figure>
+                    <div><div class="ps-kick">Beach volleyball • Prague Beach Team • CZE</div><div class="ps-h1">David Vyoral</div><p class="ps-lead">${esc(lead)}</p>
+                        <div class="ps-kick" style="margin-bottom:2mm">Proč sponzorovat tým • Media &amp; B2B metriky</div><div class="ps-stats">${stats}</div></div>
+                </section>
+                <section class="ps-cols"><div><h2 class="ps-h2">Klíčové úspěchy</h2><ul class="ps-list">${ach}</ul></div><div><h2 class="ps-h2">Sezóna 2027 • Cesta na World Tour</h2><ol class="ps-season">${season}</ol></div></section>
+                <section class="ps-sec"><h2 class="ps-h2">Úrovně partnerství</h2><div class="ps-tiers">${tiers}</div></section>
+                <section class="ps-sec"><h2 class="ps-h2">Co partner získá</h2><div class="ps-ben">${ben}</div></section>
+                <div class="ps-cta">Domluvme schůzku – partnerství na míru vaší značce<span>${esc(MAIL)} • ${esc(TEL)}</span></div>
+                <footer class="ps-foot"><div><b>E-mail</b>${esc(MAIL)}</div><div><b>Telefon</b>${esc(TEL)}</div><div><b>Instagram</b>@d.vyoral • ${esc(ig)} zhlédnutí Reels / měsíc</div><div><b>FIVB profil</b>playafeed.com/p/202726${fivb ? '<br>' + esc(fivb) : ''}</div></footer>
+            </div>`;
+            sheet.dataset.t = String(Date.now());
+            return $('img', sheet);
+        };
+        const printSheet = async () => {
+            const im = buildSheet();
+            if (im && !im.complete) await new Promise(r => { im.onload = im.onerror = r; setTimeout(r, 2500); });
+            if (im && im.decode) await im.decode().catch(() => {});
+            window.print();
+        };
+        window.dvBuildSponsorSheet = buildSheet;
+        addEventListener('beforeprint', () => { if (sheet && Date.now() - (+sheet.dataset.t || 0) > 4000) buildSheet(); });   // i pro Ctrl+P
+        const mkBtn = $('#mk-print'); if (mkBtn) mkBtn.addEventListener('click', printSheet);
+        const vipBtn = $('#vip-print'); if (vipBtn) vipBtn.addEventListener('click', () => { const m = $('#vip-modal'); if (m) m.classList.remove('open'); printSheet(); });
+    })();
     </script>
 </body>
 </html>
