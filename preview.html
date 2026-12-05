@@ -808,8 +808,10 @@
                                     <defs><marker id="cp-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#FFD400"/></marker></defs>
                                     <path id="cp-1" class="court-path arrow" d="M32 61 C 38 8, 70 8, 78.5 43" stroke="#FFD400" stroke-width="1.2" marker-end="url(#cp-arrow)"/>
                                     <path id="cp-1f" class="court-flow" d="M32 61 C 38 8, 70 8, 78.5 43" stroke="#FFF3A0" stroke-width=".6"/>
-                                    <path id="cp-2" class="court-path" d="M112 62 L 40 24" stroke="#FFD400" stroke-width="1.2" stroke-linecap="round"/>
-                                    <path id="cp-3" class="court-path" d="M150 76 C 120 20, 100 20, 52 38" stroke="#FFD400" stroke-width="1.2"/>
+                                    <path id="cp-2" class="court-path arrow" d="M114 57 Q 80 40, 36 24" stroke="#FFD400" stroke-width="1.2" stroke-linecap="round" marker-end="url(#cp-arrow)"/>
+                                    <path id="cp-2f" class="court-flow" d="M114 57 Q 80 40, 36 24" stroke="#FFF3A0" stroke-width=".6"/>
+                                    <path id="cp-3" class="court-path arrow" d="M149 76 C 125 20, 70 12, 11 30" stroke="#FFD400" stroke-width="1.2" stroke-linecap="round" marker-end="url(#cp-arrow)"/>
+                                    <path id="cp-3f" class="court-flow" d="M149 76 C 125 20, 70 12, 11 30" stroke="#FFF3A0" stroke-width=".6"/>
                                     <path id="cp-0" class="court-path arrow" d="M48 23 Q 64 31, 78.5 43" stroke="#FFD400" stroke-width="1.2" stroke-linecap="round" marker-end="url(#cp-arrow)"/>
                                     <path id="cp-0f" class="court-flow" d="M48 23 Q 64 31, 78.5 43" stroke="#FFF3A0" stroke-width=".6"/>
                                 </svg>
@@ -845,7 +847,6 @@
                                 <div id="sc-metric" class="text-xs font-bold text-slate-300"></div>
                                 <span id="sc-tag" class="px-2.5 py-1 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold tracking-wider uppercase"></span>
                             </div>
-                            <div id="sc-pills" class="sc-pills"></div>
                             <p id="sc-desc" class="text-sm text-slate-300 leading-relaxed mt-4"></p>
                         </div>
                     </div>
@@ -1050,10 +1051,10 @@
 
         /* ---- 3D SKAUTING ---- */
                 const SC = [
-            { src: 'images/akce-rybicka.jpg', title: 'Zákrok v poli', sub: 'Čtení útoku soupeře za blokem', metric: 'Zákrok v poli & Čtení hry', pills: [['DOSAH','EXTRÉMNÍ SKLUZ'],['ČTENÍ HRY','SMĚR ÚTOKU'],['CÍL','TRANSITION BALL']], tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
-            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pills: [['ZÓNA','STŘED SÍTĚ'],['TECHNIKA','BAGR / PRSTY'],['CÍL','PŘESNÝ SIDE-OUT']], tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
-            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Smečařský útok', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pills: [['VARIABILITA','LAJNA / DIAGONÁLA'],['ÚDER','RAZANCE & ULÍVKA'],['FÁZE','SIDE-OUT & BREAK']], tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
-            { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pills: [['TYP','PLACHTA / ROTACE'],['TAKTIKA','CÍLENÝ ZÁMĚR'],['EFEKT','ROZHOZENÍ PŘÍJMU']], tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
+            { src: 'images/akce-rybicka.jpg', title: 'Zákrok v poli', sub: 'Čtení útoku soupeře za blokem', metric: 'Zákrok v poli & Čtení hry', tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
+            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
+            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Smečařský útok', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
+            { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
         ];
         const card = $('#sc-card');
         let cur = -1;
@@ -1066,7 +1067,6 @@
             const apply = () => {
                 const ph = $('#sc-photo'); ph.onerror = d.fb ? () => { ph.onerror = null; ph.src = d.fb; } : null; ph.src = d.src; $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
                 $('#sc-metric').textContent = d.metric; $('#sc-tag').textContent = d.tag; $('#sc-desc').textContent = d.desc;
-                $('#sc-pills').innerHTML = d.pills.map(([k, v]) => `<div class="sc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><div><b>${k}:</b> <span>${v}</span></div></div>`).join('');
                 card.classList.remove('swap');
             };
             if (instant) apply(); else { card.classList.add('swap'); setTimeout(apply, 220); }
