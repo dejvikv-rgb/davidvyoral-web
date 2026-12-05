@@ -379,6 +379,11 @@
         #uspechy .u-right-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #06B6D4; }
         @media (max-width: 899px) { #uspechy .u-right-sticky { position: relative; height: 70vh; } }
         #uspechy .u-right-sticky img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transform: scale(1.02); will-change: transform; }
+
+        #uspechy .reveal-word { display: inline-block; white-space: nowrap; }
+        #uspechy .reveal-char { opacity: 0.2; transition: opacity 0.35s ease, color 0.35s ease, text-shadow 0.35s ease; }
+        #uspechy .reveal-char.lit { opacity: 1; }
+        #uspechy .reveal-accent .reveal-char.lit { text-shadow: 0 0 18px rgba(6,182,212,.65), 0 0 40px rgba(6,182,212,.3); }
         #uspechy .u-big { font-family: 'Anton','Space Grotesk',Impact,sans-serif; text-transform: uppercase; line-height: .95; letter-spacing: -0.01em; }
         #uspechy .u-row { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.4rem 0; border-top: 1px solid rgba(255,255,255,.12); }
         #uspechy .u-row:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
@@ -424,7 +429,7 @@
         <!-- ČÁST A: 50/50 split-screen -->
         <div class="u-split" id="u-split">
             <div class="u-left">
-                <h2 class="u-big text-white" style="font-size: clamp(3.5rem, 8vw, 8rem);">Klíčové<br><span style="color:#06B6D4">úspěchy</span></h2>
+                <h2 class="u-big u-lit text-white" style="font-size: clamp(3.5rem, 8vw, 8rem);">Klíčové<br><span style="color:#06B6D4">úspěchy</span></h2>
 
                 <div>
                     <div class="u-row">
@@ -464,7 +469,7 @@
                     </div>
                 </div>
 
-                <p class="u-big text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Žádné náhody.<br><span style="color:#06B6D4">Čistá dřina.</span></p>
+                <p class="u-big u-lit text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Žádné náhody.<br><span style="color:#06B6D4">Čistá dřina.</span></p>
             </div>
             <div class="u-right">
                 <div class="u-right-sticky">
@@ -476,7 +481,7 @@
         <!-- ČÁST B: asymetrická galerie + 3sloupcová mřížka -->
         <div class="u-b">
             <div class="u-b-inner">
-                <h2 class="u-big" style="font-size: clamp(2.8rem, 7vw, 7rem);">Cesta za<br><span style="color:#fff;text-shadow:4px 4px 0 #050914">mezinárodní špičkou</span></h2>
+                <h2 class="u-big u-lit" style="font-size: clamp(2.8rem, 7vw, 7rem);">Cesta za<br><span style="color:#fff;text-shadow:4px 4px 0 #050914">mezinárodní špičkou</span></h2>
 
                 <div class="u-hang">
                     <figure class="u-h1" data-par="0.10">
@@ -500,7 +505,7 @@
                 </div>
 
                 <div class="text-center relative" style="margin-top: clamp(6rem, 12vw, 11rem);">
-                    <h2 class="u-big relative inline-block" style="font-size: clamp(2.8rem, 8vw, 8.5rem);">
+                    <h2 class="u-big u-lit relative inline-block" style="font-size: clamp(2.8rem, 8vw, 8.5rem);">
                         Každý turnaj<br>posouvá hranice
                         <span class="u-pill" style="top:-6%;left:-4%;background:#fff;color:#050914;transform:rotate(-8deg)">MČR U22</span>
                         <span class="u-pill" style="top:42%;right:-6%;background:#050914;color:#06B6D4;transform:rotate(6deg)">MEVZA</span>
@@ -551,6 +556,46 @@
                     const b = el.getBoundingClientRect();
                     const d = (b.top + b.height / 2 - vh / 2);
                     el.style.transform = `translateY(${(d * parseFloat(el.dataset.par)).toFixed(1)}px)`;
+                });
+            };
+            window.addEventListener('scroll', tick, { passive: true });
+            window.addEventListener('resize', tick);
+            window.addEventListener('load', tick);
+            tick();
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const heads = [...document.querySelectorAll('#uspechy .u-lit')];
+            const items = [];
+            const split = (node, chars) => {
+                [...node.childNodes].forEach(n => {
+                    if (n.nodeType === 3) {
+                        const frag = document.createDocumentFragment();
+                        n.textContent.split(/(\s+)/).forEach(tok => {
+                            if (!tok) return;
+                            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+                            const w = document.createElement('span'); w.className = 'reveal-word';
+                            [...tok].forEach(ch => { const c = document.createElement('span'); c.className = 'reveal-char'; c.textContent = ch; w.appendChild(c); chars.push(c); });
+                            frag.appendChild(w);
+                        });
+                        n.replaceWith(frag);
+                    } else if (n.nodeType === 1 && n.tagName !== 'BR' && !n.classList.contains('u-pill')) {
+                        if (/06B6D4/i.test(n.getAttribute('style') || '')) n.classList.add('reveal-accent');
+                        split(n, chars);
+                    }
+                });
+            };
+            heads.forEach(h => { const chars = []; split(h, chars); h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); items.push({ h, chars }); });
+            const tick = () => {
+                const vh = window.innerHeight;
+                items.forEach(({ h, chars }) => {
+                    const r = h.getBoundingClientRect();
+                    const start = vh * 0.88, end = vh * 0.45;
+                    const p = Math.min(Math.max((start - r.top) / Math.max(start - end, 1), 0), 1);
+                    const n = Math.round(p * chars.length);
+                    chars.forEach((c, i) => c.classList.toggle('lit', i < n));
                 });
             };
             window.addEventListener('scroll', tick, { passive: true });
