@@ -982,6 +982,10 @@
                 .jm-stage.done > canvas { display:block; }
                 .jm-stage.done > img.jm-photo { visibility:hidden; }
                 .jm-box { position:absolute; transform:translate(-50%,-50%); border:1.5px dashed #10B981; cursor:grab; touch-action:none; box-shadow:0 0 0 1px rgba(5,9,20,.4); }
+                .jm-clip { position:absolute; inset:0; pointer-events:none; overflow:hidden; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; clip-path:polygon(42.1% 34.5%,44.4% 39.4%,50.1% 43.3%,56.2% 38.6%,57.9% 34.2%,62.8% 38.9%,64.8% 54.8%,67.0% 78.3%,67.6% 80.7%,70.2% 83.8%,71.9% 87.2%,73.4% 91.9%,73.6% 100.0%,38.1% 100.0%,37.8% 91.4%,39.0% 84.1%,38.7% 67.9%,38.7% 50.9%); }
+                .jm-clip img { position:absolute; display:block; transform-origin:50% 50%; opacity:.96; }
+                .jm-stage.done .jm-clip { display:none; }
+                .jm-box > img { opacity:.28; }
                 .jm-box:active { cursor:grabbing; }
                 .jm-box img { width:100%; height:100%; display:block; pointer-events:none; object-fit:contain; -webkit-user-drag:none; }
                 .jm-handle { position:absolute; right:-9px; bottom:-9px; width:18px; height:18px; border-radius:50%; background:#10B981; border:2px solid #050914; cursor:nwse-resize; touch-action:none; }
@@ -1009,6 +1013,7 @@
                     <div class="jm-stage empty" id="jm-stage">
                         <img class="jm-photo" id="jm-photo" src="images/hero-dres.jpg" alt="David Vyoral ve fialovém dresu">
                         <canvas id="jm-canvas" width="698" height="766" aria-label="Náhled dresu s logem sponzora"></canvas>
+                        <div class="jm-clip" id="jm-clip"><img id="jm-logo2" alt=""></div>
                         <div class="jm-box" id="jm-box"><img id="jm-logo" alt="Logo sponzora"><span class="jm-handle" id="jm-handle" aria-label="Změnit velikost"></span></div>
                     </div>
                     <div class="jm-panel">
@@ -1277,6 +1282,7 @@
         (() => {
             const W = 698, H = 766;
             const stage = $('#jm-stage'), photo = $('#jm-photo'), cv = $('#jm-canvas'), box = $('#jm-box'), logo = $('#jm-logo'), handle = $('#jm-handle');
+            const clipLayer = $('#jm-clip'), logo2 = $('#jm-logo2');
             const size = $('#jm-size'), rot = $('#jm-rot'), msg = $('#jm-msg');
             const applyBtn = $('#jm-apply'), dlBtn = $('#jm-dl');
             const sample = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="360" height="130" viewBox="0 0 360 130"><rect x="4" y="4" width="352" height="122" rx="18" fill="none" stroke="#fff" stroke-width="6"/><circle cx="62" cy="65" r="26" fill="#10B981"/><path d="M50 65l9 9 16-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="104" y="60" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#fff">TVOJE</text><text x="104" y="98" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#fff" letter-spacing="3">LOGO</text></svg>');
@@ -1287,6 +1293,9 @@
                 box.style.left = (st.x / W * 100) + '%'; box.style.top = (st.y / H * 100) + '%';
                 box.style.width = (st.w / W * 100) + '%'; box.style.aspectRatio = String(st.ar);
                 box.style.transform = 'translate(-50%,-50%) rotate(' + st.rot + 'deg)';
+                logo2.style.left = (st.x / W * 100) + '%'; logo2.style.top = (st.y / H * 100) + '%';
+                logo2.style.width = (st.w / W * 100) + '%'; logo2.style.aspectRatio = String(st.ar);
+                logo2.style.transform = 'translate(-50%,-50%) rotate(' + st.rot + 'deg)';
                 size.value = Math.round(st.w); rot.value = st.rot;
                 $('#jm-size-v').textContent = Math.round(st.w) + ' px'; $('#jm-rot-v').textContent = st.rot + '°';
             };
@@ -1296,7 +1305,7 @@
                 im.onload = () => {
                     const nw = im.naturalWidth || 300, nh = im.naturalHeight || 150;
                     st.ar = nw / nh; st.w = Math.min(160, Math.max(70, st.w)); st.rot = 0; st.x = 365; st.y = 540;
-                    logo.src = src; st.img = im; st.ready = true;
+                    logo.src = logo2.src = src; st.img = im; st.ready = true;
                     stage.classList.remove('empty'); unapply(); applyBtn.disabled = false; layout(); say('');
                 };
                 im.onerror = () => say('Soubor se nepodařilo načíst. Zkus PNG, JPG, SVG nebo WebP.');
@@ -1338,6 +1347,50 @@
             box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
             handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
 
+            // ---- maska oděvu (dres + kraťasy) ----
+            const POLY = [[294,264],[310,302],[350,332],[392,296],[404,262],[438,298],[452,420],[468,600],[472,618],[490,642],[502,668],[512,704],[514,766],[266,766],[264,700],[272,644],[270,520],[270,390]];
+            let maskCv = null, maskTried = false;
+            const getMask = () => {
+                if (maskCv || maskTried) return maskCv;
+                maskTried = true;
+                try {
+                    const c = document.createElement('canvas'); c.width = W; c.height = H;
+                    const x = c.getContext('2d', { willReadFrequently: true });
+                    x.drawImage(photo, 0, 0, W, H);
+                    const d = x.getImageData(0, 0, W, H), p = d.data;
+                    // polygon (s malou rezervou) → maska
+                    const pc = document.createElement('canvas'); pc.width = W; pc.height = H;
+                    const px = pc.getContext('2d'); px.fillStyle = '#000'; px.beginPath();
+                    POLY.forEach((q, k) => k ? px.lineTo(q[0], q[1]) : px.moveTo(q[0], q[1])); px.closePath(); px.fill();
+                    const pd = px.getImageData(0, 0, W, H).data;
+                    const m = new Uint8Array(W * H);
+                    for (let i = 0; i < W * H; i++) {
+                        if (!pd[i * 4 + 3]) continue;
+                        const r = p[i * 4], g = p[i * 4 + 1], b = p[i * 4 + 2];
+                        const skin = r > g + 8 && g > b && r - b > 38 && r > 110;      // pokožka (krk, paže)
+                        const green = g > r + 6 && g > b + 6;                           // listí
+                        const sand = r > b + 25 && r > 150 && g > b + 12;               // písek
+                        m[i] = (skin || green || sand) ? 0 : 1;
+                    }
+                    // uzavření děr (bílé nápisy) a odstranění osamocených pixelů – 2× 3×3 dilate+erode
+                    const morph = (src, v) => { const o = new Uint8Array(W * H); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { let f = 0; for (let j = -1; j <= 1 && f < 1; j++) for (let k = -1; k <= 1; k++) if (src[(y + j) * W + x + k] === v) { f = 1; break; } o[y * W + x] = f ? v : 1 - v; } return o; };
+                    let mm = m; for (let t = 0; t < 2; t++) mm = morph(mm, 1); for (let t = 0; t < 2; t++) mm = morph(mm, 0);
+                    for (let i = 0; i < W * H; i++) if (!pd[i * 4 + 3]) mm[i] = 0;
+                    const img = x.createImageData(W, H);
+                    for (let i = 0; i < W * H; i++) { img.data[i * 4 + 3] = mm[i] ? 255 : 0; }
+                    x.putImageData(img, 0, 0);
+                    // měkká hrana 1 px
+                    const f = document.createElement('canvas'); f.width = W; f.height = H;
+                    const fx = f.getContext('2d'); fx.filter = 'blur(0.7px)'; fx.drawImage(c, 0, 0);
+                    maskCv = f;
+                    const url = f.toDataURL('image/png');
+                    clipLayer.style.webkitMaskImage = clipLayer.style.maskImage = 'url(' + url + ')';
+                    clipLayer.style.clipPath = 'none';
+                } catch (err) { console.warn('Maska oděvu: použit polygon', err); }
+                return maskCv;
+            };
+            if (photo.complete) getMask(); else photo.addEventListener('load', getMask);
+
             const render = () => {
                 const ctx = cv.getContext('2d', { willReadFrequently: true });
                 ctx.clearRect(0, 0, W, H); ctx.drawImage(photo, 0, 0, W, H);
@@ -1355,40 +1408,42 @@
                     const i = y * W + x; sm[i] = (lum[i] * 4 + lum[i - 1] * 2 + lum[i + 1] * 2 + lum[i - W] * 2 + lum[i + W] * 2 + lum[i - W - 1] + lum[i - W + 1] + lum[i + W - 1] + lum[i + W + 1]) / 16;
                 }
                 const ld = lx.getImageData(0, 0, W, H).data, out = lx.createImageData(W, H), od = out.data;
-                // bounding box loga (s rezervou na posun)
+                const shd = lx.createImageData(W, H), sd = shd.data;   // jemné stíny/odlesky látky
                 const R = Math.hypot(st.w, st.w / st.ar) / 2 + 14;
                 const x0 = Math.max(2, Math.floor(st.x - R)), x1 = Math.min(W - 3, Math.ceil(st.x + R));
                 const y0 = Math.max(2, Math.floor(st.y - R)), y1 = Math.min(H - 3, Math.ceil(st.y + R));
                 let mean = 0, n = 0;
                 for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { mean += sm[y * W + x]; n++; }
                 mean = mean / Math.max(1, n) || 128;
-                const AMP = 0.16, AMP2 = 0.05;
+                const MAXD = 6, K = 0.12;   // posun max ~6 px
+                const cl = v => Math.max(-MAXD, Math.min(MAXD, v));
                 for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
                     const i = y * W + x;
-                    // displacement map: gradient jasu + odchylka od průměru
-                    const dev = (sm[i] - mean) * AMP2;
-                    const dx = (sm[i + 2] - sm[i - 2]) * AMP + dev, dy = (sm[i + 2 * W] - sm[i - 2 * W]) * AMP + dev;
+                    const dx = cl((sm[i + 2] - sm[i - 2]) * K + (sm[i] - mean) * .03), dy = cl((sm[i + 2 * W] - sm[i - 2 * W]) * K + (sm[i] - mean) * .03);
                     const sxp = Math.max(0, Math.min(W - 1.001, x + dx)), syp = Math.max(0, Math.min(H - 1.001, y + dy));
                     const ix = sxp | 0, iy = syp | 0, fx = sxp - ix, fy = syp - iy;
                     const j00 = (iy * W + ix) * 4, j10 = j00 + 4, j01 = j00 + W * 4, j11 = j01 + 4;
                     const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
                     const a = ld[j00 + 3] * w00 + ld[j10 + 3] * w10 + ld[j01 + 3] * w01 + ld[j11 + 3] * w11;
                     if (a < 1) continue;
-                    let r = 0, g = 0, b = 0;   // premultiplikované vzorkování
-                    r = ld[j00] * ld[j00 + 3] * w00 + ld[j10] * ld[j10 + 3] * w10 + ld[j01] * ld[j01 + 3] * w01 + ld[j11] * ld[j11 + 3] * w11;
-                    g = ld[j00 + 1] * ld[j00 + 3] * w00 + ld[j10 + 1] * ld[j10 + 3] * w10 + ld[j01 + 1] * ld[j01 + 3] * w01 + ld[j11 + 1] * ld[j11 + 3] * w11;
-                    b = ld[j00 + 2] * ld[j00 + 3] * w00 + ld[j10 + 2] * ld[j10 + 3] * w10 + ld[j01 + 2] * ld[j01 + 3] * w01 + ld[j11 + 2] * ld[j11 + 3] * w11;
-                    r /= a; g /= a; b /= a;
-                    // snížení sytosti
-                    const gr = .299 * r + .587 * g + .114 * b;
-                    r += (gr - r) * .22; g += (gr - g) * .22; b += (gr - b) * .22;
-                    // stíny a světla ze záhybů dresu (původní jas, ne vyhlazený = zachová texturu látky)
-                    const sh = Math.max(.55, Math.min(1.3, 1 + (lum[i] - mean) / mean * 1.1));
-                    od[i * 4] = Math.min(255, r * sh); od[i * 4 + 1] = Math.min(255, g * sh); od[i * 4 + 2] = Math.min(255, b * sh); od[i * 4 + 3] = a;
+                    const ch = o => (ld[j00 + o] * ld[j00 + 3] * w00 + ld[j10 + o] * ld[j10 + 3] * w10 + ld[j01 + o] * ld[j01 + 3] * w01 + ld[j11 + o] * ld[j11 + 3] * w11) / a;
+                    od[i * 4] = ch(0); od[i * 4 + 1] = ch(1); od[i * 4 + 2] = ch(2); od[i * 4 + 3] = a;   // plné původní barvy
+                    // stíny (černá) a odlesky (bílá) ze záhybů, max. průhlednost 0.26
+                    const t = Math.max(-1, Math.min(1, (lum[i] - mean) / (mean || 128) * 1.6));
+                    const al = Math.abs(t) * .26 * a;
+                    sd[i * 4] = sd[i * 4 + 1] = sd[i * 4 + 2] = t > 0 ? 255 : 0; sd[i * 4 + 3] = al;
                 }
-                lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, W, H); lx.putImageData(out, 0, 0);
-                // mírné rozostření a vložení do tkaniny
-                ctx.save(); ctx.filter = 'blur(0.4px)'; ctx.globalAlpha = .92; ctx.drawImage(lc, 0, 0); ctx.restore();
+                const mk = getMask();
+                const layer = d => {
+                    const c = document.createElement('canvas'); c.width = W; c.height = H;
+                    const cx = c.getContext('2d'); cx.putImageData(d, 0, 0);
+                    if (mk) { cx.globalCompositeOperation = 'destination-in'; cx.drawImage(mk, 0, 0); }   // ořez podle siluety dresu a kraťasů
+                    return c;
+                };
+                ctx.save(); ctx.globalCompositeOperation = 'source-over';
+                ctx.globalAlpha = .96; ctx.drawImage(layer(out), 0, 0);
+                ctx.globalAlpha = 1; ctx.drawImage(layer(shd), 0, 0);
+                ctx.restore();
             };
             applyBtn.addEventListener('click', () => {
                 if (!st.ready) return;
