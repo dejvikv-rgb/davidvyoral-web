@@ -148,7 +148,23 @@
         }
         .kinetic-slide h2 { font-size: clamp(2rem, 5.2vw, 5rem) !important; }
         .kinetic-slide.side-left  { align-items: flex-start; text-align: left;  padding-left: var(--pad-side, 40vw); }
-        .kinetic-slide.side-right { align-items: flex-start; text-align: left; padding-right: var(--pad-side, 40vw); padding-left: 1.5rem; }
+        .kinetic-slide.side-right { align-items: flex-end; text-align: right; padding-right: var(--pad-side, 40vw); padding-left: 1.5rem; }
+        #mini-ball {
+            position: fixed;
+            left: 0; top: 0;
+            width: 72px; height: 72px;
+            z-index: 30;
+            pointer-events: none;
+            display: none;
+            will-change: transform;
+        }
+        #mini-ball canvas { display: block; width: 100% !important; height: 100% !important; }
+        .achievement-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+        .achievement-card.card-active {
+            transform: scale(1.04);
+            border-color: rgba(6, 182, 212, 0.95) !important;
+            box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.8), 0 0 38px 6px rgba(6, 182, 212, 0.45), 0 0 90px 14px rgba(16, 185, 129, 0.22);
+        }
         @media (max-width: 767px) {
             .kinetic-slide.side-left, .kinetic-slide.side-right {
                 padding: var(--pad-top, 45vh) 1.5rem 1.5rem;
@@ -166,6 +182,7 @@
     <div id="mikasa-embed" aria-label="3D model volejbalového míče">
         <div id="mikasa-model" role="img" aria-label="Hladký 3D míč Mikasa"></div>
     </div>
+    <div id="mini-ball" aria-hidden="true"></div>
     <div id="mikasa-load-error" role="alert" aria-live="assertive" hidden></div>
     <script type="module">
         import * as THREE from 'three';
@@ -247,9 +264,28 @@
                 rim.position.set(4.2, 2.5, -4.5);
                 scene.add(rim);
 
-                let targetY = 0;
-                let targetX = 0;
-                let targetZ = 0;
+                let scrollSpin = 0;
+                let autoSpin = 0;
+                let lastT = performance.now();
+                const introStart = performance.now();
+                const INTRO_MS = 1350;
+                let heroF = 1; // 1 = hero (míč dole stranou), 0 = začátek průletu
+                const mini = document.getElementById('mini-ball');
+                let miniRenderer = null;
+                const MINI = 72;
+                if (mini) {
+                    try {
+                        miniRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                        miniRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                        miniRenderer.outputColorSpace = THREE.SRGBColorSpace;
+                        miniRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+                        miniRenderer.toneMappingExposure = 1.12;
+                        miniRenderer.setClearColor(0x000000, 0);
+                        miniRenderer.setSize(MINI, MINI, false);
+                        mini.appendChild(miniRenderer.domElement);
+                    } catch (e) { miniRenderer = null; }
+                }
+                let miniSpin = 0;
 
                 const resize = () => {
                     const rect = mount.getBoundingClientRect();
@@ -296,6 +332,7 @@
                     const offset = Math.max(0, Math.min(0.30 * vw, vw / 2 - r - 12));
                     const mobile = vw < 768;
                     layout = { offset, scale, size, mobileY: mobile ? -0.28 * vh : 0, r, vw, vh, mobile };
+                    window.mikasaLayout = layout;
                     // text začíná za pravým okrajem míče (vlevo) / končí před levým okrajem (vpravo)
                     const pad = Math.round(vw / 2 - offset + r + 24);
                     slides.forEach((el) => {
@@ -303,6 +340,7 @@
                         el.style.setProperty('--pad-side', pad + 'px');
                         el.style.setProperty('--pad-top', Math.round(vh * 0.5 - 0.28 * vh + r + 20) + 'px');
                     });
+                    window.dispatchEvent(new Event('mikasa-layout'));
                 };
 
                 const updateScroll = () => {
@@ -312,42 +350,121 @@
                     const jp = (window.scrollY - stageTop) / span; // <0 hero, 0–1 průlet, >1 dál
                     const t = Math.min(Math.max(jp, 0), 1) * JOURNEY_T;
                     const [, px, py] = samplePath(t);
-                    tgtX = px * layout.offset;
-                    tgtY = layout.mobileY * Math.abs(px) * (1 - py) + py * (vh * 0.75 + layout.size);
-                    tgtScale = layout.scale;
+                    heroF = stageTop > 0 ? 1 - Math.min(Math.max(window.scrollY / stageTop, 0), 1) : 0;
+                    heroF = smooth(heroF);
+                    tgtX = px * layout.offset + layout.offset * 0.9 * heroF;
+                    tgtY = layout.mobileY * Math.abs(px) * (1 - py) + py * (vh * 0.75 + layout.size) + 0.24 * vh * heroF;
+                    tgtScale = layout.scale * (1 - 0.35 * heroF);
 
-                    // rotace: ~3× víc než dřív, s převalováním na X a náklonem Z
-                    const sRot = (window.scrollY + 0) / Math.max(stageTop + span, 1);
-                    const base = Math.min(Math.max(sRot, 0), 1.05);
-                    targetY = Math.PI * 2 * 3.4 * base;
-                    targetX = Math.sin(base * Math.PI * 2 * 3) * 0.55 + base * Math.PI * 2 * 0.9;
-                    targetZ = Math.sin(base * Math.PI * 2 * 2) * 0.32;
+                    // rotace výhradně kolem vlastní osy Y (žádné převalování přes X/Z)
+                    scrollSpin = window.scrollY * 0.006;
+                };
+
+                const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+
+                // ---- Mini míč skákající po kartách ----
+                const cards = Array.from(document.querySelectorAll('#uspechy .achievement-card')).slice(0, 3);
+                const absTop = (el) => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+                let seg = null; // scroll body [es, S0, S1, S2, S3]
+                let activeCard = -1;
+                const computeMini = () => {
+                    if (cards.length < 3) { seg = null; return; }
+                    const vh = window.innerHeight;
+                    const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+                    const stageEnd = stageTop + Math.max(stage.offsetHeight - vh, 1);
+                    const s0raw = absTop(cards[0]) - 0.62 * vh;
+                    const es = Math.max(s0raw - 0.35 * vh, stageEnd - 0.05 * vh);
+                    const S0 = Math.max(s0raw, es + 0.2 * vh);
+                    const S1 = Math.max(absTop(cards[1]) - 0.55 * vh, S0 + 0.3 * vh);
+                    const S2 = Math.max(absTop(cards[2]) - 0.55 * vh, S1 + 0.3 * vh);
+                    seg = [es, S0, S1, S2, S2 + 0.4 * vh];
+                };
+                const ratios = [0.15, 0.5, 0.85];
+                const landing = (i) => {
+                    const r = cards[i].getBoundingClientRect();
+                    return { x: r.left + r.width * ratios[i], y: r.top - MINI * 0.36 + 6 };
+                };
+                const setActive = (i) => {
+                    if (i === activeCard) return;
+                    activeCard = i;
+                    cards.forEach((c, n) => c.classList.toggle('card-active', n === i));
+                };
+                const updateMini = () => {
+                    if (!mini || !miniRenderer || !seg) return false;
+                    const sy = window.scrollY, vw = window.innerWidth, vh = window.innerHeight;
+                    if (sy < seg[0] || sy >= seg[4]) { mini.style.display = 'none'; setActive(-1); return false; }
+                    let k = 0;
+                    while (k < 3 && sy >= seg[k + 1]) k++;
+                    const u = (sy - seg[k]) / (seg[k + 1] - seg[k]);
+                    let from, to, w, act = -1;
+                    if (k === 0) {
+                        to = landing(0);
+                        from = { x: -MINI * 1.5, y: to.y - 0.35 * vh };
+                        w = u; act = w > 0.9 ? 0 : -1;
+                    } else {
+                        const rest = 0.3;
+                        w = Math.min(Math.max((u - rest) / (1 - rest), 0), 1);
+                        from = landing(k - 1);
+                        if (k < 3) { to = landing(k); act = u < rest ? k - 1 : (w > 0.92 ? k : -1); }
+                        else { to = { x: vw + MINI * 1.5, y: from.y + 0.35 * vh }; act = u < rest ? 2 : -1; }
+                    }
+                    const e = smooth(w);
+                    const arc = Math.sin(Math.PI * e) * 0.16 * vh;
+                    const x = from.x + (to.x - from.x) * e;
+                    const y = from.y + (to.y - from.y) * e - arc;
+                    mini.style.display = 'block';
+                    mini.style.transform = `translate(${(x - MINI / 2).toFixed(1)}px, ${(y - MINI / 2).toFixed(1)}px)`;
+                    setActive(act);
+                    return true;
                 };
 
                 const animate = () => {
-                    ball.rotation.y += (targetY - ball.rotation.y) * 0.09;
-                    ball.rotation.x += (targetX - ball.rotation.x) * 0.09;
-                    ball.rotation.z += (targetZ - ball.rotation.z) * 0.09;
+                    const now = performance.now();
+                    const dt = Math.min((now - lastT) / 1000, 0.05);
+                    lastT = now;
+                    autoSpin += dt * 2.6;
+                    miniSpin += dt * 4.2;
+
+                    // úvodní přílet: oblouk z levého zadního pozadí, rychlá rotace kolem Y
+                    const ip = Math.min((now - introStart) / INTRO_MS, 1);
+                    const ie = easeOut(ip);
+                    const vw = window.innerWidth, vh = window.innerHeight;
+                    const ix = -(1 - ie) * vw * 0.6;
+                    const iy = -(1 - ie) * vh * 0.3 - Math.sin(Math.PI * ie) * vh * 0.1;
+                    const isc = 0.25 + 0.75 * ie;
+                    const introSpin = (1 - ie) * Math.PI * 8;
+
+                    ball.rotation.set(0, autoSpin + scrollSpin + introSpin, 0);
                     cur.x += (tgtX - cur.x) * 0.11;
                     cur.y += (tgtY - cur.y) * 0.11;
                     const sc = parseFloat(mount.dataset.scale || tgtScale);
                     const nsc = sc + (tgtScale - sc) * 0.11;
                     mount.dataset.scale = nsc;
-                    mount.style.transform = `translate(calc(-50% + ${cur.x.toFixed(1)}px), calc(-50% + ${cur.y.toFixed(1)}px)) scale(${nsc.toFixed(4)})`;
+                    mount.style.opacity = Math.min(1, ip * 4).toFixed(3);
+                    mount.style.transform = `translate(calc(-50% + ${(cur.x + ix).toFixed(1)}px), calc(-50% + ${(cur.y + iy).toFixed(1)}px)) scale(${(nsc * isc).toFixed(4)})`;
                     mount.dataset.rotationY = ball.rotation.y.toFixed(4);
-                    mount.dataset.rotationX = ball.rotation.x.toFixed(4);
-                    mount.dataset.rotationZ = ball.rotation.z.toFixed(4);
+                    mount.dataset.rotationX = '0';
+                    mount.dataset.rotationZ = '0';
                     renderer.render(scene, camera);
+
+                    if (updateMini()) {
+                        ball.rotation.set(0, miniSpin, 0);
+                        miniRenderer.render(scene, camera);
+                    }
                     requestAnimationFrame(animate);
                 };
 
                 computeLayout();
                 resize();
                 updateScroll();
+                computeMini();
                 cur.x = tgtX; cur.y = tgtY;
+                mount.dataset.scale = tgtScale;
                 animate();
-                window.addEventListener('resize', () => { computeLayout(); resize(); updateScroll(); });
-                window.addEventListener('load', () => { computeLayout(); updateScroll(); });
+                window.addEventListener('resize', () => { computeLayout(); resize(); updateScroll(); computeMini(); });
+                window.addEventListener('load', () => { computeLayout(); updateScroll(); computeMini(); });
+                const uspechy = document.getElementById('uspechy');
+                if (uspechy && window.ResizeObserver) new ResizeObserver(computeMini).observe(uspechy);
                 window.addEventListener('scroll', updateScroll, { passive: true });
             }, undefined, (error) => reportProblem('Texturu mikasa-texture.jpg?v=aa953418 se nepodařilo načíst.', error));
         })();
@@ -901,20 +1018,48 @@
             }
         });
 
-        // Texty vyjíždějí zpoza míče (míč má z-index nad nimi); časy jsou shodné s dráhou míče (JOURNEY_T = 7)
-        const out = (x) => ({ opacity: 0, x, y: -30, filter: 'blur(10px)', scale: 1.04, duration: 0.5, ease: 'power2.in' });
-        const inn = (x) => [{ opacity: 0, xPercent: x, filter: 'blur(6px)' }, { opacity: 1, xPercent: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out' }];
-        kineticTl
-            // 1: míč vlevo → text zleva doprava
-            .fromTo('#k-slide-1', ...inn(-45), 0.8)
-            .to('#k-slide-1', out(90), 2.0)
-            // 2: míč vpravo → text zprava doleva
-            .fromTo('#k-slide-2', ...inn(45), 3.0)
-            .to('#k-slide-2', out(-90), 4.1)
-            // 3: míč znovu vlevo → text zleva
-            .fromTo('#k-slide-3', ...inn(-45), 5.0)
-            .to('#k-slide-3', out(90), 6.1)
-            .to({}, { duration: 0.2 }, 6.8); // doplnění na délku 7
+        // Texty vyjíždějí přímo zpoza středu míče (míč má z-index nad nimi).
+        // side 'L' = míč vlevo (text roste doprava), 'R' = míč vpravo (text roste doleva).
+        const reveals = [];
+        const makeReveal = (id, side) => {
+            const el = document.getElementById(id);
+            const st = { p: 0 };
+            const apply = () => {
+                const L = window.mikasaLayout || { vw: innerWidth, vh: innerHeight, r: 200, offset: 300, mobile: false, mobileY: 0 };
+                const p = st.p;
+                let tx = 0, ty = 0, clip = 'none';
+                if (p < 1) {
+                    if (L.mobile) {
+                        ty = -(1 - p) * (L.r + 20);
+                        const ballCy = L.vh * 0.5 + L.mobileY;
+                        clip = `inset(${Math.max(ballCy - ty, 0).toFixed(0)}px 0 0 0)`;
+                    } else if (side === 'L') {
+                        tx = -(1 - p) * (L.r + 24);
+                        clip = `inset(0 0 0 ${Math.max(L.vw / 2 - L.offset - tx, 0).toFixed(0)}px)`;
+                    } else {
+                        tx = (1 - p) * (L.r + 24);
+                        clip = `inset(0 ${Math.max(L.vw - (L.vw / 2 + L.offset - tx), 0).toFixed(0)}px 0 0)`;
+                    }
+                }
+                el.style.opacity = Math.min(1, p * 4).toFixed(3);
+                el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+                el.style.clipPath = clip;
+            };
+            apply();
+            reveals.push(apply);
+            return { st, apply };
+        };
+        window.addEventListener('mikasa-layout', () => reveals.forEach((f) => f()));
+        const r1 = makeReveal('k-slide-1', 'L');
+        const r2 = makeReveal('k-slide-2', 'R');
+        const r3 = makeReveal('k-slide-3', 'L');
+        const emerge = (r, time) => kineticTl.fromTo(r.st, { p: 0 }, { p: 1, duration: 0.7, ease: 'power2.out', onUpdate: r.apply }, time);
+        const retract = (r, time) => kineticTl.to(r.st, { p: 0, duration: 0.5, ease: 'power2.in', onUpdate: r.apply }, time);
+        // časy jsou shodné s dráhou míče (JOURNEY_T = 7)
+        emerge(r1, 0.9);   retract(r1, 1.7);   // míč vlevo
+        emerge(r2, 3.1);   retract(r2, 3.8);   // míč vpravo
+        emerge(r3, 5.1);   retract(r3, 5.7);   // míč vlevo
+        kineticTl.to({}, { duration: 0.2 }, 6.8); // doplnění na délku 7
 
         // =====================================================================
         // 2. ACTION PHOTO SWITCHER
