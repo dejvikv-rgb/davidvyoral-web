@@ -813,12 +813,28 @@
         .mq-wrap { transform: skewX(var(--sk,0deg)); will-change: transform; }
         #sezona-2027 { background:#050914; position:relative; overflow:hidden; }
         #sezona-2027::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 50% 60% at 85% 10%, rgba(6,182,212,.18), transparent 70%); pointer-events:none; }
-        .tl-line { position:absolute; left:0; right:0; top:34px; height:2px; background: linear-gradient(90deg, transparent, rgba(6,182,212,.7), rgba(16,185,129,.7), transparent); }
-        .pillar { background: rgba(5,9,20,.45); border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:1.6rem; position:relative; backdrop-filter: blur(8px); }
-        .pillar .dot { position:absolute; top:-45px; left:1.6rem; width:14px; height:14px; border-radius:50%; background:#06B6D4; box-shadow:0 0 0 6px rgba(6,182,212,.2), 0 0 20px #06B6D4; }
-        .pillar .num { font: 400 3.2rem/1 'Anton',sans-serif; color: rgba(255,255,255,.14); position:absolute; right:1.2rem; top:.7rem; }
-        .pillar .mini { border-top:1px solid rgba(255,255,255,.1); padding-top:.8rem; margin-top:.8rem; }
-
+        .rm-grid { position:relative; display:grid; grid-template-columns:1fr; gap:1.5rem; }
+        .rm-line { display:none; position:absolute; left:0; right:0; top:7px; height:2px; background:linear-gradient(90deg, rgba(6,182,212,.1), #06B6D4 20%, #10B981 85%, rgba(16,185,129,.2)); box-shadow:0 0 14px rgba(6,182,212,.6); }
+        .rm-item { position:relative; padding-top:0; }
+        .rm-node { display:none; position:absolute; top:0; left:1.6rem; width:16px; height:16px; border-radius:50%; background:#06B6D4; border:2px solid #050914; box-shadow:0 0 0 5px rgba(6,182,212,.18), 0 0 14px #06B6D4; transition:transform .35s, box-shadow .35s; z-index:2; }
+        .rm-item.final .rm-node { background:#10B981; box-shadow:0 0 0 5px rgba(16,185,129,.25), 0 0 18px #10B981; }
+        .rm-item:hover .rm-node { transform:scale(1.35); box-shadow:0 0 0 8px rgba(6,182,212,.3), 0 0 30px #06B6D4, 0 0 60px rgba(6,182,212,.6); }
+        .rm-item.final:hover .rm-node { box-shadow:0 0 0 8px rgba(16,185,129,.3), 0 0 30px #10B981, 0 0 60px rgba(16,185,129,.6); }
+        .rm-card { position:relative; overflow:hidden; height:100%; background:rgba(255,255,255,.03); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:1.6rem 1.4rem 1.7rem; transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s; }
+        .rm-item:hover .rm-card { transform:translateY(-6px); border-color:rgba(6,182,212,.7); box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 24px rgba(6,182,212,.25); }
+        .rm-card .big { position:absolute; right:.6rem; bottom:-1.2rem; font:400 8.5rem/1 'Anton',sans-serif; color:rgba(255,255,255,.06); pointer-events:none; user-select:none; }
+        .rm-tag { position:relative; display:inline-block; font-size:.62rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#06B6D4; background:rgba(6,182,212,.12); border:1px solid rgba(6,182,212,.35); border-radius:99px; padding:.3rem .7rem; }
+        .rm-card h3, .rm-card p { position:relative; }
+        .rm-item.final .rm-card { border-color:rgba(16,185,129,.55); background:linear-gradient(160deg, rgba(16,185,129,.1), rgba(6,182,212,.04)); box-shadow:0 0 34px rgba(16,185,129,.25), inset 0 0 40px rgba(16,185,129,.05); }
+        .rm-item.final:hover .rm-card { border-color:#10B981; box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 46px rgba(16,185,129,.45); }
+        .rm-item.final .rm-tag { color:#10B981; background:rgba(16,185,129,.14); border-color:rgba(16,185,129,.5); }
+        .rm-item.final .rm-tag { margin-top:1.4rem; }
+        .rm-badge { position:absolute; top:1rem; right:1rem; z-index:2; font-size:.6rem; font-weight:800; letter-spacing:.12em; color:#050914; background:#10B981; border-radius:99px; padding:.25rem .6rem; box-shadow:0 0 14px rgba(16,185,129,.7); }
+        @media (min-width:1024px) {
+            .rm-grid { grid-template-columns:repeat(4,1fr); gap:1.25rem; }
+            .rm-line, .rm-node { display:block; }
+            .rm-item { padding-top:2.6rem; }
+        }
 
         /* --- GLASS NAVBAR + PROGRESS --- */
         html { scroll-behavior:smooth; }
@@ -994,28 +1010,38 @@
                 <div class="b-kicker mb-3">ROADMAPA &amp; TURNAJOVÝ KALENDÁŘ</div>
                 <h2 class="b-h rc-lit" style="font-size:clamp(2.6rem,7vw,6rem)">Sezóna 2027<br><span style="color:#06B6D4">Cesta na World Tour</span></h2>
             </div>
-            <div class="relative">
-                <div class="tl-line hidden md:block"></div>
-                <div class="grid md:grid-cols-3 gap-14 md:gap-6 pt-0 md:pt-12">
-                    <div class="pillar slide-in from-l">
-                        <i class="dot hidden md:block"></i><span class="num">01</span>
-                        <div class="text-xs font-bold text-cyanVolt uppercase tracking-wider">Únor – Duben 2027 • Příprava</div>
-                        <h3 class="font-display text-xl font-bold text-white mt-2">HMČR Mužů</h3>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Halové mistrovství České republiky jako ostrý start nové sezóny.</p>
-                        <div class="mini"><h3 class="font-display text-base font-bold text-white">10denní kemp v Itálii</h3>
-                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">Intenzivní herní příprava na venkovním písku před hlavním okruhem.</p></div>
+            <div class="rm-grid">
+                <div class="rm-line"></div>
+                <div class="rm-item slide-in from-l" style="transition-delay:0.00s">
+                    <i class="rm-node"></i>
+                    <div class="rm-card"><span class="big">01</span>
+                        <span class="rm-tag">VSTUP DO SEZÓNY • ČESKÝ OKRUH</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">01 • MUŽSKÝ HOMERUN</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Ostrý start nové sezóny v mužské kategorii na domácí půdě — herní prověrka pod tlakem proti nejlepším českým párům a sbírání bodů do celostátního žebříčku.</p>
                     </div>
-                    <div class="pillar slide-in from-b" style="transition-delay:.15s">
-                        <i class="dot hidden md:block" style="background:#10B981;box-shadow:0 0 0 6px rgba(16,185,129,.2),0 0 20px #10B981"></i><span class="num">02</span>
-                        <div class="text-xs font-bold text-emeraldVolt uppercase tracking-wider">Léto 2027 • Domácí tituly</div>
-                        <h3 class="font-display text-xl font-bold text-white mt-2">MČR U22 &amp; ME U22</h3>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Boj o titul na MČR U22 a kvalifikace na Mistrovství Evropy do 22 let.</p>
+                </div>
+                <div class="rm-item slide-in from-b" style="transition-delay:0.15s">
+                    <i class="rm-node"></i>
+                    <div class="rm-card"><span class="big">02</span>
+                        <span class="rm-tag">PŘEDSEZÓNNÍ KEMP • JADRAN</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">02 • TÝMOVÉ SOUSTŘEDĚNÍ – PESCARA (ITÁLIE)</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Intenzivní týmový tréninkový blok přímo na italském pobřeží v Pescaře — dvoufázová příprava na písku, ladění taktiky se Simonem a sparing proti mezinárodním dvojicím.</p>
                     </div>
-                    <div class="pillar slide-in from-r" style="transition-delay:.3s">
-                        <i class="dot hidden md:block"></i><span class="num">03</span>
-                        <div class="text-xs font-bold text-cyanVolt uppercase tracking-wider">Mezinárodní okruh</div>
-                        <h3 class="font-display text-xl font-bold text-white mt-2">FIVB Futures &amp; MEVZA</h3>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Starty na FIVB World Tour Futures/Challenge, MEVZA a MČR mužů.</p>
+                </div>
+                <div class="rm-item slide-in from-b" style="transition-delay:0.30s">
+                    <i class="rm-node"></i>
+                    <div class="rm-card"><span class="big">03</span>
+                        <span class="rm-tag">MEZINÁRODNÍ OKRUH • FIVB PRO TOUR</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">03 • MEVZA, FUTURES &amp; CHALLENGE WORLD TOUR</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Konfrontace se světovou a středoevropskou špičkou na turnajích MEVZA a světové sérii FIVB Beach Pro Tour (Futures &amp; Challenge) — posun herního tempa a sbírání mezinárodních zkušeností.</p>
+                    </div>
+                </div>
+                <div class="rm-item final slide-in from-r" style="transition-delay:0.45s">
+                    <i class="rm-node"></i>
+                    <div class="rm-card"><span class="rm-badge">HLAVNÍ CÍL</span><span class="big">04</span>
+                        <span class="rm-tag">HLAVNÍ VRCHOL SEZÓNY • FINÁLE</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">04 • MČR U22 &amp; KVALIFIKACE NA ME DO 22 LET</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Útok na titul na Mistrovství České republiky do 22 let a boj o postup na Mistrovství Evropy U22 — hlavní cíl, ke kterému směřuje celoroční příprava.</p>
                     </div>
                 </div>
             </div>
