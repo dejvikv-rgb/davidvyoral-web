@@ -614,156 +614,442 @@
         })();
     </script>
 
-    <!-- 3D SKAUTING (karty přesunuté pod úspěchy) -->
-    <section id="skauting" class="fg-card-layer py-24 border-t border-white/10 bg-midnight">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-xs font-bold tracking-[0.25em] text-cyanVolt uppercase mb-2">HRÁČSKÁ ANALYTIKA</div>
-            <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white uppercase tracking-tight mb-10">3D Skauting</h2>
-            <div class="grid lg:grid-cols-5 gap-6">
-                <div class="lg:col-span-3 glass-panel-cyan rounded-3xl p-4 sm:p-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <!-- ======================================================================= -->
+    <!-- SPODNÍ ČÁST: 3D SKAUTING • SEZÓNA 2027 • PARTNERSTVÍ • FOOTER           -->
+    <!-- ======================================================================= -->
+    <style>
+        /* --- sdílené: postupné rozsvěcování písmen (stejný princip jako v Úspěších) --- */
+        .rc-scope .reveal-word { display: inline-block; white-space: nowrap; }
+        .rc-scope .reveal-char { opacity: 0.2; transition: opacity .35s ease, text-shadow .35s ease; }
+        .rc-scope .reveal-char.lit { opacity: 1; }
+        .rc-scope .reveal-accent .reveal-char.lit { text-shadow: 0 0 18px rgba(6,182,212,.65), 0 0 40px rgba(6,182,212,.3); }
+        .b-kicker { font: 700 .75rem/1 'Inter',sans-serif; letter-spacing: .25em; text-transform: uppercase; color: #06B6D4; }
+        .b-h { font-family: 'Anton','Space Grotesk',Impact,sans-serif; text-transform: uppercase; line-height: .92; letter-spacing: -.01em; font-size: clamp(2.8rem, 9vw, 8.5rem); color: #fff; }
+        .slide-in { opacity: 0; transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+        .slide-in.from-l { transform: translateX(-90px); }
+        .slide-in.from-r { transform: translateX(90px); }
+        .slide-in.from-b { transform: translateY(50px); }
+        .slide-in.in { opacity: 1; transform: none; }
+
+        /* --- 3D SKAUTING --- */
+        #skauting { background: #050914; overflow: hidden; }
+        #skauting::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 60% 50% at 30% 40%, rgba(6,182,212,.12), transparent 70%); pointer-events:none; }
+        .court-stage { perspective: 1300px; }
+        .court-tilt { transform-style: preserve-3d; transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .25s ease-out; will-change: transform; }
+        .court { position: relative; aspect-ratio: 16/9; transform-style: preserve-3d; transform: rotateX(54deg) scale(.96); border-radius: 14px;
+            background: linear-gradient(160deg, #123a63 0%, #0b2542 60%, #0a1d36 100%); box-shadow: 0 0 0 3px rgba(6,182,212,.55), 0 60px 80px -20px rgba(6,182,212,.35), 0 0 120px rgba(6,182,212,.18); }
+        .court svg.lines { position:absolute; inset:0; width:100%; height:100%; }
+        .court-net { position:absolute; left:50%; top:0; height:100%; width:46px; transform-origin: 0 0; transform: rotateY(-90deg);
+            background: repeating-linear-gradient(0deg, rgba(255,255,255,.28) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 1px, transparent 1px 8px); border-top: 2px solid #fff; box-shadow: 0 0 18px rgba(6,182,212,.6); pointer-events:none; }
+        .hs { position:absolute; transform: translate(-50%,-50%) rotateX(-54deg); transform-origin: 50% 50%; cursor:pointer; background:none; border:0; padding:0; z-index:3; }
+        .hs-dot { display:block; width:22px; height:22px; border-radius:50%; background:#06B6D4; border:3px solid #fff; box-shadow: 0 0 22px #06B6D4; position:relative; transition: background .3s, transform .3s; }
+        .hs-dot::before, .hs-dot::after { content:''; position:absolute; inset:-3px; border-radius:50%; border:2px solid #06B6D4; animation: hsPulse 2.2s ease-out infinite; }
+        .hs-dot::after { animation-delay: 1.1s; }
+        @keyframes hsPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+        .hs-label { position:absolute; left:50%; top:30px; transform: translateX(-50%); white-space:nowrap; font: 800 10px/1 'Space Grotesk',sans-serif; letter-spacing:.14em; padding:5px 9px; border-radius:99px; background: rgba(5,9,20,.85); border:1px solid rgba(6,182,212,.4); color:#cbd5e1; transition: all .3s; }
+        .hs.on .hs-dot { background:#FFD400; transform: scale(1.25); box-shadow: 0 0 30px #FFD400; }
+        .hs.on .hs-dot::before, .hs.on .hs-dot::after { border-color:#FFD400; }
+        .hs.on .hs-label { background:#FFD400; color:#050914; border-color:#FFD400; }
+        .court-path { stroke-dasharray: 600; stroke-dashoffset: 600; transition: opacity .3s; opacity:0; }
+        .court-path.show { opacity:1; animation: dash 1.2s ease forwards; }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+        .sc-chip { padding: .55rem .9rem; border-radius: 10px; font: 700 .72rem/1 Inter,sans-serif; background: rgba(10,18,38,.8); color:#cbd5e1; border:1px solid rgba(255,255,255,.12); transition: all .25s; }
+        .sc-chip:hover { color:#fff; border-color: rgba(6,182,212,.6); }
+        .sc-chip.on { background:#06B6D4; color:#050914; border-color:#06B6D4; }
+        .sc-card { transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+        .sc-card.swap { opacity:0; transform: translateY(14px) scale(.985); }
+        .sc-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.1); overflow:hidden; }
+        .sc-bar > i { display:block; height:100%; width:0; border-radius:99px; background: linear-gradient(90deg,#06B6D4,#10B981); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+
+        /* --- MARQUEE + SEZÓNA --- */
+        #marquee { background:#050914; overflow:hidden; padding: 2.5rem 0; position:relative; border-top:1px solid rgba(255,255,255,.08); }
+        .mq-row { display:flex; width:max-content; will-change: transform; font-family:'Anton',Impact,sans-serif; text-transform:uppercase; font-size: clamp(3.5rem, 11vw, 10rem); line-height:1.05; white-space:nowrap; }
+        .mq-row span { padding-right: .35em; }
+        .mq-fill { color:#fff; }
+        .mq-line { color: transparent; -webkit-text-stroke: 2px #06B6D4; }
+        .mq-wrap { transform: skewX(var(--sk,0deg)); will-change: transform; }
+        #sezona-2027 { background:#0F294A; position:relative; overflow:hidden; }
+        #sezona-2027::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 50% 60% at 85% 10%, rgba(6,182,212,.18), transparent 70%); pointer-events:none; }
+        .tl-line { position:absolute; left:0; right:0; top:34px; height:2px; background: linear-gradient(90deg, transparent, rgba(6,182,212,.7), rgba(16,185,129,.7), transparent); }
+        .pillar { background: rgba(5,9,20,.45); border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:1.6rem; position:relative; backdrop-filter: blur(8px); }
+        .pillar .dot { position:absolute; top:-45px; left:1.6rem; width:14px; height:14px; border-radius:50%; background:#06B6D4; box-shadow:0 0 0 6px rgba(6,182,212,.2), 0 0 20px #06B6D4; }
+        .pillar .num { font: 400 3.2rem/1 'Anton',sans-serif; color: rgba(255,255,255,.14); position:absolute; right:1.2rem; top:.7rem; }
+        .pillar .mini { border-top:1px solid rgba(255,255,255,.1); padding-top:.8rem; margin-top:.8rem; }
+
+        /* --- PARTNERSTVÍ --- */
+        #partnerstvi { background:#050914; position:relative; overflow:hidden; }
+        #partnerstvi::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 50% 60% at 75% 45%, rgba(6,182,212,.16), transparent 70%), radial-gradient(ellipse 40% 40% at 10% 90%, rgba(16,185,129,.1), transparent 70%); pointer-events:none; }
+        .pass-stage { perspective: 1000px; }
+        .pass { position:relative; width:100%; max-width:480px; aspect-ratio: 1.586; margin:0 auto; border-radius:24px; transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); overflow:hidden;
+            background: linear-gradient(135deg, #1b3350 0%, #0b1a30 45%, #16314f 70%, #0a1426 100%); border:1px solid rgba(255,255,255,.25);
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), 0 0 70px rgba(6,182,212,.25), inset 0 0 0 1px rgba(255,255,255,.06); }
+        .pass.live { transition: transform .08s linear; }
+        .pass::before { content:''; position:absolute; inset:0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px); }
+        .pass .sheen { position:absolute; inset:-20%; pointer-events:none; mix-blend-mode: color-dodge; opacity:.55;
+            background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.85), transparent 35%), conic-gradient(from calc(var(--mx-n,0) * 360deg) at var(--mx,50%) var(--my,50%), #ff6ec7, #ffd400, #10b981, #06b6d4, #7c5cff, #ff6ec7); filter: saturate(1.2); }
+        .pass .glare { position:absolute; inset:0; pointer-events:none; background: linear-gradient(105deg, transparent calc(var(--mx,50%) - 18%), rgba(255,255,255,.22) var(--mx,50%), transparent calc(var(--mx,50%) + 18%)); }
+        .pass-inner { position:absolute; inset:0; padding: 7% 7%; display:flex; flex-direction:column; justify-content:space-between; transform: translateZ(40px); }
+        .pass-chip { width:52px; height:38px; border-radius:8px; background: linear-gradient(135deg,#f5d77a,#b98a1d 60%,#f5d77a); position:relative; }
+        .pass-chip::after { content:''; position:absolute; inset:6px 10px; border:1px solid rgba(0,0,0,.35); border-radius:4px; }
+        .btn-main { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; padding:.95rem 1.3rem; border-radius:14px; font: 800 .78rem/1 'Space Grotesk',sans-serif; letter-spacing:.1em; text-transform:uppercase; transition: all .25s; cursor:pointer; border:0; }
+        .btn-copy { background: linear-gradient(90deg,#06B6D4,#10B981); color:#050914; }
+        .btn-copy.done { background:#FFD400; }
+        .btn-ghost { background: rgba(255,255,255,.06); color:#fff; border:1px solid rgba(255,255,255,.2); }
+        .btn-ghost:hover { border-color:#06B6D4; color:#06B6D4; }
+        .btn-main:hover { transform: translateY(-2px); }
+        .benefit { border-top:1px solid rgba(255,255,255,.14); padding: 1.1rem 0; display:flex; gap:1rem; align-items:flex-start; }
+        .benefit .n { font:400 1.8rem/1 'Anton',sans-serif; color:#06B6D4; min-width:2.2rem; }
+        #vip-modal { position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; padding:1rem; background: rgba(5,9,20,.8); backdrop-filter: blur(8px); }
+        #vip-modal.open { display:flex; }
+        .m-in { width:100%; max-width:30rem; border-radius:24px; padding:1.6rem; background:#0A1226; border:1px solid rgba(6,182,212,.35); box-shadow:0 30px 80px rgba(0,0,0,.6); animation: mIn .4s cubic-bezier(.2,.8,.2,1); }
+        @keyframes mIn { from { opacity:0; transform: translateY(24px) scale(.96); } }
+        .m-in input, .m-in textarea { width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:.75rem .9rem; color:#fff; font-size:.85rem; outline:none; }
+        .m-in input:focus, .m-in textarea:focus { border-color:#06B6D4; }
+        .site-foot a { transition: color .2s; } .site-foot a:hover { color:#06B6D4; }
+        @media (prefers-reduced-motion: reduce) { .hs-dot::before, .hs-dot::after { animation:none; } .court-tilt, .pass { transition:none; } }
+    </style>
+
+    <!-- 3D SKAUTING -->
+    <section id="skauting" class="fg-card-layer py-24 sm:py-32 border-t border-white/10 rc-scope">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="b-kicker mb-4">HRÁČSKÁ ANALYTIKA &amp; 3D MODEL</div>
+            <h2 class="b-h rc-lit mb-3">3D Skauting<br><span style="color:#06B6D4">Analýza hry</span></h2>
+            <p class="text-sm sm:text-base text-slate-400 max-w-xl mb-12">Prohlédni si herní záběry, statistiky a profil hráče. Najeď nebo klikni na hotspot na kurtu.</p>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- kurt -->
+                <div class="lg:col-span-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span class="px-3 py-1 rounded-lg bg-midnight/85 border border-cyanVolt/30 text-[11px] font-bold text-cyanVolt tracking-wider">3D SKAUTING • MATCH ACTION VIEWER</span>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button onclick="selectAction(0)" id="tab-0" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-cyanVolt text-midnight transition-colors">Obrana v poli</button>
-                            <button onclick="selectAction(1)" id="tab-1" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Signál &amp; Příjem</button>
-                            <button onclick="selectAction(2)" id="tab-2" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Útok &amp; Smeč</button>
-                            <button onclick="selectAction(3)" id="tab-3" class="action-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-midnight/80 text-slate-300 hover:text-white transition-colors">Profil</button>
+                        <span class="text-[11px] text-slate-500">pohni myší – kurt se naklání</span>
+                    </div>
+                    <div class="court-stage" id="court-stage" style="padding: 0 0 6% 0; margin-top:-4%;">
+                        <div class="court-tilt" id="court-tilt">
+                            <div class="court">
+                                <svg class="lines" viewBox="0 0 160 90" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".7">
+                                    <rect x="3" y="3" width="154" height="84"/>
+                                    <line x1="80" y1="3" x2="80" y2="87" stroke-width="1.2"/>
+                                    <g stroke="rgba(255,255,255,.12)" stroke-width=".3"><line x1="3" y1="31" x2="157" y2="31"/><line x1="3" y1="59" x2="157" y2="59"/><line x1="42" y1="3" x2="42" y2="87"/><line x1="118" y1="3" x2="118" y2="87"/></g>
+                                    <path id="cp-1" class="court-path" d="M30 58 C 40 40, 40 30, 50 22" stroke="#FFD400" stroke-width="1.2"/>
+                                    <path id="cp-2" class="court-path" d="M112 62 L 40 24" stroke="#FFD400" stroke-width="1.2" stroke-linecap="round"/>
+                                    <path id="cp-3" class="court-path" d="M150 76 C 120 20, 100 20, 52 38" stroke="#FFD400" stroke-width="1.2"/>
+                                    <path id="cp-0" class="court-path" d="M26 62 C 40 50, 50 50, 60 44" stroke="#FFD400" stroke-width="1.2"/>
+                                </svg>
+                                <div class="court-net"></div>
+                                <button class="hs on" data-i="0" style="left:20%;top:68%"><span class="hs-dot"></span><span class="hs-label">OBRANA V POLI</span></button>
+                                <button class="hs" data-i="1" style="left:30%;top:26%"><span class="hs-dot"></span><span class="hs-label">PŘÍJEM &amp; PŘIHRÁVKA</span></button>
+                                <button class="hs" data-i="2" style="left:72%;top:62%"><span class="hs-dot"></span><span class="hs-label">ÚTOK PO LAJNĚ / DIAGONÁLA</span></button>
+                                <button class="hs" data-i="3" style="left:93%;top:84%"><span class="hs-dot"></span><span class="hs-label">SERVIS</span></button>
+                            </div>
                         </div>
                     </div>
-                    <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-midnight aspect-[16/9] shadow-2xl">
-                        <img id="scouting-photo" src="images/akce-rybicka.jpg" alt="David Vyoral v akci" class="w-full h-full object-cover transition-opacity duration-200">
-                        <div class="absolute bottom-3 left-3 bg-midnight/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
-                            <div id="scouting-title" class="text-xs sm:text-sm font-bold text-white">Obrana v poli • Zákrok v písku</div>
-                            <div id="scouting-sub" class="text-[11px] text-cyanVolt">Čtení útoku soupeře za blokem</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- B: zprava — statistiky -->
-                <div class="lg:col-span-2 glass-panel rounded-3xl p-5 sm:p-7 border border-cyanVolt/25">
-                    <div class="text-xs font-bold tracking-[0.25em] text-cyanVolt uppercase mb-2">HRÁČSKÁ ANALYTIKA &amp; 3D MODEL</div>
-                    <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight mb-2">3D Skauting</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 mb-5">Prohlédni si herní záběry, statistiky a profil hráče.</p>
-                    <div class="grid gap-4">
-                        <div class="bg-midnight/70 rounded-xl p-3.5 border border-white/10">
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
-                                <span class="text-slate-300">Obrana v poli &amp; Čtení hry</span>
-                                <span class="text-cyanVolt">94 / 100</span>
-                            </div>
-                            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-cyanVolt to-emeraldVolt w-[94%]"></div>
-                            </div>
-                        </div>
-                        <div class="bg-midnight/70 rounded-xl p-3.5 border border-white/10">
-                            <div class="flex justify-between text-xs font-bold mb-1.5">
-                                <span class="text-slate-300">Příjem podání &amp; Nahrávka</span>
-                                <span class="text-emeraldVolt">91 / 100</span>
-                            </div>
-                            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-cyanVolt to-emeraldVolt w-[91%]"></div>
-                            </div>
-                        </div>
+                    <div class="flex flex-wrap gap-2 mt-2" id="sc-chips">
+                        <button class="sc-chip on" data-i="0">Obrana v poli</button>
+                        <button class="sc-chip" data-i="1">Signál &amp; Příjem</button>
+                        <button class="sc-chip" data-i="2">Útok &amp; Smeč</button>
+                        <button class="sc-chip" data-i="3">Servis &amp; Profil</button>
                     </div>
                 </div>
 
-                <!-- C: zleva — Player Profile -->
-                <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 border border-emeraldVolt/25">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
+                <!-- detailní karta -->
+                <div class="lg:col-span-5">
+                    <div id="sc-card" class="sc-card glass-panel-cyan rounded-3xl overflow-hidden">
+                        <div class="relative aspect-[16/10] bg-midnight">
+                            <img id="sc-photo" src="images/akce-rybicka.jpg" alt="David Vyoral v akci" class="w-full h-full object-cover">
+                            <div class="absolute inset-0" style="background:linear-gradient(0deg,rgba(5,9,20,.9),transparent 55%)"></div>
+                            <div class="absolute bottom-3 left-4 right-4">
+                                <div id="sc-title" class="text-sm sm:text-base font-bold text-white"></div>
+                                <div id="sc-sub" class="text-xs text-cyanVolt"></div>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6">
+                            <div class="flex items-end justify-between gap-4">
+                                <div>
+                                    <div id="sc-metric" class="text-xs font-bold text-slate-300 mb-1"></div>
+                                    <div class="font-display font-extrabold text-6xl text-white leading-none"><span id="sc-num">0</span><span class="text-cyanVolt text-3xl"> %</span></div>
+                                </div>
+                                <span id="sc-tag" class="px-2.5 py-1 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold tracking-wider uppercase"></span>
+                            </div>
+                            <div class="sc-bar mt-4"><i id="sc-bar"></i></div>
+                            <p id="sc-desc" class="text-sm text-slate-300 leading-relaxed mt-4"></p>
+                        </div>
                     </div>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Fyzický profil hráče</h3>
-                    <div class="grid grid-cols-2 gap-3 text-xs">
-                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                            <span class="text-slate-400 block">Specializace</span>
-                            <span class="font-bold text-white">Defender (Polař)</span>
-                        </div>
-                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                            <span class="text-slate-400 block">Klub</span>
-                            <span class="font-bold text-cyanVolt">Prague Beach Team</span>
-                        </div>
+                </div>
+            </div>
+
+            <!-- Player profile -->
+            <div class="mt-10 glass-panel rounded-3xl p-5 sm:p-6 border border-emeraldVolt/25">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Fyzický profil hráče</h3>
+                <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Specializace</span><span class="font-bold text-white">Defender (Polař)</span></div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Klub</span><span class="font-bold text-cyanVolt">Prague Beach Team</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KINETIC MARQUEE -->
+    <section id="marquee" class="fg-card-layer" aria-label="FIVB Beach Pro Tour • MEVZA • MČR U22 • Praha">
+        <div class="mq-wrap" id="mq-wrap">
+            <div class="mq-row mq-fill" id="mq-a"></div>
+            <div class="mq-row mq-line" id="mq-b"></div>
+        </div>
+    </section>
+
+    <!-- SEZÓNA 2027 -->
+    <section id="sezona-2027" class="fg-card-layer py-24 sm:py-28 rc-scope">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="mb-20">
+                <div class="b-kicker mb-3">ROADMAPA &amp; TURNAJOVÝ KALENDÁŘ</div>
+                <h2 class="b-h rc-lit" style="font-size:clamp(2.6rem,7vw,6rem)">Sezóna 2027<br><span style="color:#06B6D4">Cesta na World Tour</span></h2>
+            </div>
+            <div class="relative">
+                <div class="tl-line hidden md:block"></div>
+                <div class="grid md:grid-cols-3 gap-14 md:gap-6 pt-0 md:pt-12">
+                    <div class="pillar slide-in from-l">
+                        <i class="dot hidden md:block"></i><span class="num">01</span>
+                        <div class="text-xs font-bold text-cyanVolt uppercase tracking-wider">Únor – Duben 2027 • Příprava</div>
+                        <h3 class="font-display text-xl font-bold text-white mt-2">HMČR Mužů</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Halové mistrovství České republiky jako ostrý start nové sezóny.</p>
+                        <div class="mini"><h3 class="font-display text-base font-bold text-white">10denní kemp v Itálii</h3>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">Intenzivní herní příprava na venkovním písku před hlavním okruhem.</p></div>
+                    </div>
+                    <div class="pillar slide-in from-b" style="transition-delay:.15s">
+                        <i class="dot hidden md:block" style="background:#10B981;box-shadow:0 0 0 6px rgba(16,185,129,.2),0 0 20px #10B981"></i><span class="num">02</span>
+                        <div class="text-xs font-bold text-emeraldVolt uppercase tracking-wider">Léto 2027 • Domácí tituly</div>
+                        <h3 class="font-display text-xl font-bold text-white mt-2">MČR U22 &amp; ME U22</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Boj o titul na MČR U22 a kvalifikace na Mistrovství Evropy do 22 let.</p>
+                    </div>
+                    <div class="pillar slide-in from-r" style="transition-delay:.3s">
+                        <i class="dot hidden md:block"></i><span class="num">03</span>
+                        <div class="text-xs font-bold text-cyanVolt uppercase tracking-wider">Mezinárodní okruh</div>
+                        <h3 class="font-display text-xl font-bold text-white mt-2">FIVB Futures &amp; MEVZA</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Starty na FIVB World Tour Futures/Challenge, MEVZA a MČR mužů.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ======================================================================= -->
-    <!-- 5. PLÁN SEZÓNY 2027                                                     -->
-    <!-- ======================================================================= -->
-    <section id="sezona-2027" class="fg-card-layer py-20 border-t border-white/10 bg-midnight/90">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-12">
-                <div class="text-xs font-bold tracking-[0.25em] text-cyanVolt uppercase mb-2">ROADMAPA & TURNAJOVÝ KALENDÁŘ</div>
-                <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white uppercase tracking-tight">Sezóna 2027</h2>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-cyanVolt">
-                    <div class="text-xs font-bold text-cyanVolt uppercase">ÚNOR 2027</div>
-                    <h3 class="font-display text-lg font-bold text-white mt-1">HMČR Mužů</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Halové mistrovství České republiky jako ostrý start nové sezóny.</p>
-                </div>
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-emeraldVolt">
-                    <div class="text-xs font-bold text-emeraldVolt uppercase">DUBEN 2027</div>
-                    <h3 class="font-display text-lg font-bold text-white mt-1">10denní kemp v Itálii</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Intenzivní herní příprava na venkovním písku před hlavním okruhem.</p>
-                </div>
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-cyanVolt">
-                    <div class="text-xs font-bold text-cyanVolt uppercase">LÉTO 2027</div>
-                    <h3 class="font-display text-lg font-bold text-white mt-1">MČR U22 & ME U22</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Boj o titul na MČR U22 a kvalifikace na Mistrovství Evropy do 22 let.</p>
-                </div>
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-emeraldVolt">
-                    <div class="text-xs font-bold text-emeraldVolt uppercase">MEZINÁRODNÍ OKRUH</div>
-                    <h3 class="font-display text-lg font-bold text-white mt-1">FIVB Futures & MEVZA</h3>
-                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Starty na FIVB World Tour Futures/Challenge, MEVZA a MČR mužů.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ======================================================================= -->
-    <!-- 6. PARTNERSTVÍ & KONTAKT                                                -->
-    <!-- ======================================================================= -->
-    <section id="partnerstvi" class="fg-card-layer py-24 border-t border-white/10 bg-midnight">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-block px-3.5 py-1 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-xs font-bold uppercase tracking-widest mb-4">
-                SPONZORING & SPOLUPRÁCE
-            </div>
-            <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white leading-tight uppercase">
-                Staňte se součástí cesty na světový okruh
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mt-5 leading-relaxed">
+    <!-- PARTNERSTVÍ & KONTAKT PRO SPONZORY -->
+    <section id="partnerstvi" class="fg-card-layer py-24 sm:py-32 border-t border-white/10 rc-scope">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="b-kicker mb-4" style="color:#10B981">SPONZORING &amp; SPOLUPRÁCE</div>
+            <h2 class="b-h rc-lit mb-6" style="font-size:clamp(2.6rem,7.5vw,6.8rem)">Staň se součástí<br><span style="color:#06B6D4">cesty na světovou tour</span></h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-14">
                 Viditelnost značky na dresech, turnajích v ČR i zahraničí a autentický video obsah na Instagramu a TikToku (<span id="mediakit-ig-val" class="text-cyanVolt font-bold">36.5K</span> zhlédnutí Reels měsíčně).
             </p>
 
-            <div class="grid sm:grid-cols-3 gap-4 mt-10 text-left">
-                <a href="mailto:david.vyoral@icloud.com?subject=Spolupráce%20-%20David%20Vyoral" class="glass-panel-cyan rounded-2xl p-5 hover:scale-[1.02] transition-transform block">
-                    <div class="text-cyanVolt mb-2"><i data-lucide="mail" class="w-5 h-5"></i></div>
-                    <div class="text-xs text-slate-400">E-mail</div>
-                    <div class="text-sm font-bold text-white mt-0.5">david.vyoral@icloud.com</div>
-                </a>
-                <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 hover:border-emeraldVolt/50 transition-all block">
-                    <div class="flex items-center justify-between text-emeraldVolt mb-2">
-                        <span class="text-sm font-bold" aria-label="Instagram">IG</span>
-                        <span id="ig-card-badge" class="text-xs font-bold text-cyanVolt">36.5K</span>
+            <div class="grid lg:grid-cols-2 gap-14 items-start">
+                <div>
+                    <div class="benefit slide-in from-l"><span class="n">01</span><div><h3 class="font-display font-bold text-white text-lg">Viditelnost na dresech &amp; sociálních sítích</h3><p class="text-sm text-slate-400 mt-1">Logo na dresu a pravidelný autentický obsah na Instagramu a TikToku.</p></div></div>
+                    <div class="benefit slide-in from-l" style="transition-delay:.12s"><span class="n">02</span><div><h3 class="font-display font-bold text-white text-lg">MČR, MEVZA &amp; FIVB Pro Tour</h3><p class="text-sm text-slate-400 mt-1">Propojení se značkou na turnajích v ČR i na mezinárodním okruhu.</p></div></div>
+                    <div class="benefit slide-in from-l" style="transition-delay:.24s; border-bottom:1px solid rgba(255,255,255,.14)"><span class="n">03</span><div><h3 class="font-display font-bold text-white text-lg">B2B &amp; event aktivace</h3><p class="text-sm text-slate-400 mt-1">Společné akce, tréninky a obsah na míru pro vaše klienty a tým.</p></div></div>
+
+                    <div class="grid sm:grid-cols-2 gap-3 mt-8">
+                        <button id="copy-mail" class="btn-main btn-copy" style="justify-content:center"><i data-lucide="copy" class="w-4 h-4"></i><span id="copy-mail-t">david.vyoral@icloud.com</span></button>
+                        <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="btn-main btn-ghost" style="justify-content:center"><span>IG</span> @d.vyoral <span id="ig-card-badge" class="text-cyanVolt">36.5K</span></a>
+                        <button id="open-vip" class="btn-main btn-ghost sm:col-span-2" style="justify-content:center"><i data-lucide="download" class="w-4 h-4"></i>Stáhnout sponzorský one-pager</button>
                     </div>
-                    <div class="text-xs text-slate-400">Instagram</div>
-                    <div class="text-sm font-bold text-white mt-0.5">@d.vyoral</div>
-                </a>
-                <div class="glass-panel rounded-2xl p-5">
-                    <div class="text-cyanVolt mb-2"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
-                    <div class="text-xs text-slate-400">Domovská základna</div>
-                    <div class="text-sm font-bold text-white mt-0.5">Praha • Prague Beach Team</div>
+                    <p class="text-xs text-slate-500 mt-4">Domovská základna: Praha • Prague Beach Team</p>
+                </div>
+
+                <div class="pass-stage slide-in from-r" id="pass-stage">
+                    <div class="pass" id="pass">
+                        <div class="sheen"></div><div class="glare"></div>
+                        <div class="pass-inner">
+                            <div class="flex items-start justify-between">
+                                <div><div class="font-display font-extrabold text-white tracking-widest text-sm">VIP PARTNER PASS</div><div class="text-[10px] tracking-[.3em] text-cyan-300 mt-1">SEASON 2027</div></div>
+                                <div class="pass-chip"></div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] tracking-[.3em] text-slate-300 mb-1">PRAGUE BEACH TEAM • FIVB • MEVZA • MČR</div>
+                                <div class="display-condensed text-white" style="font-size:clamp(1.8rem,5vw,2.9rem);line-height:1">DAVID VYORAL</div>
+                                <div class="flex items-end justify-between mt-2">
+                                    <div class="text-[11px] sm:text-xs font-bold tracking-[.22em] text-cyanVolt">OFFICIAL PARTNER PASS 2027</div>
+                                    <div class="text-[10px] text-slate-300 tracking-widest">&amp; SIMON</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-[11px] text-slate-500 mt-6">pohni kurzorem po kartě</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="fg-card-layer border-t border-white/10 py-8 text-center text-xs text-slate-500 bg-midnight">
-        © 2026 David Vyoral • Beach Volleyball Athlete Portfolio
+    <!-- Modal: one-pager / schůzka -->
+    <div id="vip-modal" role="dialog" aria-modal="true" aria-label="Sponzorský one-pager">
+        <div class="m-in">
+            <div class="flex justify-between items-start mb-4">
+                <div><div class="b-kicker mb-1">SPONZORSKÝ ONE-PAGER</div><h3 class="font-display font-extrabold text-white text-xl">Domluvme schůzku</h3></div>
+                <button id="vip-close" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="Zavřít">&times;</button>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">PDF one-pager zatím není ke stažení. Napiš nám a pošleme ti ho spolu s nabídkou spolupráce.</p>
+            <form id="vip-form" class="grid gap-3">
+                <input name="name" placeholder="Jméno a příjmení" required>
+                <input name="company" placeholder="Firma">
+                <input name="email" type="email" placeholder="Tvůj e-mail" required>
+                <textarea name="msg" rows="3" placeholder="Zpráva / preferovaný termín schůzky"></textarea>
+                <button class="btn-main btn-copy" style="justify-content:center">Odeslat žádost</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="fg-card-layer border-t border-white/10 py-10 bg-midnight site-foot">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
+            <div class="font-display font-extrabold text-base tracking-wider text-white">DAVID <span class="text-cyanVolt">VYORAL</span> <span class="block md:inline text-[10px] font-medium tracking-normal text-slate-500 md:ml-2">© 2026 • Beach Volleyball Athlete Portfolio</span></div>
+            <nav class="flex flex-wrap justify-center gap-5 font-bold uppercase tracking-widest">
+                <a href="#uspechy">Úspěchy</a><a href="#skauting">3D Skauting</a><a href="#sezona-2027">Sezóna 2027</a><a href="#partnerstvi">Partnerství</a>
+            </nav>
+            <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 font-bold uppercase tracking-widest hover:border-cyanVolt hover:text-cyanVolt transition-colors">Nahoru <i data-lucide="arrow-up" class="w-4 h-4"></i></a>
+        </div>
     </footer>
+
+    <script>
+    (() => {
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---- postupné rozsvěcování písmen ---- */
+        const items = [];
+        const split = (node, chars) => {
+            [...node.childNodes].forEach(n => {
+                if (n.nodeType === 3) {
+                    const frag = document.createDocumentFragment();
+                    n.textContent.split(/(\s+)/).forEach(tok => {
+                        if (!tok) return;
+                        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+                        const w = document.createElement('span'); w.className = 'reveal-word';
+                        [...tok].forEach(ch => { const c = document.createElement('span'); c.className = 'reveal-char'; c.textContent = ch; w.appendChild(c); chars.push(c); });
+                        frag.appendChild(w);
+                    });
+                    n.replaceWith(frag);
+                } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+                    if (/06B6D4/i.test(n.getAttribute('style') || '')) n.classList.add('reveal-accent');
+                    split(n, chars);
+                }
+            });
+        };
+        $$('.rc-lit').forEach(h => { const chars = []; const label = h.textContent.replace(/\s+/g, ' ').trim(); split(h, chars); h.setAttribute('aria-label', label); items.push({ h, chars }); });
+        const lightUp = () => {
+            const vh = innerHeight;
+            items.forEach(({ h, chars }) => {
+                const r = h.getBoundingClientRect();
+                const start = vh * 0.9, end = vh * 0.45;
+                const p = Math.min(Math.max((start - r.top) / (start - end), 0), 1);
+                const n = Math.round(p * chars.length);
+                chars.forEach((c, i) => c.classList.toggle('lit', i < n));
+            });
+        };
+        addEventListener('scroll', lightUp, { passive: true }); addEventListener('resize', lightUp); addEventListener('load', lightUp); lightUp();
+
+        /* ---- slide-in ---- */
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+        $$('.slide-in').forEach(el => io.observe(el));
+
+        /* ---- 3D SKAUTING ---- */
+        // Pozn.: hodnoty 'pct' u Útoku a Servisu jsou orientační – nahradit skutečnými daty.
+        const SC = [
+            { src: 'images/akce-rybicka.jpg', title: 'Obrana v poli • Zákrok v písku', sub: 'Čtení útoku soupeře za blokem', metric: 'Obrana v poli & Čtení hry', pct: 94, tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
+            { src: 'images/akce-signal.jpg', title: 'Taktický signál & Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pct: 91, tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
+            { src: 'images/akce-smec.jpg', title: 'Útok z mezihry & Smeč', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pct: 84, tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
+            { src: 'images/hero-dres.jpg', title: 'Servis • Prague Beach Team', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pct: 80, tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
+        ];
+        const card = $('#sc-card'), num = $('#sc-num'), bar = $('#sc-bar');
+        let cur = -1, raf = 0;
+        const show = (i, instant) => {
+            if (i === cur) return; cur = i;
+            $$('.hs').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+            $$('.sc-chip').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+            $$('.court-path').forEach(p => { p.classList.remove('show'); }); void document.body.offsetWidth; $('#cp-' + i).classList.add('show');
+            const d = SC[i];
+            const apply = () => {
+                $('#sc-photo').src = d.src; $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
+                $('#sc-metric').textContent = d.metric; $('#sc-tag').textContent = d.tag; $('#sc-desc').textContent = d.desc;
+                bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = d.pct + '%';
+                cancelAnimationFrame(raf); const t0 = performance.now();
+                const step = t => { const k = Math.min((t - t0) / 1100, 1); num.textContent = Math.round(d.pct * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(step); };
+                raf = requestAnimationFrame(step);
+                card.classList.remove('swap');
+            };
+            if (instant) apply(); else { card.classList.add('swap'); setTimeout(apply, 220); }
+        };
+        $$('.hs').forEach(b => { b.addEventListener('mouseenter', () => show(+b.dataset.i)); b.addEventListener('click', () => show(+b.dataset.i)); b.addEventListener('focus', () => show(+b.dataset.i)); });
+        $$('.sc-chip').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+        // první zobrazení až při vstupu do viewportu (animace čísel)
+        const firstIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { show(0, true); firstIO.disconnect(); } }, { threshold: 0.3 });
+        firstIO.observe(card);
+        const stage = $('#court-stage'), tilt = $('#court-tilt');
+        if (!reduce) {
+            stage.addEventListener('mousemove', e => { const r = stage.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; tilt.style.setProperty('--ry', (px * 14).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-py * 10).toFixed(2) + 'deg'); });
+            stage.addEventListener('mouseleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+        }
+
+        /* ---- MARQUEE ---- */
+        const TXT = 'FIVB BEACH PRO TOUR • MEVZA • MČR U22 • PRAHA •';
+        const a = $('#mq-a'), b = $('#mq-b'), wrap = $('#mq-wrap'), sec = $('#marquee');
+        [a, b].forEach(r => { for (let i = 0; i < 4; i++) { const s = document.createElement('span'); s.textContent = TXT; if (i) s.setAttribute('aria-hidden', 'true'); r.appendChild(s); } });
+        let pos = 0, lastY = scrollY, vel = 0, vis = true;
+        new IntersectionObserver(es => vis = es[0].isIntersecting).observe(sec);
+        const loop = () => {
+            const y = scrollY; vel = vel * 0.9 + (y - lastY) * 0.1; lastY = y;
+            if (vis) {
+                const w = a.firstElementChild.getBoundingClientRect().width || 1;
+                pos += reduce ? 0 : 0.7 + Math.abs(vel) * 0.9;
+                const m = pos % w;
+                a.style.transform = `translate3d(${-m}px,0,0)`;
+                b.style.transform = `translate3d(${-w + m}px,0,0)`;
+                wrap.style.setProperty('--sk', Math.max(-8, Math.min(8, -vel * 0.35)).toFixed(2) + 'deg');
+            }
+            requestAnimationFrame(loop);
+        };
+        loop();
+
+        /* ---- VIP PASS ---- */
+        const pass = $('#pass'), ps = $('#pass-stage');
+        if (!reduce) {
+            ps.addEventListener('mousemove', e => {
+                const r = pass.getBoundingClientRect();
+                const px = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), py = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+                pass.classList.add('live');
+                pass.style.setProperty('--pry', ((px - .5) * 30).toFixed(2) + 'deg'); pass.style.setProperty('--prx', (-(py - .5) * 30).toFixed(2) + 'deg');
+                pass.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); pass.style.setProperty('--my', (py * 100).toFixed(1) + '%'); pass.style.setProperty('--mx-n', px.toFixed(3));
+            });
+            ps.addEventListener('mouseleave', () => { pass.classList.remove('live'); pass.style.setProperty('--pry', '0deg'); pass.style.setProperty('--prx', '0deg'); pass.style.setProperty('--mx', '50%'); pass.style.setProperty('--my', '50%'); });
+        }
+
+        /* ---- kopírování e-mailu ---- */
+        const MAIL = 'david.vyoral@icloud.com';
+        const cb = $('#copy-mail'), cbt = $('#copy-mail-t');
+        cb.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(MAIL); }
+            catch (_) { const t = document.createElement('textarea'); t.value = MAIL; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+            cb.classList.add('done'); cbt.textContent = 'E-mail zkopírován ✓';
+            setTimeout(() => { cb.classList.remove('done'); cbt.textContent = MAIL; }, 2200);
+        });
+
+        /* ---- modal ---- */
+        const modal = $('#vip-modal');
+        const close = () => modal.classList.remove('open');
+        $('#open-vip').addEventListener('click', () => { modal.classList.add('open'); $('#vip-form input').focus(); });
+        $('#vip-close').addEventListener('click', close);
+        modal.addEventListener('click', e => { if (e.target === modal) close(); });
+        addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+        $('#vip-form').addEventListener('submit', e => {
+            e.preventDefault(); const f = new FormData(e.target);
+            const body = `Jméno: ${f.get('name')}\nFirma: ${f.get('company') || '-'}\nE-mail: ${f.get('email')}\n\n${f.get('msg') || ''}`;
+            location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Sponzorský one-pager – ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+            close();
+        });
+    })();
+    </script>
 
     <script>
         lucide.createIcons();
