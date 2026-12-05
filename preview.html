@@ -444,12 +444,11 @@
         #uspechy .u-spot.s-l { left: 5%; }
         #uspechy .u-spot.s-r { right: 5%; }
         #uspechy .u-spot-rot { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
-        #uspechy .s-l .u-spot-rot { transform: rotate(-35deg); }
-        #uspechy .s-r .u-spot-rot { transform: rotate(35deg); }
+        #uspechy .u-spot-rot { transform: rotate(var(--ang, 35deg)); }
         #uspechy .u-spot svg { position: absolute; left: -30px; top: -54px; width: 60px; height: 72px; overflow: visible; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
         #uspechy .u-spot .u-lens-lit { opacity: 0; filter: drop-shadow(0 0 7px rgba(255,235,170,.95)) drop-shadow(0 0 16px rgba(255,220,140,.8)); }
         #uspechy .u-beam {
-            position: absolute; left: -120px; top: 0; width: 240px; height: min(540px, 85vw); opacity: 0; transform-origin: 50% 0;
+            position: absolute; left: calc(var(--bw, 240px) / -2); top: 0; width: var(--bw, 240px); height: var(--len, 480px); opacity: 0; transform-origin: 50% 0;
             clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
             background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, transparent 158deg, rgba(255,240,205,.55) 172deg, rgba(255,248,230,.75) 180deg, rgba(255,240,205,.55) 188deg, transparent 202deg, transparent 360deg),
                         linear-gradient(180deg, rgba(255,244,215,.65), rgba(255,244,215,.18) 70%, transparent);
@@ -614,6 +613,21 @@
                 es.forEach(e => { if (e.isIntersecting) { const n = rowsEl.indexOf(e.target); e.target.style.transitionDelay = (e.target.classList.contains('u-slide') ? [...e.target.parentElement.querySelectorAll('.u-slide')].indexOf(e.target) : n % 4) * 120 + 'ms'; e.target.classList.add('in'); io.unobserve(e.target); } });
             }, { threshold: 0.25 });
             rowsEl.forEach(r => io.observe(r));
+            const aim = () => {
+                pars.forEach(el => {
+                    const card = el.querySelector('.u-card');
+                    const W = el.offsetWidth;
+                    const cx = W / 2, cy = card.offsetTop + card.offsetHeight / 2;
+                    el.querySelectorAll('.u-spot').forEach(sp => {
+                        const lx = sp.classList.contains('s-l') ? W * 0.05 : W * 0.95;
+                        const dx = cx - lx, dy = cy + 50;
+                        const len = Math.hypot(dx, dy) * 1.2;
+                        sp.style.setProperty('--ang', (-Math.atan2(dx, dy) * 180 / Math.PI).toFixed(2) + 'deg');
+                        sp.style.setProperty('--len', len.toFixed(0) + 'px');
+                        sp.style.setProperty('--bw', (len * 0.5).toFixed(0) + 'px');
+                    });
+                });
+            };
             const tick = () => {
                 const vh = window.innerHeight;
                 const r = split.getBoundingClientRect();
@@ -636,8 +650,9 @@
                 });
             };
             window.addEventListener('scroll', tick, { passive: true });
-            window.addEventListener('resize', tick);
-            window.addEventListener('load', tick);
+            window.addEventListener('resize', () => { aim(); tick(); });
+            window.addEventListener('load', () => { aim(); tick(); });
+            aim();
             tick();
         })();
     </script>
