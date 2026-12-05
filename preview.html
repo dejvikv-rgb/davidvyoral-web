@@ -332,7 +332,7 @@
     <!-- ======================================================================= -->
     <section id="hero" class="relative" style="height:100vh; overflow:hidden;">
         <div class="bg-typo-layer text-center select-none" style="padding-top:7.2rem;">
-            <h1 id="hero-name" class="display-condensed hero-gradient-text hero-stagger" style="white-space:nowrap; line-height:.86; display:inline-block;">DAVID VYORAL</h1>
+            <h1 id="hero-name" class="display-condensed hero-gradient-text hero-stagger" style="white-space:nowrap; line-height:1.08; margin-top:-.11em; padding-bottom:.02em; display:inline-block; overflow:visible;">DAVID VYORAL</h1>
             <div class="hero-stagger mt-3 sm:mt-4 font-display font-bold text-[11px] sm:text-sm md:text-lg tracking-[0.28em] text-slate-200 uppercase">
                 BEACH VOLLEYBALL &bull; DEFENDER &amp; PLAYMAKER
             </div>
@@ -401,16 +401,16 @@
 
         #uspechy .u-b { background: #050914; color: #f1f5f9; position: relative; padding: clamp(4rem, 9vw, 9rem) clamp(1.25rem, 5vw, 5rem); overflow: hidden; }
         #uspechy .u-b-inner { max-width: 80rem; margin: 0 auto; }
-        #uspechy .u-hang { position: relative; display: flex; flex-direction: column; gap: 5rem; margin-top: 4rem; }
-        #uspechy .u-hang figure { width: 100%; will-change: transform; }
+        #uspechy .u-hang { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; margin-top: 3rem; }
+        #uspechy .u-hang figure { width: 72%; max-width: 26rem; will-change: transform; }
         @media (min-width: 768px) {
-            #uspechy .u-hang { gap: 7rem; }
-            #uspechy .u-hang figure { width: 52%; }
+            #uspechy .u-hang { gap: 3.5rem; align-items: stretch; }
+            #uspechy .u-hang figure { width: 38%; max-width: none; }
             #uspechy .u-h1 { align-self: flex-end; }
-            #uspechy .u-h2 { align-self: flex-start; margin-top: 4rem; }
-            #uspechy .u-h3 { align-self: flex-end; margin-top: 4rem; }
-            #uspechy .u-h4 { align-self: flex-start; margin-top: 4rem; }
-            #uspechy .u-h5 { align-self: flex-end; margin-top: 4rem; }
+            #uspechy .u-h2 { align-self: flex-start; margin-top: 2rem; }
+            #uspechy .u-h3 { align-self: flex-end; margin-top: 2rem; }
+            #uspechy .u-h4 { align-self: flex-start; margin-top: 2rem; }
+            #uspechy .u-h5 { align-self: flex-end; margin-top: 2rem; }
         }
         #uspechy .u-photo { overflow: hidden; background: #050914; }
         #uspechy .u-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .6s ease; }
@@ -452,9 +452,9 @@
             transition: transform .5s cubic-bezier(.3,1.4,.5,1), background .4s ease, box-shadow .4s ease;
         }
         #uspechy .u-hang .u-pin { opacity: calc(.45 + .55 * var(--lit)); }
-        #uspechy .projector-left, #uspechy .projector-right { position: absolute; top: -45px; width: 60px; height: 72px; z-index: 4; pointer-events: none; transform-origin: 50% 66%; }
-        #uspechy .projector-left { left: -35px; transform: rotate(-38deg); }
-        #uspechy .projector-right { right: -35px; transform: rotate(38deg); }
+        #uspechy .projector-left, #uspechy .projector-right { position: absolute; top: -34px; width: 60px; height: 72px; z-index: 4; pointer-events: none; transform-origin: 50% 66%; --rot: 0deg; }
+        #uspechy .projector-left { left: -26px; transform: rotate(-38deg) scale(.74); }
+        #uspechy .projector-right { right: -26px; transform: rotate(38deg) scale(.74); }
         #uspechy .projector-left svg, #uspechy .projector-right svg { position: absolute; left: 0; top: 0; width: 60px; height: 72px; overflow: visible; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
         #uspechy .u-lens-lit { opacity: 0; filter: drop-shadow(0 0 7px rgba(255,235,170,.95)) drop-shadow(0 0 16px rgba(255,220,140,.8)); }
         #uspechy .beam {
@@ -1219,9 +1219,9 @@
                 });
                 jps.forEach(p => {
                     const k = (o - (+p.dataset.block) * S) / S, f = +p.dataset.f;
-                    if (k <= -0.12 || k >= 1.12) { p.style.opacity = 0; return; }
-                    const y = (0.62 - 1.24 * k) * vh * f - p.offsetHeight / 2;
-                    p.style.opacity = Math.min(1, (k + 0.12) / 0.1, (1.12 - k) / 0.1).toFixed(2);
+                    if (k <= 0 || k >= 1) { p.style.opacity = 0; p.style.transform = `translate3d(0, ${k <= 0 ? 200 : -200}vh, 0) rotate(${p.dataset.rot}deg)`; return; }
+                    const y = (0.60 - 1.2 * k) * vh - p.offsetHeight / 2;   // stejný pohyb jako textové bloky
+                    p.style.opacity = 1;
                     p.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${p.dataset.rot}deg)`;
                 });
             };
