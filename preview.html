@@ -800,18 +800,18 @@
                                     <path id="cp-0" class="court-path" d="M26 62 C 40 50, 50 50, 60 44" stroke="#FFD400" stroke-width="1.2"/>
                                 </svg>
                                 <div class="court-net"></div>
-                                <button class="hs on" data-i="0" style="left:20%;top:68%"><span class="hs-dot"></span><span class="hs-label">OBRANA V POLI</span></button>
-                                <button class="hs" data-i="1" style="left:30%;top:26%"><span class="hs-dot"></span><span class="hs-label">PŘÍJEM &amp; PŘIHRÁVKA</span></button>
-                                <button class="hs" data-i="2" style="left:72%;top:62%"><span class="hs-dot"></span><span class="hs-label">ÚTOK PO LAJNĚ / DIAGONÁLA</span></button>
-                                <button class="hs" data-i="3" style="left:93%;top:84%"><span class="hs-dot"></span><span class="hs-label">SERVIS</span></button>
+                                <button class="hs on" data-i="0" style="left:30%;top:26%"><span class="hs-dot"></span><span class="hs-label">ZÁKROK V POLI</span></button>
+                                <button class="hs" data-i="1" style="left:20%;top:68%"><span class="hs-dot"></span><span class="hs-label">PŘÍJEM PODÁNÍ</span></button>
+                                <button class="hs" data-i="2" style="left:72%;top:62%"><span class="hs-dot"></span><span class="hs-label">SMEČAŘSKÝ ÚTOK</span></button>
+                                <button class="hs" data-i="3" style="left:93%;top:84%"><span class="hs-dot"></span><span class="hs-label">PODÁNÍ</span></button>
                             </div>
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2 mt-2" id="sc-chips">
-                        <button class="sc-chip on" data-i="0">Obrana v poli</button>
-                        <button class="sc-chip" data-i="1">Signál &amp; Příjem</button>
-                        <button class="sc-chip" data-i="2">Útok &amp; Smeč</button>
-                        <button class="sc-chip" data-i="3">Servis</button>
+                        <button class="sc-chip on" data-i="0">Zákrok v poli</button>
+                        <button class="sc-chip" data-i="1">Příjem podání</button>
+                        <button class="sc-chip" data-i="2">Smečařský útok</button>
+                        <button class="sc-chip" data-i="3">Podání</button>
                     </div>
                 </div>
 
@@ -1040,10 +1040,10 @@
         /* ---- 3D SKAUTING ---- */
         // Pozn.: hodnoty 'pct' u Útoku a Servisu jsou orientační – nahradit skutečnými daty.
         const SC = [
-            { src: 'images/akce-rybicka.jpg', title: 'Obrana v poli • Zákrok v písku', sub: 'Čtení útoku soupeře za blokem', metric: 'Obrana v poli & Čtení hry', pct: 94, tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
-            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Taktický signál & Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pct: 91, tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
-            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Útok z mezihry & Smeč', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pct: 84, tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
-            { src: 'images/akce-smec.jpg', title: 'Servis • Prague Beach Team', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pct: 80, tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
+            { src: 'images/akce-rybicka.jpg', title: 'Zákrok v poli', sub: 'Čtení útoku soupeře za blokem', metric: 'Zákrok v poli & Čtení hry', pct: 94, tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
+            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pct: 91, tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
+            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Smečařský útok', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pct: 84, tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
+            { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pct: 80, tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
         ];
         const card = $('#sc-card'), num = $('#sc-num'), bar = $('#sc-bar');
         let cur = -1, raf = 0;
