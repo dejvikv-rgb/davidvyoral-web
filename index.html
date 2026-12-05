@@ -642,12 +642,12 @@
             });
 
             const ballMesh = new THREE.Mesh(geometry, material);
-            ballMesh.rotation.set(0.18, -0.35, -0.14);
+            ballMesh.rotation.set(0, 0, 0); // u=0.25 (nápis MIKASA) míří na kameru
             scene.add(ballMesh);
 
             const textureLoader = new THREE.TextureLoader();
             textureLoader.load('mikasa-texture.jpg?v=aa953418', (photoTexture) => {
-                photoTexture.flipY = false;
+                photoTexture.flipY = true; // SphereGeometry (ne glTF): výchozí true = text není vzhůru nohama
                 // r128 používá .encoding; novější Three.js (r152+) čte .colorSpace – nastavíme obojí
                 photoTexture.encoding = THREE.sRGBEncoding;
                 if ('SRGBColorSpace' in THREE) photoTexture.colorSpace = THREE.SRGBColorSpace;
@@ -712,9 +712,9 @@
             function animate() {
                 requestAnimationFrame(animate);
                 idleAngle += 0.0045;
-                ballMesh.rotation.y = -0.35 + idleAngle + scrollProgress * Math.PI * 5;
-                ballMesh.rotation.x = 0.18 + Math.sin(idleAngle * 0.8) * 0.08 + scrollProgress * Math.PI * 1.4;
-                ballMesh.rotation.z = -0.14 + Math.cos(idleAngle * 0.6) * 0.05;
+                ballMesh.rotation.y = Math.sin(idleAngle) * 0.12 + scrollProgress * Math.PI * 5;
+                ballMesh.rotation.x = Math.sin(idleAngle * 0.8) * 0.08 + scrollProgress * Math.PI * 1.4;
+                ballMesh.rotation.z = Math.cos(idleAngle * 0.6) * 0.05;
                 renderer.render(scene, camera);
             }
             animate();

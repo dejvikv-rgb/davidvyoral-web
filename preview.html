@@ -192,7 +192,7 @@
 
             const textureLoader = new THREE.TextureLoader();
             textureLoader.load('mikasa-texture.jpg?v=aa953418', (map) => {
-                map.flipY = false;
+                map.flipY = true; // SphereGeometry (ne glTF): výchozí true = text není vzhůru nohama
                 map.colorSpace = THREE.SRGBColorSpace;
                 map.anisotropy = renderer.capabilities.getMaxAnisotropy();
                 map.wrapS = THREE.ClampToEdgeWrapping;
@@ -220,7 +220,7 @@
                     metalness: 0.05
                 });
                 const ball = new THREE.Mesh(geometry, material);
-                ball.rotation.set(-0.08, -0.12, -0.08);
+                ball.rotation.set(0, 0, 0); // u=0.25 (nápis MIKASA) míří na kameru
                 scene.add(ball);
 
                 scene.add(new THREE.HemisphereLight(0xf8fbff, 0x07111f, 0.82));
@@ -236,9 +236,9 @@
                 rim.position.set(4.2, 2.5, -4.5);
                 scene.add(rim);
 
-                let targetY = ball.rotation.y;
-                let targetX = ball.rotation.x;
-                let targetZ = ball.rotation.z;
+                let targetY = 0;
+                let targetX = 0;
+                let targetZ = 0;
 
                 const resize = () => {
                     const rect = mount.getBoundingClientRect();
@@ -252,9 +252,9 @@
                 const updateScroll = () => {
                     const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
                     const progress = Math.min(Math.max(window.scrollY / max, 0), 1);
-                    targetY = -0.12 + Math.PI * 2 * 1.18 * progress;
-                    targetX = -0.08 + Math.sin(progress * Math.PI * 2) * 0.22;
-                    targetZ = -0.08 + Math.sin(progress * Math.PI) * 0.12;
+                    targetY = Math.PI * 2 * 1.18 * progress;
+                    targetX = Math.sin(progress * Math.PI * 2) * 0.22;
+                    targetZ = Math.sin(progress * Math.PI) * 0.12;
                 };
 
                 const animate = () => {
