@@ -778,7 +778,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="b-kicker mb-4">HRÁČSKÁ ANALYTIKA &amp; 3D MODEL</div>
             <h2 class="b-h rc-lit mb-3">3D Skauting<br><span style="color:#06B6D4">Analýza hry</span></h2>
-            <p class="text-sm sm:text-base text-slate-400 max-w-xl mb-12">Prohlédni si herní záběry, statistiky a profil hráče. Najeď nebo klikni na hotspot na kurtu.</p>
+            <p class="text-sm sm:text-base text-slate-400 max-w-xl mb-12">Prohlédni si herní záběry a statistiky. Najeď nebo klikni na hotspot na kurtu.</p>
 
             <div class="grid lg:grid-cols-12 gap-8 items-center">
                 <!-- kurt -->
@@ -811,7 +811,7 @@
                         <button class="sc-chip on" data-i="0">Obrana v poli</button>
                         <button class="sc-chip" data-i="1">Signál &amp; Příjem</button>
                         <button class="sc-chip" data-i="2">Útok &amp; Smeč</button>
-                        <button class="sc-chip" data-i="3">Servis &amp; Profil</button>
+                        <button class="sc-chip" data-i="3">Servis</button>
                     </div>
                 </div>
 
@@ -842,15 +842,25 @@
             </div>
 
             <!-- Player profile -->
-            <div class="mt-10 glass-panel rounded-3xl p-5 sm:p-6 border border-emeraldVolt/25">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
-                </div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">Fyzický profil hráče</h3>
-                <div class="grid sm:grid-cols-2 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Specializace</span><span class="font-bold text-white">Defender (Polař)</span></div>
-                    <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Klub</span><span class="font-bold text-cyanVolt">Prague Beach Team</span></div>
+            <div class="mt-10 flex justify-center">
+                <button id="pp-btn" type="button" aria-expanded="false" aria-controls="pp-panel" class="px-8 py-4 rounded-2xl bg-emeraldVolt text-midnight font-display font-extrabold tracking-[0.15em] text-sm sm:text-base uppercase shadow-lg hover:scale-105 transition-transform">PROFIL HRÁČE</button>
+            </div>
+            <div id="pp-panel" class="hidden mt-6 glass-panel rounded-3xl overflow-hidden border border-emeraldVolt/25">
+                <div class="grid md:grid-cols-2">
+                    <div class="aspect-[4/3] md:aspect-auto bg-midnight"><img src="images/hero-dres.jpg" alt="David Vyoral – profil hráče" class="w-full h-full object-cover"></div>
+                    <div class="p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-[0.2em] text-emeraldVolt uppercase">PLAYER PROFILE</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold">185 CM • PRAVÁK</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">David Vyoral</h3>
+                        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Specializace</span><span class="font-bold text-white">Defender (Polař)</span></div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Klub</span><span class="font-bold text-cyanVolt">Prague Beach Team</span></div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Výška</span><span class="font-bold text-white">185 cm</span></div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">Hraje</span><span class="font-bold text-white">Pravák</span></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1031,9 +1041,9 @@
         // Pozn.: hodnoty 'pct' u Útoku a Servisu jsou orientační – nahradit skutečnými daty.
         const SC = [
             { src: 'images/akce-rybicka.jpg', title: 'Obrana v poli • Zákrok v písku', sub: 'Čtení útoku soupeře za blokem', metric: 'Obrana v poli & Čtení hry', pct: 94, tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
-            { src: 'images/akce-signal.jpg', title: 'Taktický signál & Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pct: 91, tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
-            { src: 'images/akce-smec.jpg', title: 'Útok z mezihry & Smeč', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pct: 84, tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
-            { src: 'images/hero-dres.jpg', title: 'Servis • Prague Beach Team', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pct: 80, tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
+            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Taktický signál & Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', pct: 91, tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
+            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Útok z mezihry & Smeč', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', pct: 84, tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
+            { src: 'images/akce-smec.jpg', title: 'Servis • Prague Beach Team', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', pct: 80, tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
         ];
         const card = $('#sc-card'), num = $('#sc-num'), bar = $('#sc-bar');
         let cur = -1, raf = 0;
@@ -1044,7 +1054,7 @@
             $$('.court-path').forEach(p => { p.classList.remove('show'); }); void document.body.offsetWidth; $('#cp-' + i).classList.add('show');
             const d = SC[i];
             const apply = () => {
-                $('#sc-photo').src = d.src; $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
+                const ph = $('#sc-photo'); ph.onerror = d.fb ? () => { ph.onerror = null; ph.src = d.fb; } : null; ph.src = d.src; $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
                 $('#sc-metric').textContent = d.metric; $('#sc-tag').textContent = d.tag; $('#sc-desc').textContent = d.desc;
                 bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = d.pct + '%';
                 cancelAnimationFrame(raf); const t0 = performance.now();
@@ -1056,6 +1066,7 @@
         };
         $$('.hs').forEach(b => { b.addEventListener('mouseenter', () => show(+b.dataset.i)); b.addEventListener('click', () => show(+b.dataset.i)); b.addEventListener('focus', () => show(+b.dataset.i)); });
         $$('.sc-chip').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+        $('#pp-btn').addEventListener('click', e => { const o = $('#pp-panel').classList.toggle('hidden'); e.currentTarget.setAttribute('aria-expanded', String(!o)); });
         // první zobrazení až při vstupu do viewportu (animace čísel)
         const firstIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { show(0, true); firstIO.disconnect(); } }, { threshold: 0.3 });
         firstIO.observe(card);
