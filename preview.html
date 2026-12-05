@@ -851,11 +851,11 @@
                     <div class="benefit slide-in from-l" style="transition-delay:.12s"><span class="n">02</span><div><h3 class="font-display font-bold text-white text-lg">MČR, MEVZA &amp; FIVB Pro Tour</h3><p class="text-sm text-slate-400 mt-1">Propojení se značkou na turnajích v ČR i na mezinárodním okruhu.</p></div></div>
                     <div class="benefit slide-in from-l" style="transition-delay:.24s; border-bottom:1px solid rgba(255,255,255,.14)"><span class="n">03</span><div><h3 class="font-display font-bold text-white text-lg">B2B &amp; event aktivace</h3><p class="text-sm text-slate-400 mt-1">Společné akce, tréninky a obsah na míru pro vaše klienty a tým.</p></div></div>
 
-                    <div class="grid sm:grid-cols-2 gap-3 mt-8">
-                        <button id="copy-mail" class="btn-main btn-copy" style="justify-content:center"><i data-lucide="copy" class="w-4 h-4"></i><span id="copy-mail-t">david.vyoral@icloud.com</span></button>
-                        <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="btn-main btn-ghost" style="justify-content:center"><span>IG</span> @d.vyoral <span id="ig-card-badge" class="text-cyanVolt">36.5K</span></a>
-                        <a href="tel:+420773465532" class="btn-main btn-ghost sm:col-span-2" style="justify-content:center"><i data-lucide="phone" class="w-4 h-4"></i>+420 773 465 532</a>
-                        <button id="open-vip" class="btn-main btn-ghost sm:col-span-2" style="justify-content:center"><i data-lucide="download" class="w-4 h-4"></i>Stáhnout sponzorský one-pager</button>
+                    <div class="grid grid-cols-3 gap-3 mt-8">
+                        <button id="copy-mail" class="btn-main btn-copy" style="justify-content:center;min-height:3.4rem" aria-label="Zkopírovat e-mail" title="Zkopírovat e-mail"><i data-lucide="mail" class="w-6 h-6"></i><span id="copy-mail-t" class="hidden text-[10px] leading-tight text-center"></span></button>
+                        <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="btn-main btn-ghost" style="justify-content:center;min-height:3.4rem" aria-label="Instagram @d.vyoral" title="Instagram @d.vyoral"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span id="ig-card-badge" class="text-cyanVolt text-xs">36.5K</span></a>
+                        <button id="call-btn" class="btn-main btn-ghost" style="justify-content:center;min-height:3.4rem" aria-label="Zavolat" title="Zavolat"><i data-lucide="phone" class="w-6 h-6"></i></button>
+                        <button id="open-vip" class="btn-main btn-ghost col-span-3" style="justify-content:center"><i data-lucide="download" class="w-4 h-4"></i>Stáhnout sponzorský one-pager</button>
                     </div>
                     <p class="text-xs text-slate-500 mt-4">Domovská základna: Praha • Prague Beach Team</p>
                 </div>
@@ -871,10 +871,7 @@
                             <div>
                                 <div class="text-[10px] tracking-[.3em] text-slate-300 mb-1">PRAGUE BEACH TEAM • FIVB • MEVZA • MČR</div>
                                 <div class="display-condensed text-white" style="font-size:clamp(1.8rem,5vw,2.9rem);line-height:1">DAVID VYORAL</div>
-                                <div class="flex items-end justify-between mt-2">
-                                    <div class="text-[11px] sm:text-xs font-bold tracking-[.22em] text-cyanVolt">OFFICIAL PARTNER PASS 2027</div>
-                                    <div class="text-[10px] text-slate-300 tracking-widest">&amp; ŠIMON TŮMA</div>
-                                </div>
+                                <div class="mt-2"><div class="text-[11px] sm:text-xs font-bold tracking-[.22em] text-cyanVolt">OFFICIAL PARTNER PASS 2027</div></div>
                             </div>
                         </div>
                     </div>
@@ -899,6 +896,18 @@
                 <textarea name="msg" rows="3" placeholder="Zpráva / preferovaný termín schůzky"></textarea>
                 <button class="btn-main btn-copy" style="justify-content:center">Odeslat žádost</button>
             </form>
+        </div>
+    </div>
+
+    <div id="call-modal" class="vip-like" style="position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(5,9,20,.8);backdrop-filter:blur(8px)" role="dialog" aria-modal="true">
+        <div class="m-in text-center">
+            <div class="text-cyanVolt mb-3 flex justify-center"><i data-lucide="phone" class="w-8 h-8"></i></div>
+            <h3 class="font-display font-extrabold text-white text-xl">Opravdu chcete zavolat?</h3>
+            <p class="text-sm text-slate-300 mt-2">David Vyoral • +420 773 465 532</p>
+            <div class="grid grid-cols-2 gap-3 mt-5">
+                <button id="call-no" class="btn-main btn-ghost" style="justify-content:center">Zrušit</button>
+                <a id="call-yes" href="tel:+420773465532" class="btn-main btn-copy" style="justify-content:center">Zavolat</a>
+            </div>
         </div>
     </div>
 
@@ -1032,13 +1041,19 @@
         cb.addEventListener('click', async () => {
             try { await navigator.clipboard.writeText(MAIL); }
             catch (_) { const t = document.createElement('textarea'); t.value = MAIL; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-            cb.classList.add('done'); cbt.textContent = 'E-mail zkopírován ✓';
-            setTimeout(() => { cb.classList.remove('done'); cbt.textContent = MAIL; }, 2200);
+            cb.classList.add('done'); cbt.textContent = 'E-mail zkopírován ✓'; cbt.classList.remove('hidden'); cb.querySelector('svg,i').style.display = 'none';
+            setTimeout(() => { cb.classList.remove('done'); cbt.classList.add('hidden'); cb.querySelector('svg,i').style.display = ''; }, 2200);
         });
 
         /* ---- modal ---- */
         const modal = $('#vip-modal');
-        const close = () => modal.classList.remove('open');
+        const cm = $('#call-modal');
+        $('#call-btn').addEventListener('click', () => cm.style.display = 'flex');
+        const closeCall = () => cm.style.display = 'none';
+        $('#call-no').addEventListener('click', closeCall);
+        $('#call-yes').addEventListener('click', () => setTimeout(closeCall, 300));
+        cm.addEventListener('click', e => { if (e.target === cm) closeCall(); });
+        const close = () => { modal.classList.remove('open'); closeCall(); };
         $('#open-vip').addEventListener('click', () => { modal.classList.add('open'); $('#vip-form input').focus(); });
         $('#vip-close').addEventListener('click', close);
         modal.addEventListener('click', e => { if (e.target === modal) close(); });
