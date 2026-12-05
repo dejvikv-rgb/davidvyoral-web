@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-05T06:50:27.432841+00:00",
+  "updatedAt": "2026-12-05T18:36:12.243413+00:00",
   "fxRate": 22.49,
   "prices": {
-    "CSPX": NaN,
+    "CSPX": 791.26,
     "NOW": 84.46,
     "NVDA": 138.81,
     "NVO": 41.23,
@@ -16,58 +16,25 @@
   },
   "news": [
     {
-      "title": "Jensen Huang Says He Communicates With Trump, Howard Lutnick As His Two Primary White House Contacts",
+      "title": "A US government stake in Nvidia would cost more than $300 billion: Chart of the Day",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Huang discussed his communication with the two officials during congressional testimony, where lawmakers questioned him about his interactions with the administration.",
+      "summary": "Uncle Sam's portfolio swings like a meme-stock fund, and Nvidia would be by far his biggest bet.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Adobe and Microsoft Both Have to Answer Anthropic. Only 1 Looks Well Protected to Me.",
+      "title": "Why Cerebras Systems Stock Surged This Week",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Anthropic is a rival to both software giants, and a paying customer of one.",
-      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
-    },
-    {
-      "title": "Jensen Huang Reveals Nvidia’s New Chip-Tracking Technology Is Monitoring 100K GPUs Amid China Smuggling Concerns",
-      "impact": "Neutrální",
-      "tickers": [
-        "CSPX",
-        "NVDA",
-        "NOW"
-      ],
-      "summary": "Testifying before lawmakers, Huang discussed the challenges of tracking chips after they leave Nvidia's hands, while outlining steps the company has taken to strengthen oversight.",
-      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
-    },
-    {
-      "title": "3 AI Chip Stocks Investors May Watch After Nvidia Control Weakness Disclosure",
-      "impact": "Neutrální",
-      "tickers": [
-        "CSPX",
-        "NVDA",
-        "NOW"
-      ],
-      "summary": "Nvidia’s surprise disclosure of accounting control “material weaknesses” and an internal probe into senior leadership has cracked open a story that runs far beyond one ticker. When confidence wobbles around a market lead",
-      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
-    },
-    {
-      "title": "3 AI Infrastructure Stocks Investors Are Watching Beyond Nvidia Stock",
-      "impact": "Neutrální",
-      "tickers": [
-        "CSPX",
-        "NVDA",
-        "NOW"
-      ],
-      "summary": "Nvidia’s latest governance and export-control headaches have turned one of the market’s biggest AI champions into a source of fresh questions. When a giant like Nvidia faces probes into internal controls and chip shipmen",
+      "summary": "The Nvidia rally is mostly gone. Here's what it means for Cerebras investors.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
@@ -79,6 +46,39 @@
         "NOW"
       ],
       "summary": "The major indexes essentially erased weekly stock market gains as Nvidia and OpenAI slammed AI stocks on Friday.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Microsoft Stock Just Had Its Worst Week Since March 2020",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "Wall Street still sees huge room to run, yet the market just dumped Microsoft in a way it hasn't since the COVID crash. Between an OpenAI scare and a spending spree, one number may decide who is right.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Is OpenAI's Pain Anthropic's Gain?",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "AI stocks plunged on Friday on downbeat news from OpenAI, but Anthropic was a winner.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Buffett Said “Buy Into A Business That’s Doing So Well An Idiot Could Run It, Because Sooner Or Later, One Will.” Here’s What It Means For A 62-Year-Old Trying To Decide What To Do With 1,000 Nvidia Shares",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "Nvidia's business passes Buffett's idiot test with ease, but its leadership and controls now face a harder one. For a 62-year-old holding 1,000 shares, the real risk may be hiding in the tax bill and a Medicare lookback.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
@@ -93,7 +93,7 @@
       "ticker": "CSPX",
       "name": "iShares Core S&P 500",
       "status": "Férová cena",
-      "note": "Aktuální cena nan USD — jádro dlouhodobého DCA portfolia."
+      "note": "Aktuální cena 791.26 USD — jádro dlouhodobého DCA portfolia."
     },
     {
       "ticker": "NVDA",
