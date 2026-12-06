@@ -25,3 +25,6 @@ data.json
 
 # původní index.html používá 3D avatar
 !avatar.glb
+
+# Soukromý portfolio balíček (patří do soukromého repa)
+private-portfolio/
