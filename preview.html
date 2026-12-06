@@ -147,7 +147,7 @@
         }
         /* Průlet: sticky scéna, texty za míčem (z 5), míč fixní (z 10), úspěchy jako opona (z 20) */
         .journey-stage { height: 472vh; position: relative; }   /* 4 bloky × 0.72vh + sticky */
-        .journey-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 5; }
+        .journey-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 12; pointer-events: none; }   /* nad fixním míčem (z 10), pod oponou (z 20) → texty se za míč neschovají */
         .journey-block {
             position: absolute; top: 50%; right: 0; margin-top: 0;
             font-size: clamp(2.6rem, 10.5vw, 12rem); line-height: 1.1;
@@ -156,8 +156,16 @@
         }
         .journey-block.jb-left { left: 5vw; right: auto; text-align: left; }
         .journey-block.jb-right { left: auto; right: 5vw; text-align: right; }
-        .journey-block.jb-center { left: 0; right: 0; text-align: center; }
-        .jp { position: absolute; top: 0; left: 0; width: clamp(110px, 13vw, 190px); background: linear-gradient(170deg, #fffef9, #f3efe4); padding: 6px 6px 16px 6px; border-radius: 2px;
+        .journey-block.jb-center { left: 0; right: 0; width: fit-content; margin-left: auto; margin-right: auto; text-align: center; }
+        /* čitelnost: text je vždy nad míčem a fotkami, drží ho jemná tmavá „skleněná“ deska + stín písma */
+        .journey-block { z-index: 8; }
+        .journey-block::before { content: ''; position: absolute; z-index: -1; inset: -.05em -.2em -.02em; border-radius: .16em; pointer-events: none;
+            background: linear-gradient(100deg, rgba(5,9,20,.62), rgba(5,9,20,.44)); border: 1px solid rgba(255,255,255,.09);
+            -webkit-backdrop-filter: blur(7px) saturate(1.15); backdrop-filter: blur(7px) saturate(1.15);
+            box-shadow: 0 18px 50px -12px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1); }
+        .journey-block .display-condensed { text-shadow: 0 2px 3px rgba(5,9,20,.9), 0 6px 26px rgba(5,9,20,.8); }
+        .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 2px 3px rgba(5,9,20,.85)) drop-shadow(0 6px 22px rgba(5,9,20,.7)); }
+        .jp { position: absolute; top: 0; left: 0; width: clamp(145px, 17vw, 250px); background: linear-gradient(170deg, #fffef9, #f3efe4); padding: 6px 6px 16px 6px; border-radius: 2px;
             /* vrstvený, realistický stín: kontaktní + měkký + ambientní */
             box-shadow: 0 1px 1px rgba(0,0,0,.25), 0 4px 8px rgba(0,0,0,.28), 0 18px 34px -6px rgba(0,0,0,.55), 0 40px 70px -20px rgba(0,0,0,.6);
             opacity: 1; transform: translate3d(0, 110vh, 0); will-change: transform, filter; z-index: 6; pointer-events: none; backface-visibility: hidden; }
@@ -1431,7 +1439,7 @@
                 <div class="text-center relative" style="margin-top: clamp(6rem, 12vw, 11rem);">
                     <h2 class="u-big u-lit relative inline-block" style="font-size: clamp(2.8rem, 8vw, 8.5rem);">
                         Medaile<br>a mezinárodní starty
-                        <span class="u-pill" style="top:-6%;left:-4%;background:#fff;color:#050914;transform:rotate(-8deg)">MČR U22</span>
+                        <span class="u-pill" style="top:-3%;left:19%;background:#fff;color:#050914;transform:rotate(-8deg)">MČR U22</span>
                         <span class="u-pill" style="top:42%;right:-6%;background:#050914;color:#06B6D4;border:1px solid #06B6D4;transform:rotate(6deg)">MEVZA</span>
                         <span class="u-pill" style="bottom:-8%;left:12%;background:#10B981;color:#050914;transform:rotate(-4deg)">PRO TOUR</span>
                     </h2>
@@ -1876,12 +1884,27 @@
         .court-stage { perspective: 1700px; perspective-origin: 50% 30%; position: relative; }
         .court-stage::before { content:''; position:absolute; left:8%; right:8%; bottom:4%; height:30%; pointer-events:none; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(6,182,212,.22), rgba(6,182,212,.06) 55%, transparent 75%); filter: blur(18px); transform: translateZ(0); }
         .court-tilt { transform-style: preserve-3d; transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); will-change: transform; }
-        .court { position: relative; aspect-ratio: 16/9; transform-style: preserve-3d; transform: rotateX(54deg) scale(.96); border-radius: 14px;
+        .court { position: relative; aspect-ratio: 16/9; transform-style: preserve-3d; border-radius: 14px;
+            /* „kamera“ – každá silná stránka má vlastní úhel pohledu (proměnné nastavuje JS, přechod = plynulý přejezd kamery) */
+            transform: translate3d(var(--cam-x,0%), var(--cam-y,0%), 0) rotateX(var(--cam-rx,54deg)) rotateZ(var(--cam-rz,0deg)) scale(var(--cam-s,.96));
+            transition: transform 1.15s cubic-bezier(.65,0,.25,1);
             background: linear-gradient(115deg, rgba(255,255,255,.08), transparent 35%, transparent 70%, rgba(255,255,255,.03)), radial-gradient(ellipse 70% 60% at 50% 40%, rgba(56,189,248,.16), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 9px), linear-gradient(160deg, #14416e 0%, #0b2542 60%, #0a1d36 100%);
             box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 0 0 4px rgba(6,182,212,.45), 0 60px 80px -20px rgba(6,182,212,.35), 0 0 120px rgba(6,182,212,.18), inset 0 0 60px rgba(0,0,0,.45); }
         .court svg.lines { position:absolute; inset:0; width:100%; height:100%; }
         .court-net { position:absolute; left:50%; top:0; height:100%; width:46px; transform-origin: 0 0; transform: rotateY(-90deg);
             background: repeating-linear-gradient(0deg, rgba(255,255,255,.28) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 1px, transparent 1px 8px); border-top: 2px solid #fff; box-shadow: 0 0 18px rgba(6,182,212,.6); pointer-events:none; }
+        /* HUD kamery nad kurtem */
+        .cam-hud { position:absolute; z-index:6; left:2%; top:1%; display:flex; align-items:center; gap:.55rem; padding:.35rem .6rem; border-radius:8px; pointer-events:none;
+            background:rgba(5,9,20,.72); border:1px solid rgba(255,255,255,.14); font:800 10px/1 'Space Grotesk',sans-serif; letter-spacing:.16em; color:#e2e8f0;
+            -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+        .cam-hud .rec { width:7px; height:7px; border-radius:50%; background:#e11d48; box-shadow:0 0 10px #e11d48; animation:pfPulse 1.6s infinite; }
+        .cam-hud b { color:#FFD400; }
+        .cam-hud em { font-style:normal; color:#67e8f9; }
+        .cam-hud .cam-t { display:inline-block; transition:opacity .25s ease; }
+        .cam-hud.swap .cam-t { opacity:0; }
+        .court-stage::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:3; border-radius:14px; opacity:0; background:radial-gradient(ellipse 80% 70% at 50% 45%, transparent 55%, rgba(5,9,20,.55)); transition:opacity .6s ease; }
+        .court-stage.cam-on::after { opacity:1; }
+        @media (max-width:639px) { .cam-hud { font-size:8.5px; letter-spacing:.1em; gap:.4rem; } .cam-hud .cam-sub { display:none; } }
         .hs-anchor { position:absolute; width:2px; height:2px; margin:-1px 0 0 -1px; pointer-events:none; }
         .hs-layer { position:absolute; inset:0; pointer-events:none; z-index:4; }
         .hs { position:absolute; left:0; top:0; transform: translate3d(var(--hx,0px), var(--hy,0px), 0) translate(-50%,-50%); pointer-events:auto; will-change: transform; cursor:pointer; background:none; border:0; padding:0; z-index:3; }
@@ -2130,6 +2153,29 @@
         .mk.counted .mk-stat:nth-child(2) .mk-bar { transform:scaleX(1); transition-delay:.14s; }
         .mk.counted .mk-stat:nth-child(3) .mk-bar { transform:scaleX(1); transition-delay:.28s; }
         .mk.counted .mk-stat:nth-child(4) .mk-bar { transform:scaleX(1); transition-delay:.42s; }
+        /* Instagram & Reels dosah – data z stats.json (fallback ve HTML) */
+        .mk-ig { position:relative; display:grid; grid-template-columns:1fr; gap:1.2rem 2rem; align-items:center; margin-top:1rem; padding:1.5rem 1.4rem 1.7rem; overflow:hidden; border-radius:1.1rem;
+            background:radial-gradient(110% 160% at 0% 0%, rgba(225,48,108,.16), transparent 55%), radial-gradient(90% 140% at 100% 100%, rgba(6,182,212,.14), transparent 60%), #060c1c;
+            border:1px solid rgba(255,255,255,.1); box-shadow:0 24px 60px -34px rgba(225,48,108,.5); }
+        @media (min-width:860px) { .mk-ig { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); padding:1.7rem 2rem 1.9rem; } }
+        .mk-ig .ig-top { display:flex; align-items:center; gap:.7rem; color:#64748b; font:800 .6rem/1 'Space Grotesk',sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+        .mk-ig .ig-top svg { width:1.35rem; height:1.35rem; flex:none; color:#f472b6; }
+        .mk-ig .ig-top .mk-live { margin-left:.2rem; }
+        .mk-ig .ig-v { margin-top:.6rem; font-family:'Anton',Impact,sans-serif; font-size:clamp(2.6rem,6.2vw,5rem); line-height:1; letter-spacing:.005em; font-variant-numeric:tabular-nums;
+            background:linear-gradient(180deg,#fff 30%,#fbcfe8 70%,#a5f3fc); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+        .mk-ig h4 { margin-top:.55rem; font:800 .82rem/1.25 'Space Grotesk',sans-serif; letter-spacing:.12em; color:#fff; }
+        .mk-ig .ig-meta { margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.78rem; color:#94a3b8; }
+        .mk-ig .ig-meta b { color:#67e8f9; font-weight:700; }
+        .mk-ig-btn { display:flex; align-items:center; justify-content:center; text-align:center; min-height:3.4rem; padding:1rem 1.4rem; border-radius:9999px; text-decoration:none; color:#050914;
+            font:800 .74rem/1.3 'Space Grotesk',sans-serif; letter-spacing:.14em; background:linear-gradient(90deg,#f9a8d4,#fde68a 55%,#67e8f9); box-shadow:0 14px 36px -14px rgba(244,114,182,.7);
+            transition:transform .25s ease, box-shadow .25s ease; position:relative; overflow:hidden; }
+        .mk-ig-btn::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform:translate3d(-120%,0,0); transition:transform .7s ease; }
+        .mk-ig-btn:hover { transform:translateY(-2px); box-shadow:0 20px 44px -12px rgba(244,114,182,.85); }
+        .mk-ig-btn:hover::after { transform:translate3d(120%,0,0); }
+        .mk-ig .mk-bar { transition-duration:1.8s; }
+        .mk-ig.counted .mk-bar { transform:scaleX(1); }
+        .mk-ig .ig-note { margin-top:.6rem; font-size:.68rem; color:#64748b; text-align:center; }
+        @media (prefers-reduced-motion: reduce) { .mk-ig-btn, .mk-ig-btn::after { transition:none; } }
         .mk-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
         @media (max-width:639px) {
             .mk-actions, .mk-dl { width:100%; }
@@ -2178,6 +2224,7 @@
                                 <i class="hs-anchor" style="left:93%;top:84%"></i>
                             </div>
                         </div>
+                        <div class="cam-hud" id="cam-hud" aria-live="polite"><i class="rec" aria-hidden="true"></i><span class="cam-t"><b id="cam-no">CAM 01</b> · <span id="cam-name">PŘÍJEM</span><em class="cam-sub" id="cam-sub"></em></span></div>
                         <div class="hs-layer">
                             <button class="hs" data-i="1"><span class="hs-dot"></span><span class="hs-label">PŘÍJEM PODÁNÍ</span></button>
                             <button class="hs" data-i="0"><span class="hs-dot"></span><span class="hs-label">ZÁKROKY V POLI</span></button>
@@ -2679,6 +2726,20 @@
                         <i class="mk-bar" aria-hidden="true"></i>
                     </article>
                 </div>
+
+                <article class="mk-ig" id="mk-ig" aria-labelledby="mk-ig-h">
+                    <div>
+                        <div class="ig-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>05</span><span class="mk-live">LIVE</span></div>
+                        <div class="ig-v" id="mk-ig-views" aria-hidden="true">150 000+</div>
+                        <h4 id="mk-ig-h"><span class="mk-sr" id="mk-ig-sr">150 000+ </span>INSTAGRAM &amp; REELS DOSAH</h4>
+                        <div class="ig-meta"><span>Celkový počet zhlédnutí Reels</span><span>Účet <b id="mk-ig-handle">@d.vyoral</b></span><span>Aktualizováno <b id="mk-ig-upd">2026-12</b></span></div>
+                    </div>
+                    <div>
+                        <a class="mk-ig-btn" id="mk-ig-link" href="https://www.instagram.com/d.vyoral/reels/" target="_blank" rel="noopener noreferrer">OVĚŘIT REELS NA INSTAGRAMU ↗</a>
+                        <p class="ig-note">Otevře se v novém okně – čísla si partner ověří přímo u zdroje.</p>
+                    </div>
+                    <i class="mk-bar" aria-hidden="true"></i>
+                </article>
             </section>
 
             <div class="tiers" id="tiers">
@@ -2949,6 +3010,31 @@
             { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Variabilita útoku', sub: 'Úder • technické řešení' },
             { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Plachtící • skákaný servis' }
         ];
+        // kamerové pohledy na 3D kurt: sklon (rx), natočení (rz), přiblížení (s) a posun (x, y) – pro každou silnou stránku jiný záběr
+        const CAMS = [
+            { no: 'CAM 02', name: 'ZADNÍ ZÓNA', sub: ' · diagonální záběr obrany', rx: 47, rz: -9, s: .93, x: 1.5, y: 1 },
+            { no: 'CAM 01', name: 'PŘÍJEM', sub: ' · nízký záběr z levé zadní čáry', rx: 62, rz: 10, s: .92, x: -2, y: -1.5 },
+            { no: 'CAM 03', name: 'ÚTOK', sub: ' · taktický pohled shora', rx: 34, rz: 0, s: .96, x: 0, y: 0 },
+            { no: 'CAM 04', name: 'PODÁNÍ', sub: ' · záběr za podávajícím', rx: 68, rz: -11, s: .9, x: 2, y: -2 }
+        ];
+        const stageEl = $('#court-stage'), courtEl = stageEl && $('.court', stageEl), hud = $('#cam-hud');
+        let camTrack = 0;
+        // hotspoty sledují kotvy v 3D, dokud kamera jede (placeHs je definováno níže, volá se až za běhu)
+        const trackHs = ms => { cancelAnimationFrame(camTrack); const t0 = performance.now(); const f = now => { if (typeof placeHs === 'function') placeHs(); if (now - t0 < ms) camTrack = requestAnimationFrame(f); else stageEl.classList.remove('cam-moving'); }; camTrack = requestAnimationFrame(f); };
+        const setCam = (i, instant) => {
+            const c = CAMS[i]; if (!c || !courtEl) return;
+            const st = courtEl.style;
+            if (instant || reduce) { st.transition = 'none'; }
+            st.setProperty('--cam-rx', c.rx + 'deg'); st.setProperty('--cam-rz', c.rz + 'deg'); st.setProperty('--cam-s', c.s);
+            st.setProperty('--cam-x', c.x + '%'); st.setProperty('--cam-y', c.y + '%');
+            stageEl.classList.add('cam-on');
+            if (hud) {
+                hud.classList.add('swap');
+                setTimeout(() => { $('#cam-no').textContent = c.no; $('#cam-name').textContent = c.name; $('#cam-sub').textContent = c.sub; hud.classList.remove('swap'); }, instant ? 0 : 260);
+            }
+            if (instant || reduce) { void courtEl.offsetWidth; st.transition = ''; if (typeof placeHs === 'function') placeHs(); }
+            else { stageEl.classList.add('cam-moving'); trackHs(1250); }
+        };
         const card = $('#sc-card');
         let cur = -1;
         const show = (i, instant) => {
@@ -2959,6 +3045,7 @@
             const cp = $('#cp-' + i); void cp.getBoundingClientRect(); cp.classList.add('show'); const fl = $('#cp-' + i + 'f'); if (fl) fl.classList.add('show');
             show._tt = setTimeout(() => cp.classList.add('tip'), 900);
             const d = SC[i];
+            setCam(i, instant);
             const apply = () => {
                 const ph = $('#sc-photo'); ph.onerror = d.fb ? () => { ph.onerror = null; ph.src = d.fb; } : null; ph.src = d.src; ph.alt = 'David Vyoral – ' + d.title.toLowerCase(); $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
                 card.classList.remove('swap');
@@ -3595,6 +3682,46 @@
                 const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: 0.35 });
                 io.observe(mk);
             } else run();
+        }
+
+        /* ---- 5b) Instagram & Reels dosah: data ze stats.json (fallback = hodnoty přímo v HTML), count-up při nascrollování ---- */
+        const igCard = $('#mk-ig');
+        if (igCard) {
+            const vEl = $('#mk-ig-views'), srEl = $('#mk-ig-sr'), hEl = $('#mk-ig-handle'), uEl = $('#mk-ig-upd'), lEl = $('#mk-ig-link');
+            const igState = { total: 150000, formatted: '150 000+', animated: false };
+            const igFmt = v => Math.round(v).toLocaleString('cs-CZ');
+            const igSuffix = () => (igState.formatted.match(/^[\d\s .,]+(.*)$/) || [, ''])[1];
+            const igShow = v => { vEl.textContent = igFmt(v) + igSuffix(); };
+            const igFinal = () => { vEl.textContent = igState.formatted; srEl.textContent = igState.formatted + ' '; };
+            const igRun = () => {
+                igCard.classList.add('counted');
+                if (reduce) { igState.animated = true; igFinal(); return; }
+                let t0 = 0; const D = 2000;
+                const step = now => {
+                    if (!t0) t0 = now;
+                    const k = Math.min(1, (now - t0) / D);
+                    if (k >= 1) { igState.animated = true; igFinal(); return; }
+                    igShow(igState.total * (1 - Math.pow(2, -10 * k)));   // easeOutExpo, stejně jako ostatní ukazatele
+                    requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            };
+            if ('IntersectionObserver' in window) {
+                if (!reduce) igShow(0);
+                const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); igRun(); } }, { threshold: 0.5 });
+                io.observe(igCard);
+            } else igRun();
+            // živá data; cache-bust, aby se po úpravě JSONu vždy načetla čerstvá verze
+            fetch('./stats.json?t=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+                const n = Number(d.totalReelsViews);
+                if (Number.isFinite(n) && n > 0) igState.total = n;
+                if (typeof d.totalReelsViewsFormatted === 'string' && d.totalReelsViewsFormatted.trim()) igState.formatted = d.totalReelsViewsFormatted.trim();
+                else if (Number.isFinite(n) && n > 0) igState.formatted = igFmt(n);
+                if (typeof d.instagramHandle === 'string' && /^@[\w.]{1,30}$/.test(d.instagramHandle.trim())) hEl.textContent = d.instagramHandle.trim();
+                if (typeof d.lastUpdated === 'string' && d.lastUpdated.trim()) uEl.textContent = d.lastUpdated.trim();
+                if (typeof d.instagramReelsUrl === 'string' && /^https:\/\/(www\.)?instagram\.com\//i.test(d.instagramReelsUrl.trim())) lEl.href = d.instagramReelsUrl.trim();
+                if (igState.animated || reduce) igFinal();   // animace už doběhla → rovnou aktualizovat číslo
+            }).catch(() => { /* lokálně bez HTTP serveru zůstanou výchozí hodnoty z HTML */ });
         }
 
         /* ---- 6) Sponzorský přehled: čistá jednostránková prezentace A4 → tisk / PDF ---- */
