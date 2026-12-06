@@ -371,9 +371,10 @@
             //  • modrý pás kolem předního panelu = jedna plocha jediné modré, bez švů a čar; jeho vnější okraj je malá kružnice na kouli
             //    kolem osy předního panelu (BLUE_RADIUS), takže je v každém pohledu čistý oblouk bez špiček,
             //  • zbytek pláště = jedna plocha jediné oranžové (ORANGE) všude stejná, bez čar,
-            //  • tenké čáry švů 1,5 px (jako u pásů v panelech): rovníková čára od obou konců žlutého pásu MIKASA až po okraj modré a
-            //    čára na hranici modrá/oranžová; jsou i prohloubené v bump mapě,
-            //  • povrch: jemné dolíčky jako u původní fotky (bump mapa v soustředných řadách, rovnoměrně po celé kouli, kromě bílých panelů),
+            //  • obě bílé plochy jsou dokonalé kružnice na kouli (stejný poloměr, obsah z fotky radiálně přemapovaný), kolem nich čára švu,
+            //  • tenké čáry švů 1,5 px (jako u pásů v panelech): jedna rovníková čára od konců žlutého pásu MIKASA přes modrou, přes oranžovou
+            //    až k modrému pásu zadního panelu (na obě strany) a čára na hranici modrá/oranžová; jsou i prohloubené v bump mapě,
+            //  • povrch: jemné dolíčky jako u původní fotky (bump mapa v soustředných řadách, rovnoměrně po CELÉ kouli včetně bílých ploch),
             //  • hranice modrá/oranžová a okraje panelů jsou vyhlazené (antialiasing ~1 px).
             const BLUE_RADIUS = 88 * Math.PI / 180;  // úhlový poloměr modré plochy kolem přední osy (90° = celá přední polokoule)
             const ORANGE = [242, 120, 0];
@@ -424,18 +425,7 @@
                         for (let y = 0; y < H; y++) if (panel[y * W + x]) { if (a < 0) a = y; b = y; }
                         for (let y = a; a >= 0 && y <= b; y++) panel[y * W + x] = 1;
                     }
-                    // lem 3 px kolem panelů (antialiasing a šedý obrys okraje; přebarví se, aby nezůstal žádný barevný obrys)
-                    let grown = panel;
-                    for (let it = 0; it < 3; it++) {
-                        const nx = Uint8Array.from(grown);
-                        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-                            const i = y * W + x;
-                            if (!grown[i] && ((x > 0 && grown[i - 1]) || (x < W - 1 && grown[i + 1]) || (y > 0 && grown[i - W]) || (y < H - 1 && grown[i + W]))) nx[i] = 1;
-                        }
-                        grown = nx;
-                    }
-
-                    // 2) jediná modrá = průměr modrého pásu ve fotce (levá polovina, mimo písmena MIKASA v panelu)
+                    // 2) jediná modrá = průměr modrého pásu ve fotce (levá polovina, mimo panel s písmeny MIKASA)
                     let br = 0, bg = 0, bb = 0, bc = 0;
                     for (let y = 0; y < H; y += 3) for (let x = 0; x < HALF; x += 3) {
                         const i = y * W + x, j = i * 4;
@@ -443,19 +433,76 @@
                     }
                     const BLUE = bc ? [br / bc, bg / bc, bb / bc] : [15, 74, 175];
 
-                    // 3) překreslení: modrá = úhlová vzdálenost od přední osy (u = 0,25; v = 0,5) menší než BLUE_RADIUS, jinak oranžová;
-                    //    + čáry švů a dolíčky (bump mapa)
+                    // 3) geometrie: směr na kouli ↔ pixel textury (stejná parametrizace jako THREE.SphereGeometry)
+                    const TWO_PI = Math.PI * 2, DEG = Math.PI / 180;
+                    const sinT = new Float64Array(H), cosT = new Float64Array(H), sinP = new Float64Array(W + 1), cosP = new Float64Array(W + 1);
+                    for (let y = 0; y < H; y++) { const t = (y + 0.5) / H * Math.PI; sinT[y] = Math.sin(t); cosT[y] = Math.cos(t); }
+                    for (let x = 0; x <= W; x++) { const p = (x + 0.5) / W * TWO_PI; sinP[x] = Math.sin(p); cosP[x] = Math.cos(p); }
+                    const angle = (x, y) => Math.acos(clamp(sinP[x] * sinT[y], -1, 1)); // úhel od +z = přední pól
+
+                    // 4) bílé plochy přesně kulaté: každý panel se radiálně přemapuje tak, aby jeho obrys z fotky (poloměr R(α) v každém
+                    //    azimutu α kolem osy panelu) ležel na dokonalé kružnici o stejném úhlovém poloměru RHO (malá kružnice na kouli)
+                    const NA = 720;
+                    const makePanel = (sg, x0, x1) => {
+                        let xmin = W, xmax = -1, ymin = H, ymax = -1;
+                        for (let y = 0; y < H; y++) for (let x = x0; x < x1; x++) if (panel[y * W + x]) {
+                            if (x < xmin) xmin = x; if (x > xmax) xmax = x; if (y < ymin) ymin = y; if (y > ymax) ymax = y;
+                        }
+                        // posun středu panelu ve fotce oproti ose koule (u = 0,25 / 0,75; v = 0,5)
+                        const shX = (xmin + xmax) / 2 - ((sg > 0 ? 0.25 : 0.75) * W - 0.5), shY = (ymin + ymax) / 2 - (0.5 * H - 0.5);
+                        const P = { sg, shX, shY, R: new Float32Array(NA) };
+                        // pixel fotky odpovídající bodu (r, α) kolem osy panelu
+                        P.src = (r, a, out) => {
+                            const sr = Math.sin(r), lx = sr * Math.cos(a), ly = sr * Math.sin(a), lz = Math.cos(r);
+                            const dx = sg > 0 ? lx : -lx, dy = ly, dz = sg * lz;
+                            let ph = Math.atan2(dz, -dx); if (ph < 0) ph += TWO_PI;
+                            out[0] = ph / TWO_PI * W - 0.5 + shX;
+                            out[1] = Math.acos(clamp(dy, -1, 1)) / Math.PI * H - 0.5 + shY;
+                        };
+                        const o = [0, 0], raw = new Float32Array(NA);
+                        for (let k = 0; k < NA; k++) {
+                            const a = k / NA * TWO_PI;
+                            let R = 1.5;
+                            for (let r = 0.05; r < 1.5; r += 0.0007) {
+                                P.src(r, a, o);
+                                const ix = ((Math.round(o[0]) % W) + W) % W, iy = clamp(Math.round(o[1]), 0, H - 1);
+                                if (!panel[iy * W + ix]) { R = r - 0.0004; break; }
+                            }
+                            raw[k] = R;
+                        }
+                        for (let k = 0; k < NA; k++) {            // vyhlazení ±2°, aby obrys z fotky nebyl zubatý
+                            let acc = 0;
+                            for (let q = -4; q <= 4; q++) acc += raw[(k + q + NA) % NA];
+                            P.R[k] = acc / 9;
+                        }
+                        // vnitřek panelu se mění rovnoměrně (jedno měřítko = střední poloměr): pásy a nápisy se neohýbají;
+                        // přesný obrys R z fotky platí jen v okrajovém pásu
+                        P.mean = P.R.reduce((u, v) => u + v, 0) / NA;
+                        P.S = new Float32Array(NA).fill(P.mean);
+                        return P;
+                    };
+                    const PF = makePanel(1, 0, HALF), PB = makePanel(-1, HALF, W);
+                    const RHO = (PF.mean + PB.mean) / 2;             // oba panely stejně velké
+                    const photoAt = (xs, ys, out) => {                 // bilineární vzorek původní fotky (vodorovně s přetečením)
+                        const x0 = Math.floor(xs), y0 = Math.floor(ys), ax = xs - x0, ay = ys - y0;
+                        out[0] = out[1] = out[2] = 0;
+                        for (let k = 0; k < 4; k++) {
+                            const xx = (((x0 + (k & 1)) % W) + W) % W, yy = clamp(y0 + (k >> 1), 0, H - 1);
+                            const w = ((k & 1) ? ax : 1 - ax) * ((k >> 1) ? ay : 1 - ay), j = (yy * W + xx) * 4;
+                            out[0] += s[j] * w; out[1] += s[j + 1] * w; out[2] += s[j + 2] * w;
+                        }
+                    };
+
+                    // 5) překreslení: modrá = úhlová vzdálenost od přední osy menší než BLUE_RADIUS, jinak oranžová; panely z fotky v kružnicích;
+                    //    + čáry švů a dolíčky (bump mapa) po celé kouli
                     const groove = (sd) => clamp(1.25 - Math.abs(sd), 0, 1);   // pokrytí pixelu čárou širokou 1,5 px
-                    const SEAM_DARK = 0.45, DIMPLE_DARK = 0.09;
-                    const DEG = Math.PI / 180, DSTEP = 2.0 * DEG, DSIG = 0.62 * DEG, rows = Math.round(Math.PI / DSTEP);
+                    const SEAM_DARK = 0.45, DIMPLE_DARK = 0.09, DIMPLE_DARK_PANEL = 0.05;
+                    const DSTEP = 2.0 * DEG, DSIG = 0.62 * DEG, rows = Math.round(Math.PI / DSTEP);
                     const bumpCv = document.createElement('canvas');
                     bumpCv.width = W; bumpCv.height = H;
                     const bctx = bumpCv.getContext('2d');
                     const bimg = bctx.createImageData(W, H), bd = bimg.data;
-                    const sinT = new Float64Array(H), cosT = new Float64Array(H), sinP = new Float64Array(W + 1);
-                    for (let y = 0; y < H; y++) { const t = (y + 0.5) / H * Math.PI; sinT[y] = Math.sin(t); cosT[y] = Math.cos(t); }
-                    for (let x = 0; x <= W; x++) sinP[x] = Math.sin((x + 0.5) / W * Math.PI * 2);
-                    const angle = (x, y) => Math.acos(clamp(sinP[x] * sinT[y], -1, 1)); // úhel od +z = přední pól
+                    const so = [0, 0], col = [0, 0, 0];
                     for (let y = 0; y < H; y++) {
                         const y1 = Math.min(y + 1, H - 1);
                         // dolíčky: řady po 2° od pólu, v každé řadě počet dolíčků úměrný obvodu (rovnoměrná hustota po kouli)
@@ -464,39 +511,56 @@
                         const stepPhi = 2 * Math.PI / nPhi, off = (ri % 2) * 0.5 * stepPhi, dth = th - thc;
                         for (let x = 0; x < W; x++) {
                             const i = y * W + x, j = i * 4;
-                            if (panel[i]) { bd[j] = bd[j + 1] = bd[j + 2] = 190; bd[j + 3] = 255; continue; } // panely s nápisy beze změny, hladké
                             const f = angle(x, y);
-                            let aB, seam = 0; // podíl modré (hladký přechod široký ~1 px kolmo na hranici)
+                            let g = 0;                                      // změna úhlu na 1 pixel (pro hladké hrany)
                             const e = BLUE_RADIUS - f;
-                            if (Math.abs(e) > 0.03) aB = e > 0 ? 1 : 0;
-                            else {
-                                const g = Math.hypot(angle(Math.min(x + 1, W - 1), y) - f, angle(x, y1) - f) || 1e-6;
-                                aB = clamp(e / g + 0.5, 0, 1);
-                                seam = groove(e / g);                       // čára na hranici modrá / oranžová
-                            }
-                            // rovníková čára od konců žlutého pásu až po okraj modré (na obě strany)
-                            if (aB > 0) seam = Math.max(seam, groove(y + 0.5 - H / 2) * aB);
+                            const nearB = Math.abs(e) <= 0.03;
+                            const rr = f < Math.PI / 2 ? f : Math.PI - f;   // vzdálenost od nejbližšího pólu (přední / zadní osa)
+                            const eP = RHO - rr, nearP = Math.abs(eP) <= 0.03;
+                            if (nearB || nearP) g = Math.hypot(angle(Math.min(x + 1, W - 1), y) - f, angle(x, y1) - f) || 1e-6;
+
+                            // pozadí: modrá / oranžová
+                            let aB, seam = 0;
+                            if (nearB) { aB = clamp(e / g + 0.5, 0, 1); seam = groove(e / g); } // čára na hranici modrá / oranžová
+                            else aB = e > 0 ? 1 : 0;
                             let r = ORANGE[0] + (BLUE[0] - ORANGE[0]) * aB;
                             let g2 = ORANGE[1] + (BLUE[1] - ORANGE[1]) * aB;
                             let b = ORANGE[2] + (BLUE[2] - ORANGE[2]) * aB;
-                            if (grown[i]) {
-                                // těsně u panelu: původní antialiasing (bílá ↔ modrá/oranžová) se přepočte na čistou barvu, bez obrysu
-                                const sr = s[j], sg = s[j + 1], sb = s[j + 2];
-                                if (!(sr - sb > 90 && sg > 120)) {       // žlutý okraj pásu MIKASA se nechá
-                                    const t = aB > 0.5 ? clamp((sr - BLUE[0]) / (255 - BLUE[0]), 0, 1) : clamp(sb / 255, 0, 1);
-                                    r += (255 - r) * t; g2 += (255 - g2) * t; b += (255 - b) * t;
-                                } else { r = sr; g2 = sg; b = sb; }
+
+                            // bílé plochy: dokonalá kružnice o poloměru RHO kolem přední / zadní osy, obsah z fotky přemapovaný radiálně
+                            let cov = 0;
+                            if (eP > -0.03) {
+                                cov = nearP ? clamp(eP / g + 0.5, 0, 1) : 1;
+                                if (nearP) seam = Math.max(seam, groove(eP / g)); // čára kolem panelu
+                                if (cov > 0) {
+                                    const P = f < Math.PI / 2 ? PF : PB;
+                                    const dx = -cosP[x] * sinT[y], dy = cosT[y];
+                                    const a = Math.atan2(dy, P.sg > 0 ? dx : -dx);
+                                    const kf = ((a < 0 ? a + TWO_PI : a) / TWO_PI) * NA, k0 = Math.floor(kf) % NA, k1 = (k0 + 1) % NA, t = kf - Math.floor(kf);
+                                    const Ra = P.R[k0] * (1 - t) + P.R[k1] * t, Sa = P.S[k0] * (1 - t) + P.S[k1] * t;
+                                    const rn = rr / RHO, wr = clamp((rn - 0.55) / 0.45, 0, 1), w = wr * wr * (3 - 2 * wr);
+                                    // vnitřek: hladké měřítko Sa; k okraji plynule přejde na přesný obrys z fotky Ra (rn = 1 -> r = Ra)
+                                    const rs = Math.min(rn * (Sa + (Ra - Sa) * w), Ra - 0.004); // 2 px od obrysu: bez okrajového antialiasingu fotky
+                                    P.src(rs, a, so);
+                                    photoAt(so[0], so[1], col);
+                                    r += (col[0] - r) * cov; g2 += (col[1] - g2) * cov; b += (col[2] - b) * cov;
+                                }
                             }
+                            // rovníková čára: od konců žlutého pásu MIKASA přes modrou a oranžovou až k modrému pásu zadního panelu (mimo panely)
+                            if (cov < 1) seam = Math.max(seam, groove(y + 0.5 - H / 2) * (1 - cov));
+
                             const ph = (x + 0.5) / W * Math.PI * 2;
                             const kk = Math.round((ph - off) / stepPhi), dph = (ph - off - kk * stepPhi) * sc;
                             const dimple = Math.exp(-(dth * dth + dph * dph) / (DSIG * DSIG));
-                            const shade = (1 - SEAM_DARK * seam) * (1 - DIMPLE_DARK * dimple * (1 - seam));
-                            d[j] = r * shade; d[j + 1] = g2 * shade; d[j + 2] = b * shade;
+                            const dd = DIMPLE_DARK + (DIMPLE_DARK_PANEL - DIMPLE_DARK) * cov;
+                            const shade = (1 - SEAM_DARK * seam) * (1 - dd * dimple * (1 - seam));
+                            d[j] = r * shade; d[j + 1] = g2 * shade; d[j + 2] = b * shade; d[j + 3] = 255;
                             bd[j] = bd[j + 1] = bd[j + 2] = clamp(190 - 120 * dimple * (1 - seam) - 80 * seam, 0, 255);
                             bd[j + 3] = 255;
                         }
                     }
                     bctx.putImageData(bimg, 0, 0);
+                    console.info('[Mikasa texture] poloměr bílých ploch', (RHO / DEG).toFixed(2) + '° (přední ' + (PF.mean / DEG).toFixed(2) + '°, zadní ' + (PB.mean / DEG).toFixed(2) + '°)');
                     ctx.putImageData(img4, 0, 0);
                     const map = new THREE.CanvasTexture(cv);
                     const bump = new THREE.CanvasTexture(bumpCv);
