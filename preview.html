@@ -874,8 +874,16 @@
 
         /* ===================== VESMÍRNÁ GALERIE „CESTA ZA MEZINÁRODNÍ ŠPIČKOU“ ===================== */
         /* hluboký vesmír: pouze hvězdné pole (3 vrstvy + blikající hvězdy) a 3D asteroidy (WebGL) */
-        #uspechy .u-b { isolation: isolate; padding-bottom: clamp(15rem, 24vw, 21rem);
-            background: linear-gradient(180deg, #03050c 0%, #050816 46%, #04060f 100%); }
+        #uspechy .u-b { isolation: isolate; padding-bottom: clamp(15rem, 24vw, 21rem); --spf: clamp(180px, 22vw, 240px);
+            /* horní a dolní okraj: dlouhý eased přechod do přesné barvy okolních sekcí (#050914) – žádný ostrý ořez */
+            background:
+                linear-gradient(180deg, #050914 0%, rgba(5,9,20,.93) 14%, rgba(5,9,20,.78) 30%, rgba(5,9,20,.55) 48%, rgba(5,9,20,.3) 66%, rgba(5,9,20,.1) 84%, rgba(5,9,20,0) 100%) top / 100% var(--spf) no-repeat,
+                linear-gradient(0deg, #050914 0%, rgba(5,9,20,.93) 14%, rgba(5,9,20,.78) 30%, rgba(5,9,20,.55) 48%, rgba(5,9,20,.3) 66%, rgba(5,9,20,.1) 84%, rgba(5,9,20,0) 100%) bottom / 100% var(--spf) no-repeat,
+                linear-gradient(180deg, #03050c 0%, #050816 46%, #04060f 100%); }
+        #uspechy .u-b::after { display: none; }   /* 1px světlá linka na horním okraji by tvořila ostrou hranu */
+        /* hvězdné plátno (hvězdy, blikání i 3D asteroidy) pozvolna vystupuje z černé nahoře a rozplývá se dole kolem základny */
+        #uspechy .u-space { --m: linear-gradient(180deg, rgba(0,0,0,0) 0, rgba(0,0,0,.04) calc(var(--spf) * .2), rgba(0,0,0,.18) calc(var(--spf) * .4), rgba(0,0,0,.5) calc(var(--spf) * .6), rgba(0,0,0,.84) calc(var(--spf) * .8), #000 var(--spf), #000 calc(100% - var(--spf)), rgba(0,0,0,.84) calc(100% - var(--spf) * .8), rgba(0,0,0,.5) calc(100% - var(--spf) * .6), rgba(0,0,0,.18) calc(100% - var(--spf) * .4), rgba(0,0,0,.04) calc(100% - var(--spf) * .2), rgba(0,0,0,0) 100%);
+            -webkit-mask-image: var(--m); mask-image: var(--m); }
         #uspechy .u-b-inner { position: relative; z-index: 1; }
         #uspechy .u-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; overflow: clip; }
         /* hvězdné pole je pinované k obrazovce (sticky) – 3 vrstvy driftují různou rychlostí + paralaxa při scrollu (JS) */
@@ -1427,22 +1435,21 @@
                         prev = C; prevH = hC;
                     }
                 });
-                // závěr: koridor → S-křivka → půlkruhová přistávací otočka (180°) nad plošinou → výstup tryskou dolů → svislý sestup na střed
-                const rise = .9 * R2, x1 = T.x - 2 * R2;
-                let y0 = Math.max(T.y - Math.max(2.4 * R2, 130 * sc), innerB + rise + 8);
-                y0 = Math.min(y0, T.y - 2.2 * R2);
+                // závěr: koridor → široký S-oblouk ze strany (bez smyčky, y roste monotónně → dráha se nikdy nepřekříží) → svislý sestup tryskou dolů na střed plošiny
+                const side = T.x >= xLane ? 1 : -1, dxT = T.x - xLane;
+                let Hy = T.y - 70 * sc;                                                                                      // bod nad plošinou, kde je raketa už svisle (0°)
                 const E = { x: xLane, y: Math.max(prev.y + 140, figBottom + 12) };                                            // vstup do koridoru
-                const B = { x: xLane, y: Math.max(E.y + 30, Math.min(innerB + 6, y0 - 70)) };                                 // konec koridoru
-                y0 = Math.max(y0, B.y + 60);
+                const B = { x: xLane, y: Math.max(E.y + 30, Math.min(innerB + 6, Hy - 120 * sc)) };                           // konec koridoru
+                Hy = Math.min(Math.max(Hy, B.y + 110 * sc), T.y - 24 * sc);
+                const Hp = { x: T.x, y: Hy };
+                const hQ = nrm(side, .4), Q = { x: B.x + side * Math.max(Math.abs(dxT) * .5, 46 * sc), y: B.y + (Hy - B.y) * .5 };   // střed oblouku: let téměř vodorovně ke straně plošiny
                 herm(prev, prevH, E, { x: 0, y: 1 }, .5); anchor(E.y);
                 line(E, B); anchor(B.y);
-                const xs = F(x1), y0r = F(y0), xe = F(xs + 2 * R2), apexY = F(y0 - rise), rrr = (xe - xs) / 2;
-                cubic(B, { x: B.x, y: B.y + (y0 - B.y) * .5 }, { x: xs, y: y0 - (y0 - B.y) * .5 }, { x: xs, y: y0r });          // stočení nad plošinu
-                const sS0m = len; anchor(y0r);
-                d += ` A${rrr} ${rrr} 0 0 0 ${f1(xe)} ${f1(y0r)}`; len += Math.PI * rrr;                                     // přistávací otočka o 180° (tryska se srovná dolů)
-                d += ` L${f1(xe)} ${f1(apexY)} L${f1(xe)} ${f1(T.y)}`; len += (y0r - apexY) + (T.y - apexY);                 // vrchol → svislý sestup na střed plošiny
-                const Lf = len - sS0m;
-                A.push({ s: len, y: y0r + Math.max(T.y - y0r, .5 * Lf) });
+                herm(B, { x: 0, y: 1 }, Q, hQ, .5); anchor(Q.y);                                                              // koridor → boční oblouk
+                herm(Q, hQ, Hp, { x: 0, y: 1 }, .5); anchor(Hp.y);                                                              // oblouk → svislý nálet nad střed
+                line(Hp, T);                                                                                                   // svislý sestup
+                const aQ = ((Math.atan2(hQ.y, hQ.x) * 180 / Math.PI + 90 + 540) % 360) - 180;                                 // natočení rakety v bodě Q (z něj se plynule srovná na 0°)
+                A.push({ s: len, y: Hp.y + Math.max(T.y - Hp.y, .5 * (T.y - Hp.y + 120 * sc)) });
                 if (d !== pathKey) {
                     pathKey = d;
                     trailBase.setAttribute('d', d); trailActive.setAttribute('d', d); trailHalo.setAttribute('d', d); tails.forEach(t => t.setAttribute('d', d));
@@ -1467,7 +1474,7 @@
                     [...gateFront.children].forEach((g, i) => g.setAttribute('transform', `translate(${Pp(gates[i])})`));
                 }
                 const targetY = vh * 0.62 - br.top;               // výška rakety vůči galerii
-                const sS0 = anch[anch.length - 2].s, sArc = sS0 + Math.PI * rrr * (L / len);   // začátek závěru / konec otočky (tryska dolů)
+                const nA = anch.length, sS0 = anch[nA - 4].s, sQ = anch[nA - 3].s, sArc = anch[nA - 2].s;   // začátek závěru (konec koridoru) / střed S-oblouku / bod, kde je tryska přesně dolů (0°)
                 // scroll → poloha na dráze: po částech lineárně mezi kotvami (brány, koridor, závěr) – dráha nemusí být v ose Y monotónní
                 let s;
                 if (targetY <= anch[0].y) s = 0;
@@ -1483,10 +1490,10 @@
                 const tip2 = trailActive.getPointAtLength(Math.min(s + 3, L)), tip1 = trailActive.getPointAtLength(Math.max(s - 3, 0));
                 // natočení podle směru letu (raketa je kreslená špičkou nahoru → +90°). Po přistávací otočce míří špička přesně nahoru (0°) a drží se – bez skoku
                 let rot = 0;
-                if (s < sArc) {
+                if (s < sQ) {
                     rot = Math.atan2(tip2.y - tip1.y, tip2.x - tip1.x) * 180 / Math.PI + 90;
                     rot = ((rot % 360) + 540) % 360 - 180;
-                }
+                } else if (s < sArc) rot = aQ * (1 - smooth((s - sQ) / Math.max(1, sArc - sQ)));   // za obloukem se raketa plynule vztyčí špičkou nahoru (tryska dolů)
                 const isLanded = s >= L - 0.5;
                 // tah motoru se při výstupu a svislém sestupu na plošinu postupně stahuje
                 const thr = s <= sArc ? 1 : 1 - 0.55 * smooth(Math.min(1, (s - sArc) / Math.max(1, L - sArc)));
