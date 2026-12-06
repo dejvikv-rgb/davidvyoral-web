@@ -366,14 +366,14 @@
             camera.position.set(0, 0.05, 4.4);
 
             const textureLoader = new THREE.TextureLoader();
-            // Procedurální přepracování textury BV550C-WYBR (bílé panely s nápisy a přední žlutý pás s logem MIKASA zůstávají
-            // z originálu, přebarvuje se plášť a zadní pás):
-            //  • zadní prostřední pás je žlutý (#FFD000) – symetrická sestava bílý / žlutý / bílý jako vpředu,
-            //  • plášť mezi panely je královsky modrý; na severním a jižním pólu a v bočních pásech navazujících na žlutý pás
-            //    je organicky zaoblená zóna se spojitým přechodem sytě žlutá #FFD000 → oranžová #FF6B00 → červeno-oranžová #E63900
-            //    (zóny se sloučí měkkým minimem vzdáleností, takže nemají žádné ostré rohy),
-            //  • jemné tmavé drážky podél panelů a švů a samostatná bump mapa s dolíčky (dimples) na barevném plášti.
-            const paintBallTexture = (photo) => {
+            // Procedurální čistá textura BV550C (z fotky se berou jen obrysy panelů, černé nápisy a logo MIKASA, vše ostatní se přemaluje):
+            //  • oba bílé panely mají obrys dopočtený z bílé plochy (v řádcích pásů dorovnaný kružnicí, takže pás nikde nepřečnívá)
+            //    a uvnitř jsou čistě bílé #FFFFFF; černé nápisy zůstávají s antialiasingem,
+            //  • přední pás: čistá žlutá #FFD000 + logo MIKASA; zadní pás: čistá žlutá #FFD000 s nápisem PRO TOUR v královsky modré
+            //    #0052A5, tvarovaným podle čočkovité křivky pásu,
+            //  • plášť: jediný odstín královsky modré #0052A5; severní a jižní zaoblený lem s hladkým přechodem #FFD000 → #FF7A00,
+            //  • hranice jsou vyhlazené subpixelovou vzdáleností a oddělené jen tenkou drážkou švu 1,5 px; bump mapa s dolíčky.
+            const paintBallTexture = (photo, fontFamily) => {
                 try {
                     const img = photo.image;
                     const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
@@ -382,153 +382,253 @@
                     const ctx = cv.getContext('2d', { willReadFrequently: true });
                     ctx.drawImage(img, 0, 0, W, H);
                     const img4 = ctx.getImageData(0, 0, W, H);
-                    const d = img4.data, n = W * H;
+                    const d = img4.data, n = W * H, HALF = W >> 1;
+                    const s = new Uint8ClampedArray(d); // původní fotka – jen pro klasifikaci pixelů
                     const sstep = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
                     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-                    const YELLOW = [255, 208, 0], ORANGE = [255, 107, 0], RED = [230, 57, 0], BLUE = [15, 74, 175];
-                    const isBlue = (j) => d[j + 2] - d[j] > 60;
-                    const stack = new Int32Array(n);
-                    let sp = 0;
+                    const YELLOW = [255, 208, 0], ORANGE = [255, 122, 0], BLUE = [0, 82, 165];
+                    const SRC_YELLOW = [252, 206, 0], NAVY = [32, 45, 124], INK = 22; // barvy předního pásu a loga MIKASA ve fotce
+                    const groove = (sd) => clamp(1.25 - Math.abs(sd), 0, 1); // pokrytí pixelu drážkou širokou 1,5 px
+                    const GROOVE_DARK = 0.42;
 
-                    // 1) zadní prostřední pás: modrý pás s popisky (CAUTION, čárový kód, ventil) -> sytě žlutý #FFD000.
-                    //    Pás se najde záplavou modrých pixelů od zárodku uprostřed zadního panelu, díry po popiscích
-                    //    se vyplní po řádcích (pás je vodorovně souvislý). Maska 'band' ho chrání před přebarvením pláště.
-                    const band = new Uint8Array(n);
-                    const seedX = Math.round(W * 0.5705), seedY = Math.round(H * 0.487);
-                    if (isBlue((seedY * W + seedX) * 4)) {
-                        const seed = seedY * W + seedX; band[seed] = 1; stack[sp++] = seed;
+                    // 1) masky z fotky: bílé panely, přední žlutý pás, zadní (původně modrý) pás
+                    const stack = new Int32Array(n);
+                    const flood = (mask, seeds, test) => {
+                        let sp = 0;
+                        const visit = (k) => { if (!mask[k] && test(k * 4)) { mask[k] = 1; stack[sp++] = k; } };
+                        seeds.forEach(([fx, fy]) => visit(Math.round(fy * H) * W + Math.round(fx * W)));
                         while (sp) {
                             const i = stack[--sp], x = i % W;
-                            const tryPush = (k) => { if (!band[k] && isBlue(k * 4)) { band[k] = 1; stack[sp++] = k; } };
-                            if (x > 0) tryPush(i - 1);
-                            if (x < W - 1) tryPush(i + 1);
-                            if (i >= W) tryPush(i - W);
-                            if (i < n - W) tryPush(i + W);
+                            if (x > 0) visit(i - 1);
+                            if (x < W - 1) visit(i + 1);
+                            if (i >= W) visit(i - W);
+                            if (i < n - W) visit(i + W);
                         }
-                        const span = new Uint8Array(n);
-                        for (let y = 0; y < H; y++) {
-                            let mn = -1, mx = -1;
-                            for (let x = 0; x < W; x++) if (band[y * W + x]) { if (mn < 0) mn = x; mx = x; }
-                            if (mn < 0) continue;
-                            for (let x = mn - 3; x <= mx + 3; x++) {
-                                if (x < 0 || x >= W) continue;
-                                const i = y * W + x, j = i * 4;
-                                const inside = x >= mn && x <= mx;
-                                const t = inside ? 1 : sstep((d[j + 2] - d[j]) / 150); // okraj: antialiasing modrá -> žlutá
-                                if (t <= 0) continue;
-                                d[j]     = d[j]     * (1 - t) + YELLOW[0] * t;
-                                d[j + 1] = d[j + 1] * (1 - t) + YELLOW[1] * t;
-                                d[j + 2] = d[j + 2] * (1 - t) + YELLOW[2] * t;
-                                span[i] = 1;
-                            }
-                        }
-                        band.set(span);
-                    }
-
-                    // 2) plášť = teplé (původní žlutooranžové pozadí) a modré pixely souvislé s okrajem textury.
-                    //    Bílé panely uvnitř ani pásy s logem (přední MIKASA, zadní žlutý) s okrajem nesouvisí, takže zůstanou.
-                    const shell = new Uint8Array(n);
-                    const isShellPx = (i) => {
-                        if (band[i]) return false;
-                        const j = i * 4, r = d[j], b = d[j + 2];
-                        return (r > 140 && b < 125 && r - b > 80) || (b - r > 50);
                     };
-                    const push = (i) => { if (!shell[i] && isShellPx(i)) { shell[i] = 1; stack[sp++] = i; } };
-                    for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
-                    for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
-                    // modrý přední plášť je od teplého okraje oddělený tenkým přechodovým lemem -> přidané zárodky v modrém plášti
-                    [[0.03, 0.5], [0.25, 0.045], [0.25, 0.955], [0.06, 0.2], [0.44, 0.8], [0.44, 0.2]].forEach(([fx, fy]) => {
-                        push(Math.round(fy * H) * W + Math.round(fx * W));
-                    });
-                    while (sp) {
-                        const i = stack[--sp], x = i % W;
-                        if (x > 0) push(i - 1);
-                        if (x < W - 1) push(i + 1);
-                        if (i >= W) push(i - W);
-                        if (i < n - W) push(i + W);
-                    }
-                    const R = 6, tmp = new Uint8Array(n), area = new Uint8Array(n); // rozšíření o 6 px (antialiasing, lem)
-                    for (let y = 0; y < H; y++) {
-                        let last = -1e9;
-                        for (let x = 0; x < W; x++) { if (shell[y * W + x]) last = x; if (x - last <= R) tmp[y * W + x] = 1; }
-                        last = 1e9;
-                        for (let x = W - 1; x >= 0; x--) { if (shell[y * W + x]) last = x; if (last - x <= R) tmp[y * W + x] = 1; }
+                    const isWhite = (j) => { const mn = Math.min(s[j], s[j + 1], s[j + 2]); return mn > 170 && Math.max(s[j], s[j + 1], s[j + 2]) - mn < 45; };
+                    const isYellow = (j) => s[j] > 190 && s[j + 1] > 150 && s[j + 2] < 120;
+                    const isBlue = (j) => s[j + 2] - s[j] > 60;
+                    const white = new Uint8Array(n), band = new Uint8Array(n);
+                    flood(white, [[0.25, 0.22], [0.25, 0.63], [0.15, 0.7], [0.62, 0.3], [0.75, 0.66], [0.88, 0.3]], isWhite);
+                    flood(band, [[0.25, 0.42], [0.1, 0.5]], isYellow);
+                    flood(band, [[0.5705, 0.487]], isBlue);
+                    // díry po nápisech, ventilu a čárovém kódu v pásech vyplnit (pás je řádkově i sloupcově souvislý)
+                    for (const [x0, x1] of [[0, HALF], [HALF, W]]) {
+                        for (let y = 0; y < H; y++) {
+                            let a = -1, b = -1;
+                            for (let x = x0; x < x1; x++) if (band[y * W + x]) { if (a < 0) a = x; b = x; }
+                            for (let x = a; a >= 0 && x <= b; x++) band[y * W + x] = 1;
+                        }
                     }
                     for (let x = 0; x < W; x++) {
-                        let last = -1e9;
-                        for (let y = 0; y < H; y++) { if (tmp[y * W + x]) last = y; if (y - last <= R) area[y * W + x] = 1; }
-                        last = 1e9;
-                        for (let y = H - 1; y >= 0; y--) { if (tmp[y * W + x]) last = y; if (last - y <= R) area[y * W + x] = 1; }
+                        let a = -1, b = -1;
+                        for (let y = 0; y < H; y++) if (band[y * W + x]) { if (a < 0) a = y; b = y; }
+                        for (let y = a; a >= 0 && y <= b; y++) band[y * W + x] = 1;
                     }
-                    for (let i = 0; i < n; i++) if (band[i]) area[i] = 0;
 
-                    // 3) barvy pláště. Směr každého pixelu na kouli: u=0.25 přední střed, u=0.75 zadní střed, u=0/0.5 boky, v=0 severní pól.
-                    //    Zóny: severní pól, jižní pól a boční pásy podél rovníku (navazují na žlutý pás vpředu i vzadu).
-                    //    n_i < 1 = uvnitř zóny; měkké minimum n_i zaoblí spoje zón; barva c = 1 - m: okraj žlutá, střed červeno-oranžová.
-                    const DEG = Math.PI / 180;
-                    const Rpole = 27 * DEG, Ee = 46 * DEG, Ll = 24 * DEG, K = 0.1, FEATHER = 0.18;
-                    const cosPhi = new Float32Array(W), sinPhi = new Float32Array(W);
-                    for (let x = 0; x < W; x++) { const ph = (x + 0.5) / W * Math.PI * 2; cosPhi[x] = Math.cos(ph); sinPhi[x] = Math.sin(ph); }
-                    const px = Math.PI / H;
-                    const seamW = 1.4 * px;
+                    // 2) obrys panelu = bílá plocha ∪ pás po řádcích; v řádcích, kde pás sahá na okraj, se obrys dopočte
+                    //    kružnicí proloženou bílým obrysem nad a pod pásem (Kasa fit) -> pás nikdy nepřečnívá ani nechybí
+                    const panel = new Uint8Array(n);
+                    const fitCircle = (pts) => {
+                        let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, sxz = 0, syz = 0, sz = 0;
+                        pts.forEach(([x, y]) => { const z = x * x + y * y; sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y; sxz += x * z; syz += y * z; sz += z; });
+                        const m = pts.length;
+                        const det3 = (a) => a[0] * (a[4] * a[8] - a[5] * a[7]) - a[1] * (a[3] * a[8] - a[5] * a[6]) + a[2] * (a[3] * a[7] - a[4] * a[6]);
+                        const A = [sxx, sxy, sx, sxy, syy, sy, sx, sy, m], rhs = [-sxz, -syz, -sz], D0 = det3(A);
+                        const sol = [0, 1, 2].map((c) => { const B = A.slice(); for (let r = 0; r < 3; r++) B[r * 3 + c] = rhs[r]; return det3(B) / D0; });
+                        const cx = -sol[0] / 2, cy = -sol[1] / 2;
+                        return { cx, cy, r: Math.sqrt(Math.max(0, cx * cx + cy * cy - sol[2])) };
+                    };
+                    const bandRows = [];
+                    for (const [x0, x1] of [[0, HALF], [HALF, W]]) {
+                        const L = new Float32Array(H).fill(-1), R = new Float32Array(H).fill(-1);
+                        const wL = new Int32Array(H).fill(-1), wR = new Int32Array(H).fill(-1), edge = new Uint8Array(H);
+                        let e0 = -1, e1 = -1;
+                        for (let y = 0; y < H; y++) {
+                            let wa = -1, wb = -1, ba = -1, bb = -1;
+                            for (let x = x0; x < x1; x++) {
+                                const i = y * W + x;
+                                if (white[i]) { if (wa < 0) wa = x; wb = x; }
+                                if (band[i]) { if (ba < 0) ba = x; bb = x; }
+                            }
+                            wL[y] = wa; wR[y] = wb;
+                            if (wa < 0 && ba < 0) continue;
+                            L[y] = wa < 0 ? ba : (ba < 0 ? wa : Math.min(wa, ba));
+                            R[y] = Math.max(wb, bb);
+                            if (ba >= 0 && (wa < 0 || ba <= wa + 2 || bb >= wb - 2)) { edge[y] = 1; if (e0 < 0) e0 = y; e1 = y; }
+                        }
+                        if (e0 >= 0) {
+                            const ptsL = [], ptsR = [];
+                            for (let y = Math.max(0, e0 - 220); y < Math.min(H, e1 + 221); y++) {
+                                if ((y > e0 - 4 && y < e1 + 4) || wL[y] < 0) continue;
+                                ptsL.push([wL[y], y]); ptsR.push([wR[y], y]);
+                            }
+                            const cL = fitCircle(ptsL), cR = fitCircle(ptsR);
+                            for (let y = e0; y <= e1; y++) {
+                                L[y] = cL.cx - Math.sqrt(Math.max(0, cL.r * cL.r - (y - cL.cy) ** 2));
+                                R[y] = cR.cx + Math.sqrt(Math.max(0, cR.r * cR.r - (y - cR.cy) ** 2));
+                                // pás sahá kousek za obrys panelu, aby jeho hrana nevznikla podél okraje panelu
+                                for (let x = Math.max(x0, Math.floor(L[y]) - 8); x <= Math.min(x1 - 1, Math.ceil(R[y]) + 8); x++) band[y * W + x] = 1;
+                            }
+                        }
+                        for (let y = 0; y < H; y++) {
+                            if (L[y] < 0) continue;
+                            for (let x = Math.max(x0, Math.round(L[y])); x <= Math.min(x1 - 1, Math.round(R[y])); x++) panel[y * W + x] = 1;
+                        }
+                        bandRows.push({ x0, x1, L, R, e0, e1 });
+                    }
+
+                    // 3) hladké hranice: rozmazaná maska -> subpixelová znaménková vzdálenost (+ uvnitř) v pixelech
+                    const signedDistance = (mask) => {
+                        let a = Float32Array.from(mask), b = new Float32Array(n);
+                        const r = 2, k = 1 / (2 * r + 1);
+                        for (let pass = 0; pass < 3; pass++) {
+                            for (let y = 0; y < H; y++) {
+                                const row = y * W;
+                                let acc = 0;
+                                for (let x = -r; x <= r; x++) acc += a[row + clamp(x, 0, W - 1)];
+                                for (let x = 0; x < W; x++) {
+                                    b[row + x] = acc * k;
+                                    acc += a[row + Math.min(x + r + 1, W - 1)] - a[row + Math.max(x - r, 0)];
+                                }
+                            }
+                            for (let x = 0; x < W; x++) {
+                                let acc = 0;
+                                for (let y = -r; y <= r; y++) acc += b[clamp(y, 0, H - 1) * W + x];
+                                for (let y = 0; y < H; y++) {
+                                    a[y * W + x] = acc * k;
+                                    acc += b[Math.min(y + r + 1, H - 1) * W + x] - b[Math.max(y - r, 0) * W + x];
+                                }
+                            }
+                        }
+                        for (let y = 0; y < H; y++) {
+                            for (let x = 0; x < W; x++) {
+                                const i = y * W + x, v = a[i];
+                                const gx = (a[x < W - 1 ? i + 1 : i] - a[x > 0 ? i - 1 : i]) * 0.5;
+                                const gy = (a[y < H - 1 ? i + W : i] - a[y > 0 ? i - W : i]) * 0.5;
+                                const g = Math.hypot(gx, gy);
+                                b[i] = g > 1e-4 ? clamp((v - 0.5) / g, -8, 8) : (v > 0.5 ? 8 : -8);
+                            }
+                        }
+                        return b;
+                    };
+                    const sdP = signedDistance(panel), sdB = signedDistance(band);
+
+                    // 4) zaoblený lem na pólech: hranice θb(u) = 32° + 7°·cos(4πu) (25° nad středy panelů, 39° po stranách)
+                    const DEG = Math.PI / 180, pxA = Math.PI / H;
+                    const capR = new Float32Array(W), capK = new Float32Array(W);
+                    for (let x = 0; x < W; x++) {
+                        const u = (x + 0.5) / W;
+                        capR[x] = (32 + 7 * Math.cos(4 * Math.PI * u)) * DEG;
+                        const slope = (7 * DEG * 4 * Math.PI * Math.sin(4 * Math.PI * u) / W) / pxA; // dθb/dx v pixelech
+                        capK[x] = 1 / Math.sqrt(1 + slope * slope);
+                    }
+
                     const bumpCv = document.createElement('canvas');
                     bumpCv.width = W; bumpCv.height = H;
                     const bctx = bumpCv.getContext('2d', { willReadFrequently: true });
                     const bimg = bctx.createImageData(W, H), bd = bimg.data;
-
-                    // dolíčky: mřížka na kouli (řádky po DIMPLE_STEP, počet bodů v řádku úměrný sin θ)
-                    const DSTEP = 2.0 * DEG, DSIG = 0.62 * DEG;
-                    const rows = Math.round(Math.PI / DSTEP);
+                    const DSTEP = 2.0 * DEG, DSIG = 0.62 * DEG, rows = Math.round(Math.PI / DSTEP);
+                    const ny = NAVY[0] - SRC_YELLOW[0], ng = NAVY[1] - SRC_YELLOW[1], nb = NAVY[2] - SRC_YELLOW[2];
+                    const nn = ny * ny + ng * ng + nb * nb;
 
                     for (let y = 0; y < H; y++) {
-                        const th = (y + 0.5) / H * Math.PI, st = Math.sin(th), dy = Math.cos(th);
-                        const aN = Math.acos(clamp(dy, -1, 1)), aS = Math.PI - aN, lat = Math.asin(clamp(dy, -1, 1));
-                        // řádek dolíčků
+                        const th = (y + 0.5) / H * Math.PI, aPole = Math.min(th, Math.PI - th);
                         const ri = clamp(Math.floor(th / DSTEP), 0, rows - 1), thc = (ri + 0.5) * DSTEP, sc = Math.max(Math.sin(thc), 0.02);
                         const nPhi = Math.max(1, Math.round(2 * Math.PI * sc / DSTEP)), stepPhi = 2 * Math.PI / nPhi, off = (ri % 2) * 0.5 * stepPhi;
                         const dth = th - thc;
                         for (let x = 0; x < W; x++) {
                             const i = y * W + x, j = i * 4;
-                            // --- bump: dolíčky (jen na barevných plochách) + prohloubení švů
+                            // plášť: modrá / lem na pólu (žlutá u hrany -> oranžová u pólu)
+                            const sdC = (capR[x] - aPole) / pxA * capK[x];
+                            const tc = sstep(aPole / capR[x]);
+                            const cc = clamp(sdC + 0.5, 0, 1), gC = 1 - GROOVE_DARK * groove(sdC);
+                            const capG = ORANGE[1] + (YELLOW[1] - ORANGE[1]) * tc;
+                            let r = (BLUE[0] + (255 - BLUE[0]) * cc) * gC;
+                            let g = (BLUE[1] + (capG - BLUE[1]) * cc) * gC;
+                            let b = (BLUE[2] * (1 - cc)) * gC;
+                            // panel: čistá bílá + černé nápisy
+                            const sr = s[j], sg = s[j + 1], sb = s[j + 2];
+                            const mx = Math.max(sr, sg, sb), mn = Math.min(sr, sg, sb);
+                            const lum = 0.299 * sr + 0.587 * sg + 0.114 * sb;
+                            // původní šedý obrys panelů a pásů (těsně u hran) se nebere jako písmo
+                            const sdb = sdB[i], sdp = sdP[i];
+                            const ink = (1 - sstep((lum - 115) / 90)) * (1 - sstep((mx - mn - 55) / 50)) * sstep((sdp - 4) / 4) * sstep((-sdb - 4) / 4);
+                            const wv = 255 - (255 - INK) * ink; // jednolitá černá písma, čistá bílá kolem
+                            // pás: čistá žlutá, vpředu s logem MIKASA (průmět barvy na úsečku žlutá -> navy)
+                            let pr = YELLOW[0], pg = YELLOW[1], pb = YELLOW[2];
+                            if (x < HALF && sdb > 2) {
+                                const t = ((sr - SRC_YELLOW[0]) * ny + (sg - SRC_YELLOW[1]) * ng + (sb - SRC_YELLOW[2]) * nb) / nn;
+                                const er = sr - SRC_YELLOW[0] - t * ny, eg = sg - SRC_YELLOW[1] - t * ng, eb = sb - SRC_YELLOW[2] - t * nb;
+                                const a = clamp((t - 0.1) / 0.8, 0, 1) * (er * er + eg * eg + eb * eb < 4900 ? 1 : 0) * sstep((sdb - 2) / 3);
+                                pr += (NAVY[0] - pr) * a; pg += (NAVY[1] - pg) * a; pb += (NAVY[2] - pb) * a;
+                            }
+                            const cb = clamp(sdb + 0.5, 0, 1), gB = 1 - GROOVE_DARK * groove(sdb);
+                            const ir = (wv + (pr - wv) * cb) * gB, ig = (wv + (pg - wv) * cb) * gB, ib = (wv + (pb - wv) * cb) * gB;
+                            const cp = clamp(sdp + 0.5, 0, 1), gP = 1 - GROOVE_DARK * groove(sdp);
+                            d[j]     = (r + (ir - r) * cp) * gP;
+                            d[j + 1] = (g + (ig - g) * cp) * gP;
+                            d[j + 2] = (b + (ib - b) * cp) * gP;
+                            // bump: dolíčky na barevných plochách, drážky švů prohloubené
                             const ph = (x + 0.5) / W * Math.PI * 2;
                             const kk = Math.round((ph - off) / stepPhi), dph = (ph - off - kk * stepPhi) * sc;
                             const dimple = Math.exp(-(dth * dth + dph * dph) / (DSIG * DSIG));
-                            const white = sstep((Math.min(d[j], d[j + 1], d[j + 2]) - 90) / (235 - 90)); // bělost pixelu
-                            let bump = 190 - 120 * dimple * (1 - 0.8 * white);
-                            if (area[i]) {
-                                const dx = -st * cosPhi[x], dz = st * sinPhi[x];
-                                // zóny
-                                const psiN = Math.atan2(dz, dx);
-                                const nN = aN / (Rpole * (1 + 0.14 * Math.sin(3 * psiN + 0.6)));
-                                const nS = aS / (Rpole * (1 + 0.14 * Math.sin(3 * psiN + 2.1)));
-                                const e = Math.atan2(Math.abs(dz), Math.abs(dx));
-                                const psiB = Math.atan2(lat, e);
-                                const nB = Math.hypot(e / Ee, lat / Ll) / (1 + 0.10 * Math.sin(3 * psiB + 0.9));
-                                const m = -K * Math.log(Math.exp(-nN / K) + Math.exp(-nS / K) + Math.exp(-nB / K));
-                                const tw = sstep((1 - m) / FEATHER);               // 1 = zóna, 0 = modrá
-                                const c = clamp((1 - m) * 1.25, 0, 1);              // 0 = okraj (žlutá), 1 = střed (červeno-oranžová)
-                                const s1 = sstep(c / 0.5), s2 = sstep((c - 0.5) / 0.5);
-                                const wr = c < 0.5 ? YELLOW[0] + (ORANGE[0] - YELLOW[0]) * s1 : ORANGE[0] + (RED[0] - ORANGE[0]) * s2;
-                                const wg = c < 0.5 ? YELLOW[1] + (ORANGE[1] - YELLOW[1]) * s1 : ORANGE[1] + (RED[1] - ORANGE[1]) * s2;
-                                const wb = c < 0.5 ? YELLOW[2] + (ORANGE[2] - YELLOW[2]) * s1 : ORANGE[2] + (RED[2] - ORANGE[2]) * s2;
-                                // tmavé švy: původní tmavé čáry v plášti (nízký červený kanál, ne bílá) + drážka na přechodu k bílému panelu
-                                const warmPx = d[j] > 140 && d[j + 2] < 125;
-                                const seam = warmPx ? 0 : (1 - sstep((d[j + 2] - 80) / 80)) * (1 - white);
-                                const edge = white * (1 - white) * 4;
-                                const shade = (1 - 0.24 * seam) * (1 - 0.2 * edge);
-                                const fr = (BLUE[0] * (1 - tw) + wr * tw) * shade;
-                                const fg = (BLUE[1] * (1 - tw) + wg * tw) * shade;
-                                const fb = (BLUE[2] * (1 - tw) + wb * tw) * shade;
-                                d[j]     = fr * (1 - white) + d[j]     * white;
-                                d[j + 1] = fg * (1 - white) + d[j + 1] * white;
-                                d[j + 2] = fb * (1 - white) + d[j + 2] * white;
-                                bump -= 70 * seam + 40 * edge;
-                            }
-                            bump = clamp(bump, 0, 255);
-                            bd[j] = bd[j + 1] = bd[j + 2] = bump; bd[j + 3] = 255;
+                            const flat = cp * (1 - cb) * 0.8;
+                            const seam = Math.max(groove(sdC) * (1 - cp), groove(sdb) * cp, groove(sdp));
+                            bd[j] = bd[j + 1] = bd[j + 2] = clamp(190 - 120 * dimple * (1 - flat) - 80 * seam, 0, 255);
+                            bd[j + 3] = 255;
                         }
                     }
+
+                    // 5) nápis PRO TOUR na zadním žlutém pásu: text se vykreslí bokem a namapuje do pásu tak, že jeho výška
+                    //    sleduje čočkovitou křivku pásu (horní a dolní okraj), vodorovně je zkrácen o poměr ekvirektangulární mapy W/2H
+                    const back = bandRows[1];
+                    if (back && back.e0 >= 0) {
+                        const top = new Float32Array(W).fill(-1), bot = new Float32Array(W).fill(-1);
+                        for (let x = HALF; x < W; x++) {
+                            let a = -1, b = -1;
+                            for (let y = 0; y < H; y++) if (sdB[y * W + x] > 0) { if (a < 0) a = y; b = y; }
+                            top[x] = a; bot[x] = b;
+                        }
+                        const yMid = Math.round((back.e0 + back.e1) / 2);
+                        const cx = Math.round((back.L[yMid] + back.R[yMid]) / 2), bandW = back.R[yMid] - back.L[yMid];
+                        const bandH0 = bot[cx] - top[cx];
+                        if (bandH0 > 20) {
+                            const tc = document.createElement('canvas'), tctx = tc.getContext('2d');
+                            const FS = 240, font = `800 ${FS}px ${fontFamily || '"Space Grotesk", "Arial Black", Arial, sans-serif'}`;
+                            tctx.font = font;
+                            const m = tctx.measureText('PRO TOUR');
+                            const asc = m.actualBoundingBoxAscent || FS * 0.72, desc = m.actualBoundingBoxDescent || 0;
+                            const left = m.actualBoundingBoxLeft || 0, tw = Math.ceil((m.actualBoundingBoxRight || m.width) + left);
+                            const th = Math.ceil(asc + desc);
+                            tc.width = tw + 4; tc.height = th + 4;
+                            tctx.font = font; tctx.fillStyle = '#000';
+                            tctx.fillText('PRO TOUR', 2 + left, 2 + asc);
+                            const ta = tctx.getImageData(0, 0, tc.width, tc.height).data, TW = tc.width, TH = tc.height;
+                            const ASPECT = W / (2 * H);                               // vodorovný pixel textury je na kouli širší
+                            const hText = Math.min(0.42 * bandH0, 0.6 * bandW / (tw / th * ASPECT));
+                            const wText = hText * tw / th * ASPECT;
+                            const xa = Math.round(cx - wText / 2), xb = Math.round(cx + wText / 2);
+                            const sample = (fx, fy) => {
+                                const x0 = Math.floor(fx), y0 = Math.floor(fy), ax = fx - x0, ay = fy - y0;
+                                const at = (xx, yy) => (xx < 0 || yy < 0 || xx >= TW || yy >= TH) ? 0 : ta[(yy * TW + xx) * 4 + 3];
+                                return ((at(x0, y0) * (1 - ax) + at(x0 + 1, y0) * ax) * (1 - ay) + (at(x0, y0 + 1) * (1 - ax) + at(x0 + 1, y0 + 1) * ax) * ay) / 255;
+                            };
+                            for (let x = Math.max(HALF, xa - 2); x <= Math.min(W - 1, xb + 2); x++) {
+                                if (top[x] < 0) continue;
+                                const mid = (top[x] + bot[x]) / 2, hx = hText * (bot[x] - top[x]) / bandH0;
+                                const fx = 2 + (x + 0.5 - xa) / (xb - xa) * tw - 0.5;
+                                for (let y = Math.floor(mid - hx / 2) - 2; y <= Math.ceil(mid + hx / 2) + 2; y++) {
+                                    const al = sample(fx, 2 + ((y + 0.5 - mid) / hx + 0.5) * th - 0.5) * clamp(sdB[y * W + x] - 1, 0, 1);
+                                    if (al <= 0) continue;
+                                    const j = (y * W + x) * 4;
+                                    d[j] += (BLUE[0] - d[j]) * al; d[j + 1] += (BLUE[1] - d[j + 1]) * al; d[j + 2] += (BLUE[2] - d[j + 2]) * al;
+                                }
+                            }
+                        }
+                    }
+
                     ctx.putImageData(img4, 0, 0);
                     bctx.putImageData(bimg, 0, 0);
 
@@ -547,7 +647,12 @@
                 }
             };
 
-            textureLoader.load('mikasa-texture.jpg?v=aa953418', (photo) => {
+            // nápis PRO TOUR se kreslí písmem Space Grotesk 800 – na font se počká nejvýš 2,5 s, pak se použije záložní
+            const fontReady = (document.fonts && document.fonts.load)
+                ? Promise.race([document.fonts.load('800 120px "Space Grotesk"'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {})
+                : Promise.resolve();
+
+            const onTexture = (photo) => {
                 const map = paintBallTexture(photo);
                 map.flipY = true; // SphereGeometry (ne glTF): výchozí true = text není vzhůru nohama
                 map.colorSpace = THREE.SRGBColorSpace;
@@ -655,6 +760,9 @@
                 animate();
                 window.addEventListener('resize', computeLayout);
                 window.addEventListener('load', computeLayout);
+            };
+            textureLoader.load('mikasa-texture.jpg?v=aa953418', (photo) => {
+                fontReady.then(() => onTexture(photo)).catch((error) => reportProblem('3D míč se nepodařilo připravit.', error));
             }, undefined, (error) => reportProblem('Texturu mikasa-texture.jpg?v=aa953418 se nepodařilo načíst.', error));
         })();
     </script>
