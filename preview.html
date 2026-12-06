@@ -366,12 +366,14 @@
             camera.position.set(0, 0.05, 4.4);
 
             const textureLoader = new THREE.TextureLoader();
-            // Míč z index.html: fotka mikasa-texture.jpg na kouli (bílé panely s nápisy zůstávají přesně jako ve fotce), jen dvě úpravy:
-            //  1) plášť kolem panelů (dosud žlutý + oranžový) je celý oranžový – oranžová se protáhne i přes horní žlutý půlkruh a žlutá tam zmizí;
-            //     žlutý pás s logem MIKASA uvnitř bílého panelu se nemění,
-            //  2) modrý pás kolem předního panelu je o BLUE_GROW px širší (roste ven do pláště; bílý panel se nemění),
-            //     nový okraj je oddělený tenkou drážkou švu 1,5 px.
-            const BLUE_GROW = 60;
+            // Míč z index.html: fotka mikasa-texture.jpg na kouli. Bílé panely s nápisy (vpředu BEACH PRO / MIKASA / FIVB, vzadu FIVB APPROVED /
+            // modrý pás s etiketou / Volleyball World) zůstávají přesně z fotky; všechno kolem nich se překreslí na čisté jednobarevné plochy:
+            //  • modrý pás kolem předního panelu = jedna plocha jediné modré, bez švů a čar; jeho vnější okraj je malá kružnice na kouli
+            //    kolem osy předního panelu (BLUE_RADIUS), takže je v každém pohledu čistý oblouk bez špiček,
+            //  • zbytek pláště = jedna plocha jediné oranžové (ORANGE) všude stejná, bez čar,
+            //  • hranice modrá/oranžová a okraje panelů jsou vyhlazené (antialiasing ~1 px).
+            const BLUE_RADIUS = 88 * Math.PI / 180;  // úhlový poloměr modré plochy kolem přední osy (90° = celá přední polokoule)
+            const ORANGE = [242, 120, 0];
             const paintBallTexture = (photo) => {
                 try {
                     const img = photo.image;
@@ -382,97 +384,92 @@
                     ctx.drawImage(img, 0, 0, W, H);
                     const img4 = ctx.getImageData(0, 0, W, H);
                     const d = img4.data, n = W * H, HALF = W >> 1;
+                    const s = new Uint8ClampedArray(d); // původní fotka
                     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-                    // 1) plášť = žluté/oranžové pixely souvislé s okraji textury (rohy, póly, boky zadní strany);
-                    //    žlutý pás s MIKASA je uzavřený modrým lemem a bílým panelem, takže do pláště nepatří
-                    const isShell = (j) => d[j] > 150 && d[j + 2] < 150 && d[j + 2] - d[j] < 20;
-                    const shell = new Uint8Array(n), stack = new Int32Array(n);
-                    let sp = 0;
-                    const visit = (k) => { if (!shell[k] && isShell(k * 4)) { shell[k] = 1; stack[sp++] = k; } };
-                    [[0.004, 0.004], [0.996, 0.004], [0.004, 0.996], [0.996, 0.996], [0.25, 0.975], [0.75, 0.02], [0.75, 0.98],
-                     [0.515, 0.5], [0.985, 0.5], [0.004, 0.5], [0.496, 0.5], [0.52, 0.02], [0.98, 0.98], [0.02, 0.02]]
-                        .forEach(([fx, fy]) => visit(Math.round(fy * (H - 1)) * W + Math.round(fx * (W - 1))));
-                    while (sp) {
-                        const i = stack[--sp], x = i % W;
-                        if (x > 0) visit(i - 1);
-                        if (x < W - 1) visit(i + 1);
-                        if (i >= W) visit(i - W);
-                        if (i < n - W) visit(i + W);
+                    // 1) masky panelů z fotky: bílé plochy + žlutý pás s MIKASA (vpředu) / modrý pás s etiketou (vzadu)
+                    const stack = new Int32Array(n);
+                    const flood = (mask, seeds, test) => {
+                        let sp = 0;
+                        const visit = (k) => { if (!mask[k] && test(k * 4)) { mask[k] = 1; stack[sp++] = k; } };
+                        seeds.forEach(([fx, fy]) => visit(Math.round(fy * H) * W + Math.round(fx * W)));
+                        while (sp) {
+                            const i = stack[--sp], x = i % W;
+                            if (x > 0) visit(i - 1);
+                            if (x < W - 1) visit(i + 1);
+                            if (i >= W) visit(i - W);
+                            if (i < n - W) visit(i + W);
+                        }
+                    };
+                    const isWhite = (j) => { const mn = Math.min(s[j], s[j + 1], s[j + 2]); return mn > 170 && Math.max(s[j], s[j + 1], s[j + 2]) - mn < 45; };
+                    const isYellow = (j) => s[j] > 190 && s[j + 1] > 150 && s[j + 2] < 120;
+                    const isBlue = (j) => s[j + 2] - s[j] > 60;
+                    const panel = new Uint8Array(n);
+                    flood(panel, [[0.25, 0.22], [0.25, 0.63], [0.15, 0.7], [0.62, 0.3], [0.75, 0.66], [0.88, 0.3]], isWhite);
+                    flood(panel, [[0.25, 0.42], [0.1, 0.5]], isYellow);
+                    flood(panel, [[0.5705, 0.487]], isBlue);
+                    // díry po nápisech, ventilu a čárovém kódu vyplnit (panel je řádkově i sloupcově souvislý)
+                    for (const [x0, x1] of [[0, HALF], [HALF, W]]) {
+                        for (let y = 0; y < H; y++) {
+                            let a = -1, b = -1;
+                            for (let x = x0; x < x1; x++) if (panel[y * W + x]) { if (a < 0) a = x; b = x; }
+                            for (let x = a; a >= 0 && x <= b; x++) panel[y * W + x] = 1;
+                        }
                     }
-                    // pás 3 px kolem pláště (zlatý obrys / antialiasing u modrého lemu se přebarví s ním)
-                    let allowed = shell;
+                    for (let x = 0; x < W; x++) {
+                        let a = -1, b = -1;
+                        for (let y = 0; y < H; y++) if (panel[y * W + x]) { if (a < 0) a = y; b = y; }
+                        for (let y = a; a >= 0 && y <= b; y++) panel[y * W + x] = 1;
+                    }
+                    // lem 3 px kolem panelů (antialiasing a šedý obrys okraje; přebarví se, aby nezůstal žádný barevný obrys)
+                    let grown = panel;
                     for (let it = 0; it < 3; it++) {
-                        const nx = Uint8Array.from(allowed);
+                        const nx = Uint8Array.from(grown);
                         for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
                             const i = y * W + x;
-                            if (!allowed[i] && ((x > 0 && allowed[i - 1]) || (x < W - 1 && allowed[i + 1]) || (y > 0 && allowed[i - W]) || (y < H - 1 && allowed[i + W]))) nx[i] = 1;
+                            if (!grown[i] && ((x > 0 && grown[i - 1]) || (x < W - 1 && grown[i + 1]) || (y > 0 && grown[i - W]) || (y < H - 1 && grown[i + W]))) nx[i] = 1;
                         }
-                        allowed = nx;
+                        grown = nx;
                     }
 
-                    // 2) modrý lem předního panelu (levá polovina textury; zadní modrý pás s etiketou v bílém panelu se nemění)
-                    const blue = new Uint8Array(n);
+                    // 2) jediná modrá = průměr modrého pásu ve fotce (levá polovina, mimo písmena MIKASA v panelu)
                     let br = 0, bg = 0, bb = 0, bc = 0;
-                    for (let y = 0; y < H; y++) for (let x = 0; x < HALF; x++) {
+                    for (let y = 0; y < H; y += 3) for (let x = 0; x < HALF; x += 3) {
                         const i = y * W + x, j = i * 4;
-                        if (d[j + 2] - d[j] > 60 && d[j + 2] > 120 && d[j] < 80) {
-                            blue[i] = 1;
-                            if (((x * 7 + y * 13) & 15) === 0) { br += d[j]; bg += d[j + 1]; bb += d[j + 2]; bc++; }
-                        }
+                        if (!panel[i] && s[j + 2] - s[j] > 60 && s[j + 2] > 120 && s[j] < 80) { br += s[j]; bg += s[j + 1]; bb += s[j + 2]; bc++; }
                     }
                     const BLUE = bc ? [br / bc, bg / bc, bb / bc] : [15, 74, 175];
 
-                    // euklidovská vzdálenost od modrého lemu (Felzenszwalb), vodorovně s přetečením přes šev u = 0 / 1
-                    const R = BLUE_GROW, P = R + 4, WE = W + 2 * P, INF = 1e12;
-                    const f = new Float32Array(WE * H);
-                    for (let y = 0; y < H; y++) for (let x = 0; x < WE; x++) f[y * WE + x] = blue[y * W + ((x - P + W) % W)] ? 0 : INF;
-                    const edt1d = (get, set, len) => {
-                        const v = new Int32Array(len), z = new Float64Array(len + 1), g = new Float64Array(len);
-                        for (let q = 0; q < len; q++) g[q] = get(q);
-                        let k = 0; v[0] = 0; z[0] = -Infinity; z[1] = Infinity;
-                        for (let q = 1; q < len; q++) {
-                            let s;
-                            for (;;) {
-                                const p = v[k];
-                                s = ((g[q] + q * q) - (g[p] + p * p)) / (2 * q - 2 * p);
-                                if (s <= z[k] && k > 0) k--; else break;
-                            }
-                            k++; v[k] = q; z[k] = s; z[k + 1] = Infinity;
-                        }
-                        k = 0;
-                        for (let q = 0; q < len; q++) {
-                            while (z[k + 1] < q) k++;
-                            const p = v[k];
-                            set(q, (q - p) * (q - p) + g[p]);
-                        }
-                    };
-                    for (let x = 0; x < WE; x++) edt1d((y) => f[y * WE + x], (y, val) => { f[y * WE + x] = val; }, H);
-                    for (let y = 0; y < H; y++) edt1d((x) => f[y * WE + x], (x, val) => { f[y * WE + x] = val; }, WE);
-
-                    // 3) přebarvení: plášť -> oranžová (zachová stínování a švy fotky), modrý lem -> širší
-                    const ORANGE_G0 = 100, ORANGE_K = 0.28;
+                    // 3) překreslení: modrá = úhlová vzdálenost od přední osy (u = 0,25; v = 0,5) menší než BLUE_RADIUS, jinak oranžová
+                    const sinT = new Float64Array(H), cosT = new Float64Array(H), sinP = new Float64Array(W + 1);
+                    for (let y = 0; y < H; y++) { const t = (y + 0.5) / H * Math.PI; sinT[y] = Math.sin(t); cosT[y] = Math.cos(t); }
+                    for (let x = 0; x <= W; x++) sinP[x] = Math.sin((x + 0.5) / W * Math.PI * 2);
+                    const angle = (x, y) => Math.acos(clamp(sinP[x] * sinT[y], -1, 1)); // úhel od +z = přední pól
                     for (let y = 0; y < H; y++) {
+                        const y1 = Math.min(y + 1, H - 1);
                         for (let x = 0; x < W; x++) {
-                            const i = y * W + x;
-                            if (!allowed[i]) continue;
-                            const j = i * 4;
-                            // jen sytě žluté/oranžové pixely (r − b velké); světlý antialiasing u bílého panelu a modrého lemu se nemění
-                            const sat = clamp((d[j] - d[j + 2] - 110) / 60, 0, 1);
-                            if (sat > 0) {
-                                // žlutá (g ≈ 205) -> oranžová (g ≈ 130); původní oranžová (g ≈ 100–140) zůstává téměř beze změny
-                                const g0 = d[j + 1];
-                                if (g0 > ORANGE_G0) d[j + 1] = g0 + (ORANGE_G0 + (g0 - ORANGE_G0) * ORANGE_K - g0) * sat;
+                            const i = y * W + x, j = i * 4;
+                            if (panel[i]) continue;                       // panely s nápisy beze změny
+                            const f = angle(x, y);
+                            let aB; // podíl modré (hladký přechod široký ~1 px kolmo na hranici)
+                            const e = BLUE_RADIUS - f;
+                            if (Math.abs(e) > 0.03) aB = e > 0 ? 1 : 0;
+                            else {
+                                const g = Math.hypot(angle(Math.min(x + 1, W - 1), y) - f, angle(x, y1) - f) || 1e-6;
+                                aB = clamp(e / g + 0.5, 0, 1);
                             }
-                            const dist = Math.sqrt(f[y * WE + x + P]);
-                            if (dist <= R + 1) {
-                                const a = clamp(R + 0.5 - dist, 0, 1);
-                                const groove = clamp(1.25 - Math.abs(dist - R), 0, 1);  // drážka švu 1,5 px na novém okraji
-                                const shade = 1 - 0.42 * groove;
-                                d[j]     = (d[j]     + (BLUE[0] - d[j])     * a) * shade;
-                                d[j + 1] = (d[j + 1] + (BLUE[1] - d[j + 1]) * a) * shade;
-                                d[j + 2] = (d[j + 2] + (BLUE[2] - d[j + 2]) * a) * shade;
+                            let r = ORANGE[0] + (BLUE[0] - ORANGE[0]) * aB;
+                            let g2 = ORANGE[1] + (BLUE[1] - ORANGE[1]) * aB;
+                            let b = ORANGE[2] + (BLUE[2] - ORANGE[2]) * aB;
+                            if (grown[i]) {
+                                // těsně u panelu: původní antialiasing (bílá ↔ modrá/oranžová) se přepočte na čistou barvu, bez obrysu
+                                const sr = s[j], sg = s[j + 1], sb = s[j + 2];
+                                if (!(sr - sb > 90 && sg > 120)) {       // žlutý okraj pásu MIKASA se nechá
+                                    const t = aB > 0.5 ? clamp((sr - BLUE[0]) / (255 - BLUE[0]), 0, 1) : clamp(sb / 255, 0, 1);
+                                    r += (255 - r) * t; g2 += (255 - g2) * t; b += (255 - b) * t;
+                                } else { r = sr; g2 = sg; b = sb; }
                             }
+                            d[j] = r; d[j + 1] = g2; d[j + 2] = b;
                         }
                     }
                     ctx.putImageData(img4, 0, 0);
