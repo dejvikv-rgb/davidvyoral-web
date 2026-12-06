@@ -2233,30 +2233,26 @@
             <div class="tiers" id="tiers">
                 <article class="tier  slide-in from-b" style="transition-delay:0.00s">
                     <h3>BRONZOVÝ PARTNER</h3>
-                    <div class="price">10 000 Kč</div>
                     <p class="tier-desc">Podpora mladých talentů pro místní firmy a podporovatele.</p>
                     <ul><li>Logo na týmových mikinách</li><li>Poděkování a označení na sociálních sítích</li><li>Využití našich fotek pro vaše PR</li></ul>
                     <button type="button" class="btn-main btn-ghost" data-tier="BRONZOVÝ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier  slide-in from-b" style="transition-delay:0.10s">
                     <h3>STŘÍBRNÝ PARTNER</h3>
-                    <div class="price">30 000 Kč</div>
                     <p class="tier-desc">Vstupní úroveň spolupráce s viditelností na dresech a v našem obsahu.</p>
-                    <ul><li>Logo na kraťasech a tréninkovém oblečení</li><li>Pravidelné označování na našich i klubových sítích</li><li>Obsah pro váš firemní LinkedIn a interní komunikaci</li><li>3 lístky pro hosty na turnaj kategorie Elite v Ostravě</li></ul>
+                    <ul><li>Logo na kraťasech a tréninkovém oblečení</li><li>Pravidelné označování na našich i klubových sítích</li><li>Obsah pro váš firemní LinkedIn a interní komunikaci</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
                     <button type="button" class="btn-main btn-ghost" data-tier="STŘÍBRNÝ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier  slide-in from-b" style="transition-delay:0.20s">
                     <h3>HLAVNÍ PARTNER</h3>
-                    <div class="price">70 000 Kč</div>
                     <p class="tier-desc">Výrazná viditelnost. Logo na prémiové pozici na hrudi dresů a zmínky na sociálních sítích.</p>
-                    <ul><li>Logo na hrudi dresů</li><li>Video/reels na míru</li><li>4 lístky pro hosty na turnaj kategorie Elite v Ostravě</li></ul>
+                    <ul><li>Logo na hrudi dresů</li><li>Video/reels na míru</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
                     <button type="button" class="btn-main btn-copy" data-tier="HLAVNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier wide slide-in from-b" style="transition-delay:0.30s">
                     <h3>GENERÁLNÍ PARTNER</h3>
-                    <div class="price">150 000 Kč</div>
                     <p class="tier-desc">Exkluzivita. Nejvýraznější umístění loga na dresech a teambuilding pro firmu s naší účastí.</p>
-                    <ul><li>Logo na hrudi i na zádech dresů</li><li>Série videí/reels na míru a obsah pro váš LinkedIn</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li><li>Oborová exkluzivita a přednostní právo na prodloužení spolupráce</li><li>5 lístků pro hosty na turnaj kategorie Elite v Ostravě</li></ul>
+                    <ul><li>Logo na hrudi i na zádech dresů</li><li>Série videí/reels na míru a obsah pro váš LinkedIn</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li><li>Oborová exkluzivita a přednostní právo na prodloužení spolupráce</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
                     <button type="button" class="btn-main btn-ghost" data-tier="GENERÁLNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier wide slide-in from-b" style="transition-delay:0.40s">
@@ -2267,6 +2263,7 @@
                     <button type="button" class="btn-main btn-ghost" data-tier="BALÍČEK NA MÍRU" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
             </div>
+            <p class="text-sm text-slate-400 max-w-3xl mt-6 leading-relaxed">Detailní cenové rozmezí balíčků a možnosti barterové spolupráce najdete v kompletním Sponzorském přehledu (PDF) nebo nastavíme individuálně podle cílů vaší firmy.</p>
 
             <!-- STUDIO SPONZORSKÉHO DRESU – konfigurátor loga přímo u balíčků spolupráce -->
             <style>
@@ -2639,6 +2636,10 @@
     }
     const pfStatus = ph => ({ Reserve: ['PŘIHLÁŠEN', '#22d3ee'], Main: ['HLAVNÍ SOUTĚŽ', '#22c55e'], Quali: ['KVALIFIKACE', '#38bdf8'] }[ph] || ['PŘIHLÁŠEN', '#22d3ee']);
     const pfTier = n => /elite/i.test(n) ? ['FIVB ELITE', '#FFD400'] : /challenge/i.test(n) ? ['FIVB CHALLENGE', '#f472b6'] : /futures/i.test(n) ? ['FIVB FUTURES', '#22d3ee'] : /zonal|mevza|cev/i.test(n) ? ['ZÓNOVÝ TURNAJ', '#a78bfa'] : /national/i.test(n) ? ['NÁRODNÍ TOUR', '#94a3b8'] : ['FIVB', '#06B6D4'];
+    // zónový turnaj v Lucembursku (v datech „Zonal Tour“) zobrazujeme jako MEVZA, bez štítku
+    const pfIsMevzaLux = t => /zonal/i.test(t.name) && /^Luxembourg$/i.test(String(t.country || '').trim());
+    const pfName = t => pfIsMevzaLux(t) ? 'MEVZA (Lucembursko)' : t.name;
+    const pfBadge = t => { if (pfIsMevzaLux(t)) return ''; const [l, c] = pfTier(t.name); return `<span class="pf-tier" style="--c:${c}">${l}</span>`; };
     const pfPlace = p => { const m = String(p).match(/^(\d+)(\w+)$/); return m ? `${m[1]}.` : pfEsc(p); };
     const pfPlaceTxt = p => String(p).replace(/^(\d+)\w+$/, '$1.');
     const PF_MON = { Jan: 'led', Feb: 'úno', Mar: 'bře', Apr: 'dub', May: 'kvě', Jun: 'čvn', Jul: 'čvc', Aug: 'srp', Sep: 'zář', Oct: 'říj', Nov: 'lis', Dec: 'pros.' };
@@ -2675,15 +2676,15 @@
             if (d.countries) pfCount($e('pf-s-cty'), d.countries);
         }
         d.entries = Array.isArray(d.entries) ? d.entries : []; d.results = Array.isArray(d.results) ? d.results : [];   // starší / poškozená cache
-        $e('pf-entries').innerHTML = d.entries.length ? d.entries.map(t => { const [lbl, col] = pfStatus(t.phase); const [tl, tc] = pfTier(t.name); return `<li style="--c:${col}"><div class="tx"><b>${pfEsc(t.name)}<span class="pf-tier" style="--c:${tc}">${tl}</span></b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(pfDates(t.dates))} · ${pfEsc(pfCty(t.country))}</small><span class="pf-st" style="color:${col}">${lbl}</span></div></li>`; }).join('') : '<li class="pf-note">Aktuálně žádný zapsaný turnaj.</li>';
+        $e('pf-entries').innerHTML = d.entries.length ? d.entries.map(t => { const [lbl, col] = pfStatus(t.phase); return `<li style="--c:${col}"><div class="tx"><b>${pfEsc(pfName(t))}${pfBadge(t)}</b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(pfDates(t.dates))} · ${pfEsc(pfCty(t.country))}</small><span class="pf-st" style="color:${col}">${lbl}</span></div></li>`; }).join('') : '<li class="pf-note">Aktuálně žádný zapsaný turnaj.</li>';
         const intl = d.results.filter(t => !/National Tour/i.test(t.name));
         const list = (intl.length ? intl : d.results).slice(0, 4);
-        $e('pf-results').innerHTML = list.length ? list.map(t => { const [tl, tc] = pfTier(t.name); return `<li style="--c:${tc}"><span class="pl">${pfPlace(t.place)}</span><div class="tx"><b>${pfEsc(t.name)}<span class="pf-tier" style="--c:${tc}">${tl}</span></b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(pfDates(t.dates))}${t.year ? ' ' + t.year : ''} · ${pfEsc(pfCty(t.country))}</small></div>${t.earned > 0 ? `<span class="pts">+${t.earned} BODŮ</span>` : ''}</li>`; }).join('') : '<li class="pf-note">Zatím žádné mezinárodní výsledky.</li>';
+        $e('pf-results').innerHTML = list.length ? list.map(t => { const [tl, tc] = pfTier(t.name); return `<li style="--c:${tc}"><span class="pl">${pfPlace(t.place)}</span><div class="tx"><b>${pfEsc(pfName(t))}${pfBadge(t)}</b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(pfDates(t.dates))}${t.year ? ' ' + t.year : ''} · ${pfEsc(pfCty(t.country))}</small></div>${t.earned > 0 ? `<span class="pts">+${t.earned} BODŮ</span>` : ''}</li>`; }).join('') : '<li class="pf-note">Zatím žádné mezinárodní výsledky.</li>';
         // ticker (spodní lišta jako v TV přenosu)
         const items = [];
         if (recent > 0) items.push(`+${recent} bodů z posledních startů`);
-        d.entries.forEach(t => items.push(`${t.name} • ${pfCty(t.country)} • ${pfStatus(t.phase)[0]}`));
-        list.forEach(t => items.push(`${pfPlaceTxt(t.place)} • ${t.name} • ${pfCty(t.country)}${t.earned > 0 ? ' • +' + t.earned + ' bodů' : ''}`));
+        d.entries.forEach(t => items.push(`${pfName(t)}${pfIsMevzaLux(t) ? '' : ' • ' + pfCty(t.country)} • ${pfStatus(t.phase)[0]}`));
+        list.forEach(t => items.push(`${pfPlaceTxt(t.place)} • ${pfName(t)}${pfIsMevzaLux(t) ? '' : ' • ' + pfCty(t.country)}${t.earned > 0 ? ' • +' + t.earned + ' bodů' : ''}`));
         if (items.length) { const html = items.map(x => `<span>${pfEsc(x)}</span>`).join(''); $e('pf-ticker-in').innerHTML = html + html; $e('pf-ticker').hidden = false; }
         const up = $e('pf-upd');
         if (up && meta) { const tt = new Date(meta.t); up.innerHTML = (meta.cached ? 'Poslední uložená data • ' : 'Živě aktualizováno • ') + '<b>' + tt.toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</b>'; }
