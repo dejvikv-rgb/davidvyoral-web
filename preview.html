@@ -378,9 +378,10 @@
             //  • povrch: jemné dolíčky jako u původní fotky (bump mapa v soustředných řadách, rovnoměrně po CELÉ kouli včetně bílých ploch),
             //  • hranice modrá/oranžová a okraje panelů jsou vyhlazené (antialiasing ~1 px).
             // hranice modrá/oranžová kolem přední osy: základní kružnice o úhlovém poloměru BLUE_R0 + čtyři hladké půloblouky (kopule cos²)
-            // široké 2·BLUE_W a vysoké BLUE_AMP: nahoře a dole (α = 90°, 270°) vystupuje modrá do oranžové (ρ = R0 + AMP, přes pól),
-            // po bocích (α = 0°, 180°) stejným způsobem vystupuje oranžová do modré (ρ = R0 − AMP); mezi nimi je čistá kružnice
-            const BLUE_R0 = 88 * Math.PI / 180, BLUE_AMP = 10 * Math.PI / 180, BLUE_W = 32 * Math.PI / 180;
+            // široké 2·BLUE_W: po bocích (α = 0°, 180°) vystupuje modrá do oranžové o BLUE_UP (ρ = R0 + UP, přes rovník do zadní polokoule),
+            // nahoře a dole (α = 90°, 270°) vystupuje oranžová do modré o BLUE_DOWN (ρ = R0 − DOWN; i za polovinu šířky modrého pásu);
+            // mezi nimi je čistá kružnice
+            const BLUE_R0 = 88 * Math.PI / 180, BLUE_UP = 10 * Math.PI / 180, BLUE_DOWN = 17 * Math.PI / 180, BLUE_W = 40 * Math.PI / 180;
             const BACK_ROT = 90 * Math.PI / 180;     // zadní bílá plocha (s obsahem) pootočená o 90° (proti směru hodin při pohledu zezadu; záporná = opačně)
             const ORANGE = [242, 120, 0];
             const paintBallTexture = (photo) => {
@@ -452,7 +453,7 @@
                     };
                     const bEdge = (dx, dy, f) => {
                         const a = Math.atan2(dy, dx);
-                        const rho = BLUE_R0 + BLUE_AMP * (lobe(a - Math.PI / 2) + lobe(a + Math.PI / 2) - lobe(a) - lobe(a - Math.PI));
+                        const rho = BLUE_R0 + BLUE_UP * (lobe(a) + lobe(a - Math.PI)) - BLUE_DOWN * (lobe(a - Math.PI / 2) + lobe(a + Math.PI / 2));
                         return rho - f;
                     };
 
