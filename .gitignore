@@ -1,0 +1,24 @@
+# macOS / dočasné soubory
+.DS_Store
+**/.DS_Store
+*.tmp
+*.bak
+*.log
+*~
+
+# Tajemství a lokální nástroje
+.env
+.env.*
+node_modules/
+package.json
+package-lock.json
+run.js
+.vscode/
+
+# Velké 3D modely (web používá texturu mikasa-texture.jpg)
+*.glb
+
+# Soukromý investiční terminál patří mimo veřejný repozitář
+portfolio.html
+update_data.py
+data.json
