@@ -612,7 +612,7 @@
         #uspechy .u-row.in { opacity: 1; transform: translateX(0); }
         #uspechy .u-badge { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: #06B6D4; color: #050914; display: flex; align-items: center; justify-content: center; }
 
-        #uspechy .u-b { background: #050914; color: #f1f5f9; position: relative; padding: clamp(4rem, 9vw, 9rem) clamp(1.25rem, 5vw, 5rem); overflow: hidden; }
+        #uspechy .u-b { background: #050914; color: #f1f5f9; position: relative; padding: clamp(4rem, 9vw, 9rem) clamp(1.25rem, 5vw, 5rem); overflow: hidden; overflow: clip; }
         #uspechy .u-b-inner { max-width: 80rem; margin: 0 auto; }
         #uspechy .u-hang { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; margin-top: 3rem; }
         #uspechy .u-hang figure { width: clamp(220px, 24vw, 310px); min-width: 220px; will-change: transform; }
@@ -749,14 +749,31 @@
         #uspechy .dust i:nth-child(3){left:40%;animation-delay:2.6s;width:2px;height:2px} #uspechy .dust i:nth-child(4){left:60%;animation-delay:3.9s}
         #uspechy .dust i:nth-child(5){left:50%;animation-delay:5.1s;width:2px;height:2px;animation-duration:9s} #uspechy .dust i:nth-child(6){left:35%;animation-delay:.8s;animation-duration:10s}
         @keyframes dustFloat { 0%{transform:translate(0,0);opacity:0} 15%{opacity:.9} 80%{opacity:.6} 100%{transform:translate(18px,380px);opacity:0} }
-        #uspechy .u-plaque { display: flex; flex-direction: column; gap: 2px; width: 92%; margin: 1.1rem auto 0; padding: .65rem .9rem; text-align: left; letter-spacing: .08em;
-            background: linear-gradient(135deg, rgba(220,228,240,.20), rgba(120,135,160,.08) 45%, rgba(220,228,240,.14));
-            border: 1px solid rgba(255,255,255,.22); border-radius: 4px; box-shadow: 0 10px 24px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.35);
-            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-        #uspechy .pq-no { font-size: .56rem; font-weight: 800; letter-spacing: .28em; color: #f3d98f; }
-        #uspechy .pq-t { font-size: .78rem; font-weight: 800; color: #fff; text-transform: uppercase; }
-        #uspechy .pq-l { font-size: .62rem; font-weight: 600; color: #67e8f9; text-transform: uppercase; }
-        #uspechy .pq-s { font-size: .58rem; color: #94a3b8; text-transform: none; letter-spacing: .04em; }
+        /* Space Telemetry Plate: tmavé průsvitné sklo, zkosené rohy, HUD brackets, světelný odlesk na horní hraně */
+        #uspechy .u-plaque { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 3px; width: 92%; margin: 1.15rem auto 0; padding: .8rem 1rem .85rem; text-align: left; letter-spacing: .08em;
+            background: linear-gradient(135deg, rgba(103,232,249,calc(.35 + .4 * var(--lit))), rgba(103,232,249,.1) 42%, rgba(251,191,36,calc(.22 + .4 * var(--lit))));
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+            filter: brightness(calc(.6 + .4 * var(--lit))); transition: filter .5s ease, opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+        #uspechy .u-plaque::before { content: ""; position: absolute; inset: 1px; z-index: -1;
+            clip-path: polygon(0 0, calc(100% - 14.6px) 0, 100% 14.6px, 100% 100%, 14.6px 100%, 0 calc(100% - 14.6px));
+            background: linear-gradient(180deg, rgba(186,230,253,.14), transparent 26%), rgba(8, 12, 24, 0.85);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        #uspechy .u-plaque::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+            background:
+                linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent) 50% 0 / 72% 1px no-repeat,
+                linear-gradient(#67e8f9, #67e8f9) 6px 6px / 13px 1.5px no-repeat, linear-gradient(#67e8f9, #67e8f9) 6px 6px / 1.5px 13px no-repeat,
+                linear-gradient(#67e8f9, #67e8f9) right 6px bottom 6px / 13px 1.5px no-repeat, linear-gradient(#67e8f9, #67e8f9) right 6px bottom 6px / 1.5px 13px no-repeat; }
+        #uspechy .pq-no { display: flex; align-items: center; gap: .55rem; margin-bottom: .3rem; padding-bottom: .4rem; border-bottom: 1px dashed rgba(103,232,249,.25);
+            font: 800 .56rem/1 'Space Grotesk', sans-serif; letter-spacing: .3em; color: #67e8f9; }
+        #uspechy .pq-no::after { content: "TLM"; margin-left: auto; font-size: .5rem; letter-spacing: .24em; color: rgba(148,163,184,.7); }
+        #uspechy .pq-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.14), 0 0 9px #22d3ee;
+            transition: background .4s ease, box-shadow .4s ease; animation: pqPing 2.4s ease-in-out infinite; }
+        #uspechy .u-hang figure.is-on .pq-dot { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.18), 0 0 11px #fbbf24; }
+        #uspechy .u-hang figure.is-on .pq-no { color: #fde68a; }
+        @keyframes pqPing { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+        #uspechy .pq-t { font: 800 .86rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .05em; color: #fff; text-transform: uppercase; }
+        #uspechy .pq-l { font: 700 .62rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .14em; color: #67e8f9; text-transform: uppercase; }
+        #uspechy .pq-s { margin-top: .2rem; font-size: .6rem; line-height: 1.35; color: #94a3b8; text-transform: none; letter-spacing: .03em; }
         #uspechy .wp-ring { fill: #04060d; stroke: rgba(255,255,255,.3); stroke-width: 1.5; transition: all .4s; }
         #uspechy .wp.on .wp-ring { stroke: #fbbf24; fill: rgba(251,191,36,.25); filter: drop-shadow(0 0 6px #fbbf24); }
         #uspechy .wp-txt { font: 700 9px 'Space Grotesk',sans-serif; letter-spacing: .15em; fill: rgba(255,255,255,.3); transition: fill .4s; }
@@ -821,22 +838,6 @@
         #uspechy .u-hang .u-card { background: linear-gradient(145deg, #2a313d 0%, #0d1117 22%, #0a0d13 60%, #1f2632 100%);
             box-shadow: 0 30px 60px rgba(0,0,0,.95), 0 10px 18px rgba(0,0,0,.7), 0 0 calc(90px * var(--lit)) rgba(255,226,170,calc(.3 * var(--lit))),
                         inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.8), inset 1px 0 0 rgba(255,255,255,.08), inset -1px 0 0 rgba(0,0,0,.6); }
-        /* broušený hliníkový štítek se šrouby a gravírovaným písmem */
-        #uspechy .u-plaque { position: relative; padding: .7rem 1.25rem .75rem; border-radius: 3px; -webkit-backdrop-filter: none; backdrop-filter: none;
-            background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 38%, rgba(0,0,0,.08) 100%),
-                        repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, rgba(0,0,0,.045) 1px 2px, rgba(255,255,255,0) 2px 3px),
-                        linear-gradient(100deg, #b8c0cc 0%, #e6eaf0 22%, #9aa4b2 48%, #dde2e9 70%, #a6afbc 100%);
-            border: 1px solid rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(0,0,0,.35), 0 1px 0 rgba(0,0,0,.6), 0 12px 26px rgba(0,0,0,.65);
-            filter: brightness(calc(.42 + .58 * var(--lit))) saturate(calc(.6 + .4 * var(--lit))); transition: filter .5s ease, opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-        #uspechy .u-plaque::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat;
-            background-image: radial-gradient(circle, #f8fafc 0 .8px, #6b7482 1.2px 2.2px, #2b313b 2.6px, transparent 3px), radial-gradient(circle, #f8fafc 0 .8px, #6b7482 1.2px 2.2px, #2b313b 2.6px, transparent 3px), radial-gradient(circle, #f8fafc 0 .8px, #6b7482 1.2px 2.2px, #2b313b 2.6px, transparent 3px), radial-gradient(circle, #f8fafc 0 .8px, #6b7482 1.2px 2.2px, #2b313b 2.6px, transparent 3px);
-            background-size: 8px 8px; background-position: left 4px top 4px, right 4px top 4px, left 4px bottom 4px, right 4px bottom 4px; }
-        #uspechy .u-plaque::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 48%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; opacity: var(--lit); transition: background-position 1.4s ease .2s; }
-        #uspechy .u-hang figure.is-on .u-plaque::after { background-position: -40% 0; }
-        #uspechy .pq-no { color: #6b4e10; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
-        #uspechy .pq-t { color: #0b1220; text-shadow: 0 1px 0 rgba(255,255,255,.6); letter-spacing: .07em; }
-        #uspechy .pq-l { color: #0b5563; text-shadow: 0 1px 0 rgba(255,255,255,.5); font-weight: 700; }
-        #uspechy .pq-s { color: #334155; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
         /* letová navigační křivka */
         #uspechy .wp-pulse { fill: none; stroke: #fbbf24; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
         #uspechy .wp.on .wp-pulse { animation: wpPulse 2.2s ease-out infinite; }
@@ -855,35 +856,69 @@
         #uspechy .u-b { isolation: isolate; padding-bottom: clamp(15rem, 24vw, 21rem);
             background: radial-gradient(ellipse 90% 30% at 50% 0%, rgba(30,27,75,.5), transparent 70%), linear-gradient(180deg, #03050c 0%, #050816 46%, #04060f 100%); }
         #uspechy .u-b-inner { position: relative; z-index: 1; }
-        #uspechy .u-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-        #uspechy .sp-neb { position: absolute; inset: 0; opacity: .16;
+        #uspechy .u-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; overflow: clip; }
+        #uspechy .sp-neb { position: absolute; inset: 0; opacity: .24;
             background: radial-gradient(ellipse 46% 16% at 16% 12%, #6d28d9, transparent 72%), radial-gradient(ellipse 38% 14% at 86% 30%, #4c1d95, transparent 70%),
                         radial-gradient(ellipse 52% 15% at 28% 52%, #1e3a8a, transparent 72%), radial-gradient(ellipse 44% 13% at 80% 70%, #7c3aed, transparent 70%),
                         radial-gradient(ellipse 60% 14% at 40% 92%, #312e81, transparent 72%); }
-        #uspechy .sp-stars, #uspechy .sp-tws { position: absolute; inset: 0; }
-        #uspechy .sp-s1 { opacity: .6; background-size: 240px 240px;
-            background-image: radial-gradient(1.1px 1.1px at 17px 33px, #fff 45%, transparent 100%), radial-gradient(1.1px 1.1px at 64px 118px, #fff 45%, transparent 100%),
-                radial-gradient(1.1px 1.1px at 112px 21px, #cfe8ff 45%, transparent 100%), radial-gradient(1.1px 1.1px at 161px 77px, #fff 45%, transparent 100%),
-                radial-gradient(1.1px 1.1px at 203px 149px, #fff 45%, transparent 100%), radial-gradient(1.1px 1.1px at 38px 187px, #fde9b0 45%, transparent 100%),
-                radial-gradient(1.1px 1.1px at 141px 201px, #fff 45%, transparent 100%), radial-gradient(1.1px 1.1px at 222px 43px, #fff 45%, transparent 100%),
-                radial-gradient(1.1px 1.1px at 89px 166px, #cfe8ff 45%, transparent 100%), radial-gradient(1.1px 1.1px at 186px 226px, #fff 45%, transparent 100%),
-                radial-gradient(1.1px 1.1px at 8px 98px, #fff 45%, transparent 100%), radial-gradient(1.1px 1.1px at 124px 132px, #fff 45%, transparent 100%); }
-        #uspechy .sp-s2 { background-size: 410px 410px; animation: spTwLayer 5.5s ease-in-out infinite alternate;
-            background-image: radial-gradient(1.6px 1.6px at 52px 71px, #fff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 173px 24px, #fff 45%, transparent 100%),
-                radial-gradient(1.6px 1.6px at 301px 118px, #bfe3ff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 388px 233px, #fff 45%, transparent 100%),
-                radial-gradient(1.6px 1.6px at 97px 280px, #fff3c4 45%, transparent 100%), radial-gradient(1.6px 1.6px at 224px 341px, #fff 45%, transparent 100%),
-                radial-gradient(1.6px 1.6px at 342px 377px, #fff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 25px 389px, #bfe3ff 45%, transparent 100%),
-                radial-gradient(1.6px 1.6px at 260px 205px, #fff 45%, transparent 100%); }
-        #uspechy .sp-s3 { background-size: 690px 690px; animation: spTwLayer 3.8s ease-in-out -1.7s infinite alternate;
-            background-image: radial-gradient(2.4px 2.4px at 120px 90px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%), radial-gradient(2.4px 2.4px at 455px 60px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%),
-                radial-gradient(2.4px 2.4px at 610px 320px, #fff8dc 30%, rgba(253,230,138,.45) 55%, transparent 100%), radial-gradient(2.4px 2.4px at 300px 410px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%),
-                radial-gradient(2.4px 2.4px at 70px 560px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%), radial-gradient(2.4px 2.4px at 520px 630px, #e0faff 30%, rgba(103,232,249,.45) 55%, transparent 100%); }
-        @keyframes spTwLayer { from { opacity: .35; } to { opacity: 1; } }
-        #uspechy .sp-tw { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px 1px rgba(210,235,255,.65);
+        /* hvězdné pole je pinované k obrazovce (sticky) – 3 vrstvy driftují různou rychlostí + paralaxa při scrollu (JS) */
+        #uspechy .sp-sky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
+        #uspechy .sp-lay { position: absolute; inset: 0; will-change: transform; }
+        #uspechy .sp-tws { position: absolute; inset: 0; }
+        #uspechy .sp-stars { position: absolute; left: calc(-1 * var(--t)); right: calc(-1 * var(--t)); top: calc(-1 * var(--t)); bottom: 0; will-change: transform;
+            animation: spFlow var(--fl, 120s) linear infinite; }
+        @keyframes spFlow { from { transform: translate3d(0,0,0); } to { transform: translate3d(var(--t),0,0); } }
+        #uspechy .sp-s1 { --t: 240px; --fl: 150s; opacity: 1; background-size: 240px 240px; animation-name: spFlow, spTwLayer; animation-duration: 150s, 7s; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: normal, alternate;
+            background-image: radial-gradient(1.6px 1.6px at 17px 33px, #fff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 64px 118px, #fff 45%, transparent 100%),
+                radial-gradient(1.6px 1.6px at 112px 21px, #cfe8ff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 161px 77px, #fff 45%, transparent 100%),
+                radial-gradient(1.6px 1.6px at 203px 149px, #fff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 38px 187px, #fde9b0 45%, transparent 100%),
+                radial-gradient(1.6px 1.6px at 141px 201px, #fff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 222px 43px, #fff 45%, transparent 100%),
+                radial-gradient(1.6px 1.6px at 89px 166px, #cfe8ff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 186px 226px, #fff 45%, transparent 100%),
+                radial-gradient(1.6px 1.6px at 8px 98px, #fff 45%, transparent 100%), radial-gradient(1.6px 1.6px at 124px 132px, #fff 45%, transparent 100%); }
+        #uspechy .sp-s2 { --t: 410px; background-size: 410px 410px; animation: spFlow 95s linear infinite, spTwLayer 5.5s ease-in-out infinite alternate;
+            background-image: radial-gradient(2.1px 2.1px at 52px 71px, #fff 45%, transparent 100%), radial-gradient(2.2px 2.2px at 173px 24px, #fff 45%, transparent 100%),
+                radial-gradient(2.2px 2.2px at 301px 118px, #bfe3ff 45%, transparent 100%), radial-gradient(2.2px 2.2px at 388px 233px, #fff 45%, transparent 100%),
+                radial-gradient(2.2px 2.2px at 97px 280px, #fff3c4 45%, transparent 100%), radial-gradient(2.2px 2.2px at 224px 341px, #fff 45%, transparent 100%),
+                radial-gradient(2.2px 2.2px at 342px 377px, #fff 45%, transparent 100%), radial-gradient(2.2px 2.2px at 25px 389px, #bfe3ff 45%, transparent 100%),
+                radial-gradient(2.2px 2.2px at 260px 205px, #fff 45%, transparent 100%); }
+        #uspechy .sp-s3 { --t: 690px; background-size: 690px 690px; animation: spFlow 55s linear infinite, spTwLayer 3.8s ease-in-out -1.7s infinite alternate;
+            background-image: radial-gradient(3.2px 3.2px at 120px 90px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%), radial-gradient(3.2px 3.2px at 455px 60px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%),
+                radial-gradient(3.2px 3.2px at 610px 320px, #fff8dc 30%, rgba(253,230,138,.45) 55%, transparent 100%), radial-gradient(3.2px 3.2px at 300px 410px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%),
+                radial-gradient(3.2px 3.2px at 70px 560px, #fff 30%, rgba(186,230,253,.45) 55%, transparent 100%), radial-gradient(3.2px 3.2px at 520px 630px, #e0faff 30%, rgba(103,232,249,.45) 55%, transparent 100%); }
+        @keyframes spTwLayer { from { opacity: .55; } to { opacity: 1; } }
+        #uspechy .sp-tw { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(210,235,255,.8);
             opacity: .2; animation: spTwinkle var(--d, 3s) ease-in-out var(--dl, 0s) infinite; }
         #uspechy .sp-tw.g { background: #fff4cc; box-shadow: 0 0 5px 1px rgba(253,230,138,.6); }
         #uspechy .sp-tw.c { background: #e0faff; box-shadow: 0 0 5px 1px rgba(103,232,249,.6); }
         @keyframes spTwinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+        /* 3D komety: zářící ledové jádro, prostorové halo + prstenec, iontový a prachový chvost; prolétají šikmo v různých hloubkách */
+        #uspechy .sp-cm { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transform-origin: 0 0; will-change: transform, opacity;
+            animation: spComet var(--d, 20s) linear var(--dl, 0s) infinite; }
+        @keyframes spComet {
+            0% { opacity: 0; transform: translate3d(var(--x0), var(--y0), 0) rotate(var(--a)) scale(var(--s)); }
+            5% { opacity: 1; }
+            52% { opacity: 1; }
+            60%, 100% { opacity: 0; transform: translate3d(var(--x1), var(--y1), 0) rotate(var(--a)) scale(var(--s)); }
+        }
+        #uspechy .sp-cm i { position: absolute; display: block; pointer-events: none; }
+        #uspechy .cm-t1 { right: 0; top: -3px; width: 460px; height: 6px; border-radius: 6px; filter: blur(1.2px);
+            background: linear-gradient(90deg, transparent, rgba(56,189,248,.08) 28%, rgba(125,211,252,.5) 76%, rgba(255,255,255,.95)); }
+        #uspechy .cm-t2 { right: 0; top: -15px; width: 380px; height: 30px; border-radius: 30px; filter: blur(9px); opacity: .55;
+            background: linear-gradient(90deg, transparent, rgba(99,102,241,.2) 40%, rgba(125,211,252,.55) 90%, rgba(224,247,255,.8)); }
+        #uspechy .cm-t3 { right: 0; top: -5px; width: 320px; height: 10px; border-radius: 10px; filter: blur(3.5px); transform-origin: 100% 50%; transform: rotate(-8deg); opacity: .8;
+            background: linear-gradient(90deg, transparent, rgba(251,146,60,.1) 45%, rgba(253,230,138,.55)); }
+        #uspechy .cm-halo { left: -52px; top: -52px; width: 104px; height: 104px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(224,247,255,.6), rgba(56,189,248,.2) 36%, rgba(99,102,241,.08) 58%, transparent 72%); }
+        #uspechy .cm-ring { left: -30px; top: -10px; width: 60px; height: 20px; border-radius: 50%; border: 1px solid rgba(186,230,253,.5); transform: rotate(-16deg);
+            box-shadow: 0 0 8px rgba(125,211,252,.45), inset 0 0 6px rgba(125,211,252,.3); }
+        #uspechy .cm-core { left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #fff 0 14%, #e6f9ff 30%, #7dd3fc 58%, #0e7490 100%);
+            box-shadow: 0 0 5px 2px rgba(224,247,255,.95), 0 0 20px 7px rgba(56,189,248,.55), 0 0 56px 18px rgba(99,102,241,.3); }
+        #uspechy .sp-c1 { --x0: 112vw; --y0: -8vh; --x1: -30vw; --y1: 58vh; --a: 156deg; --s: 1.05; --d: 17s; --dl: -4s; }
+        #uspechy .sp-c2 { --x0: -12vw; --y0: 34vh; --x1: 118vw; --y1: 86vh; --a: 20deg; --s: .62; --d: 26s; --dl: -15s; }
+        #uspechy .sp-c3 { --x0: 86vw; --y0: -10vh; --x1: 10vw; --y1: 46vh; --a: 148deg; --s: .8; --d: 21s; --dl: -9s; }
+        #uspechy .sp-c4 { --x0: -8vw; --y0: 6vh; --x1: 104vw; --y1: 62vh; --a: 28deg; --s: 1.28; --d: 14s; --dl: -1s; }
+        @media (max-width: 639px) { #uspechy .sp-c4 { display: none; } #uspechy .sp-cm { margin-top: 0; } }
         /* meteority / vesmírné úlomky – wrapper dostává parallax z JS, vnitřek pomalu rotuje a pluje */
         #uspechy .sp-rock { position: absolute; will-change: transform; }
         #uspechy .sp-rock svg { display: block; width: 100%; height: auto; overflow: visible; animation: spDrift var(--sp, 90s) linear infinite; }
@@ -943,7 +978,7 @@
         #uspechy .rk-leg { transform-box: fill-box; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
         #uspechy .rk-leg.l { transform-origin: 100% 0; transform: rotate(-24deg); }
         #uspechy .rk-leg.r { transform-origin: 0 0; transform: rotate(24deg); }
-        #uspechy .rk-landed .rk-leg { transform: none; }
+        #uspechy .rk-hover .rk-leg, #uspechy .rk-landed .rk-leg { transform: none; }
         #uspechy .rk-landed .rk-fl { opacity: 0; animation-play-state: paused; }
         #uspechy .rk-landed .rk-aura { opacity: .25; }
         #uspechy .rk-landed .trail-tail { opacity: 0 !important; transition: opacity 1.2s ease; }
@@ -987,9 +1022,10 @@
         #uspechy .rk-landed .lp-st { color: #fde68a; border-color: rgba(251,191,36,.6); box-shadow: 0 0 0 4px rgba(34,197,94,.1), 0 0 24px rgba(251,191,36,.35); }
         #uspechy .rk-landed .lp-st i { background: #22c55e; box-shadow: 0 0 10px #22c55e, 0 0 3px #bbf7d0; animation: none; }
         @media (prefers-reduced-motion: reduce) {
-            #uspechy .sp-s2, #uspechy .sp-s3, #uspechy .sp-tw, #uspechy .sp-rock svg, #uspechy .truss::before, #uspechy .rk-fl,
+            #uspechy .sp-s1, #uspechy .sp-s2, #uspechy .sp-s3, #uspechy .sp-tw, #uspechy .sp-rock svg, #uspechy .sp-cm, #uspechy .truss::before, #uspechy .rk-fl,
             #uspechy .lp-ring, #uspechy .lp-bcn, #uspechy .lp-bcn-glow, #uspechy .lp-tip, #uspechy .lp-st i, #uspechy .rk-landed .lp-puff { animation: none; }
             #uspechy .sp-tw { opacity: .7; }
+            #uspechy .sp-cm { display: none; }
         }
     </style>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1128,7 +1164,15 @@
             <!-- VESMÍRNÉ POZADÍ: mlhovina, vícevrstvé hvězdy, meteority s parallaxou -->
             <div class="u-space" aria-hidden="true">
                 <div class="sp-neb"></div>
-                <div class="sp-stars sp-s1"></div><div class="sp-stars sp-s2"></div><div class="sp-stars sp-s3"></div>
+                <div class="sp-sky">
+                    <div class="sp-lay" data-r="0.12"><div class="sp-stars sp-s1"></div></div>
+                    <div class="sp-lay" data-r="0.3"><div class="sp-stars sp-s2"></div></div>
+                    <div class="sp-lay" data-r="0.55"><div class="sp-stars sp-s3"></div></div>
+                    <div class="sp-cm sp-c1"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
+                    <div class="sp-cm sp-c2"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
+                    <div class="sp-cm sp-c3"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
+                    <div class="sp-cm sp-c4"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
+                </div>
                 <div class="sp-tws" id="sp-tws"></div>
                 <div class="sp-rock sp-r1" data-sp="0.16"><i class="sp-tail"></i><svg viewBox="0 0 100 100"><use href="#spRockA"/></svg></div>
                 <div class="sp-rock sp-r2" data-sp="-0.12"><svg viewBox="0 0 100 100"><use href="#spRockB"/></svg></div>
@@ -1246,7 +1290,7 @@
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg1)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/fivb-brno.jpg" loading="lazy" decoding="async" alt="FIVB Futures Brno"></div>
                         </div>
-                        <figcaption class="u-slide u-plaque"><span class="pq-no">EXPONÁT 01</span><span class="pq-t">FIVB Futures</span><span class="pq-l">Brno · Česko</span></figcaption>
+                        <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 01</span><span class="pq-t">FIVB Futures</span><span class="pq-l">Brno · Česko</span></figcaption>
                     </figure>
                     <figure class="u-h2" data-par="0.18">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
@@ -1254,7 +1298,7 @@
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg2)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:1/1"><img src="images/mevza-kypr.jpg" loading="lazy" decoding="async" alt="MEVZA Kypr" style="object-position:center 18%"></div>
                         </div>
-                        <figcaption class="u-slide u-plaque"><span class="pq-no">EXPONÁT 02</span><span class="pq-t">MEVZA</span><span class="pq-l">Kypr · stříbro</span></figcaption>
+                        <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 02</span><span class="pq-t">MEVZA</span><span class="pq-l">Kypr · stříbro</span></figcaption>
                     </figure>
                     <figure class="u-h3" data-par="0.12">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
@@ -1262,7 +1306,7 @@
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg3)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/tym-slovensko.jpg" loading="lazy" decoding="async" alt="Slovenská tour"></div>
                         </div>
-                        <figcaption class="u-slide u-plaque"><span class="pq-no">EXPONÁT 03</span><span class="pq-t">Niké Summer Beach Tour</span><span class="pq-l">Slovensko · 1. místo</span></figcaption>
+                        <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 03</span><span class="pq-t">Niké Summer Beach Tour</span><span class="pq-l">Slovensko · 1. místo</span></figcaption>
                     </figure>
                     <figure class="u-h4" data-par="0.15">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
@@ -1270,7 +1314,7 @@
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg4)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/5"><img src="vyhra.jpg" loading="lazy" decoding="async" alt="Medailové radosti" style="object-position:center 30%"></div>
                         </div>
-                        <figcaption class="u-slide u-plaque"><span class="pq-no">EXPONÁT 04</span><span class="pq-t">První společný turnaj – MČR</span><span class="pq-l">Česko · bronz</span><span class="pq-s">První start se Šimonem a hned medaile</span></figcaption>
+                        <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 04</span><span class="pq-t">První společný turnaj – Letní pohár (bronz)</span><span class="pq-l">Česko · 3. místo</span><span class="pq-s">Premiéra se Šimonem a hned 3. místo na letním poháru</span></figcaption>
                     </figure>
                     <figure class="u-h5" data-par="0.10">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
@@ -1278,7 +1322,7 @@
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg5" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg5)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/5"><img src="nahravka.jpg" loading="lazy" decoding="async" alt="Nahrávka u sítě" style="object-position:center 25%"></div>
                         </div>
-                        <figcaption class="u-slide u-plaque"><span class="pq-no">EXPONÁT 05</span><span class="pq-t">Letní turnaj – pražské týmy</span><span class="pq-l">Praha · domácí písek</span><span class="pq-s">Konkurence pražských týmů</span></figcaption>
+                        <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 05</span><span class="pq-t">Letní turnaj – pražské týmy</span><span class="pq-l">Praha · domácí písek</span><span class="pq-s">Konkurence pražských týmů</span></figcaption>
                     </figure>
                 </div>
 
@@ -1415,16 +1459,16 @@
             const tails = [...document.querySelectorAll('#uspechy .trail-tail')];
             const rocket = document.getElementById('trailRocket'), throttle = document.getElementById('rkThrottle');
             const padSvg = document.querySelector('#uspechy .lp-svg'), padTxt = document.getElementById('lp-st-t');
-            const rocks = [...document.querySelectorAll('#uspechy .sp-rock')];
+            const rocks = [...document.querySelectorAll('#uspechy .sp-rock')], lays = [...document.querySelectorAll('#uspechy .sp-lay')];
             const cards = pars.map(el => el.querySelector('.u-card'));
             const wpNames = pars.map(el => { const l = el.querySelector('.pq-l'); return l ? l.textContent.split('·')[0].trim().toUpperCase() : ''; });
             // jednotlivé jemně blikající hvězdy, náhodně rozeseté po celé galerii
             const tw = document.getElementById('sp-tws');
             if (tw) {
-                const n = innerWidth < 640 ? 18 : 40, tint = ['', '', '', 'g', 'c'];
+                const n = innerWidth < 640 ? 30 : 70, tint = ['', '', '', 'g', 'c'];
                 let h = '';
                 for (let i = 0; i < n; i++) {
-                    const z = (1 + Math.random()).toFixed(1);
+                    const z = (1.4 + Math.random() * 1.6).toFixed(1);
                     h += `<i class="sp-tw ${tint[i % 5]}" style="left:${(Math.random() * 100).toFixed(2)}%;top:${(Math.random() * 100).toFixed(2)}%;width:${z}px;height:${z}px;--d:${(2.2 + Math.random() * 3.8).toFixed(2)}s;--dl:${(-Math.random() * 6).toFixed(2)}s"></i>`;
                 }
                 tw.innerHTML = h;
@@ -1432,7 +1476,7 @@
             const PAD_CX = 140 / 280, PAD_CY = 100 / 150;   // střed světelného kruhu ve viewBoxu základny
             const LEG = 21.6;                                // od těžiště rakety k patkám podvozku
             const f1 = v => v.toFixed(1), smooth = t => t * t * (3 - 2 * t);
-            let pathKey = '', L = 0, lastS = -1, landed = null, approach = null, rockY = null;
+            let pathKey = '', L = 0, lastS = -1, landed = null, approach = null, hovering = null, rockY = null;
             const tick = () => {
                 const vh = window.innerHeight;
                 const br = ub.getBoundingClientRect();
@@ -1445,31 +1489,44 @@
                 // meteority: lehký parallax, každý úlomek vlastní rychlostí (hloubka)
                 if (!rockY) rockY = rocks.map(r => r.offsetTop + r.offsetHeight / 2);
                 rocks.forEach((r, i) => { r.style.transform = `translate3d(0, ${f1((br.top + rockY[i] - vh / 2) * parseFloat(r.dataset.sp))}px, 0)`; });
+                // hvězdné vrstvy: pinované k obrazovce, při scrollu driftují různou rychlostí (smyčka = perioda dlaždice)
+                lays.forEach(l => { const t = parseFloat(getComputedStyle(l.firstElementChild).getPropertyValue('--t')) || 240; l.style.transform = `translate3d(0, ${f1((((br.top * parseFloat(l.dataset.r)) % t) + t) % t)}px, 0)`; });
                 // Navigační křivka: průletové body nad světelným nosníkem každého rámu → koridor u okraje → základna
                 const W = br.width, H = br.height, clampX = x => Math.min(Math.max(x, 12), W - 12), sc = W < 640 ? .8 : 1;
-                const pts = cards.map(c => { const b = c.getBoundingClientRect(); return { x: b.left + b.width / 2 - br.left, y: b.top - 46 - br.top }; });
+                const R = 30 * sc, R2 = 36 * sc;                   // poloměr slalomového oblouku kolem terče / přistávací otočky
+                const pts = cards.map(c => { const b = c.getBoundingClientRect(); return { x: b.left + b.width / 2 - br.left, y: b.top - 56 - br.top }; });
                 const last = pts[pts.length - 1];
                 const ir = inner.getBoundingClientRect(), innerR = ir.right - br.left, innerB = ir.bottom - br.top;
                 const xLane = Math.min(W - 12, innerR + Math.max(10, Math.min((W - innerR) * 0.5, 56)));
                 const figBottom = pars[pars.length - 1].getBoundingClientRect().bottom - br.top;
                 const pr = padSvg.getBoundingClientRect();
                 const T = { x: pr.left - br.left + pr.width * PAD_CX, y: pr.top - br.top + pr.height * PAD_CY - LEG * sc };   // dosednutí
+                const F = v => +v.toFixed(1), Pp = p => `${f1(p.x)} ${f1(p.y)}`;
+                // strana oblouku kolem každého terče: střídavě vlevo / vpravo (zig-zag fotek), bs = směr vjezdu do oblouku (−1 doleva, +1 doprava)
+                const b0 = pts.length > 1 && pts[1].x < pts[0].x ? 1 : -1, bs = pts.map((_, i) => i % 2 ? -b0 : b0);
+                // závěr: koridor → S-křivka → půlkruhová přistávací otočka (180°) nad plošinou → výstup tryskou dolů → svislý sestup na střed
+                const rise = .9 * R2, x1 = T.x - 2 * R2;
+                let y0 = Math.max(T.y - Math.max(2.4 * R2, 130 * sc), innerB + rise + 8);
+                y0 = Math.min(y0, T.y - 2.2 * R2);
                 const E = { x: xLane, y: Math.max(last.y + 140, figBottom + 12) };                                          // vstup do koridoru
-                const Hh = { x: T.x, y: T.y - Math.min(120, Math.max(56, (T.y - innerB) * 0.42)) };                          // začátek svislého sestupu
-                const B = { x: xLane, y: Math.max(E.y + 30, Math.min(innerB + 6, Hh.y - 50)) };                             // konec koridoru (až pod obsahem)
-                const P0 = { x: clampX(pts[0].x - 150), y: Math.max(pts[0].y - 90, 0) };
-                const P = [P0, ...pts];
-                // S-křivka s vodorovnými tečnami: trasa obtéká fotky a je v ose Y monotónní
-                let d = `M${f1(P0.x)} ${f1(P0.y)}`;
-                for (let i = 1; i < P.length; i++) {
-                    const a0 = P[i - 1], b0 = P[i], dx = b0.x - a0.x, dy = b0.y - a0.y;
-                    d += ` C${f1(a0.x + dx * 0.55)} ${f1(a0.y + dy * 0.16)} ${f1(b0.x - dx * 0.55)} ${f1(b0.y - dy * 0.10)} ${f1(b0.x)} ${f1(b0.y)}`;
-                }
-                const dxA = E.x - last.x, dyA = E.y - last.y, dyC = Hh.y - B.y;
-                d += ` C${f1(last.x + dxA * 0.3)} ${f1(last.y + dyA * 0.08)} ${f1(E.x)} ${f1(E.y - dyA * 0.6)} ${f1(E.x)} ${f1(E.y)}`;   // oblouk do koridoru
-                d += ` L${f1(B.x)} ${f1(B.y)}`;                                                                                               // koridor
-                d += ` C${f1(B.x)} ${f1(B.y + dyC * 0.5)} ${f1(Hh.x)} ${f1(Hh.y - dyC * 0.5)} ${f1(Hh.x)} ${f1(Hh.y)}`;                         // stočení nad plošinu
-                d += ` L${f1(T.x)} ${f1(T.y)}`;                                                                                               // svislé přistání
+                const B = { x: xLane, y: Math.max(E.y + 30, Math.min(innerB + 6, y0 - 70)) };                               // konec koridoru
+                y0 = Math.max(y0, B.y + 60);
+                const P0 = { x: clampX(pts[0].x - bs[0] * 190), y: Math.max(pts[0].y - R - 80, 0) };
+                const Tp = i => ({ x: pts[i].x, y: pts[i].y - R }), Bp = i => ({ x: pts[i].x, y: pts[i].y + R });
+                // S-spoj s vodorovnými tečnami (stejný směr na obou koncích → plynulé napojení na oblouky)
+                const sC = (a, b, h) => { const k = Math.max(Math.abs(b.x - a.x) * .5, 30); return ` C${f1(a.x + h * k)} ${f1(a.y)} ${f1(b.x - h * k)} ${f1(b.y)} ${Pp(b)}`; };
+                const semi = (a, b, sw) => ` A${Math.hypot(F(b.x) - F(a.x), F(b.y) - F(a.y)) / 2} ${Math.hypot(F(b.x) - F(a.x), F(b.y) - F(a.y)) / 2} 0 0 ${sw} ${Pp(b)}`;
+                let d = `M${Pp(P0)}` + sC(P0, Tp(0), bs[0]);
+                pts.forEach((_, i) => { d += semi(Tp(i), Bp(i), bs[i] > 0 ? 1 : 0); if (i < pts.length - 1) d += sC(Bp(i), Tp(i + 1), bs[i + 1]); });   // slalomový oblouček kolem každého terče
+                const Bl = Bp(pts.length - 1), hx = -bs[pts.length - 1], kx = Math.max(Math.abs(E.x - Bl.x) * .55, 30), ky = (E.y - Bl.y) * .55;
+                d += ` C${f1(Bl.x + hx * kx)} ${f1(Bl.y)} ${f1(E.x)} ${f1(E.y - ky)} ${Pp(E)}`;                              // oblouk do koridoru
+                d += ` L${Pp(B)}`;                                                                                           // koridor
+                const dyC = y0 - B.y, xs = F(x1), y0r = F(y0), rr = R2, xe = F(xs + 2 * R2), apexY = F(y0 - rise);
+                d += ` C${f1(B.x)} ${f1(B.y + dyC * .5)} ${f1(xs)} ${f1(y0 - dyC * .5)} ${f1(xs)} ${f1(y0r)}`;              // stočení nad plošinu
+                const rrr = (xe - xs) / 2;
+                d += ` A${rrr} ${rrr} 0 0 0 ${f1(xe)} ${f1(y0r)}`;                                                          // přistávací otočka o 180° (tryska se srovná dolů)
+                d += ` L${f1(xe)} ${f1(apexY)} L${f1(xe)} ${f1(T.y)}`;                                                       // dosažení vrcholu → svislý sestup na střed plošiny
+                const Lf = Math.PI * rrr + (y0r - apexY) + (T.y - apexY);                                                    // délka závěru (otočka + výstup + sestup)
                 if (d !== pathKey) {
                     pathKey = d;
                     trailBase.setAttribute('d', d); trailActive.setAttribute('d', d); trailHalo.setAttribute('d', d); tails.forEach(t => t.setAttribute('d', d));
@@ -1477,16 +1534,18 @@
                     trailGrad.setAttribute('y2', f1(H)); contrailGrad.setAttribute('y2', f1(H));
                     L = trailActive.getTotalLength(); lastS = -1;
                     const wide = W >= 640 ? '1' : '0';
-                    if (trailWps.childNodes.length !== pts.length || trailWps.dataset.wide !== wide) {
-                        trailWps.dataset.wide = wide;
-                        trailWps.innerHTML = pts.map((_, i) => { const lbl = `WPT ${String(i + 1).padStart(2, '0')}${wide === '1' && wpNames[i] ? ' · ' + wpNames[i] : ''}`; const w = lbl.length * 6.5 + 14; return `<g class="wp"><circle class="wp-pulse" r="9"/><circle class="wp-ring" r="9"/><circle class="wp-core" r="2.6"/><g transform="translate(19 -8)"><rect class="wp-txt-bg" width="${w.toFixed(0)}" height="16" rx="8"/><text class="wp-txt" x="7" y="11">${lbl}</text></g></g>`; }).join('');
+                    if (trailWps.childNodes.length !== pts.length || trailWps.dataset.wide !== wide || trailWps.dataset.bs !== bs.join()) {
+                        trailWps.dataset.wide = wide; trailWps.dataset.bs = bs.join();
+                        trailWps.innerHTML = pts.map((_, i) => { const lbl = `WPT ${String(i + 1).padStart(2, '0')}${wide === '1' && wpNames[i] ? ' · ' + wpNames[i] : ''}`; const w = lbl.length * 6.5 + 14; return `<g class="wp"><circle class="wp-pulse" r="9"/><circle class="wp-ring" r="9"/><circle class="wp-core" r="2.6"/><g transform="translate(${bs[i] > 0 ? (-19 - w).toFixed(0) : 19} -8)"><rect class="wp-txt-bg" width="${w.toFixed(0)}" height="16" rx="8"/><text class="wp-txt" x="7" y="11">${lbl}</text></g></g>`; }).join('');
                     }
                     [...trailWps.children].forEach((g, i) => g.setAttribute('transform', `translate(${f1(pts[i].x)} ${f1(pts[i].y)})`));
                 }
                 const targetY = vh * 0.62 - br.top;               // výška rakety vůči galerii
-                let lo = 0, hi = L;
-                for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (trailActive.getPointAtLength(mid).y < targetY) lo = mid; else hi = mid; }
-                const s = targetY <= P0.y ? 0 : (targetY >= T.y ? L : lo);
+                const sS0 = L - Lf, sArc = sS0 + Math.PI * rrr;   // začátek závěru / konec otočky (tryska dolů)
+                let s;
+                if (targetY <= P0.y) s = 0;
+                else if (targetY >= y0r) s = sS0 + Lf * Math.min(1, (targetY - y0r) / Math.max(T.y - y0r, .5 * Lf));   // závěr (nemonotónní v ose Y) řízený scrollem
+                else { let lo = 0, hi = sS0; for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (trailActive.getPointAtLength(mid).y < targetY) lo = mid; else hi = mid; } s = lo; }   // trasa až do závěru je v ose Y monotónní
                 if (Math.abs(s - lastS) < 0.5) return;
                 lastS = s;
                 trailActive.style.strokeDasharray = L; trailActive.style.strokeDashoffset = L - s;
@@ -1495,24 +1554,25 @@
                 tails.forEach(t => { const cs = Math.max(s - (+t.dataset.len), 0); t.style.strokeDasharray = (s - cs).toFixed(1) + ' ' + (L + 10).toFixed(1); t.style.strokeDashoffset = (-cs).toFixed(1); });
                 const tip = trailActive.getPointAtLength(s);
                 const tip2 = trailActive.getPointAtLength(Math.min(s + 3, L)), tip1 = trailActive.getPointAtLength(Math.max(s - 3, 0));
-                // natočení podle směru letu (raketa je kreslená špičkou nahoru → +90°), normalizace do <-180°, 180°)
-                let r = Math.atan2(tip2.y - tip1.y, tip2.x - tip1.x) * 180 / Math.PI + 90;
-                r = ((r % 360) + 540) % 360 - 180;
-                // finální přiblížení: mezi koncem koridoru a bodem nad plošinou se raketa plynule srovná svisle (0°)
-                const k = smooth(Math.min(1, Math.max(0, (tip.y - B.y) / Math.max(1, Hh.y - B.y))));
-                if (k > 0) { if (Hh.x <= B.x && r > 90) r -= 360; else if (Hh.x > B.x && r < -90) r += 360; }
+                // natočení podle směru letu (raketa je kreslená špičkou nahoru → +90°). Po přistávací otočce míří špička přesně nahoru (0°) a drží se – bez skoku
+                let rot = 0;
+                if (s < sArc) {
+                    rot = Math.atan2(tip2.y - tip1.y, tip2.x - tip1.x) * 180 / Math.PI + 90;
+                    rot = ((rot % 360) + 540) % 360 - 180;
+                }
                 const isLanded = s >= L - 0.5;
-                const rot = isLanded ? 0 : r * (1 - k);
-                // tah motoru se při svislém sestupu na plošinu postupně stahuje
-                const thr = tip.y <= Hh.y ? 1 : 0.45 + 0.55 * Math.min(1, Math.max(0, (T.y - tip.y) / Math.max(1, T.y - Hh.y)));
+                // tah motoru se při výstupu a svislém sestupu na plošinu postupně stahuje
+                const thr = s <= sArc ? 1 : 1 - 0.55 * smooth(Math.min(1, (s - sArc) / Math.max(1, L - sArc)));
                 trailBall.setAttribute('transform', `translate(${f1(tip.x)} ${f1(tip.y)})`);
                 rocket.setAttribute('transform', `rotate(${f1(rot)}) scale(${sc})`);
                 throttle.setAttribute('transform', `translate(0 16.2) scale(1 ${thr.toFixed(2)})`);
                 trailBall.style.opacity = s <= 0 ? 0 : 1;
                 // dosednutí: zhasne plamen, základna potvrdí MISSION READY
                 if (isLanded !== landed) { landed = isLanded; ub.classList.toggle('rk-landed', landed); padTxt.textContent = landed ? 'MISSION READY' : 'PAD DV-01 · STANDBY'; }
-                const isApp = !isLanded && k > 0;
+                const isApp = !isLanded && s >= sS0;
                 if (isApp !== approach) { approach = isApp; ub.classList.toggle('rk-approach', approach); }
+                const isHov = s >= sArc;
+                if (isHov !== hovering) { hovering = isHov; ub.classList.toggle('rk-hover', hovering); }
                 pars.forEach((el, i) => {
                     const hit = s > 0 && tip.y >= pts[i].y - 6;
                     if (trailWps.children[i]) trailWps.children[i].classList.toggle('on', hit);
