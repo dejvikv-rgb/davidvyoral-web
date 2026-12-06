@@ -264,88 +264,6 @@
             .scroll-cue { padding: .5rem 1rem; }
         }
 
-        /* --- Tisková jednostránková prezentace (generuje JS do #print-sheet) --- */
-        #print-sheet { display: none; }
-        @media print {
-            @page { size: A4 portrait; margin: 10mm 11mm; }
-            html, body { background: #fff !important; color: #0b1220 !important; overflow: visible !important; height: auto !important; }
-            body::before { display: none !important; }
-            body > *:not(#print-sheet) { display: none !important; }
-            #print-sheet { display: block !important; }
-        }
-        #print-sheet { font: 8.4pt/1.42 Inter, Arial, sans-serif; color: #0b1220; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        #print-sheet * { box-sizing: border-box; }
-        #print-sheet ul, #print-sheet ol { margin: 0; padding: 0; list-style: none; }
-        #print-sheet .ps-disp { font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; }
-        #print-sheet .ps-lbl { font: 800 6.6pt/1.2 'Space Grotesk', Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-        .ps-page + .ps-page { break-before: page; page-break-before: always; }
-        .ps-hd { position: relative; display: grid; grid-template-columns: 1fr 34mm; gap: 6mm; padding: 6mm 7mm; border-radius: 3mm; color: #fff; overflow: hidden;
-            background: linear-gradient(120deg, #0b1220 0%, #11213f 62%, #0e4a63 100%); }
-        .ps-hd::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.4mm; background: linear-gradient(90deg, #06B6D4, #10B981 55%, #FFD400); }
-        .ps-hd .ps-lbl { color: #67e8f9; }
-        .ps-hd h1 { margin: 2mm 0 1.6mm; font: 400 25pt/1.02 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
-        .ps-hd h1 i { font-style: normal; color: #FFD400; padding: 0 1mm; }
-        .ps-hd p { margin: 0; font-size: 8pt; color: #cbd5e1; max-width: 118mm; }
-        .ps-hd-meta { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 1.6mm; }
-        .ps-hd-meta span { font: 800 6.4pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 1.5mm 2.4mm; border: .25mm solid rgba(103,232,249,.55); border-radius: 10mm; color: #e0f2fe; }
-        .ps-hd figure { margin: 0; align-self: center; }
-        .ps-hd img { display: block; width: 100%; height: 44mm; object-fit: cover; object-position: center 25%; border-radius: 2.2mm; border: .3mm solid rgba(255,255,255,.35); }
-        .ps-sec { margin-top: 5mm; break-inside: avoid; }
-        .ps-h2 { display: flex; align-items: center; gap: 2.4mm; margin: 0 0 2.4mm; font: 800 7.6pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #0b1220; }
-        .ps-h2 b { font: 400 11pt/1 Anton, Impact, sans-serif; color: #06B6D4; letter-spacing: .04em; }
-        .ps-h2::after { content: ''; flex: 1; height: .3mm; background: #dbe4ee; }
-        .ps-team { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
-        .ps-card { border: .3mm solid #dbe4ee; border-radius: 2mm; padding: 2.8mm 3.2mm; break-inside: avoid; background: #f8fafc; }
-        .ps-card b { display: block; font: 400 12.5pt/1.1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
-        .ps-card span { display: block; color: #475569; font-size: 7.4pt; margin-top: .8mm; }
-        .ps-card.acc { background: #0b1220; border-color: #0b1220; color: #fff; }
-        .ps-card.acc span { color: #cbd5e1; }
-        .ps-card.acc b { color: #FFD400; font-size: 17pt; }
-        .ps-cols { display: grid; grid-template-columns: 1.1fr .9fr; gap: 6mm; }
-        .ps-res li, .ps-goal li { position: relative; padding: 1.7mm 0 1.7mm 5mm; border-bottom: .25mm solid #e8eef4; font-size: 8.1pt; }
-        .ps-res li:last-child, .ps-goal li:last-child { border-bottom: 0; }
-        .ps-res li::before { content: ''; position: absolute; left: 0; top: 2.9mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #FFD400; box-shadow: 0 0 0 .5mm #fef3c7; }
-        .ps-goal li::before { content: '→'; position: absolute; left: 0; top: 1.5mm; font-weight: 800; color: #06B6D4; }
-        .ps-res b, .ps-goal b { font-weight: 800; }
-        .ps-dig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-        .ps-dig .ps-card b { font-size: 15pt; color: #0e7490; }
-        .ps-dig .ps-card.big { grid-row: span 2; background: linear-gradient(160deg, #0e7490, #0b1220); border: 0; color: #fff; display: flex; flex-direction: column; justify-content: center; }
-        .ps-dig .ps-card.big b { font-size: 26pt; color: #FFD400; }
-        .ps-dig .ps-card.big span { color: #e0f2fe; font-size: 8pt; }
-        .ps-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm; }
-        .ps-tier { position: relative; border: .3mm solid #cbd5e1; border-radius: 2.4mm; padding: 3.4mm 3.8mm 3.2mm; break-inside: avoid; background: #fff; overflow: hidden; }
-        .ps-tier::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.5mm; background: var(--tc, #94a3b8); }
-        .ps-tier .ps-lbl { color: #64748b; }
-        .ps-tier h3 { margin: .8mm 0 0; font: 400 13pt/1.1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
-        .ps-tier .pr { display: block; margin: .6mm 0 2mm; font: 400 20pt/1.05 Anton, Impact, sans-serif; color: #0b1220; }
-        .ps-tier .pr small { font: 800 8pt/1 'Space Grotesk', Arial, sans-serif; color: #64748b; letter-spacing: .06em; }
-        .ps-tier li { position: relative; padding: .5mm 0 .5mm 3.6mm; font-size: 7.6pt; color: #334155; }
-        .ps-tier li::before { content: '✓'; position: absolute; left: 0; color: #10B981; font-weight: 800; }
-        .ps-tier.t-bronze { --tc: #b9772f; }
-        .ps-tier.t-silver { --tc: #94a3b8; }
-        .ps-tier.t-gold { --tc: #FFD400; }
-        .ps-tier.t-gen { --tc: #06B6D4; background: #0b1220; border-color: #0b1220; color: #fff; }
-        .ps-tier.t-gen .ps-lbl { color: #67e8f9; }
-        .ps-tier.t-gen .pr { color: #FFD400; }
-        .ps-tier.t-gen li { color: #e2e8f0; }
-        .ps-tier.t-gen h3 { color: #fff; }
-        .ps-tier.wide { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 4mm; background: #f8fafc; border-style: dashed; }
-        .ps-tier.wide .pr { font-size: 12pt; margin: 0; text-align: right; max-width: 78mm; }
-        .ps-pos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
-        .ps-pos div { border: .3mm solid #dbe4ee; border-radius: 2mm; padding: 2.4mm 2.8mm; font-size: 7.2pt; color: #475569; break-inside: avoid; }
-        .ps-pos b { display: block; font: 800 6.6pt/1.3 'Space Grotesk', Arial, sans-serif; letter-spacing: .06em; color: #0b1220; margin-bottom: 1mm; text-transform: uppercase; }
-        .ps-pos em { display: block; font: normal 800 6.2pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .14em; color: #0e7490; margin-bottom: 1.2mm; }
-        .ps-bud li { display: grid; grid-template-columns: 62mm 1fr 26mm; gap: 3mm; align-items: center; padding: 1.4mm 0; font-size: 8pt; }
-        .ps-bud .bar { height: 3.2mm; border-radius: 2mm; background: #e8eef4; overflow: hidden; }
-        .ps-bud .bar i { display: block; height: 100%; border-radius: 2mm; background: linear-gradient(90deg, #06B6D4, #10B981); }
-        .ps-bud li > b { text-align: right; font: 400 11pt/1 Anton, Impact, sans-serif; letter-spacing: .02em; }
-        .ps-bud .tot { border-top: .4mm solid #0b1220; margin-top: 1mm; padding-top: 2mm; }
-        .ps-bud .tot span { font: 800 7pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-        .ps-ct { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm; }
-        .ps-ct div { border-radius: 2.2mm; padding: 3.2mm 4mm; background: #0b1220; color: #fff; border-bottom: 1.1mm solid #06B6D4; }
-        .ps-ct b { display: block; font: 400 13pt/1.1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; color: #FFD400; margin-bottom: 1mm; }
-        .ps-ct span { display: block; font-size: 8.4pt; color: #e2e8f0; }
-        .ps-fine { margin-top: 3.2mm; display: flex; justify-content: space-between; gap: 4mm; font-size: 6.6pt; color: #64748b; }
     </style>
 </head>
 <body class="antialiased selection:bg-cyanVolt selection:text-midnight">
@@ -2711,11 +2629,11 @@
                         <h3 class="mk-title" id="mk-title">B2B Media Kit &amp;<br><span>dosah partnerství</span></h3>
                     </div>
                     <div class="mk-actions">
-                        <button type="button" id="mk-print" class="btn-main mk-dl">
+                        <a id="mk-print" href="./Sponzorsky_navrh_DS.pdf" download="Sponzorsky_navrh_DS.pdf" target="_blank" rel="noopener" class="btn-main mk-dl">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
                             STÁHNOUT SPONZORSKÝ PŘEHLED (PDF)
-                        </button>
-                        <span class="mk-note">Přehled A4 se otevře v dialogu tisku – zvol „Uložit jako PDF“.</span>
+                        </a>
+                        <span class="mk-note">Sponzorský návrh – David Vyoral &amp; Šimon Tůma (PDF, 4 strany).</span>
                     </div>
                 </div>
                 <div class="mk-grid">
@@ -2823,9 +2741,6 @@
         <figure><img id="lb-img" alt=""><figcaption><div class="lb-t" id="lb-t"></div><div class="lb-s" id="lb-s"></div></figcaption></figure>
         <button type="button" id="lb-close" aria-label="Zavřít detail">&times;</button>
     </div>
-
-    <!-- Tisková jednostránková prezentace pro sponzory (plní JS při tisku) -->
-    <div id="print-sheet" aria-hidden="true"></div>
 
     <footer class="fg-card-layer border-t border-white/10 py-10 bg-midnight site-foot">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
@@ -3707,82 +3622,6 @@
             }).catch(() => { /* lokálně bez HTTP serveru zůstanou výchozí hodnoty z HTML */ });
         }
 
-        /* ---- 6) Sponzorský přehled: čistá jednostránková prezentace A4 → tisk / PDF ---- */
-        const sheet = $('#print-sheet');
-        const CONTACTS = [{ n: 'David Vyoral', t: '+420 773 465 532', m: 'david.vyoral@icloud.com' }, { n: 'Šimon Tůma', t: '+420 730 698 687', m: 'Simontuma0@gmail.com' }];
-        const buildSheet = () => {
-            if (!sheet) return null;
-            const igViews = T(($('#mk-ig-sr')||{}).textContent) || '100 000+';
-            let img = 'images/hero-dres.jpg';
-            const cv = $('#jm-canvas');
-            if (jmStage && cv && jmStage.classList.contains('done')) { try { img = cv.toDataURL('image/jpeg', 0.92); } catch (e) {} }
-            const web = /^https?:$/.test(location.protocol) ? location.host + location.pathname : '';
-            const date = new Date().toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
-            const li = a => a.map(x => `<li>${x}</li>`).join('');
-            sheet.innerHTML = `<div class="ps">
-              <div class="ps-page">
-                <header class="ps-hd">
-                    <div><div class="ps-lbl">Sponzorský návrh • Beach volleyball • Prague Beach Team</div>
-                        <h1>David Vyoral<i>&amp;</i>Šimon Tůma</h1>
-                        <p>Mužský beachvolejbalový pár z Prahy s mezinárodními ambicemi. Hledáme partnery, kteří chtějí být vidět na písku, v médiích i ve firemní komunikaci.</p>
-                        <div class="ps-hd-meta"><span>FIVB ID #202726</span><span>8–10 tréninků týdně</span><span>${esc(date)}</span></div></div>
-                    <figure><img src="${img.replace(/"/g, '&quot;')}" alt="David Vyoral – zápasový dres"></figure>
-                </header>
-                <section class="ps-sec"><h2 class="ps-h2"><b>01</b>Profil týmu</h2><div class="ps-team">
-                    <div class="ps-card"><b>David Vyoral</b><span>Ročník 2006 • VŠE<br>FIVB ID #202726</span></div>
-                    <div class="ps-card"><b>Šimon Tůma</b><span>ČZU<br>Pár Prague Beach Team</span></div>
-                    <div class="ps-card acc"><b>8–10</b><span>tréninků týdně – písek, atletika, silová příprava</span></div>
-                </div></section>
-                <section class="ps-sec ps-cols">
-                    <div><h2 class="ps-h2"><b>02</b>Dosavadní výsledky</h2><ul class="ps-res">${li([
-                        '<b>2. místo</b> MČR U20 a U22', '<b>2. místo</b> MEVZA U20 (Kypr)', '<b>Top 10</b> MČR mužů', '<b>1. místo</b> Slovenská tour', '<b>Kvalifikace</b> do hlavní soutěže FIVB Future Brno'])}</ul></div>
-                    <div><h2 class="ps-h2"><b>03</b>Cíle sezóny</h2><ul class="ps-goal">${li([
-                        '<b>Zlato na MČR U22</b> a kvalifikace na ME U22', '<b>Česká mužská špička</b>', '<b>Pravidelné bodování</b> na světových turnajích FIVB Future &amp; Challenge (Top 5)'])}</ul></div>
-                </section>
-                <section class="ps-sec"><h2 class="ps-h2"><b>04</b>Digitální &amp; B2B přínosy</h2><div class="ps-dig">
-                    <div class="ps-card big"><b>${esc(igViews)}</b><span>zhlédnutí &amp; dosah na Instagram Reels</span></div>
-                    <div class="ps-card"><b>1 500+</b><span>členů a fanoušků – propagace na kanálech Prague Beach Teamu</span></div>
-                    <div class="ps-card"><b>LinkedIn &amp; PR</b><span>obsah pro firemní LinkedIn a PR</span></div>
-                    <div class="ps-card"><b>Workshop</b><span>beachvolejbalový workshop pro až 12 zaměstnanců / klientů</span></div>
-                    <div class="ps-card"><b>VIP lístky</b><span>na turnaj kategorie Elite v Ostravě</span></div>
-                </div></section>
-              </div>
-              <div class="ps-page">
-                <section class="ps-sec" style="margin-top:0"><h2 class="ps-h2"><b>05</b>Balíčky spolupráce</h2><div class="ps-tiers">
-                    <div class="ps-tier t-bronze"><div class="ps-lbl">Úroveň 1</div><h3>Bronzový partner</h3><span class="pr">10 000 <small>Kč</small></span><ul>${li(['Logo na týmových mikinách', 'Poděkování a označení na sociálních sítích', 'Využití fotek pro firemní PR'])}</ul></div>
-                    <div class="ps-tier t-silver"><div class="ps-lbl">Úroveň 2</div><h3>Stříbrný partner</h3><span class="pr">30 000 <small>Kč</small></span><ul>${li(['Logo na kraťasech a tréninkovém oblečení', 'Pravidelné označování na osobních i klubových sítích', 'Obsah pro firemní LinkedIn a interní komunikaci', '3 VIP lístky na turnaj kategorie Elite v Ostravě'])}</ul></div>
-                    <div class="ps-tier t-gold"><div class="ps-lbl">Úroveň 3</div><h3>Hlavní partner</h3><span class="pr">70 000 <small>Kč</small></span><ul>${li(['Logo na prémiové pozici na hrudi hracích dresů', 'Video / reels na míru', '4 VIP lístky na turnaj kategorie Elite v Ostravě'])}</ul></div>
-                    <div class="ps-tier t-gen"><div class="ps-lbl">Úroveň 4 • nejvyšší</div><h3>Generální partner</h3><span class="pr">150 000 <small>Kč</small></span><ul>${li(['Logo na hrudi i na zádech dresů (pod číslem)', 'Série videí / reels na míru + obsah pro LinkedIn', 'Beachvolejbalový workshop / trénink pro až 12 lidí přímo s námi', 'Oborová exkluzivita a přednostní právo na prodloužení', '5 VIP lístků na turnaj kategorie Elite v Ostravě'])}</ul></div>
-                    <div class="ps-tier wide"><div><div class="ps-lbl">Na míru</div><h3>Balíček na míru</h3></div><span class="pr">Dle domluvy <small>(možnost i barterové spolupráce)</small></span></div>
-                </div></section>
-                <section class="ps-sec"><h2 class="ps-h2"><b>06</b>Umístění loga na dresu a oblečení</h2><div class="ps-pos">
-                    <div><em>HLAVNÍ / GENERÁLNÍ</em><b>Hruď dresu</b>Prémiová pozice na přední straně tílka pod startovním číslem.</div>
-                    <div><em>GENERÁLNÍ</em><b>Záda dresu pod číslem</b>Dolní část zad tílka pod startovním číslem.</div>
-                    <div><em>STŘÍBRNÝ</em><b>Kraťasy</b>Nohavice hracích kraťasů.</div>
-                    <div><em>BRONZOVÝ</em><b>Týmová mikina &amp; tréninkové oblečení</b>Logo na týmových mikinách a tréninkovém oblečení.</div>
-                </div></section>
-                <section class="ps-sec"><h2 class="ps-h2"><b>07</b>Plán využití prostředků – rozpočet sezóny</h2><ul class="ps-bud">
-                    <li><span>Cestování a ubytování na turné</span><span class="bar"><i style="width:70.3%"></i></span><b>320 000 Kč</b></li>
-                    <li><span>Trenérská a kondiční příprava</span><span class="bar"><i style="width:25.3%"></i></span><b>115 000 Kč</b></li>
-                    <li><span>Regenerace a fyzio</span><span class="bar"><i style="width:4.4%"></i></span><b>20 000 Kč</b></li>
-                    <li class="tot"><span>Celkem</span><span></span><b>455 000 Kč</b></li>
-                </ul></section>
-                <section class="ps-sec"><h2 class="ps-h2"><b>08</b>Kontakt</h2><div class="ps-ct">${CONTACTS.map(c => `<div><b>${esc(c.n)}</b><span>${esc(c.t)}</span><span>${esc(c.m)}</span></div>`).join('')}</div>
-                    <div class="ps-fine"><span>Sponzorský návrh – David Vyoral &amp; Šimon Tůma</span><span>${web ? esc(web) : ''}</span></div></section>
-              </div>
-            </div>`;
-            sheet.dataset.t = String(Date.now());
-            return $('img', sheet);
-        };
-        const printSheet = async () => {
-            const im = buildSheet();
-            if (im && !im.complete) await new Promise(r => { im.onload = im.onerror = r; setTimeout(r, 2500); });
-            if (im && im.decode) await im.decode().catch(() => {});
-            window.print();
-        };
-        window.dvBuildSponsorSheet = buildSheet;
-        addEventListener('beforeprint', () => { if (sheet && Date.now() - (+sheet.dataset.t || 0) > 4000) buildSheet(); });   // i pro Ctrl+P
-        const mkBtn = $('#mk-print'); if (mkBtn) mkBtn.addEventListener('click', printSheet);
     })();
     </script>
 </body>
