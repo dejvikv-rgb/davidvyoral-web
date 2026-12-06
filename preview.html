@@ -377,11 +377,10 @@
             //    nahoře a dole; čára i na hranici modrá/oranžová; všechny jsou prohloubené v bump mapě,
             //  • povrch: jemné dolíčky jako u původní fotky (bump mapa v soustředných řadách, rovnoměrně po CELÉ kouli včetně bílých ploch),
             //  • hranice modrá/oranžová a okraje panelů jsou vyhlazené (antialiasing ~1 px).
-            // hranice modrá/oranžová kolem přední osy: základní kružnice o úhlovém poloměru BLUE_R0 + čtyři hladké půloblouky (kopule cos²)
-            // široké 2·BLUE_W: po bocích (α = 0°, 180°) vystupuje modrá do oranžové o BLUE_UP (ρ = R0 + UP, přes rovník do zadní polokoule),
-            // nahoře a dole (α = 90°, 270°) vystupuje oranžová do modré o BLUE_DOWN (ρ = R0 − DOWN; i za polovinu šířky modrého pásu);
-            // mezi nimi je čistá kružnice
-            const BLUE_R0 = 88 * Math.PI / 180, BLUE_UP = 10 * Math.PI / 180, BLUE_DOWN = 17 * Math.PI / 180, BLUE_W = 40 * Math.PI / 180;
+            // hranice modrá/oranžová kolem přední osy: jediná souvislá hladká vlna ρ(α) = střed + amplituda·cos 2α (α = azimut kolem osy, 90° = nahoře),
+            // bez rovných úseků a vedlejších oblouků: po bocích (α = 0°, 180°) vystupuje modrá do oranžové o BLUE_UP (ρ = R0 + UP, přes rovník do zadní
+            // polokoule), nahoře a dole (α = 90°, 270°) vystupuje oranžová do modré o BLUE_DOWN (ρ = R0 − DOWN; i za polovinu šířky modrého pásu)
+            const BLUE_R0 = 88 * Math.PI / 180, BLUE_UP = 10 * Math.PI / 180, BLUE_DOWN = 17 * Math.PI / 180;
             const BACK_ROT = 90 * Math.PI / 180;     // zadní bílá plocha (s obsahem) pootočená o 90° (proti směru hodin při pohledu zezadu; záporná = opačně)
             const ORANGE = [242, 120, 0];
             const paintBallTexture = (photo) => {
@@ -446,15 +445,10 @@
                     for (let x = 0; x <= W; x++) { const p = (x + 0.5) / W * TWO_PI; sinP[x] = Math.sin(p); cosP[x] = Math.cos(p); }
                     const angle = (x, y) => Math.acos(clamp(sinP[x] * sinT[y], -1, 1)); // úhel od +z = přední pól
                     // znaménková vzdálenost (rad) od hranice modré: ρ(α) − f, α = azimut kolem přední osy (90° = nahoře)
-                    const lobe = (d) => {                               // kopule cos² široká 2·BLUE_W
-                        d = Math.abs(d); if (d > Math.PI) d = TWO_PI - d;
-                        if (d >= BLUE_W) return 0;
-                        const c = Math.cos(Math.PI / 2 * d / BLUE_W); return c * c;
-                    };
                     const bEdge = (dx, dy, f) => {
-                        const a = Math.atan2(dy, dx);
-                        const rho = BLUE_R0 + BLUE_UP * (lobe(a) + lobe(a - Math.PI)) - BLUE_DOWN * (lobe(a - Math.PI / 2) + lobe(a + Math.PI / 2));
-                        return rho - f;
+                        const q = dx * dx + dy * dy;                       // cos 2α = (dx² − dy²) / (dx² + dy²)
+                        const c2 = q > 1e-12 ? (dx * dx - dy * dy) / q : 1;
+                        return BLUE_R0 + (BLUE_UP - BLUE_DOWN) / 2 + (BLUE_UP + BLUE_DOWN) / 2 * c2 - f;
                     };
 
                     // 4) bílé plochy přesně kulaté: každý panel se radiálně přemapuje tak, aby jeho obrys z fotky (poloměr R(α) v každém
