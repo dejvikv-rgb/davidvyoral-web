@@ -366,10 +366,13 @@
             camera.position.set(0, 0.05, 4.4);
 
             const textureLoader = new THREE.TextureLoader();
-            // Procedurální přebarvení textury: přední strana modrá (jediný odstín), zadní zóna plynulá oranžová; hranice
-            // mezi nimi je hladká uzavřená křivka na kouli a její poloha se dopočítá tak, aby plášť kolem bílých panelů
-            // byl přesně z 50 % modrý a z 50 % oranžový.
-            // Bílé panely s nápisy (přední i zadní) i žlutý pás s logem MIKASA zůstávají z původní textury.
+            // Procedurální přepracování textury BV550C-WYBR (bílé panely s nápisy a přední žlutý pás s logem MIKASA zůstávají
+            // z originálu, přebarvuje se plášť a zadní pás):
+            //  • zadní prostřední pás je žlutý (#FFD000) – symetrická sestava bílý / žlutý / bílý jako vpředu,
+            //  • plášť mezi panely je královsky modrý; na severním a jižním pólu a v bočních pásech navazujících na žlutý pás
+            //    je organicky zaoblená zóna se spojitým přechodem sytě žlutá #FFD000 → oranžová #FF6B00 → červeno-oranžová #E63900
+            //    (zóny se sloučí měkkým minimem vzdáleností, takže nemají žádné ostré rohy),
+            //  • jemné tmavé drážky podél panelů a švů a samostatná bump mapa s dolíčky (dimples) na barevném plášti.
             const paintBallTexture = (photo) => {
                 try {
                     const img = photo.image;
@@ -378,39 +381,66 @@
                     cv.width = W; cv.height = H;
                     const ctx = cv.getContext('2d', { willReadFrequently: true });
                     ctx.drawImage(img, 0, 0, W, H);
-
-                    // 1) geometrie: každý pixel -> směr na kouli; klíč = úhlová vzdálenost od středu zadní strany (0,0,-1)
-                    //    minus dvouvlnná modulace podle azimutu. Hranice zóny je pak vrstevnice key = rho0, tedy hladká
-                    //    uzavřená křivka (symetrická vůči oběma osám), jejíž výchozí poloměr rho0 se dopočítá v kroku 3.
-                    const MOD = 9 * Math.PI / 180;
-                    const key = new Float32Array(W * H), rowW = new Float32Array(H);
-                    const cosPhi = new Float32Array(W), sinPhi = new Float32Array(W);
-                    for (let x = 0; x < W; x++) { const ph = (x + 0.5) / W * Math.PI * 2; cosPhi[x] = Math.cos(ph); sinPhi[x] = Math.sin(ph); }
-                    for (let y = 0; y < H; y++) {
-                        const th = (y + 0.5) / H * Math.PI, st = Math.sin(th), dy = Math.cos(th);
-                        rowW[y] = st; // váha plochy na kouli
-                        for (let x = 0; x < W; x++) {
-                            const dx = -st * cosPhi[x], dz = st * sinPhi[x];
-                            const rho = Math.acos(Math.max(-1, Math.min(1, -dz)));
-                            const q = dx * dx + dy * dy;
-                            key[y * W + x] = rho - MOD * (q > 1e-9 ? (dx * dx - dy * dy) / q : 0);
-                        }
-                    }
-
-                    // 2) teplé pixely (žlutá/oranžová) souvislé s okrajem textury = pozadí kolem bílých panelů
-                    //    (žlutý pás s MIKASA uvnitř bílého panelu s okrajem nesouvisí, takže zůstane)
                     const img4 = ctx.getImageData(0, 0, W, H);
                     const d = img4.data, n = W * H;
-                    const warm = new Uint8Array(n);
-                    for (let i = 0, j = 0; i < n; i++, j += 4) {
-                        const r = d[j], b = d[j + 2];
-                        if (r > 140 && b < 125 && r - b > 80) warm[i] = 1;
-                    }
-                    const bg = new Uint8Array(n), stack = new Int32Array(n);
+                    const sstep = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+                    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+                    const YELLOW = [255, 208, 0], ORANGE = [255, 107, 0], RED = [230, 57, 0], BLUE = [15, 74, 175];
+                    const isBlue = (j) => d[j + 2] - d[j] > 60;
+                    const stack = new Int32Array(n);
                     let sp = 0;
-                    const push = (i) => { if (warm[i] && !bg[i]) { bg[i] = 1; stack[sp++] = i; } };
+
+                    // 1) zadní prostřední pás: modrý pás s popisky (CAUTION, čárový kód, ventil) -> sytě žlutý #FFD000.
+                    //    Pás se najde záplavou modrých pixelů od zárodku uprostřed zadního panelu, díry po popiscích
+                    //    se vyplní po řádcích (pás je vodorovně souvislý). Maska 'band' ho chrání před přebarvením pláště.
+                    const band = new Uint8Array(n);
+                    const seedX = Math.round(W * 0.5705), seedY = Math.round(H * 0.487);
+                    if (isBlue((seedY * W + seedX) * 4)) {
+                        const seed = seedY * W + seedX; band[seed] = 1; stack[sp++] = seed;
+                        while (sp) {
+                            const i = stack[--sp], x = i % W;
+                            const tryPush = (k) => { if (!band[k] && isBlue(k * 4)) { band[k] = 1; stack[sp++] = k; } };
+                            if (x > 0) tryPush(i - 1);
+                            if (x < W - 1) tryPush(i + 1);
+                            if (i >= W) tryPush(i - W);
+                            if (i < n - W) tryPush(i + W);
+                        }
+                        const span = new Uint8Array(n);
+                        for (let y = 0; y < H; y++) {
+                            let mn = -1, mx = -1;
+                            for (let x = 0; x < W; x++) if (band[y * W + x]) { if (mn < 0) mn = x; mx = x; }
+                            if (mn < 0) continue;
+                            for (let x = mn - 3; x <= mx + 3; x++) {
+                                if (x < 0 || x >= W) continue;
+                                const i = y * W + x, j = i * 4;
+                                const inside = x >= mn && x <= mx;
+                                const t = inside ? 1 : sstep((d[j + 2] - d[j]) / 150); // okraj: antialiasing modrá -> žlutá
+                                if (t <= 0) continue;
+                                d[j]     = d[j]     * (1 - t) + YELLOW[0] * t;
+                                d[j + 1] = d[j + 1] * (1 - t) + YELLOW[1] * t;
+                                d[j + 2] = d[j + 2] * (1 - t) + YELLOW[2] * t;
+                                span[i] = 1;
+                            }
+                        }
+                        band.set(span);
+                    }
+
+                    // 2) plášť = teplé (původní žlutooranžové pozadí) a modré pixely souvislé s okrajem textury.
+                    //    Bílé panely uvnitř ani pásy s logem (přední MIKASA, zadní žlutý) s okrajem nesouvisí, takže zůstanou.
+                    const shell = new Uint8Array(n);
+                    const isShellPx = (i) => {
+                        if (band[i]) return false;
+                        const j = i * 4, r = d[j], b = d[j + 2];
+                        return (r > 140 && b < 125 && r - b > 80) || (b - r > 50);
+                    };
+                    const push = (i) => { if (!shell[i] && isShellPx(i)) { shell[i] = 1; stack[sp++] = i; } };
                     for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
                     for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
+                    // modrý přední plášť je od teplého okraje oddělený tenkým přechodovým lemem -> přidané zárodky v modrém plášti
+                    [[0.03, 0.5], [0.25, 0.045], [0.25, 0.955], [0.06, 0.2], [0.44, 0.8], [0.44, 0.2]].forEach(([fx, fy]) => {
+                        push(Math.round(fy * H) * W + Math.round(fx * W));
+                    });
                     while (sp) {
                         const i = stack[--sp], x = i % W;
                         if (x > 0) push(i - 1);
@@ -418,13 +448,12 @@
                         if (i >= W) push(i - W);
                         if (i < n - W) push(i + W);
                     }
-                    // rozšíření o 6 px (antialiasing a zlatý lem), dvě separabilní průchody
-                    const R = 6, tmp = new Uint8Array(n), area = new Uint8Array(n);
+                    const R = 6, tmp = new Uint8Array(n), area = new Uint8Array(n); // rozšíření o 6 px (antialiasing, lem)
                     for (let y = 0; y < H; y++) {
                         let last = -1e9;
-                        for (let x = 0; x < W; x++) { if (bg[y * W + x]) last = x; if (x - last <= R) tmp[y * W + x] = 1; }
+                        for (let x = 0; x < W; x++) { if (shell[y * W + x]) last = x; if (x - last <= R) tmp[y * W + x] = 1; }
                         last = 1e9;
-                        for (let x = W - 1; x >= 0; x--) { if (bg[y * W + x]) last = x; if (last - x <= R) tmp[y * W + x] = 1; }
+                        for (let x = W - 1; x >= 0; x--) { if (shell[y * W + x]) last = x; if (last - x <= R) tmp[y * W + x] = 1; }
                     }
                     for (let x = 0; x < W; x++) {
                         let last = -1e9;
@@ -432,65 +461,86 @@
                         last = 1e9;
                         for (let y = H - 1; y >= 0; y--) { if (tmp[y * W + x]) last = y; if (last - y <= R) area[y * W + x] = 1; }
                     }
+                    for (let i = 0; i < n; i++) if (band[i]) area[i] = 0;
 
-                    // 3) rho0 = kvantil klíče vážený plochou přes plášť kolem panelů (pixely 'area'):
-                    //    ZONE_SHARE = podíl pláště uvnitř oranžovo-žluté zóny. Dříve 50 %, nyní o ~22 % širší pás (61 %),
-                    //    takže zóna ukrojí odpovídající část z horního a dolního okraje modré plochy.
-                    const ZONE_SHARE = 0.61;
-                    const BINS = 16384, lo = -MOD, span = Math.PI + 2 * MOD, hist = new Float64Array(BINS);
-                    let total = 0;
-                    for (let y = 0; y < H; y++) {
-                        const wgt = rowW[y];
-                        for (let x = 0, i = y * W; x < W; x++, i++) {
-                            if (!area[i]) continue;
-                            hist[Math.max(0, Math.min(BINS - 1, ((key[i] - lo) / span * BINS) | 0))] += wgt;
-                            total += wgt;
-                        }
-                    }
-                    let acc = 0, bin = 0;
-                    while (bin < BINS - 1 && acc + hist[bin] < total * ZONE_SHARE) acc += hist[bin++];
-                    const rho0 = lo + (bin + (hist[bin] ? (total * ZONE_SHARE - acc) / hist[bin] : 0.5)) / BINS * span;
-                    window.__mikasaRho0 = rho0 * 180 / Math.PI;
+                    // 3) barvy pláště. Směr každého pixelu na kouli: u=0.25 přední střed, u=0.75 zadní střed, u=0/0.5 boky, v=0 severní pól.
+                    //    Zóny: severní pól, jižní pól a boční pásy podél rovníku (navazují na žlutý pás vpředu i vzadu).
+                    //    n_i < 1 = uvnitř zóny; měkké minimum n_i zaoblí spoje zón; barva c = 1 - m: okraj žlutá, střed červeno-oranžová.
+                    const DEG = Math.PI / 180;
+                    const Rpole = 27 * DEG, Ee = 46 * DEG, Ll = 24 * DEG, K = 0.1, FEATHER = 0.18;
+                    const cosPhi = new Float32Array(W), sinPhi = new Float32Array(W);
+                    for (let x = 0; x < W; x++) { const ph = (x + 0.5) / W * Math.PI * 2; cosPhi[x] = Math.cos(ph); sinPhi[x] = Math.sin(ph); }
+                    const px = Math.PI / H;
+                    const seamW = 1.4 * px;
+                    const bumpCv = document.createElement('canvas');
+                    bumpCv.width = W; bumpCv.height = H;
+                    const bctx = bumpCv.getContext('2d', { willReadFrequently: true });
+                    const bimg = bctx.createImageData(W, H), bd = bimg.data;
 
-                    // 4) jediná modrá = originální odstín Mikasa z předního pláště (15,74,175). Zadní zóna = plynulý přechod
-                    //    teplá oranžová #FF7A00 -> sytá sluneční žlutá #FFD000 -> zpět do oranžové (bez ostrých předělů):
-                    //    parametr s = sin^2 po hloubce zóny (hranice s modrou = oranžová, střed pásu = žlutá, okraj bílého panelu = oranžová),
-                    //    jemně rozvlněný podle azimutu, aby se barva přelévala i v bočních obloucích kolem panelů.
-                    //    Bílé panely zůstávají nedotčené: v 'area' se bělost pixelu (min. kanál) odděluje od barevného podkladu,
-                    //    takže okraje panelů zůstanou čistě bílé a barva jen vyplní pozadí kolem nich.
-                    const BLUE = [15, 74, 175], ORANGE = [255, 122, 0], YELLOW = [255, 208, 0];
-                    const px = Math.PI / H;                 // úhlová velikost pixelu
-                    const edgeW = 2 * px, seamW = 1.5 * px; // vyhlazení hrany a šířka jemné drážky
-                    let depthMax = 1e-6;                    // hloubka viditelného pláště zóny (od hranice po okraj panelů)
-                    for (let i = 0; i < n; i++) if (area[i]) { const dd = rho0 - key[i]; if (dd > depthMax) depthMax = dd; }
-                    const sstep = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+                    // dolíčky: mřížka na kouli (řádky po DIMPLE_STEP, počet bodů v řádku úměrný sin θ)
+                    const DSTEP = 2.0 * DEG, DSIG = 0.62 * DEG;
+                    const rows = Math.round(Math.PI / DSTEP);
+
                     for (let y = 0; y < H; y++) {
+                        const th = (y + 0.5) / H * Math.PI, st = Math.sin(th), dy = Math.cos(th);
+                        const aN = Math.acos(clamp(dy, -1, 1)), aS = Math.PI - aN, lat = Math.asin(clamp(dy, -1, 1));
+                        // řádek dolíčků
+                        const ri = clamp(Math.floor(th / DSTEP), 0, rows - 1), thc = (ri + 0.5) * DSTEP, sc = Math.max(Math.sin(thc), 0.02);
+                        const nPhi = Math.max(1, Math.round(2 * Math.PI * sc / DSTEP)), stepPhi = 2 * Math.PI / nPhi, off = (ri % 2) * 0.5 * stepPhi;
+                        const dth = th - thc;
                         for (let x = 0; x < W; x++) {
-                            const i = y * W + x;
-                            if (!area[i]) continue;
-                            const j = i * 4;
-                            const dist = rho0 - key[i];                // > 0 uvnitř zadní zóny
-                            const t = Math.max(0, Math.min(1, 0.5 + dist / edgeW)); // 1 = oranžovo-žlutá zóna, 0 = modrá
-                            const k = Math.max(0, Math.min(1, dist / depthMax));
-                            const wave = 0.06 * Math.sin(2 * (x + 0.5) / W * Math.PI * 2 + 1.3); // jemné rozvlnění po obvodu
-                            const s = Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, k + wave))), 2);
-                            const gr = ORANGE[0] + (YELLOW[0] - ORANGE[0]) * s;
-                            const gg = ORANGE[1] + (YELLOW[1] - ORANGE[1]) * s;
-                            const gb = ORANGE[2] + (YELLOW[2] - ORANGE[2]) * s;
-                            // jemná reliéfní drážka na hranici zón: pouze ztmavení barvy podkladu (žádný tmavý fleck)
-                            const groove = 1 - 0.22 * Math.exp(-(dist / seamW) * (dist / seamW));
-                            const fr = (BLUE[0] * (1 - t) + gr * t) * groove;
-                            const fg = (BLUE[1] * (1 - t) + gg * t) * groove;
-                            const fb = (BLUE[2] * (1 - t) + gb * t) * groove;
-                            const w = sstep((Math.min(d[j], d[j + 1], d[j + 2]) - 90) / (235 - 90)); // bělost původního pixelu
-                            d[j]     = fr * (1 - w) + d[j]     * w;
-                            d[j + 1] = fg * (1 - w) + d[j + 1] * w;
-                            d[j + 2] = fb * (1 - w) + d[j + 2] * w;
+                            const i = y * W + x, j = i * 4;
+                            // --- bump: dolíčky (jen na barevných plochách) + prohloubení švů
+                            const ph = (x + 0.5) / W * Math.PI * 2;
+                            const kk = Math.round((ph - off) / stepPhi), dph = (ph - off - kk * stepPhi) * sc;
+                            const dimple = Math.exp(-(dth * dth + dph * dph) / (DSIG * DSIG));
+                            const white = sstep((Math.min(d[j], d[j + 1], d[j + 2]) - 90) / (235 - 90)); // bělost pixelu
+                            let bump = 190 - 120 * dimple * (1 - 0.8 * white);
+                            if (area[i]) {
+                                const dx = -st * cosPhi[x], dz = st * sinPhi[x];
+                                // zóny
+                                const psiN = Math.atan2(dz, dx);
+                                const nN = aN / (Rpole * (1 + 0.14 * Math.sin(3 * psiN + 0.6)));
+                                const nS = aS / (Rpole * (1 + 0.14 * Math.sin(3 * psiN + 2.1)));
+                                const e = Math.atan2(Math.abs(dz), Math.abs(dx));
+                                const psiB = Math.atan2(lat, e);
+                                const nB = Math.hypot(e / Ee, lat / Ll) / (1 + 0.10 * Math.sin(3 * psiB + 0.9));
+                                const m = -K * Math.log(Math.exp(-nN / K) + Math.exp(-nS / K) + Math.exp(-nB / K));
+                                const tw = sstep((1 - m) / FEATHER);               // 1 = zóna, 0 = modrá
+                                const c = clamp((1 - m) * 1.25, 0, 1);              // 0 = okraj (žlutá), 1 = střed (červeno-oranžová)
+                                const s1 = sstep(c / 0.5), s2 = sstep((c - 0.5) / 0.5);
+                                const wr = c < 0.5 ? YELLOW[0] + (ORANGE[0] - YELLOW[0]) * s1 : ORANGE[0] + (RED[0] - ORANGE[0]) * s2;
+                                const wg = c < 0.5 ? YELLOW[1] + (ORANGE[1] - YELLOW[1]) * s1 : ORANGE[1] + (RED[1] - ORANGE[1]) * s2;
+                                const wb = c < 0.5 ? YELLOW[2] + (ORANGE[2] - YELLOW[2]) * s1 : ORANGE[2] + (RED[2] - ORANGE[2]) * s2;
+                                // tmavé švy: původní tmavé čáry v plášti (nízký červený kanál, ne bílá) + drážka na přechodu k bílému panelu
+                                const warmPx = d[j] > 140 && d[j + 2] < 125;
+                                const seam = warmPx ? 0 : (1 - sstep((d[j + 2] - 80) / 80)) * (1 - white);
+                                const edge = white * (1 - white) * 4;
+                                const shade = (1 - 0.24 * seam) * (1 - 0.2 * edge);
+                                const fr = (BLUE[0] * (1 - tw) + wr * tw) * shade;
+                                const fg = (BLUE[1] * (1 - tw) + wg * tw) * shade;
+                                const fb = (BLUE[2] * (1 - tw) + wb * tw) * shade;
+                                d[j]     = fr * (1 - white) + d[j]     * white;
+                                d[j + 1] = fg * (1 - white) + d[j + 1] * white;
+                                d[j + 2] = fb * (1 - white) + d[j + 2] * white;
+                                bump -= 70 * seam + 40 * edge;
+                            }
+                            bump = clamp(bump, 0, 255);
+                            bd[j] = bd[j + 1] = bd[j + 2] = bump; bd[j + 3] = 255;
                         }
                     }
                     ctx.putImageData(img4, 0, 0);
+                    bctx.putImageData(bimg, 0, 0);
 
-                    return new THREE.CanvasTexture(cv);
+                    const map = new THREE.CanvasTexture(cv);
+                    const bump = new THREE.CanvasTexture(bumpCv);
+                    bump.flipY = true;
+                    bump.wrapS = bump.wrapT = THREE.ClampToEdgeWrapping;
+                    bump.anisotropy = renderer.capabilities.getMaxAnisotropy();
+                    bump.minFilter = THREE.LinearMipmapLinearFilter;
+                    bump.magFilter = THREE.LinearFilter;
+                    map.userData.bump = bump;
+                    return map;
                 } catch (error) {
                     console.warn('[Mikasa texture] Procedurální přebarvení se nepodařilo (použita původní textura).', error);
                     return photo;
@@ -521,8 +571,8 @@
 
                 const material = new THREE.MeshStandardMaterial({
                     map,
-                    bumpMap: map,
-                    bumpScale: 0.015,
+                    bumpMap: map.userData.bump || map,
+                    bumpScale: map.userData.bump ? 0.65 : 0.015,
                     roughness: 0.42,
                     metalness: 0.05
                 });
