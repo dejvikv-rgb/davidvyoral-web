@@ -250,15 +250,12 @@
             .gn-logo { min-height: 44px; }
             .gn-cta { min-height: 44px; display: inline-flex; align-items: center; }
             .gn-links a { padding: 1rem 0; }
-            .sc-chip { min-height: 44px; }
             .jm-btn { min-height: 48px; }
             .jm-panel input[type=range] { height: 44px; }
             .site-foot nav a { padding: .85rem .25rem; }
             .site-foot > div > a { min-height: 44px; }
             #vip-close, #tier-close { width: 44px; height: 44px; display: grid; place-items: center; margin: -.5rem -.5rem 0 0; }
             .scroll-cue { padding: .5rem 1rem; }
-            #uspechy .us-dots { gap: .8rem; }
-            #uspechy .us-arrow { width: 2.75rem; height: 2.75rem; }
         }
 
         /* --- Tisková jednostránková prezentace (generuje JS do #print-sheet) --- */
@@ -546,64 +543,57 @@
         #uspechy .u-right { background: #050914; position: relative; }
         #uspechy .u-right-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #06B6D4; }
         @media (max-width: 899px) { #uspechy .u-right-sticky { position: relative; height: 70vh; } }
-        /* Interactive Stacked Showcase – 3 vrstvené karty s 3D tiltem */
-        #uspechy .us-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.25rem, 3vh, 2.25rem);
-            background: radial-gradient(ellipse 70% 55% at 50% 42%, #0e7490 0%, #083344 48%, #050914 100%); }
-        #uspechy .us-scene::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+        /* Propojená koláž 2 fotek (MČR U22 + MČR U20) – diagonální stupňovité překrytí, světelné ohraničení, telemetrická linka, parallax */
+        #uspechy .uc-scene { isolation: isolate; background: radial-gradient(ellipse 75% 60% at 55% 45%, #0e7490 0%, #083344 46%, #050914 100%); }
+        @media (max-width: 899px) { #uspechy .uc-scene { height: clamp(540px, 128vw, 820px); } }
+        #uspechy .uc-scene::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55; z-index: -1;
             background: linear-gradient(rgba(103,232,249,.07) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(103,232,249,.07) 1px, transparent 1px) 0 0 / 44px 44px;
-            -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000, transparent 75%); mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000, transparent 75%); }
-        #uspechy .us-stack { --rx: 0deg; --ry: 0deg; position: relative; width: min(66%, 400px, 52vh); aspect-ratio: 4 / 5; transform-style: preserve-3d;
-            transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-        @media (max-width: 899px) { #uspechy .us-stack { width: min(62%, 340px, 46vh); } }
-        #uspechy .us-card { position: absolute; inset: 0; margin: 0; border-radius: 18px; overflow: hidden; cursor: pointer; background: #050914;
-            transform-origin: 50% 60%; will-change: transform; backface-visibility: hidden;
-            transition: transform .75s cubic-bezier(.2,.8,.2,1), filter .6s ease, box-shadow .6s ease;
-            box-shadow: 0 30px 60px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.08); filter: brightness(.55) saturate(.7); }
-        #uspechy .us-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transform: scale(1.04); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-        #uspechy .us-stack { touch-action: pan-y; }   /* vodorovný swipe zůstane JS, svislý scroll prohlížeči */
-        #uspechy .us-card.front { cursor: pointer; filter: none;
-            box-shadow: 0 40px 80px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.55), 0 0 26px rgba(103,232,249,.55), 0 0 70px rgba(6,182,212,.3); }
-        #uspechy .us-card.front img { transform: scale(1); }
-        #uspechy .us-card:not(.front):hover { filter: brightness(.75) saturate(.85); }
-        /* okrajový odlesk – sleduje kurzor */
-        #uspechy .us-glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .6s ease;
-            background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.32), rgba(255,255,255,0) 45%),
-                        linear-gradient(135deg, rgba(103,232,249,.35), transparent 30%, transparent 70%, rgba(251,191,36,.28));
-            mix-blend-mode: screen; }
-        #uspechy .us-glare::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-            background: linear-gradient(135deg, #a5f3fc, rgba(255,255,255,.15) 35%, rgba(255,255,255,.1) 65%, #fde68a);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-        #uspechy .us-card.front .us-glare { opacity: 1; }
+            -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, #000, transparent 78%); mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, #000, transparent 78%); }
+        /* diagonální světelný pás za fotkami – vizuálně spojuje obě karty */
+        #uspechy .uc-scene::after { content: ''; position: absolute; left: -20%; right: -20%; top: 50%; height: 34%; margin-top: -17%; z-index: -1; pointer-events: none; transform: rotate(-38deg);
+            background: linear-gradient(180deg, transparent, rgba(103,232,249,.10) 45%, rgba(251,191,36,.07) 55%, transparent); filter: blur(10px); }
+        #uspechy .uc-ph { position: absolute; margin: 0; padding: 7px; border-radius: 18px; cursor: pointer; will-change: transform;
+            transform: translate3d(0, var(--py, 0px), 0); transition: box-shadow .5s ease;
+            background: linear-gradient(145deg, rgba(165,243,252,.75), rgba(255,255,255,.12) 32%, rgba(255,255,255,.06) 62%, rgba(253,230,138,.7));
+            box-shadow: 0 40px 80px -24px rgba(0,0,0,.92), 0 0 0 1px rgba(255,255,255,.08), 0 0 34px rgba(103,232,249,.22); }
+        #uspechy .uc-ph::before { content: ''; position: absolute; inset: 1px; border-radius: 17px; background: #050914; z-index: 0; }
+        #uspechy .uc-a { left: 6%; top: 6%; width: 58%; height: 55%; z-index: 1; }
+        #uspechy .uc-b { right: 6%; bottom: 6%; width: 52%; height: 57%; z-index: 2; }
+        #uspechy .uc-in { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 12px; overflow: hidden; }
+        #uspechy .uc-in img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06) translate3d(0, var(--iy, 0px), 0); transition: filter .5s ease; }
+        #uspechy .uc-in::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255,255,255,.12), transparent 22%, transparent 62%, rgba(5,9,20,.55)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+        /* tenká světelná hrana na horním okraji */
+        #uspechy .uc-ph > i { position: absolute; z-index: 2; top: 0; left: 14%; right: 14%; height: 1px; pointer-events: none;
+            background: linear-gradient(90deg, transparent, #fff, transparent); box-shadow: 0 0 12px 1px rgba(165,243,252,.75); }
+        #uspechy .uc-ph:hover { box-shadow: 0 46px 90px -24px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.2), 0 0 46px rgba(103,232,249,.42); }
+        #uspechy .uc-ph:hover img { filter: brightness(1.06) saturate(1.06); }
         /* skleněný odznak turnaje */
-        #uspechy .us-badge { position: absolute; left: .85rem; bottom: .85rem; right: auto; display: flex; align-items: center; gap: .6rem; padding: .55rem .9rem .55rem .6rem;
-            border-radius: 999px; background: rgba(5,9,20,.38); border: 1px solid rgba(255,255,255,.35); color: #fff;
-            -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(0,0,0,.4);
-            opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
-        #uspechy .us-card.front .us-badge { opacity: 1; transform: none; transition-delay: .35s; }
-        #uspechy .us-ico { width: 1.9rem; height: 1.9rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); font-size: .95rem; }
-        #uspechy .us-badge b { display: block; font: 800 .68rem/1.15 'Space Grotesk', sans-serif; letter-spacing: .14em; }
-        #uspechy .us-badge small { display: block; font-size: .64rem; color: #cffafe; margin-top: .15rem; letter-spacing: .02em; }
-        /* ovládání */
-        #uspechy .us-nav { position: relative; z-index: 5; display: flex; align-items: center; gap: 1rem; }
-        #uspechy .us-arrow { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(255,255,255,.08);
-            border: 1px solid rgba(255,255,255,.25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .25s, border-color .25s, transform .25s; }
-        #uspechy .us-arrow:hover { background: rgba(34,211,238,.22); border-color: #67e8f9; transform: translateY(-2px); }
-        #uspechy .us-dots { display: flex; gap: .5rem; }
-        #uspechy .us-dot { width: .55rem; height: .55rem; border-radius: 999px; background: rgba(255,255,255,.35); transition: width .35s ease, background .35s ease, box-shadow .35s ease; }
-        #uspechy .us-dot.on { width: 1.7rem; background: #67e8f9; box-shadow: 0 0 12px rgba(103,232,249,.8); }
-        #uspechy .us-dot { position: relative; }
-        #uspechy .us-dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 22px); height: 44px; transform: translate(-50%, -50%); }   /* neviditelná dotyková plocha */
+        #uspechy .uc-badge { position: absolute; z-index: 3; left: 1.1rem; bottom: 1.1rem; display: flex; align-items: center; gap: .6rem; max-width: calc(100% - 2.2rem); padding: .55rem .95rem .55rem .6rem;
+            border-radius: 999px; background: rgba(5,9,20,.45); border: 1px solid rgba(255,255,255,.38); color: #fff;
+            -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(0,0,0,.45); }
+        #uspechy .uc-b .uc-badge { left: auto; right: 1.1rem; }
+        #uspechy .uc-ico { width: 1.9rem; height: 1.9rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); font-size: .95rem; }
+        #uspechy .uc-badge b { display: block; font: 800 .7rem/1.15 'Space Grotesk', sans-serif; letter-spacing: .14em; }
+        #uspechy .uc-badge small { display: block; font-size: .64rem; color: #cffafe; margin-top: .15rem; letter-spacing: .02em; }
+        @media (max-width: 520px) { #uspechy .uc-badge { left: .7rem; bottom: .7rem; padding: .45rem .7rem .45rem .45rem; } #uspechy .uc-b .uc-badge { right: .7rem; } #uspechy .uc-badge small { display: none; } }
+        /* propojovací linka + telemetrický bod */
+        #uspechy .uc-link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+        #uspechy .uc-line { fill: none; stroke: rgba(165,243,252,.55); stroke-width: 1.2; }
+        #uspechy .uc-flow { fill: none; stroke: #fde68a; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 10; animation: ucFlow 1.6s linear infinite; filter: drop-shadow(0 0 3px rgba(251,191,36,.9)); }
+        #uspechy .uc-cap { fill: #a5f3fc; filter: drop-shadow(0 0 4px #22d3ee); }
+        @keyframes ucFlow { to { stroke-dashoffset: -24; } }
+        #uspechy .uc-node { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; transform: translate3d(var(--nx, -99px), var(--ny, -99px), 0); }
+        #uspechy .uc-node i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.2), 0 0 14px #fbbf24; }
+        #uspechy .uc-node i::before, #uspechy .uc-node i::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #fbbf24; animation: ucPing 2.4s ease-out infinite; }
+        #uspechy .uc-node i::after { animation-delay: 1.2s; }
+        @keyframes ucPing { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+        #uspechy .uc-node span { position: absolute; left: 14px; top: -24px; white-space: nowrap; padding: .3rem .55rem; border-radius: 4px;
+            background: rgba(5,9,20,.82); border: 1px solid rgba(251,191,36,.45); color: #fde68a; font: 800 .54rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .2em; }
+        #uspechy .uc-node.flip span { left: auto; right: 14px; }
+        #uspechy .uc-node span em { display: block; font-style: normal; color: #67e8f9; letter-spacing: .16em; margin-top: .15rem; }
+        @media (prefers-reduced-motion: reduce) { #uspechy .uc-flow, #uspechy .uc-node i::before, #uspechy .uc-node i::after { animation: none; } }
         #uspechy .u-hang figure, #uspechy .u-col { cursor: pointer; }
-        /* propojené řádky vlevo */
-        #uspechy .u-link { cursor: pointer; position: relative; }
-        #uspechy .u-link h3 { transition: color .3s ease; }
-        #uspechy .u-link .u-badge { transition: background .3s ease, box-shadow .3s ease, transform .3s ease; }
-        #uspechy .u-link:hover h3, #uspechy .u-link.is-on h3 { color: #67e8f9; }
-        #uspechy .u-link.is-on .u-badge { background: #fde68a; box-shadow: 0 0 0 4px rgba(6,182,212,.25), 0 0 26px rgba(103,232,249,.55); transform: scale(1.06); }
-        #uspechy .u-link::after { content: '→'; position: absolute; right: 0; top: 1.4rem; color: #67e8f9; font-weight: 800; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; }
-        #uspechy .u-link:hover::after, #uspechy .u-link.is-on::after { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) { #uspechy .us-card, #uspechy .us-stack, #uspechy .us-badge { transition-duration: .01s; } }
 
         #uspechy .reveal-word { display: inline-block; white-space: nowrap; }
         #uspechy .reveal-char { opacity: 0.2; transition: opacity 0.35s ease, color 0.35s ease, text-shadow 0.35s ease; }
@@ -749,12 +739,6 @@
         #uspechy .beam { width: 360px; height: 460px; margin-left: -180px; top: 52px; }
         #uspechy .beam::before { background: linear-gradient(180deg, rgba(255,232,180,.36) 0%, rgba(160,205,255,.13) 55%, transparent 100%); filter: blur(22px); }
         #uspechy .beam::after { background: linear-gradient(180deg, rgba(255,255,255,.8) 0%, rgba(255,244,210,.25) 55%, transparent 100%); }
-        #uspechy .dust { position: absolute; inset: 0; clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%); overflow: hidden; }
-        #uspechy .dust i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 6px 1px rgba(255,240,190,.9); opacity: 0; animation: dustFloat 7s linear infinite; }
-        #uspechy .dust i:nth-child(1){left:46%;animation-delay:0s} #uspechy .dust i:nth-child(2){left:54%;animation-delay:1.4s;animation-duration:8s}
-        #uspechy .dust i:nth-child(3){left:40%;animation-delay:2.6s;width:2px;height:2px} #uspechy .dust i:nth-child(4){left:60%;animation-delay:3.9s}
-        #uspechy .dust i:nth-child(5){left:50%;animation-delay:5.1s;width:2px;height:2px;animation-duration:9s} #uspechy .dust i:nth-child(6){left:35%;animation-delay:.8s;animation-duration:10s}
-        @keyframes dustFloat { 0%{transform:translate(0,0);opacity:0} 15%{opacity:.9} 80%{opacity:.6} 100%{transform:translate(18px,380px);opacity:0} }
         /* Space Telemetry Plate: tmavé průsvitné sklo, zkosené rohy, HUD brackets, světelný odlesk na horní hraně */
         #uspechy .u-plaque { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 3px; width: 92%; margin: 1.15rem auto 0; padding: .8rem 1rem .85rem; text-align: left; letter-spacing: .08em;
             background: linear-gradient(135deg, rgba(103,232,249,calc(.35 + .4 * var(--lit))), rgba(103,232,249,.1) 42%, rgba(251,191,36,calc(.22 + .4 * var(--lit))));
@@ -794,21 +778,8 @@
             -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.5) 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.5) 72%, transparent 100%); }
         #uspechy .beam::before { clip-path: polygon(46% 0%, 54% 0%, 100% 100%, 0% 100%); background: linear-gradient(180deg, rgba(255,238,200,.5) 0%, rgba(255,226,180,.22) 30%, rgba(170,210,255,.10) 62%, transparent 100%); filter: blur(20px); }
         #uspechy .beam::after { left: 24%; right: 24%; clip-path: polygon(46% 0%, 54% 0%, 100% 88%, 0% 88%); background: linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,246,220,.3) 40%, transparent 100%); filter: blur(6px); }
-        #uspechy .beam-rays { position: absolute; inset: 0; clip-path: polygon(46% 0%, 54% 0%, 92% 100%, 8% 100%); opacity: .8;
-            background: repeating-conic-gradient(from 157deg at 50% 0%, rgba(255,250,235,.10) 0deg 1.1deg, transparent 1.1deg 2.9deg, rgba(255,250,235,.05) 2.9deg 3.6deg, transparent 3.6deg 6deg);
-            filter: blur(1.4px); }
         #uspechy .beam-core { position: absolute; left: 50%; top: -6px; width: 34px; height: 120px; margin-left: -17px; border-radius: 50%;
             background: radial-gradient(ellipse 50% 50% at 50% 12%, rgba(255,255,255,.95), rgba(255,240,200,.35) 35%, transparent 70%); filter: blur(5px); }
-        #uspechy .dust { clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%); }
-        #uspechy .dust i { animation: dustDrift 9s linear infinite; animation-play-state: paused; will-change: transform, opacity; }
-        #uspechy .u-hang figure.is-on .dust i { animation-play-state: running; }
-        #uspechy .dust i:nth-child(7){left:44%;animation-delay:6.2s;animation-duration:11s;width:2px;height:2px}
-        #uspechy .dust i:nth-child(8){left:57%;animation-delay:3.1s;animation-duration:12s;animation-name:dustDrift2}
-        #uspechy .dust i:nth-child(9){left:48%;animation-delay:7.4s;animation-duration:9.5s;width:1.5px;height:1.5px;animation-name:dustDrift2}
-        #uspechy .dust i:nth-child(10){left:52%;animation-delay:4.6s;animation-duration:13s;width:2.5px;height:2.5px}
-        #uspechy .dust i:nth-child(2n){animation-name:dustDrift2}
-        @keyframes dustDrift { 0%{transform:translate3d(0,0,0);opacity:0} 12%{opacity:.95} 45%{transform:translate3d(14px,180px,0)} 80%{opacity:.5} 100%{transform:translate3d(-6px,420px,0);opacity:0} }
-        @keyframes dustDrift2 { 0%{transform:translate3d(0,0,0);opacity:0} 15%{opacity:.8} 50%{transform:translate3d(-16px,200px,0)} 85%{opacity:.4} 100%{transform:translate3d(10px,440px,0);opacity:0} }
         #uspechy .u-hang figure.is-on .pj-lens { opacity: 1; }
         #uspechy .u-hang figure.is-on .pj-flare { opacity: .7; }
         #uspechy .u-hang figure.is-on .beam { opacity: .9; }
@@ -841,7 +812,6 @@
             box-shadow: 0 30px 60px rgba(0,0,0,.95), 0 10px 18px rgba(0,0,0,.7), 0 0 calc(90px * var(--lit)) rgba(255,226,170,calc(.3 * var(--lit))),
                         inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.8), inset 1px 0 0 rgba(255,255,255,.08), inset -1px 0 0 rgba(0,0,0,.6); }
         /* letová navigační křivka */
-        @media (prefers-reduced-motion: reduce) { #uspechy .dust i { animation: none; } }
 
         /* ===================== VESMÍRNÁ GALERIE „CESTA ZA MEZINÁRODNÍ ŠPIČKOU“ ===================== */
         /* hluboký vesmír: pouze hvězdné pole (3 vrstvy + blikající hvězdy) a 3D asteroidy (WebGL) */
@@ -911,10 +881,7 @@
         #uspechy .beam { top: 48px; }
         #uspechy .beam::before { background: linear-gradient(180deg, rgba(214,240,255,.5) 0%, rgba(160,210,255,.2) 32%, rgba(120,160,255,.08) 62%, transparent 100%); }
         #uspechy .beam::after { background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(210,240,255,.3) 40%, transparent 100%); }
-        #uspechy .beam-rays { opacity: .32; background: repeating-conic-gradient(from 157deg at 50% 0%, rgba(220,240,255,.10) 0deg 1.1deg, transparent 1.1deg 2.9deg, rgba(220,240,255,.05) 2.9deg 3.6deg, transparent 3.6deg 6deg); }
         #uspechy .beam-core { background: radial-gradient(ellipse 50% 50% at 50% 12%, rgba(255,255,255,.95), rgba(186,230,253,.4) 35%, transparent 70%); }
-        #uspechy .dust i { background: #e0f2fe; box-shadow: 0 0 6px 1px rgba(125,211,252,.9); }
-        #uspechy .dust i:nth-child(3n) { background: #fde68a; box-shadow: 0 0 6px 1px rgba(251,191,36,.8); }
 
         /* kosmická raketa na světelné dráze */
         #uspechy .rk-aura { transition: opacity .6s ease; }
@@ -987,6 +954,27 @@
         #uspechy .gt-txt-bg { fill: rgba(4,6,13,.82); stroke: rgba(103,232,249,.22); stroke-width: .8; transition: stroke .4s; }
         #uspechy .gate.on .gt-txt { fill: #fde68a; }
         #uspechy .gate.on .gt-txt-bg { stroke: rgba(251,191,36,.55); }
+        /* ===== ORBITAL LIGHT EMITTERS: kompaktní titanové kapsle (symbol #pjFixture) + svítící energetická čočka + jemný zaměřovací paprsek ===== */
+        #uspechy .ole { top: -28px; }
+        #uspechy .projector-left.ole { left: -3%; transform: rotate(-20deg) scale(.82); }
+        #uspechy .projector-right.ole { right: -3%; transform: rotate(20deg) scale(.82); }
+        #uspechy .ole svg.pj-fix { filter: drop-shadow(0 4px 5px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(0,0,0,.8)); }
+        #uspechy .ole .pj-lens { left: 21.6px; top: 41.9px; width: 16.8px; height: 5px;
+            background: radial-gradient(ellipse at 50% 50%, #fff 0 28%, #cffafe 46%, #22d3ee 78%, rgba(34,211,238,.5) 100%);
+            box-shadow: 0 0 4px 1px rgba(224,247,255,.95), 0 0 12px 4px rgba(34,211,238,.6), 0 0 30px 9px rgba(34,211,238,.22); }
+        #uspechy .ole .pj-flare { left: 2px; top: 44.4px; width: 56px; height: 2px; margin-top: -1px;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.95), rgba(165,243,252,.45) 35%, transparent 70%); }
+        #uspechy .ole .beam { top: 45px; width: 210px; height: 460px; margin-left: -105px;
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,.45) 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,.45) 72%, transparent 100%); }
+        #uspechy .ole .beam::before { inset: 0; clip-path: polygon(47% 0%, 53% 0%, 90% 100%, 10% 100%); filter: blur(14px);
+            background: linear-gradient(180deg, rgba(165,243,252,.42) 0%, rgba(103,232,249,.16) 38%, rgba(56,189,248,.06) 68%, transparent 100%); }
+        #uspechy .ole .beam::after { left: 30%; right: 30%; clip-path: polygon(46% 0%, 54% 0%, 100% 90%, 0% 90%); filter: blur(5px);
+            background: linear-gradient(180deg, rgba(240,253,255,.75) 0%, rgba(165,243,252,.22) 42%, transparent 100%); }
+        /* zaměřovací paprsek: tenká světelná linka z čočky k fotce */
+        #uspechy .ole .beam-core { left: 50%; top: 0; width: 1.5px; height: 78%; margin-left: -.75px; border-radius: 1px; filter: blur(.3px);
+            background: linear-gradient(180deg, #fff 0%, rgba(165,243,252,.85) 30%, rgba(34,211,238,.35) 70%, transparent 100%); box-shadow: 0 0 6px rgba(103,232,249,.85); }
+        #uspechy .u-hang figure.is-on .ole .beam { opacity: .85; }
+
         @media (prefers-reduced-motion: reduce) {
             #uspechy .sp-s1, #uspechy .sp-s2, #uspechy .sp-s3, #uspechy .sp-tw, #uspechy .truss::before, #uspechy .rk-fl,
             #uspechy .lp-ring, #uspechy .lp-bcn, #uspechy .lp-bcn-glow, #uspechy .lp-tip, #uspechy .lp-st i, #uspechy .rk-landed .lp-puff { animation: none; }
@@ -994,37 +982,24 @@
         }
     </style>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<!-- orbitální projektor: aerodynamický titanový modul na světelném nosníku -->
-<linearGradient id="pjTi" x1="0" x2="1"><stop offset="0" stop-color="#06080d"/><stop offset=".13" stop-color="#1b2230"/><stop offset=".28" stop-color="#5d687a"/><stop offset=".38" stop-color="#2a3241"/><stop offset=".68" stop-color="#11161f"/><stop offset=".87" stop-color="#2c3545"/><stop offset="1" stop-color="#06080d"/></linearGradient>
-<linearGradient id="pjTiV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5568"/><stop offset=".55" stop-color="#1a202c"/><stop offset="1" stop-color="#090c12"/></linearGradient>
+<!-- Orbital Light Emitter: kompaktní titanová kapsle se svítící energetickou čočkou -->
+<linearGradient id="pjTi" x1="0" x2="1"><stop offset="0" stop-color="#05070b"/><stop offset=".16" stop-color="#1c2331"/><stop offset=".32" stop-color="#6b7688"/><stop offset=".44" stop-color="#2a3241"/><stop offset=".72" stop-color="#10151e"/><stop offset=".9" stop-color="#283141"/><stop offset="1" stop-color="#05070b"/></linearGradient>
 <linearGradient id="pjRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8c4d6"/><stop offset=".42" stop-color="#3b4658"/><stop offset="1" stop-color="#0a0e15"/></linearGradient>
-<radialGradient id="pjCore" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#155e75"/><stop offset=".5" stop-color="#0b2236"/><stop offset="1" stop-color="#03070d"/></radialGradient>
+<radialGradient id="pjCore" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#e0f7ff"/><stop offset=".3" stop-color="#22d3ee"/><stop offset=".7" stop-color="#0e7490"/><stop offset="1" stop-color="#062033"/></radialGradient>
 <filter id="pjGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation=".9"/></filter>
 <symbol id="pjFixture" viewBox="0 0 60 72" overflow="visible">
-<circle cx="30" cy="3.2" r="3.5" fill="url(#pjRing)" stroke="#04060a" stroke-width=".5"/>
-<circle cx="30" cy="3.2" r="2.6" fill="#38bdf8" opacity=".5" filter="url(#pjGlow)"/><circle cx="30" cy="3.2" r="1.2" fill="#bae6fd"/>
-<path d="M28.5 6.3 H31.5 L31.1 14.2 H28.9 Z" fill="url(#pjTi)" stroke="#04060a" stroke-width=".35"/>
-<path d="M15.6 30.4 L5.6 24.6 C4.8 24.2 4.3 25 4.8 25.6 L14.9 38.6 Z" fill="url(#pjTiV)" stroke="#04060a" stroke-width=".45"/>
-<path d="M44.4 30.4 L54.4 24.6 C55.2 24.2 55.7 25 55.2 25.6 L45.1 38.6 Z" fill="url(#pjTiV)" stroke="#04060a" stroke-width=".45"/>
-<path d="M5.9 25.3 L15.3 31" stroke="#7dd3fc" stroke-width=".45" opacity=".7"/><path d="M54.1 25.3 L44.7 31" stroke="#7dd3fc" stroke-width=".45" opacity=".35"/>
-<circle cx="6.4" cy="25.6" r=".75" fill="#fbbf24"/><circle cx="53.6" cy="25.6" r=".75" fill="#fbbf24"/>
-<path d="M30 13 C38.6 13 43.2 19.4 44 27.4 L45.6 42.4 C45.7 43.5 44.9 44.4 43.8 44.4 H16.2 C15.1 44.4 14.3 43.5 14.4 42.4 L16 27.4 C16.8 19.4 21.4 13 30 13 Z" fill="url(#pjTi)" stroke="#04060a" stroke-width=".7"/>
-<path d="M30 13.7 C35.4 13.7 39.1 16.8 40.5 21.4 H19.5 C20.9 16.8 24.6 13.7 30 13.7 Z" fill="#06080d" opacity=".5"/>
-<g stroke="#04060a" stroke-width=".95" stroke-linecap="round"><path d="M24.2 24 V28.6 M27.1 23.4 V28.9 M30 23.2 V29 M32.9 23.4 V28.9 M35.8 24 V28.6"/></g>
-<g stroke="#8b9ab0" stroke-width=".3" opacity=".45" stroke-linecap="round"><path d="M24.7 24 V28.6 M27.6 23.4 V28.9 M30.5 23.2 V29 M33.4 23.4 V28.9 M36.3 24 V28.6"/></g>
-<path d="M16.3 31.4 H43.7 M15.5 38.8 H44.5" stroke="#04060a" stroke-width=".55"/><path d="M16.3 31 H43.7" stroke="#94a3b8" stroke-width=".3" opacity=".4"/>
-<rect x="20.6" y="33.5" width="18.8" height="3.4" rx="1.7" fill="#04060a" stroke="#2a3342" stroke-width=".35"/>
-<circle cx="24.6" cy="35.2" r="2.2" fill="#38bdf8" opacity=".55" filter="url(#pjGlow)"><animate attributeName="opacity" values=".55;.25;.55" dur="2.4s" repeatCount="indefinite"/></circle>
-<circle cx="30" cy="35.2" r="2.2" fill="#fbbf24" opacity=".6" filter="url(#pjGlow)"><animate attributeName="opacity" values=".7;.1;.7" dur="1.3s" repeatCount="indefinite"/></circle>
-<circle cx="35.4" cy="35.2" r="2.2" fill="#38bdf8" opacity=".55" filter="url(#pjGlow)"><animate attributeName="opacity" values=".25;.55;.25" dur="2.4s" repeatCount="indefinite"/></circle>
-<circle cx="24.6" cy="35.2" r=".95" fill="#bae6fd"/><circle cx="30" cy="35.2" r=".95" fill="#fde68a"/><circle cx="35.4" cy="35.2" r=".95" fill="#bae6fd"/>
-<path d="M21.3 17.4 C19.1 22 18.3 30 17.8 42.8" stroke="#fff" stroke-width="2.6" opacity=".07" fill="none"/><path d="M21.3 17.4 C19.1 22 18.3 30 17.8 42.8" stroke="#e2e8f0" stroke-width=".75" opacity=".5" fill="none"/>
-<ellipse cx="30" cy="45.6" rx="16.6" ry="5.4" fill="url(#pjRing)" stroke="#04060a" stroke-width=".7"/>
-<ellipse cx="30" cy="45.3" rx="15.5" ry="4.7" fill="none" stroke="#fbbf24" stroke-width=".45" opacity=".8"/>
-<ellipse cx="30" cy="47" rx="12.6" ry="4" fill="url(#pjCore)" stroke="#0b1220" stroke-width=".5"/>
-<g fill="none" stroke="#67e8f9" stroke-width=".35" opacity=".55"><ellipse cx="30" cy="47" rx="9.8" ry="3.1"/><ellipse cx="30" cy="47" rx="6.6" ry="2.1"/><ellipse cx="30" cy="47" rx="3.4" ry="1.1"/></g>
-<ellipse cx="30" cy="47" rx="2.2" ry=".75" fill="#a5f3fc" opacity=".85"/>
-<ellipse cx="25.4" cy="45.9" rx="3.8" ry=".7" fill="#fff" opacity=".35"/>
+<circle cx="30" cy="4" r="3.2" fill="url(#pjRing)" stroke="#04060a" stroke-width=".5"/><circle cx="30" cy="4" r="1.2" fill="#bae6fd"/>
+<path d="M28.7 6.9 H31.3 L30.9 13 H29.1 Z" fill="url(#pjTi)" stroke="#04060a" stroke-width=".35"/>
+<path d="M20 22 A10 10 0 0 1 40 22 V38 C40 41.4 38.4 43.4 36.4 44 H23.6 C21.6 43.4 20 41.4 20 38 Z" fill="url(#pjTi)" stroke="#04060a" stroke-width=".7"/>
+<path d="M20.5 21.4 A9.5 9.5 0 0 1 39.5 21.4 Z" fill="#05070b" opacity=".4"/>
+<path d="M20.3 29.2 H39.7" stroke="#04060a" stroke-width="1"/>
+<path d="M20.7 30.2 H39.3" stroke="#22d3ee" stroke-width="1.1" opacity=".75" filter="url(#pjGlow)"/><path d="M20.7 30.2 H39.3" stroke="#cffafe" stroke-width=".35"/>
+<circle cx="30" cy="18.6" r="2" fill="#fbbf24" opacity=".6" filter="url(#pjGlow)"><animate attributeName="opacity" values=".7;.15;.7" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="30" cy="18.6" r=".8" fill="#fde68a"/>
+<path d="M23.6 15.6 C22.4 19.6 22.2 29 22.5 40.6" stroke="#e2e8f0" stroke-width=".7" opacity=".45" fill="none" stroke-linecap="round"/>
+<ellipse cx="30" cy="44" rx="10.6" ry="3.4" fill="url(#pjRing)" stroke="#04060a" stroke-width=".6"/>
+<ellipse cx="30" cy="44.4" rx="8" ry="2.5" fill="url(#pjCore)" stroke="#0b1220" stroke-width=".4"/>
+<ellipse cx="30" cy="44.4" rx="5.4" ry="1.6" fill="none" stroke="#a5f3fc" stroke-width=".35" opacity=".8"/>
+<ellipse cx="27.6" cy="43.6" rx="2.4" ry=".5" fill="#fff" opacity=".55"/>
 </symbol>
 </defs></svg>
 <section id="uspechy" class="curtain">
@@ -1038,7 +1013,7 @@
                 </div>
 
                 <div>
-                    <div class="u-row u-link is-on" data-card="0" tabindex="0" role="button" aria-controls="u-stack" aria-pressed="true">
+                    <div class="u-row">
                         <div class="u-badge"><i data-lucide="medal" class="w-6 h-6"></i></div>
                         <div><h3 class="font-display text-xl font-bold text-white">Vicemistr ČR U22 &amp; U20</h3>
                         <p class="text-sm text-slate-400 mt-1">Dvě stříbrné medaile z mistrovství České republiky juniorů (ČVS).</p></div>
@@ -1053,12 +1028,12 @@
                         <div><h3 class="font-display text-xl font-bold text-white">1. místo – Slovenská tour</h3>
                         <p class="text-sm text-slate-400 mt-1">Niké Summer Beach Tour – vítězství v mužské kategorii.</p></div>
                     </div>
-                    <div class="u-row u-link" data-card="1" tabindex="0" role="button" aria-controls="u-stack" aria-pressed="false">
+                    <div class="u-row">
                         <div class="u-badge"><i data-lucide="flag" class="w-6 h-6"></i></div>
                         <div><h3 class="font-display text-xl font-bold text-white">Hlavní soutěž – FIVB Futures Brno</h3>
                         <p class="text-sm text-slate-400 mt-1">FIVB Beach Pro Tour Futures – postup z kvalifikace do main draw.</p></div>
                     </div>
-                    <div class="u-row u-link" data-card="2" tabindex="0" role="button" aria-controls="u-stack" aria-pressed="false">
+                    <div class="u-row">
                         <div class="u-badge"><i data-lucide="award" class="w-6 h-6"></i></div>
                         <div><h3 class="font-display text-xl font-bold text-white">Pravidelné účasti na MČR</h3>
                         <p class="text-sm text-slate-400 mt-1">Stálé starty na mistrovství republiky v juniorských i mužských kategoriích – včetně medailí.</p></div>
@@ -1068,33 +1043,19 @@
                 <p class="u-big u-lit text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Od juniorských medailí<br><span style="color:#06B6D4">k FIVB Pro Tour.</span></p>
             </div>
             <div class="u-right">
-                <div class="u-right-sticky us-scene" id="us-scene">
-                    <div class="us-stack" id="u-stack" aria-roledescription="karusel" aria-label="Fotky klíčových úspěchů">
-                        <figure class="us-card" data-i="0" aria-label="MČR U20 – stříbro">
-                            <img src="u20hmcr.jpg" alt="David Vyoral slaví stříbro na MČR U20" decoding="async" style="object-position:center 30%">
-                            <i class="us-glare" aria-hidden="true"></i>
-                            <figcaption class="us-badge"><span class="us-ico" aria-hidden="true">🥈</span><span><b>MČR U20 • STŘÍBRO</b><small>Vicemistr ČR juniorů</small></span></figcaption>
-                        </figure>
-                        <figure class="us-card" data-i="1" aria-label="FIVB Beach Pro Tour – hlavní soutěž">
-                            <img src="hug.jpg" alt="David Vyoral se spoluhráčem na FIVB Beach Pro Tour" loading="lazy" decoding="async" style="object-position:center 25%">
-                            <i class="us-glare" aria-hidden="true"></i>
-                            <figcaption class="us-badge"><span class="us-ico" aria-hidden="true">🌍</span><span><b>FIVB PRO TOUR • MAIN DRAW</b><small>Futures – postup z kvalifikace</small></span></figcaption>
-                        </figure>
-                        <figure class="us-card" data-i="2" aria-label="Letní pohár – bronz">
-                            <img src="vyhra.jpg" alt="David Vyoral se Šimonem s bronzovými medailemi z Letního poháru" loading="lazy" decoding="async" style="object-position:center 40%">
-                            <i class="us-glare" aria-hidden="true"></i>
-                            <figcaption class="us-badge"><span class="us-ico" aria-hidden="true">🥉</span><span><b>LETNÍ POHÁR • BRONZ</b><small>První společný turnaj se Šimonem – 3. místo</small></span></figcaption>
-                        </figure>
-                    </div>
-                    <div class="us-nav">
-                        <button type="button" class="us-arrow" id="us-prev" aria-label="Předchozí fotka"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-                        <div class="us-dots" role="tablist" aria-label="Vybrat fotku">
-                            <button type="button" class="us-dot on" data-i="0" role="tab" aria-selected="true" aria-label="MČR U20 – stříbro"></button>
-                            <button type="button" class="us-dot" data-i="1" role="tab" aria-selected="false" aria-label="FIVB Pro Tour – main draw"></button>
-                            <button type="button" class="us-dot" data-i="2" role="tab" aria-selected="false" aria-label="Letní pohár – bronz"></button>
-                        </div>
-                        <button type="button" class="us-arrow" id="us-next" aria-label="Další fotka"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-                    </div>
+                <div class="u-right-sticky uc-scene" id="uc-scene">
+                    <figure class="uc-ph uc-a" data-pf="-1" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U22">
+                        <i aria-hidden="true"></i>
+                        <div class="uc-in"><img src="hug.jpg" alt="David Vyoral se Šimonem na MČR U22" decoding="async" style="object-position:center 22%"></div>
+                        <figcaption class="uc-badge"><span class="uc-ico" aria-hidden="true">🥈</span><span><b>MČR U22</b><small>Vicemistr ČR do 22 let • se Šimonem</small></span></figcaption>
+                    </figure>
+                    <figure class="uc-ph uc-b" data-pf="1" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U20 – stříbro">
+                        <i aria-hidden="true"></i>
+                        <div class="uc-in"><img src="u20hmcr.jpg" alt="David Vyoral slaví stříbro na MČR U20" decoding="async" style="object-position:center 28%"></div>
+                        <figcaption class="uc-badge"><span class="uc-ico" aria-hidden="true">🥈</span><span><b>MČR U20 – STŘÍBRO</b><small>Vicemistr ČR do 20 let</small></span></figcaption>
+                    </figure>
+                    <svg class="uc-link" id="uc-link" aria-hidden="true"><path class="uc-line" id="uc-line"/><path class="uc-flow" id="uc-flow"/><circle class="uc-cap" id="uc-cap-a" r="2.6"/><circle class="uc-cap" id="uc-cap-b" r="2.6"/></svg>
+                    <div class="uc-node" id="uc-node" aria-hidden="true"><i></i><span>TLM · LINK U22 ⇄ U20<em>2× STŘÍBRO MČR</em></span></div>
                 </div>
             </div>
         </div>
@@ -1221,7 +1182,7 @@
                 <div class="u-hang">
                     <figure class="u-h1" data-par="0.10">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg1)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/fivb-brno.jpg" loading="lazy" decoding="async" alt="FIVB Futures Brno"></div>
                         </div>
@@ -1229,7 +1190,7 @@
                     </figure>
                     <figure class="u-h2" data-par="0.18">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg2)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:1/1"><img src="images/mevza-kypr.jpg" loading="lazy" decoding="async" alt="MEVZA Kypr" style="object-position:center 18%"></div>
                         </div>
@@ -1237,7 +1198,7 @@
                     </figure>
                     <figure class="u-h3" data-par="0.12">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg3)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/tym-slovensko.jpg" loading="lazy" decoding="async" alt="Slovenská tour"></div>
                         </div>
@@ -1245,7 +1206,7 @@
                     </figure>
                     <figure class="u-h4" data-par="0.15">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg4)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/5"><img src="vyhra.jpg" loading="lazy" decoding="async" alt="Medailové radosti" style="object-position:center 30%"></div>
                         </div>
@@ -1253,7 +1214,7 @@
                     </figure>
                     <figure class="u-h5" data-par="0.10">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right" aria-hidden="true"><div class="beam"><i class="beam-rays"></i><i class="beam-core"></i><span class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg5" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg5)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/5"><img src="nahravka.jpg" loading="lazy" decoding="async" alt="Nahrávka u sítě" style="object-position:center 25%"></div>
                         </div>
@@ -1288,97 +1249,50 @@
                         <span class="u-num u-slide">03</span>
                         <h3 class="u-slide font-display text-2xl font-bold mt-4">Main draw FIVB Brno</h3>
                         <p class="u-slide text-sm text-slate-700 mt-2 mb-5">Postup z kvalifikace do hlavní soutěže FIVB Beach Pro Tour Futures v Brně.</p>
-                        <div class="u-photo"><img src="ryba.jpg" loading="lazy" decoding="async" alt="Zákrok v poli na FIVB Brno" style="object-position:center 30%"></div>
+                        <div class="u-photo"><img src="rev.jpg" loading="lazy" decoding="async" alt="David Vyoral v dresu FIVB Futures Brno" style="object-position:center 35%"></div>
                     </article>
                 </div>
             </div>
         </div>
     </section>
     <script>
-        /* ===== Interactive Stacked Showcase – klíčové úspěchy ===== */
+        /* ===== Propojená koláž 2 fotek – parallax při scrollu + telemetrická propojovací linka ===== */
         (() => {
-            const scene = document.getElementById('us-scene'), stack = document.getElementById('u-stack');
-            if (!scene || !stack) return;
-            const cards = [...stack.querySelectorAll('.us-card')], n = cards.length;
-            const dots = [...scene.querySelectorAll('.us-dot')];
-            const rows = [...document.querySelectorAll('#uspechy .u-link')];
-            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            // pozice ve vrstvě: 0 = popředí, 1 = vpravo za ní, 2 = vlevo vzadu
-            const POS = [ { x: 0, y: 0, z: 60, r: 0, s: 1 }, { x: 13, y: -6, z: 0, r: 6, s: .9 }, { x: -13, y: -10, z: -60, r: -7, s: .82 } ];
-            const T = (q) => `translate3d(${q.x}%, ${q.y}%, ${q.z}px) rotate(${q.r}deg) scale(${q.s})`;
-            const posOf = (i, c) => (i - c + n) % n;
-            let cur = 0, anims = [], zTimer = 0;
-
-            const layout = (pull) => {
-                cards.forEach((card, i) => {
-                    const p = posOf(i, cur);
-                    card.style.transform = T(POS[p]);
-                    card.classList.toggle('front', p === 0);
-                    card.setAttribute('aria-hidden', p === 0 ? 'false' : 'true');
-                    if (!(pull && pull.card === card)) card.style.zIndex = String(n - p);
-                });
-                dots.forEach((d, i) => { const on = i === cur; d.classList.toggle('on', on); d.setAttribute('aria-selected', on); });
-                rows.forEach(r => { const on = +r.dataset.card === cur; r.classList.toggle('is-on', on); r.setAttribute('aria-pressed', on); });
+            const scene = document.getElementById('uc-scene'), split = document.getElementById('u-split');
+            if (!scene || !split) return;
+            const A = scene.querySelector('.uc-a'), B = scene.querySelector('.uc-b');
+            const line = document.getElementById('uc-line'), flow = document.getElementById('uc-flow'), capA = document.getElementById('uc-cap-a'), capB = document.getElementById('uc-cap-b'), node = document.getElementById('uc-node');
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 900px)');
+            const AMP = 36;
+            let raf = 0, visible = true;
+            const draw = () => {
+                raf = 0;
+                const host = (wide.matches ? split : scene).getBoundingClientRect(), vh = innerHeight;
+                const p = Math.max(0, Math.min(1, (vh - host.top) / (vh + host.height)));
+                const ya = reduce ? 0 : -(p - .5) * 2 * AMP, yb = reduce ? 0 : (p - .5) * 2 * AMP;
+                A.style.setProperty('--py', ya.toFixed(1) + 'px'); A.style.setProperty('--iy', (-ya * .35).toFixed(1) + 'px');
+                B.style.setProperty('--py', yb.toFixed(1) + 'px'); B.style.setProperty('--iy', (-yb * .35).toFixed(1) + 'px');
+                // linka: pravá hrana horní fotky → horní hrana spodní fotky (zalomená, se zaobleným rohem)
+                const x1 = A.offsetLeft + A.offsetWidth, y1 = A.offsetTop + ya + A.offsetHeight * .28;
+                const x2 = B.offsetLeft + B.offsetWidth * .62, y2 = B.offsetTop + yb;
+                const r = Math.max(0, Math.min(16, (x2 - x1) / 2, (y2 - y1) / 2));
+                const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} H${(x2 - r).toFixed(1)} Q${x2.toFixed(1)} ${y1.toFixed(1)} ${x2.toFixed(1)} ${(y1 + r).toFixed(1)} V${y2.toFixed(1)}`;
+                line.setAttribute('d', d); flow.setAttribute('d', d);
+                capA.setAttribute('cx', x1); capA.setAttribute('cy', y1); capB.setAttribute('cx', x2); capB.setAttribute('cy', y2);
+                node.style.setProperty('--nx', x2.toFixed(1) + 'px'); node.style.setProperty('--ny', y1.toFixed(1) + 'px');
+                node.classList.toggle('flip', x2 + 180 > scene.clientWidth);
             };
-
-            const go = (idx) => {
-                idx = ((idx % n) + n) % n;
-                if (idx === cur) return;
-                const card = cards[idx], from = POS[posOf(idx, cur)];
-                anims.forEach(a => a.cancel()); anims = []; clearTimeout(zTimer);
-                cur = idx;
-                if (reduce || !card.animate) { layout(); return; }
-                // karta se nejdřív vysune do strany za balíčkem, pak se zasune do popředí
-                const side = from.x >= 0 ? 1 : -1;
-                const mid = { x: side * 68, y: -4, z: -10, r: side * 9, s: .95 };
-                layout({ card });
-                card.style.zIndex = '1';
-                anims.push(card.animate([{ transform: T(from) }, { transform: T(mid), offset: .42 }, { transform: T(POS[0]) }],
-                    { duration: 820, easing: 'cubic-bezier(.2,.8,.2,1)' }));
-                zTimer = setTimeout(() => { card.style.zIndex = String(n); }, 340);
-            };
-
-            // 3D tilt + odlesk podle kurzoru
-            let raf = 0, last = null;
-            const applyTilt = () => {
-                raf = 0; if (!last) return;
-                const b = stack.getBoundingClientRect();
-                const nx = Math.max(-1, Math.min(1, (last.x - (b.left + b.width / 2)) / (b.width * .9)));
-                const ny = Math.max(-1, Math.min(1, (last.y - (b.top + b.height / 2)) / (b.height * .9)));
-                stack.style.setProperty('--ry', (nx * 12).toFixed(2) + 'deg');
-                stack.style.setProperty('--rx', (-ny * 9).toFixed(2) + 'deg');
-                const f = cards[cur].getBoundingClientRect();
-                cards[cur].style.setProperty('--gx', ((last.x - f.left) / f.width * 100).toFixed(1) + '%');
-                cards[cur].style.setProperty('--gy', ((last.y - f.top) / f.height * 100).toFixed(1) + '%');
-            };
-            if (!reduce) {
-                scene.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; last = { x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(applyTilt); });
-                scene.addEventListener('pointerleave', () => { last = null; stack.style.setProperty('--rx', '0deg'); stack.style.setProperty('--ry', '0deg'); });
-            }
-
-            // ovládání: karty, šipky, tečky, řádky vlevo, swipe
-            let swipedAt = 0;
-            cards.forEach((c, i) => c.addEventListener('click', () => {
-                if (Date.now() - swipedAt < 450) return;          // klik vyvolaný koncem swipe nesmí kartu vrátit
-                if (i !== cur) { go(i); return; }
-                // přední karta → DETAIL (lightbox)
-                const im = c.querySelector('img'), t = c.querySelector('.us-badge b'), s = c.querySelector('.us-badge small');
-                if (window.dvLightbox && im) window.dvLightbox(im.currentSrc || im.src, im.alt, t && t.textContent, s && s.textContent);
-            }));
-            document.getElementById('us-prev').addEventListener('click', () => go(cur - 1));
-            document.getElementById('us-next').addEventListener('click', () => go(cur + 1));
-            dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-            rows.forEach(r => {
-                const i = +r.dataset.card;
-                r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(i); });
-                r.addEventListener('click', () => go(i));
-                r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } });
+            const req = () => { if (!raf && visible) raf = requestAnimationFrame(draw); };
+            if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; req(); }).observe(scene);
+            addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); addEventListener('load', req);
+            draw();
+            // klik / Enter na fotku → DETAIL (lightbox)
+            [A, B].forEach(f => {
+                const open = () => { const im = f.querySelector('img'), b = f.querySelector('.uc-badge b'), s = f.querySelector('.uc-badge small');
+                    if (window.dvLightbox && im) window.dvLightbox(im.currentSrc || im.src, im.alt, b && b.textContent, s && s.textContent); };
+                f.addEventListener('click', open);
+                f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
             });
-            let sx = null;
-            stack.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') sx = e.clientX; });
-            stack.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { swipedAt = Date.now(); go(cur + (dx < 0 ? 1 : -1)); } });
-            stack.addEventListener('pointercancel', () => { sx = null; });
-            layout();
         })();
     </script>
     <script>
@@ -1789,9 +1703,34 @@
         .sc-pill b { font: 700 10px/1 'Space Grotesk',sans-serif; letter-spacing:.14em; color:#94a3b8; }
         .sc-pill span { font: 800 11px/1.2 'Space Grotesk',sans-serif; letter-spacing:.1em; color:#fff; }
         @keyframes dash { to { stroke-dashoffset: 0; } }
-        .sc-chip { padding: .55rem .9rem; border-radius: 10px; font: 700 .72rem/1 Inter,sans-serif; background: rgba(10,18,38,.8); color:#cbd5e1; border:1px solid rgba(255,255,255,.12); transition: all .25s; }
-        .sc-chip:hover { color:#fff; border-color: rgba(6,182,212,.6); }
-        .sc-chip.on { background:#06B6D4; color:#050914; border-color:#06B6D4; }
+        /* základní hráčské parametry */
+        .sk-params { padding: 1.15rem 1.25rem 1.3rem; }
+        .sk-k { display:flex; align-items:center; gap:.55rem; font: 800 .62rem/1 'Space Grotesk',sans-serif; letter-spacing:.22em; color:#67e8f9; }
+        .sk-k::before { content:''; width:7px; height:7px; border-radius:50%; background:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,.18), 0 0 10px #10B981; }
+        .sk-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:.9rem; border-radius:12px; overflow:hidden; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); }
+        .sk-grid > div { background:#071022; padding:.8rem .9rem; min-width:0; }
+        .sk-grid dt { font: 700 .58rem/1 'Space Grotesk',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#64748b; }
+        .sk-grid dd { margin:.45rem 0 0; font: 800 1.05rem/1.2 'Space Grotesk',sans-serif; color:#fff; letter-spacing:.02em; overflow-wrap:anywhere; }
+        .sk-grid dd span { font-size:.72rem; font-weight:700; color:#67e8f9; letter-spacing:.06em; }
+        /* hlavní silné stránky */
+        .sk-str { margin-top: 3rem; }
+        .sk-h { display:flex; align-items:center; gap:.8rem; font: 800 .8rem/1 'Space Grotesk',sans-serif; letter-spacing:.26em; color:#fff; }
+        .sk-h::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, rgba(6,182,212,.55), transparent); }
+        .sk-cards { display:grid; grid-template-columns:1fr; gap:.75rem; margin-top:1.1rem; }
+        @media (min-width:640px) { .sk-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (min-width:1024px) { .sk-cards { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+        .sk-card { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; min-height:44px; padding:1.1rem 1.1rem 1.35rem; text-align:left; border-radius:14px; overflow:hidden; cursor:pointer;
+            background:rgba(10,18,38,.8); border:1px solid rgba(255,255,255,.1); color:#cbd5e1; transition: border-color .3s, background .3s, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+        .sk-card:hover { border-color:rgba(6,182,212,.55); transform:translateY(-3px); }
+        .sk-n { display:inline-grid; place-items:center; width:2rem; height:2rem; border-radius:50%; font: 800 .66rem/1 'Space Grotesk',sans-serif; letter-spacing:.08em; color:#06B6D4; border:1.5px solid rgba(6,182,212,.6); box-shadow:0 0 12px rgba(6,182,212,.25); transition: all .3s; }
+        .sk-card b { font: 800 .8rem/1.2 'Space Grotesk',sans-serif; letter-spacing:.14em; color:#fff; }
+        .sk-card .sk-d { display:block; font-size:.82rem; line-height:1.5; color:#94a3b8; }
+        .sk-bar { position:absolute; left:0; bottom:0; height:2px; width:100%; background:linear-gradient(90deg,#FFD400,#06B6D4); transform:scaleX(0); transform-origin:left; transition: transform .9s cubic-bezier(.65,0,.35,1); }
+        .sk-card.on { background:linear-gradient(160deg, rgba(6,182,212,.16), rgba(10,18,38,.9) 60%); border-color:rgba(255,212,0,.6); box-shadow:0 18px 40px -22px rgba(255,212,0,.45); }
+        .sk-card.on .sk-n { background:#FFD400; color:#050914; border-color:#FFD400; box-shadow:0 0 16px rgba(255,212,0,.6); }
+        .sk-card.on .sk-bar { transform:scaleX(1); }
+        .sk-card.on .sk-d { color:#e2e8f0; }
+        @media (prefers-reduced-motion: reduce) { .sk-card, .sk-bar { transition:none; } }
         .sc-card { transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
         .sc-card.swap { opacity:0; transform: translateY(14px) scale(.985); }
         .sc-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.1); overflow:hidden; }
@@ -2035,39 +1974,46 @@
                             </div>
                         </div>
                         <div class="hs-layer">
-                            <button class="hs on" data-i="0"><span class="hs-dot"></span><span class="hs-label">ZÁKROK V POLI</span></button>
                             <button class="hs" data-i="1"><span class="hs-dot"></span><span class="hs-label">PŘÍJEM PODÁNÍ</span></button>
-                            <button class="hs" data-i="2"><span class="hs-dot"></span><span class="hs-label">SMEČAŘSKÝ ÚTOK</span></button>
+                            <button class="hs" data-i="0"><span class="hs-dot"></span><span class="hs-label">ZÁKROKY V POLI</span></button>
+                            <button class="hs" data-i="2"><span class="hs-dot"></span><span class="hs-label">VARIABILITA ÚTOKU</span></button>
                             <button class="hs" data-i="3"><span class="hs-dot"></span><span class="hs-label">PODÁNÍ</span></button>
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 mt-2" id="sc-chips">
-                        <button class="sc-chip on" data-i="0">Zákrok v poli</button>
-                        <button class="sc-chip" data-i="1">Příjem podání</button>
-                        <button class="sc-chip" data-i="2">Smečařský útok</button>
-                        <button class="sc-chip" data-i="3">Podání</button>
-                    </div>
                 </div>
 
-                <!-- detailní karta -->
+                <!-- detailní karta: aktivní herní činnost + základní hráčské parametry -->
                 <div class="lg:col-span-5">
                     <div id="sc-card" class="sc-card glass-panel-cyan rounded-3xl overflow-hidden">
                         <div class="relative aspect-[16/10] bg-midnight">
-                            <img id="sc-photo" src="images/akce-rybicka.jpg" loading="lazy" decoding="async" alt="David Vyoral v akci" class="w-full h-full object-cover">
+                            <img id="sc-photo" src="prijem.jpg" loading="lazy" decoding="async" alt="David Vyoral v akci" class="w-full h-full object-cover">
                             <div class="absolute inset-0" style="background:linear-gradient(0deg,rgba(5,9,20,.9),transparent 55%)"></div>
                             <div class="absolute bottom-3 left-4 right-4">
                                 <div id="sc-title" class="font-display text-lg sm:text-xl font-bold text-white" style="text-shadow:0 2px 12px rgba(0,0,0,.8)"></div>
                                 <div id="sc-sub" class="text-xs sm:text-[13px] font-semibold text-cyan-300 mt-0.5" style="text-shadow:0 1px 8px rgba(0,0,0,.9)"></div>
                             </div>
                         </div>
-                        <div class="p-5 sm:p-6">
-                            <div class="flex items-center justify-between gap-4">
-                                <div id="sc-metric" class="text-[13px] font-bold text-white tracking-wide"></div>
-                                <span id="sc-tag" class="px-2.5 py-1 rounded-full bg-emeraldVolt/15 text-emeraldVolt text-[10px] font-bold tracking-wider uppercase"></span>
-                            </div>
-                            <p id="sc-desc" class="text-[15px] text-slate-200 leading-relaxed mt-4"></p>
+                        <div class="sk-params">
+                            <div class="sk-k">ZÁKLADNÍ PARAMETRY HRÁČE</div>
+                            <dl class="sk-grid">
+                                <div><dt>Pozice</dt><dd>Polař <span>(Defender)</span></dd></div>
+                                <div><dt>Dominantní ruka</dt><dd>Pravá</dd></div>
+                                <div><dt>Ročník</dt><dd>2006</dd></div>
+                                <div><dt>FIVB ID</dt><dd>#202726</dd></div>
+                            </dl>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- HLAVNÍ SILNÉ STRÁNKY – 4 karty propojené s drahami na 3D kurtu -->
+            <div class="sk-str">
+                <h3 class="sk-h">HLAVNÍ SILNÉ STRÁNKY</h3>
+                <div class="sk-cards" id="sc-chips">
+                    <button type="button" class="sk-card" data-i="1" aria-pressed="false"><span class="sk-n">01</span><b>PŘÍJEM PODÁNÍ</b><span class="sk-d">Stabilní přihrávka podání a přesné založení ztráty (side-out).</span><i class="sk-bar" aria-hidden="true"></i></button>
+                    <button type="button" class="sk-card" data-i="0" aria-pressed="false"><span class="sk-n">02</span><b>ZÁKROKY V POLI</b><span class="sk-d">Pohyb v zadní části kurtu, čtení útoku soupeře a vykrývání míčů v obraně.</span><i class="sk-bar" aria-hidden="true"></i></button>
+                    <button type="button" class="sk-card" data-i="2" aria-pressed="false"><span class="sk-n">03</span><b>VARIABILITA ÚTOKU</b><span class="sk-d">Kombinace tvrdého úderu i technického řešení podle postavení bloku a obrany.</span><i class="sk-bar" aria-hidden="true"></i></button>
+                    <button type="button" class="sk-card" data-i="3" aria-pressed="false"><span class="sk-n">04</span><b>PODÁNÍ</b><span class="sk-d">Variabilní plachtící i skákaný servis cílený na oslabení příjmu soupeře.</span><i class="sk-bar" aria-hidden="true"></i></button>
                 </div>
             </div>
 
@@ -2075,7 +2021,7 @@
             <style>
                 /* ===== LIVE FIVB / PLAYAFEED TRACKER – broadcast „TV grafika“ ===== */
                 .pf-wrap{position:relative;z-index:25}
-                .pf-panel{position:relative;margin-top:4rem;border-radius:18px;overflow:hidden;color:#e2e8f0;
+                .pf-panel{position:relative;margin-top:2.25rem;border-radius:18px;overflow:hidden;color:#e2e8f0;
                     background:linear-gradient(180deg,rgba(9,20,46,.92),rgba(4,8,20,.96));border:1px solid rgba(255,255,255,.09);
                     box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(6,182,212,.06),inset 0 1px 0 rgba(255,255,255,.06)}
                 .pf-panel::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#e11d48 0 18%,#06B6D4 18% 70%,#FFD400 70%)}
@@ -2791,31 +2737,31 @@
         $$('.slide-in').forEach(el => io.observe(el));
 
         /* ---- 3D SKAUTING ---- */
-                const SC = [
-            { src: 'images/akce-rybicka.jpg', title: 'Zákrok v poli', sub: 'Čtení útoku soupeře za blokem', metric: 'Zákrok v poli & Čtení hry', tag: 'Defender', desc: 'Specialista na hru v poli. Předvídá směr útoku, čte ruce blokaře a zachraňuje míče, které by jiní pustili.' },
-            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Příjem podání', sub: 'Komunikace a organizace side-outu', metric: 'Příjem podání & Nahrávka', tag: 'Playmaker', desc: 'Stabilní příjem, přesná přihrávka a čitelná komunikace se spoluhráčem – základ každého side-outu.' },
-            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Smečařský útok', sub: 'Rychlý přechod z obrany do zakončení', metric: 'Útok po lajně / diagonála', tag: 'Zakončení', desc: 'Rychlý přechod z obrany do útoku. Volba mezi lajnou a diagonálou podle postavení bloku.' },
-            { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Reprezentační & klubový dres • Sezóna 2026/2027', metric: 'Servis & Tlak na příjem', tag: 'Servis', desc: 'Cílený servis na slabší příjem soupeře, který připraví půdu pro vlastní obranu.' }
+        // index = dráha na 3D kurtu (cp-0 … cp-3)
+        const SC = [
+            { src: 'images/akce-rybicka.jpg', title: 'Zákroky v poli', sub: 'Obrana • čtení útoku soupeře' },
+            { src: 'prijem.jpg', fb: 'images/akce-signal.jpg', title: 'Příjem podání', sub: 'Přihrávka • založení side-outu' },
+            { src: 'utok.jpg', fb: 'images/akce-smec.jpg', title: 'Variabilita útoku', sub: 'Úder • technické řešení' },
+            { src: 'images/akce-smec.jpg', title: 'Podání', sub: 'Plachtící • skákaný servis' }
         ];
         const card = $('#sc-card');
         let cur = -1;
         const show = (i, instant) => {
             if (i === cur) return; cur = i;
             $$('.hs').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-            $$('.sc-chip').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+            $$('.sk-card').forEach(b => { const on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
             $$('.court-path, .court-flow').forEach(p => { p.classList.remove('show', 'tip'); }); clearTimeout(show._tt);
             const cp = $('#cp-' + i); void cp.getBoundingClientRect(); cp.classList.add('show'); const fl = $('#cp-' + i + 'f'); if (fl) fl.classList.add('show');
             show._tt = setTimeout(() => cp.classList.add('tip'), 900);
             const d = SC[i];
             const apply = () => {
-                const ph = $('#sc-photo'); ph.onerror = d.fb ? () => { ph.onerror = null; ph.src = d.fb; } : null; ph.src = d.src; $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
-                $('#sc-metric').textContent = d.metric; $('#sc-tag').textContent = d.tag; $('#sc-desc').textContent = d.desc;
+                const ph = $('#sc-photo'); ph.onerror = d.fb ? () => { ph.onerror = null; ph.src = d.fb; } : null; ph.src = d.src; ph.alt = 'David Vyoral – ' + d.title.toLowerCase(); $('#sc-title').textContent = d.title; $('#sc-sub').textContent = d.sub;
                 card.classList.remove('swap');
             };
             if (instant) apply(); else { card.classList.add('swap'); setTimeout(apply, 220); }
         };
         $$('.hs').forEach(b => { b.addEventListener('mouseenter', () => show(+b.dataset.i)); b.addEventListener('click', () => show(+b.dataset.i)); b.addEventListener('focus', () => show(+b.dataset.i)); });
-        $$('.sc-chip').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+        $$('.sk-card').forEach(b => { b.addEventListener('click', () => show(+b.dataset.i)); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(+b.dataset.i); }); });
         (() => {
             const W = 698, H = 766;
             const stage = $('#jm-stage'), photo = $('#jm-photo'), cv = $('#jm-canvas'), box = $('#jm-box'), logo = $('#jm-logo'), handle = $('#jm-handle');
@@ -3057,7 +3003,7 @@
             layout();
         })();
         // první zobrazení až při vstupu do viewportu (animace čísel)
-        const firstIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { show(0, true); firstIO.disconnect(); } }, { threshold: 0.3 });
+        const firstIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { show(1, true); firstIO.disconnect(); } }, { threshold: 0.3 });
         firstIO.observe(card);
         const stage = $('#court-stage'), tilt = $('#court-tilt');
         // hotspoty: 2D vrstva nad kurtem, pozice promítnutá z kotev v 3D (ostré, čitelné popisky bez 3D ořezu)
