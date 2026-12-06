@@ -150,12 +150,10 @@
         .journey-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 12; pointer-events: none; }   /* nad fixním míčem (z 10), pod oponou (z 20) → texty se za míč neschovají */
         .journey-block {
             position: absolute; top: 50%; right: 0; margin-top: 0;
-            font-size: clamp(2.6rem, 10.5vw, 12rem); line-height: 1.1;
+            font-size: clamp(2.1rem, 8.6vw, 9.8rem); line-height: 1.1;
             white-space: nowrap; text-align: left; opacity: 0; will-change: transform;
             transform: translate3d(0, 200vh, 0);
         }
-        .journey-block.jb-left { left: 5vw; right: auto; text-align: left; }
-        .journey-block.jb-right { left: auto; right: 5vw; text-align: right; }
         .journey-block.jb-center { left: 0; right: 0; width: fit-content; margin-left: auto; margin-right: auto; text-align: center; }
         /* čitelnost: text je vždy nad míčem a fotkami, drží ho jemná tmavá „skleněná“ deska + stín písma */
         .journey-block { z-index: 8; }
@@ -296,6 +294,7 @@
         .ps-stat b { display: block; font: 400 17pt/1 Anton, Impact, sans-serif; }
         .ps-stat b em { font: 800 7.4pt/1 'Space Grotesk', Arial, sans-serif; font-style: normal; letter-spacing: .12em; color: #0e7490; }
         .ps-stat span { display: block; font: 800 7pt/1.2 'Space Grotesk', Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-top: 1mm; }
+        .ps-stat.ps-ig { grid-column: 1 / -1; border-left-color: #f472b6; }
         .ps-stat small { display: block; font-size: 6.7pt; color: #64748b; margin-top: .6mm; line-height: 1.35; }
         .ps-h2 { font: 800 7.8pt/1 'Space Grotesk', Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #0e7490; margin: 0 0 2.2mm; padding-bottom: 1.4mm; border-bottom: .3mm solid #e2e8f0; }
         .ps-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 5mm; }
@@ -685,6 +684,7 @@
                 const smooth = (k) => k * k * (3 - 2 * k);
                 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
                 const BALL_RATIO = 0.44; // viditelný poloměr koule / šířka canvasu
+                const HERO_SCALE = 0.78, FLIGHT_SCALE = 0.60; // míč v hero menší (nezakrývá podtitul), při průletu textů menší a vzdálenější
                 const curtainEl = document.getElementById('uspechy');
 
                 const resize = () => {
@@ -701,7 +701,7 @@
                     mount.style.width = mount.style.height = size + 'px';
                     const r0 = BALL_RATIO * size;
                     // střed míče 0.24 r nad spodní hranou => ~62 % výšky míče vyčnívá nad hranu
-                    startY = vh / 2 - 0.24 * r0;
+                    startY = vh / 2 - 0.24 * r0 * HERO_SCALE;
                     hideAt = curtainEl ? curtainEl.getBoundingClientRect().top + window.scrollY : Infinity;
                     resize();
                 };
@@ -721,7 +721,7 @@
                     // e: 0 = hero (míč dole), 1 = míč ve středu (po jednom viewportu scrollu)
                     const e = smooth(clamp01(sS / vh));
                     const y = startY * (1 - e);
-                    const scale = 1 - 0.25 * e;
+                    const scale = HERO_SCALE + (FLIGHT_SCALE - HERO_SCALE) * e;
                     // náklon osy ~25° + volné převalování ve všech osách při dalším scrollu
                     const rotX = e * 0.3 + sS * 0.0011 * e;
                     const rotZ = e * 0.44 + sS * 0.0007 * e;
@@ -780,15 +780,15 @@
     <!-- ======================================================================= -->
     <section id="kinetic-journey" class="journey-stage">
         <div class="journey-sticky">
-            <div class="journey-block jb-left">
+            <div class="journey-block jb-center">
                 <div class="display-condensed text-white">Český okruh • MEVZA</div>
                 <div class="display-condensed hero-gradient-text">FIVB Beach Pro Tour</div>
             </div>
-            <div class="journey-block jb-right">
+            <div class="journey-block jb-center">
                 <div class="display-condensed text-white">Systematická příprava</div>
                 <div class="display-condensed" style="color:#10B981;">na sezónu 2027</div>
             </div>
-            <div class="journey-block jb-left">
+            <div class="journey-block jb-center">
                 <div class="display-condensed text-white">Každodenní tréninkový režim</div>
                 <div class="display-condensed" style="color:#FFD400;">Praha &amp; Evropa</div>
             </div>
@@ -2437,7 +2437,7 @@
 
                     <div class="grid grid-cols-3 gap-3 mt-8">
                         <button id="copy-mail" class="btn-main btn-copy" style="justify-content:center;min-height:3.4rem" aria-label="Zkopírovat e-mail" title="Zkopírovat e-mail"><i data-lucide="mail" class="w-6 h-6"></i><span id="copy-mail-t" class="hidden text-[10px] leading-tight text-center"></span></button>
-                        <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="btn-main btn-ghost" style="justify-content:center;min-height:3.4rem" aria-label="Instagram @d.vyoral" title="Instagram @d.vyoral"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span id="ig-card-badge" class="text-cyanVolt text-xs">36.5K</span></a>
+                        <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="btn-main btn-ghost" style="justify-content:center;min-height:3.4rem" aria-label="Instagram @d.vyoral" title="Instagram @d.vyoral"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
                         <button id="call-btn" class="btn-main btn-ghost" style="justify-content:center;min-height:3.4rem" aria-label="Zavolat" title="Zavolat"><i data-lucide="phone" class="w-6 h-6"></i></button>
                         <button id="open-vip" class="btn-main btn-ghost col-span-3" style="justify-content:center"><i data-lucide="download" class="w-4 h-4"></i>Stáhnout sponzorský one-pager</button>
                     </div>
@@ -2730,9 +2730,9 @@
                 <article class="mk-ig" id="mk-ig" aria-labelledby="mk-ig-h">
                     <div>
                         <div class="ig-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>05</span><span class="mk-live">LIVE</span></div>
-                        <div class="ig-v" id="mk-ig-views" aria-hidden="true">150 000+</div>
-                        <h4 id="mk-ig-h"><span class="mk-sr" id="mk-ig-sr">150 000+ </span>INSTAGRAM &amp; REELS DOSAH</h4>
-                        <div class="ig-meta"><span>Celkový počet zhlédnutí Reels</span><span>Účet <b id="mk-ig-handle">@d.vyoral</b></span><span>Aktualizováno <b id="mk-ig-upd">2026-12</b></span></div>
+                        <div class="ig-v" id="mk-ig-views" aria-hidden="true">100 000+</div>
+                        <h4 id="mk-ig-h"><span class="mk-sr" id="mk-ig-sr">100 000+ </span>INSTAGRAM &amp; REELS – CELKOVÁ ZHLÉDNUTÍ A DOSAH</h4>
+                        <div class="ig-meta"><span>Souhrnný organický dosah a zhlédnutí video obsahu na Instagramu</span><span>Účet <b id="mk-ig-handle">@d.vyoral</b></span><span>Aktualizováno <b id="mk-ig-upd">2026-12</b></span></div>
                     </div>
                     <div>
                         <a class="mk-ig-btn" id="mk-ig-link" href="https://www.instagram.com/d.vyoral/reels/" target="_blank" rel="noopener noreferrer">OVĚŘIT REELS NA INSTAGRAMU ↗</a>
@@ -3565,8 +3565,7 @@
         async function loadInstagramStats(isManualClick = false) {
             const icon = document.getElementById('sync-icon');
             const valEl = document.getElementById('ig-followers-val');
-            const cardBadge = document.getElementById('ig-card-badge');
-            const modalVal = document.getElementById('mediakit-ig-val');
+                        const modalVal = document.getElementById('mediakit-ig-val');
 
             if (isManualClick && icon) icon.classList.add('animate-spin');
 
@@ -3574,10 +3573,9 @@
                 const res = await fetch(`stats.json?t=${Date.now()}`);
                 if (!res.ok) throw new Error('stats.json nedostupný');
                 const data = await res.json();
-                const displayViews = data.views || data.followers_formatted || data.followers || '36.5K';
+                const displayViews = data.views || data.followers_formatted || data.followers || '';
                 if (valEl) valEl.textContent = displayViews;
-                if (cardBadge) cardBadge.textContent = displayViews;
-                if (modalVal) modalVal.textContent = displayViews;
+                                if (modalVal) modalVal.textContent = displayViews;
             } catch (err) {
                 // fallback 36.5K
             } finally {
@@ -3688,7 +3686,7 @@
         const igCard = $('#mk-ig');
         if (igCard) {
             const vEl = $('#mk-ig-views'), srEl = $('#mk-ig-sr'), hEl = $('#mk-ig-handle'), uEl = $('#mk-ig-upd'), lEl = $('#mk-ig-link');
-            const igState = { total: 150000, formatted: '150 000+', animated: false };
+            const igState = { total: 100000, formatted: '100 000+', animated: false };
             const igFmt = v => Math.round(v).toLocaleString('cs-CZ');
             const igSuffix = () => (igState.formatted.match(/^[\d\s .,]+(.*)$/) || [, ''])[1];
             const igShow = v => { vEl.textContent = igFmt(v) + igSuffix(); };
@@ -3740,7 +3738,8 @@
             const tiers = $$('#tiers .tier').map(t => `<div class="ps-tier${t.classList.contains('feat') ? ' feat' : ''}"><h3>${esc(txt('h3', t))}${t.classList.contains('feat') ? ' ★' : ''}</h3><ul>${$$('li', t).map(li => `<li>${esc(li.textContent)}</li>`).join('')}</ul></div>`).join('');
             const ben = $$('#partnerstvi .benefit').map(b => `<div><b>${esc(txt('h3', b))}</b>${esc(txt('p', b))}</div>`).join('');
             const lead = 'Jsem český beachvolejbalista (ročník 2006) z Prahy a student financí na VŠE. Sportu dávám plný profesionální režim – od zimní přípravy v hale přes jarní soustředění v Itálii až po turnaje českého okruhu, středoevropské série MEVZA a světové FIVB Beach Pro Tour. Mým cílem je stabilně sbírat mezinárodní body, posouvat se světovým žebříčkem a postupně se probojovat až na nejvyšší elitní mezinárodní úroveň.';
-            const ig = T(txt('#ig-card-badge')) || '36.5K';
+            const igViews = T(txt('#mk-ig-views')) || '100 000+';
+            const igHandle = T(txt('#mk-ig-handle')) || '@d.vyoral';
             let fivb = '';
             try {
                 const c = JSON.parse(localStorage.getItem('pf-cache-202726') || 'null');
@@ -3756,13 +3755,14 @@
                 <section class="ps-hero">
                     <figure><img src="${img.replace(/"/g, '&quot;')}" alt="David Vyoral – zápasový dres"><figcaption>${esc(cap)}</figcaption></figure>
                     <div><div class="ps-kick">Beach volleyball • Prague Beach Team • CZE</div><div class="ps-h1">David Vyoral</div><p class="ps-lead">${esc(lead)}</p>
-                        <div class="ps-kick" style="margin-bottom:2mm">Proč sponzorovat tým • Media &amp; B2B metriky</div><div class="ps-stats">${stats}</div></div>
+                        <div class="ps-kick" style="margin-bottom:2mm">Proč sponzorovat tým • Media &amp; B2B metriky</div><div class="ps-stats">${stats}<div class="ps-stat ps-ig"><b>${esc(igViews)}</b><span>Instagram &amp; Reels – celková zhlédnutí a dosah</span><small>Souhrnný organický dosah a zhlédnutí video obsahu na Instagramu (${esc(igHandle)})</small></div></div></div>
                 </section>
                 <section class="ps-cols"><div><h2 class="ps-h2">Dosavadní výsledky a milníky</h2><ul class="ps-list">${ach}</ul></div><div><h2 class="ps-h2">Plán sezóny 2027</h2><ol class="ps-season">${season}</ol></div></section>
                 <section class="ps-sec"><h2 class="ps-h2">Úrovně partnerství</h2><div class="ps-tiers">${tiers}</div></section>
+                <section class="ps-sec"><h2 class="ps-h2">Umístění loga na dresu</h2><div class="ps-ben"><div><b>Hrudník (hlavní pozice)</b>Největší viditelnost na zápasovém dresu a ve fotkách z turnajů.</div><div><b>Záda / nad číslem</b>Logo viditelné v přenosech ČT Sport, YouTube a FIVB Beach Volleyball World.</div><div><b>Rukáv, kalhoty, tréninkové oblečení</b>Doplňková umístění pro menší loga a Supporter úroveň.</div></div></section>
                 <section class="ps-sec"><h2 class="ps-h2">Co partner získá</h2><div class="ps-ben">${ben}</div></section>
                 <div class="ps-cta">Domluvme schůzku – partnerství na míru vaší značce<span>${esc(MAIL)} • ${esc(TEL)}</span></div>
-                <footer class="ps-foot"><div><b>E-mail</b>${esc(MAIL)}</div><div><b>Telefon</b>${esc(TEL)}</div><div><b>Instagram</b>@d.vyoral • ${esc(ig)} zhlédnutí Reels / měsíc</div><div><b>FIVB profil</b>playafeed.com/p/202726${fivb ? '<br>' + esc(fivb) : ''}</div></footer>
+                <footer class="ps-foot"><div><b>E-mail</b>${esc(MAIL)}</div><div><b>Telefon</b>${esc(TEL)}</div><div><b>Instagram</b>${esc(igHandle)} • ${esc(igViews)} zhlédnutí Reels</div><div><b>FIVB profil</b>playafeed.com/p/202726${fivb ? '<br>' + esc(fivb) : ''}</div></footer>
             </div>`;
             sheet.dataset.t = String(Date.now());
             return $('img', sheet);
