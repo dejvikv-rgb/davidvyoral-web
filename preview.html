@@ -146,7 +146,7 @@
             letter-spacing: -0.01em;
         }
         /* Průlet: sticky scéna, texty za míčem (z 5), míč fixní (z 10), úspěchy jako opona (z 20) */
-        .journey-stage { height: 400vh; position: relative; }
+        .journey-stage { height: 472vh; position: relative; }   /* 4 bloky × 0.72vh + sticky */
         .journey-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 5; }
         .journey-block {
             position: absolute; top: 50%; right: 0; margin-top: 0;
@@ -507,26 +507,30 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- 2. PRŮLET: 3 typografické bloky za míčem (míč = fixní canvas, z-index 10) -->
+    <!-- 2. PRŮLET: 4 typografické bloky (milníky) za míčem (míč = fixní canvas, z-index 10) -->
     <!-- ======================================================================= -->
     <section id="kinetic-journey" class="journey-stage">
         <div class="journey-sticky">
             <div class="journey-block jb-left">
-                <div class="display-condensed text-white">OBRANA V POLI</div>
-                <div class="display-condensed hero-gradient-text">ROZHODUJE ZÁPASY</div>
+                <div class="display-condensed text-white">Český okruh • MEVZA</div>
+                <div class="display-condensed hero-gradient-text">FIVB Beach Pro Tour</div>
             </div>
             <div class="journey-block jb-right">
-                <div class="display-condensed text-white">OD MČR AŽ NA</div>
-                <div class="display-condensed" style="color:#10B981;">SVĚTOVOU TOUR</div>
+                <div class="display-condensed text-white">Systematická příprava</div>
+                <div class="display-condensed" style="color:#10B981;">na sezónu 2027</div>
+            </div>
+            <div class="journey-block jb-left">
+                <div class="display-condensed text-white">Každodenní tréninkový režim</div>
+                <div class="display-condensed" style="color:#FFD400;">Praha &amp; Evropa</div>
             </div>
             <div class="journey-block jb-center">
-                <div class="display-condensed text-white">CÍL SEZÓNA 2027</div>
-                <div class="display-condensed" style="color:#06B6D4;">ELITNÍ ÚROVEŇ</div>
+                <div class="display-condensed text-white">Cíl: stabilní posun</div>
+                <div class="display-condensed" style="color:#06B6D4;">v mezinárodním žebříčku</div>
             </div>
             <div class="jp" data-block="0" data-f="1.0" data-rot="-5" style="right:4vw; left:auto;"><img src="rev.jpg" alt="Příjem v obraně" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
             <div class="jp" data-block="1" data-f="0.9" data-rot="4" style="left:4vw; right:auto;"><img src="hug.jpg" alt="Radost z výhry" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
             <div class="jp" data-block="2" data-f="1.12" data-rot="-3.5" style="left:3vw; right:auto;"><img src="bagr.jpg" alt="Bagr v písku" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
-            <div class="jp" data-block="2" data-f="0.88" data-rot="5.5" style="right:3vw; left:auto;"><img src="svaly.jpg" alt="Příprava" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
+            <div class="jp" data-block="3" data-f="0.88" data-rot="5.5" style="right:3vw; left:auto;"><img src="svaly.jpg" alt="Příprava" loading="lazy"><svg class="jp-pin" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="#dc2626"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg></div>
         </div>
     </section>
 
@@ -628,8 +632,10 @@
             #uspechy .u-hang figure.u-h1 { margin-top: 4rem; }
             #uspechy .u-h1, #uspechy .u-h3, #uspechy .u-h5 { margin-left: 2%; }
             #uspechy .u-h2, #uspechy .u-h4 { margin-right: 2%; }
+            #uspechy .u-hang figure.u-h2, #uspechy .u-hang figure.u-h4 { margin-top: 7rem; }   /* místo pro světelnou bránu nad kartou */
+            #uspechy .u-hang figure.u-h3, #uspechy .u-hang figure.u-h5 { margin-top: 9rem; }   /* brána + obrat nad kartou */
         }
-        #uspechy .u-trail { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 5; }
+        #uspechy .u-trail { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }   /* pod kartami fotek (u-b-inner z 1, později v DOM) → raketa mizí za fotkami */
         @media (min-width: 768px) {
             #uspechy .u-hang figure.u-h2 { margin-top: -80px; margin-right: 7%; }
             #uspechy .u-hang figure.u-h3 { margin-top: -70px; margin-left: 24%; }
@@ -774,10 +780,6 @@
         #uspechy .pq-t { font: 800 .86rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .05em; color: #fff; text-transform: uppercase; }
         #uspechy .pq-l { font: 700 .62rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .14em; color: #67e8f9; text-transform: uppercase; }
         #uspechy .pq-s { margin-top: .2rem; font-size: .6rem; line-height: 1.35; color: #94a3b8; text-transform: none; letter-spacing: .03em; }
-        #uspechy .wp-ring { fill: #04060d; stroke: rgba(255,255,255,.3); stroke-width: 1.5; transition: all .4s; }
-        #uspechy .wp.on .wp-ring { stroke: #fbbf24; fill: rgba(251,191,36,.25); filter: drop-shadow(0 0 6px #fbbf24); }
-        #uspechy .wp-txt { font: 700 9px 'Space Grotesk',sans-serif; letter-spacing: .15em; fill: rgba(255,255,255,.3); transition: fill .4s; }
-        #uspechy .wp.on .wp-txt { fill: #fde68a; }
 
         /* ===== PREMIUM: stadionové PAR/LED reflektory, volumetrické kužely, záblesk, kovové štítky ===== */
         #uspechy .u-hang figure { z-index: 2; }
@@ -839,28 +841,14 @@
             box-shadow: 0 30px 60px rgba(0,0,0,.95), 0 10px 18px rgba(0,0,0,.7), 0 0 calc(90px * var(--lit)) rgba(255,226,170,calc(.3 * var(--lit))),
                         inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.8), inset 1px 0 0 rgba(255,255,255,.08), inset -1px 0 0 rgba(0,0,0,.6); }
         /* letová navigační křivka */
-        #uspechy .wp-pulse { fill: none; stroke: #fbbf24; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-        #uspechy .wp.on .wp-pulse { animation: wpPulse 2.2s ease-out infinite; }
-        @keyframes wpPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.8); opacity: 0; } }
-        #uspechy .wp-core { fill: #e2e8f0; transition: fill .4s; }
-        #uspechy .wp.on .wp-core { fill: #fff; }
-        #uspechy .wp-ring { stroke-dasharray: 3 2.2; }
-        #uspechy .wp.on .wp-ring { stroke-dasharray: none; filter: drop-shadow(0 0 6px #fbbf24) drop-shadow(0 0 14px rgba(251,191,36,.6)); }
-        #uspechy .wp-txt { font-size: 8.5px; }
-        #uspechy .wp-txt-bg { fill: rgba(4,6,13,.82); stroke: rgba(255,255,255,.12); stroke-width: .8; transition: stroke .4s; }
-        #uspechy .wp.on .wp-txt-bg { stroke: rgba(251,191,36,.55); }
-        @media (prefers-reduced-motion: reduce) { #uspechy .dust i, #uspechy .wp.on .wp-pulse { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { #uspechy .dust i { animation: none; } }
 
         /* ===================== VESMÍRNÁ GALERIE „CESTA ZA MEZINÁRODNÍ ŠPIČKOU“ ===================== */
-        /* hluboký vesmír: hvězdy ve 3 vrstvách + jednotlivé blikající hvězdy, mlhovina, meteority s parallaxou */
+        /* hluboký vesmír: pouze hvězdné pole (3 vrstvy + blikající hvězdy) a 3D asteroidy (WebGL) */
         #uspechy .u-b { isolation: isolate; padding-bottom: clamp(15rem, 24vw, 21rem);
-            background: radial-gradient(ellipse 90% 30% at 50% 0%, rgba(30,27,75,.5), transparent 70%), linear-gradient(180deg, #03050c 0%, #050816 46%, #04060f 100%); }
+            background: linear-gradient(180deg, #03050c 0%, #050816 46%, #04060f 100%); }
         #uspechy .u-b-inner { position: relative; z-index: 1; }
         #uspechy .u-space { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; overflow: clip; }
-        #uspechy .sp-neb { position: absolute; inset: 0; opacity: .24;
-            background: radial-gradient(ellipse 46% 16% at 16% 12%, #6d28d9, transparent 72%), radial-gradient(ellipse 38% 14% at 86% 30%, #4c1d95, transparent 70%),
-                        radial-gradient(ellipse 52% 15% at 28% 52%, #1e3a8a, transparent 72%), radial-gradient(ellipse 44% 13% at 80% 70%, #7c3aed, transparent 70%),
-                        radial-gradient(ellipse 60% 14% at 40% 92%, #312e81, transparent 72%); }
         /* hvězdné pole je pinované k obrazovce (sticky) – 3 vrstvy driftují různou rychlostí + paralaxa při scrollu (JS) */
         #uspechy .sp-sky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
         #uspechy .sp-lay { position: absolute; inset: 0; will-change: transform; }
@@ -891,48 +879,6 @@
         #uspechy .sp-tw.g { background: #fff4cc; box-shadow: 0 0 5px 1px rgba(253,230,138,.6); }
         #uspechy .sp-tw.c { background: #e0faff; box-shadow: 0 0 5px 1px rgba(103,232,249,.6); }
         @keyframes spTwinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
-        /* 3D komety: zářící ledové jádro, prostorové halo + prstenec, iontový a prachový chvost; prolétají šikmo v různých hloubkách */
-        #uspechy .sp-cm { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transform-origin: 0 0; will-change: transform, opacity;
-            animation: spComet var(--d, 20s) linear var(--dl, 0s) infinite; }
-        @keyframes spComet {
-            0% { opacity: 0; transform: translate3d(var(--x0), var(--y0), 0) rotate(var(--a)) scale(var(--s)); }
-            5% { opacity: 1; }
-            52% { opacity: 1; }
-            60%, 100% { opacity: 0; transform: translate3d(var(--x1), var(--y1), 0) rotate(var(--a)) scale(var(--s)); }
-        }
-        #uspechy .sp-cm i { position: absolute; display: block; pointer-events: none; }
-        #uspechy .cm-t1 { right: 0; top: -3px; width: 460px; height: 6px; border-radius: 6px; filter: blur(1.2px);
-            background: linear-gradient(90deg, transparent, rgba(56,189,248,.08) 28%, rgba(125,211,252,.5) 76%, rgba(255,255,255,.95)); }
-        #uspechy .cm-t2 { right: 0; top: -15px; width: 380px; height: 30px; border-radius: 30px; filter: blur(9px); opacity: .55;
-            background: linear-gradient(90deg, transparent, rgba(99,102,241,.2) 40%, rgba(125,211,252,.55) 90%, rgba(224,247,255,.8)); }
-        #uspechy .cm-t3 { right: 0; top: -5px; width: 320px; height: 10px; border-radius: 10px; filter: blur(3.5px); transform-origin: 100% 50%; transform: rotate(-8deg); opacity: .8;
-            background: linear-gradient(90deg, transparent, rgba(251,146,60,.1) 45%, rgba(253,230,138,.55)); }
-        #uspechy .cm-halo { left: -52px; top: -52px; width: 104px; height: 104px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(224,247,255,.6), rgba(56,189,248,.2) 36%, rgba(99,102,241,.08) 58%, transparent 72%); }
-        #uspechy .cm-ring { left: -30px; top: -10px; width: 60px; height: 20px; border-radius: 50%; border: 1px solid rgba(186,230,253,.5); transform: rotate(-16deg);
-            box-shadow: 0 0 8px rgba(125,211,252,.45), inset 0 0 6px rgba(125,211,252,.3); }
-        #uspechy .cm-core { left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%;
-            background: radial-gradient(circle at 32% 28%, #fff 0 14%, #e6f9ff 30%, #7dd3fc 58%, #0e7490 100%);
-            box-shadow: 0 0 5px 2px rgba(224,247,255,.95), 0 0 20px 7px rgba(56,189,248,.55), 0 0 56px 18px rgba(99,102,241,.3); }
-        #uspechy .sp-c1 { --x0: 112vw; --y0: -8vh; --x1: -30vw; --y1: 58vh; --a: 156deg; --s: 1.05; --d: 17s; --dl: -4s; }
-        #uspechy .sp-c2 { --x0: -12vw; --y0: 34vh; --x1: 118vw; --y1: 86vh; --a: 20deg; --s: .62; --d: 26s; --dl: -15s; }
-        #uspechy .sp-c3 { --x0: 86vw; --y0: -10vh; --x1: 10vw; --y1: 46vh; --a: 148deg; --s: .8; --d: 21s; --dl: -9s; }
-        #uspechy .sp-c4 { --x0: -8vw; --y0: 6vh; --x1: 104vw; --y1: 62vh; --a: 28deg; --s: 1.28; --d: 14s; --dl: -1s; }
-        @media (max-width: 639px) { #uspechy .sp-c4 { display: none; } #uspechy .sp-cm { margin-top: 0; } }
-        /* meteority / vesmírné úlomky – wrapper dostává parallax z JS, vnitřek pomalu rotuje a pluje */
-        #uspechy .sp-rock { position: absolute; will-change: transform; }
-        #uspechy .sp-rock svg { display: block; width: 100%; height: auto; overflow: visible; animation: spDrift var(--sp, 90s) linear infinite; }
-        #uspechy .sp-r1 { right: 5%; top: 3.5%; width: clamp(46px, 5.6vw, 84px); opacity: .85; --sp: 110s; }
-        #uspechy .sp-r2 { left: 1.5%; top: 24%; width: clamp(34px, 4vw, 60px); opacity: .7; --sp: 75s; }
-        #uspechy .sp-r3 { right: 2.5%; top: 41%; width: clamp(40px, 4.6vw, 70px); opacity: .75; --sp: 140s; }
-        #uspechy .sp-r4 { left: 7%; bottom: 3%; width: clamp(56px, 7.4vw, 118px); opacity: .7; --sp: 160s; }
-        #uspechy .sp-r3 svg { animation-direction: reverse; }
-        @keyframes spDrift { 0% { transform: translate3d(0,0,0) rotate(0deg); } 25% { transform: translate3d(6px,-8px,0) rotate(90deg); } 50% { transform: translate3d(0,-14px,0) rotate(180deg); }
-            75% { transform: translate3d(-6px,-6px,0) rotate(270deg); } 100% { transform: translate3d(0,0,0) rotate(360deg); } }
-        #uspechy .sp-tail { position: absolute; right: 52%; top: 46%; width: 230%; height: 16%; border-radius: 50%; transform-origin: 100% 50%; transform: rotate(32deg);
-            background: linear-gradient(90deg, transparent, rgba(125,211,252,.12) 45%, rgba(186,230,253,.32) 80%, rgba(253,230,138,.55)); filter: blur(2px); }
-        @media (max-width: 767px) { #uspechy .sp-rock { opacity: .45; } }
-
         /* 5 fotek: čisté tmavé sklo (glassmorphism) se světelným odleskem na horní hraně */
         #uspechy .u-hang .u-card { padding: 10px; border-radius: 14px;
             background: rgba(10,13,22,.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -985,7 +931,7 @@
         #uspechy .trail-tail { transition: opacity .4s ease; }
 
         /* mini vesmírná přistávací základna (Landing Pad / Space Outpost) */
-        #uspechy .lp { position: absolute; z-index: 4; right: clamp(.5rem, 5vw, 7rem); bottom: clamp(1.25rem, 2.6vw, 2.4rem); width: clamp(210px, 21vw, 290px); pointer-events: none; }
+        #uspechy .lp { position: absolute; z-index: 0; right: clamp(.5rem, 5vw, 7rem); bottom: clamp(1.25rem, 2.6vw, 2.4rem); width: clamp(210px, 21vw, 290px); pointer-events: none; }
         #uspechy .lp-svg { display: block; width: 100%; height: auto; overflow: visible; }
         #uspechy .lp-guide { position: absolute; left: 50%; bottom: 33%; width: 34%; height: 115%; margin-left: -17%; opacity: 0; transition: opacity .6s ease;
             background: linear-gradient(0deg, rgba(103,232,249,.32), rgba(103,232,249,.08) 55%, transparent);
@@ -1021,11 +967,30 @@
         #uspechy .lp-st i { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 8px #f59e0b; animation: lpBlink 1.1s steps(1, end) infinite; }
         #uspechy .rk-landed .lp-st { color: #fde68a; border-color: rgba(251,191,36,.6); box-shadow: 0 0 0 4px rgba(34,197,94,.1), 0 0 24px rgba(251,191,36,.35); }
         #uspechy .rk-landed .lp-st i { background: #22c55e; box-shadow: 0 0 10px #22c55e, 0 0 3px #bbf7d0; animation: none; }
+        #uspechy .u-sub { max-width: 38rem; margin: 1.4rem 0 clamp(7.5rem, 12vw, 11rem); color: #94a3b8; font-size: clamp(.92rem, 1.25vw, 1.08rem); line-height: 1.6; }
+        /* 3D asteroidy (WebGL) – pinované k obrazovce za fotkami a texty */
+        #uspechy .sp-ast { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        /* světelné kruhové brány (portal gates): zadní polovina pod raketou, přední nad raketou */
+        #uspechy .gt-glow { fill: none; stroke: #22d3ee; stroke-width: 7; opacity: .22; filter: blur(3px); transition: opacity .45s ease, stroke .45s ease, stroke-width .45s ease; }
+        #uspechy .gt-core { fill: none; stroke: #67e8f9; stroke-width: 2.4; stroke-linecap: round; transition: stroke .45s ease, stroke-width .45s ease; }
+        #uspechy .gt-hi { fill: none; stroke: #fff; stroke-width: .8; opacity: .55; stroke-linecap: round; }
+        #uspechy .gt-film { fill: url(#gateFilm); opacity: .35; transition: opacity .45s ease; }
+        #uspechy .gt-back { opacity: .6; }
+        #uspechy .gt-node { fill: #e0f7ff; filter: drop-shadow(0 0 3px #22d3ee); transition: fill .45s ease; }
+        #uspechy .gate.on .gt-core { stroke: #fde68a; }
+        #uspechy .gate.on .gt-glow { stroke: #fbbf24; opacity: .38; }
+        #uspechy .gate.on .gt-node { fill: #fde68a; }
+        #uspechy .gate.pass .gt-glow { opacity: .95; stroke-width: 13; stroke: #fde68a; }
+        #uspechy .gate.pass .gt-core { stroke: #fff; stroke-width: 3.2; }
+        #uspechy .gate.pass .gt-film { opacity: .9; }
+        #uspechy .gt-txt { font: 700 8.5px 'Space Grotesk', sans-serif; letter-spacing: .15em; fill: rgba(226,232,240,.45); transition: fill .4s; }
+        #uspechy .gt-txt-bg { fill: rgba(4,6,13,.82); stroke: rgba(103,232,249,.22); stroke-width: .8; transition: stroke .4s; }
+        #uspechy .gate.on .gt-txt { fill: #fde68a; }
+        #uspechy .gate.on .gt-txt-bg { stroke: rgba(251,191,36,.55); }
         @media (prefers-reduced-motion: reduce) {
-            #uspechy .sp-s1, #uspechy .sp-s2, #uspechy .sp-s3, #uspechy .sp-tw, #uspechy .sp-rock svg, #uspechy .sp-cm, #uspechy .truss::before, #uspechy .rk-fl,
+            #uspechy .sp-s1, #uspechy .sp-s2, #uspechy .sp-s3, #uspechy .sp-tw, #uspechy .truss::before, #uspechy .rk-fl,
             #uspechy .lp-ring, #uspechy .lp-bcn, #uspechy .lp-bcn-glow, #uspechy .lp-tip, #uspechy .lp-st i, #uspechy .rk-landed .lp-puff { animation: none; }
             #uspechy .sp-tw { opacity: .7; }
-            #uspechy .sp-cm { display: none; }
         }
     </style>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1061,41 +1026,16 @@
 <ellipse cx="30" cy="47" rx="2.2" ry=".75" fill="#a5f3fc" opacity=".85"/>
 <ellipse cx="25.4" cy="45.9" rx="3.8" ry=".7" fill="#fff" opacity=".35"/>
 </symbol>
-<!-- meteority a vesmírné úlomky v pozadí galerie -->
-<radialGradient id="spRockG" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="#727a88"/><stop offset=".42" stop-color="#3a414f"/><stop offset=".8" stop-color="#171b25"/><stop offset="1" stop-color="#0a0d14"/></radialGradient>
-<radialGradient id="spRockH" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#8a7f73"/><stop offset=".45" stop-color="#4a4038"/><stop offset="1" stop-color="#110e0c"/></radialGradient>
-<radialGradient id="spCrater" cx=".62" cy=".68" r=".75"><stop offset="0" stop-color="#090c12"/><stop offset=".7" stop-color="#1d2330"/><stop offset="1" stop-color="#4b5563"/></radialGradient>
-<linearGradient id="spPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset=".5" stop-color="#172554"/><stop offset="1" stop-color="#0b1330"/></linearGradient>
-<symbol id="spRockA" viewBox="0 0 100 100" overflow="visible">
-<path d="M24 16 C36 6 58 4 74 12 C88 20 95 36 92 54 C90 72 78 86 60 92 C42 97 22 90 12 76 C3 62 5 44 11 32 C14 25 18 20 24 16 Z" fill="url(#spRockG)"/>
-<ellipse cx="42" cy="38" rx="12" ry="9.5" fill="url(#spCrater)"/><path d="M31 37 C33 30 44 27 51 32" stroke="#9aa3b2" stroke-width="1.2" fill="none" opacity=".5"/>
-<ellipse cx="66" cy="60" rx="8" ry="6.5" fill="url(#spCrater)"/><path d="M59 58 C61 54 68 53 72 56" stroke="#9aa3b2" stroke-width="1" fill="none" opacity=".45"/>
-<ellipse cx="36" cy="70" rx="5.5" ry="4.2" fill="url(#spCrater)"/><circle cx="70" cy="30" r="3.2" fill="url(#spCrater)"/><circle cx="54" cy="80" r="2.6" fill="url(#spCrater)"/>
-<g fill="#cbd5e1" opacity=".35"><circle cx="58" cy="22" r=".9"/><circle cx="26" cy="54" r=".8"/><circle cx="80" cy="44" r=".7"/><circle cx="47" cy="58" r=".7"/></g>
-<path d="M14 34 C20 20 34 9 52 7.5" stroke="#7dd3fc" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round"/>
-<path d="M88 64 C82 80 70 89 56 92" stroke="#fbbf24" stroke-width="1.4" fill="none" opacity=".35" stroke-linecap="round"/>
-</symbol>
-<symbol id="spRockB" viewBox="0 0 100 100" overflow="visible">
-<path d="M18 44 L34 16 L62 10 L84 26 L90 50 L76 74 L50 88 L26 80 L12 62 Z" fill="url(#spRockH)" stroke="#0a0806" stroke-width="1" stroke-linejoin="round"/>
-<path d="M34 16 L46 40 L62 10 M46 40 L90 50 M46 40 L26 80 M46 40 L12 62" stroke="#0b0907" stroke-width="1.1" opacity=".55" fill="none"/>
-<path d="M34 16 L46 40 L18 44 Z" fill="#a39684" opacity=".28"/><path d="M62 10 L84 26 L46 40 Z" fill="#c4b8a6" opacity=".18"/>
-<ellipse cx="62" cy="58" rx="7" ry="5" fill="#120f0c" opacity=".7"/><circle cx="36" cy="58" r="3" fill="#120f0c" opacity=".7"/>
-<path d="M18 44 L34 16 L62 10" stroke="#7dd3fc" stroke-width="1.5" fill="none" opacity=".4" stroke-linejoin="round"/>
-</symbol>
-<symbol id="spDebris" viewBox="0 0 100 100" overflow="visible">
-<path d="M14 34 L66 20 L72 30 L64 34 L74 44 L68 52 L22 66 Z" fill="url(#spPanel)" stroke="#d4a537" stroke-width="1.6" stroke-linejoin="round"/>
-<g stroke="#60a5fa" stroke-width=".7" opacity=".55"><path d="M27 30.5 L35 61.8 M40 27 L48 58 M53 23.5 L61 54.2"/><path d="M17.5 44.5 L68 31 M20 55 L70 42"/></g>
-<path d="M18 38 L60 26.6" stroke="#bfdbfe" stroke-width="1.2" opacity=".35"/>
-<path d="M68 52 L80 58 L88 56" stroke="#9ca3af" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="80" cy="58" r="3" fill="#4b5563" stroke="#d1d5db" stroke-width="1"/>
-<path d="M74 44 L80 47 L78 51" stroke="#d4a537" stroke-width="1.2" fill="none"/><circle cx="88" cy="56" r="1.6" fill="#f43f5e"/>
-</symbol>
 </defs></svg>
 <section id="uspechy" class="curtain">
 
         <!-- ČÁST A: 50/50 split-screen -->
         <div class="u-split" id="u-split">
             <div class="u-left">
-                <h2 class="u-big u-lit text-white" style="font-size: clamp(3.5rem, 8vw, 8rem);">Klíčové<br><span style="color:#06B6D4">úspěchy</span></h2>
+                <div>
+                    <h2 class="u-big u-lit text-white" style="font-size: clamp(2.8rem, 6.2vw, 6.4rem);">Dosavadní výsledky<br><span style="color:#06B6D4">a milníky</span></h2>
+                    <p class="text-sm sm:text-base text-slate-400 max-w-md mt-6 leading-relaxed">Přehled klíčových turnajů, které tvoří základ pro další mezinárodní sezónu.</p>
+                </div>
 
                 <div>
                     <div class="u-row u-link is-on" data-card="0" tabindex="0" role="button" aria-controls="u-stack" aria-pressed="true">
@@ -1106,7 +1046,7 @@
                     <div class="u-row">
                         <div class="u-badge"><i data-lucide="globe" class="w-6 h-6"></i></div>
                         <div><h3 class="font-display text-xl font-bold text-white">2. místo – MEVZA Kypr</h3>
-                        <p class="text-sm text-slate-400 mt-1">Stříbro na středoevropském šampionátu juniorů do 20 let.</p></div>
+                        <p class="text-sm text-slate-400 mt-1">Stříbro na turnaji středoevropské série MEVZA na Kypru.</p></div>
                     </div>
                     <div class="u-row">
                         <div class="u-badge"><i data-lucide="trophy" class="w-6 h-6"></i></div>
@@ -1125,7 +1065,7 @@
                     </div>
                 </div>
 
-                <p class="u-big u-lit text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Žádné náhody.<br><span style="color:#06B6D4">Čistá dřina.</span></p>
+                <p class="u-big u-lit text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Od juniorských medailí<br><span style="color:#06B6D4">k FIVB Pro Tour.</span></p>
             </div>
             <div class="u-right">
                 <div class="u-right-sticky us-scene" id="us-scene">
@@ -1140,10 +1080,10 @@
                             <i class="us-glare" aria-hidden="true"></i>
                             <figcaption class="us-badge"><span class="us-ico" aria-hidden="true">🌍</span><span><b>FIVB PRO TOUR • MAIN DRAW</b><small>Futures – postup z kvalifikace</small></span></figcaption>
                         </figure>
-                        <figure class="us-card" data-i="2" aria-label="MČR – bronz">
-                            <img src="vyhra.jpg" alt="David Vyoral se spoluhráčem s medailemi z MČR" loading="lazy" decoding="async" style="object-position:center 40%">
+                        <figure class="us-card" data-i="2" aria-label="Letní pohár – bronz">
+                            <img src="vyhra.jpg" alt="David Vyoral se Šimonem s bronzovými medailemi z Letního poháru" loading="lazy" decoding="async" style="object-position:center 40%">
                             <i class="us-glare" aria-hidden="true"></i>
-                            <figcaption class="us-badge"><span class="us-ico" aria-hidden="true">🥉</span><span><b>MČR • BRONZ</b><small>První společný turnaj – medaile</small></span></figcaption>
+                            <figcaption class="us-badge"><span class="us-ico" aria-hidden="true">🥉</span><span><b>LETNÍ POHÁR • BRONZ</b><small>První společný turnaj se Šimonem – 3. místo</small></span></figcaption>
                         </figure>
                     </div>
                     <div class="us-nav">
@@ -1151,7 +1091,7 @@
                         <div class="us-dots" role="tablist" aria-label="Vybrat fotku">
                             <button type="button" class="us-dot on" data-i="0" role="tab" aria-selected="true" aria-label="MČR U20 – stříbro"></button>
                             <button type="button" class="us-dot" data-i="1" role="tab" aria-selected="false" aria-label="FIVB Pro Tour – main draw"></button>
-                            <button type="button" class="us-dot" data-i="2" role="tab" aria-selected="false" aria-label="MČR – bronz"></button>
+                            <button type="button" class="us-dot" data-i="2" role="tab" aria-selected="false" aria-label="Letní pohár – bronz"></button>
                         </div>
                         <button type="button" class="us-arrow" id="us-next" aria-label="Další fotka"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
                     </div>
@@ -1161,23 +1101,15 @@
 
         <!-- ČÁST B: asymetrická galerie + 3sloupcová mřížka -->
         <div class="u-b">
-            <!-- VESMÍRNÉ POZADÍ: mlhovina, vícevrstvé hvězdy, meteority s parallaxou -->
+            <!-- VESMÍRNÉ POZADÍ: vícevrstvé hvězdné pole + 3D asteroidy (WebGL canvas) -->
             <div class="u-space" aria-hidden="true">
-                <div class="sp-neb"></div>
                 <div class="sp-sky">
                     <div class="sp-lay" data-r="0.12"><div class="sp-stars sp-s1"></div></div>
                     <div class="sp-lay" data-r="0.3"><div class="sp-stars sp-s2"></div></div>
                     <div class="sp-lay" data-r="0.55"><div class="sp-stars sp-s3"></div></div>
-                    <div class="sp-cm sp-c1"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
-                    <div class="sp-cm sp-c2"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
-                    <div class="sp-cm sp-c3"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
-                    <div class="sp-cm sp-c4"><i class="cm-t2"></i><i class="cm-t3"></i><i class="cm-t1"></i><i class="cm-halo"></i><i class="cm-ring"></i><i class="cm-core"></i></div>
+                    <canvas class="sp-ast" id="sp-ast" aria-hidden="true"></canvas>
                 </div>
                 <div class="sp-tws" id="sp-tws"></div>
-                <div class="sp-rock sp-r1" data-sp="0.16"><i class="sp-tail"></i><svg viewBox="0 0 100 100"><use href="#spRockA"/></svg></div>
-                <div class="sp-rock sp-r2" data-sp="-0.12"><svg viewBox="0 0 100 100"><use href="#spRockB"/></svg></div>
-                <div class="sp-rock sp-r3" data-sp="0.22"><svg viewBox="0 0 100 100"><use href="#spDebris"/></svg></div>
-                <div class="sp-rock sp-r4" data-sp="-0.09"><svg viewBox="0 0 100 100"><use href="#spRockA"/></svg></div>
             </div>
             <!-- SVĚTELNÁ DRÁHA: průlet nad 5 fotkami → koridor → přistání na základně -->
             <svg class="u-trail" aria-hidden="true">
@@ -1193,8 +1125,9 @@
                     <linearGradient id="rkFlameO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".25" stop-color="#fbbf24"/><stop offset=".6" stop-color="#f97316" stop-opacity=".8"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient>
                     <linearGradient id="rkFlameI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#a5f3fc"/><stop offset=".75" stop-color="#22d3ee" stop-opacity=".7"/><stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/></linearGradient>
                     <radialGradient id="rkGlow"><stop offset="0" stop-color="#fff7d6" stop-opacity=".95"/><stop offset=".4" stop-color="#fbbf24" stop-opacity=".45"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="gateFilm"><stop offset="0" stop-color="#e0f7ff" stop-opacity=".0"/><stop offset=".7" stop-color="#67e8f9" stop-opacity=".18"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".55"/></radialGradient>
                 </defs>
-                <g id="trailWps"></g>
+                <g id="gateBack"></g>
                 <path id="trailBase" fill="none" stroke="rgba(148,163,184,0.3)" stroke-width="1.6" stroke-dasharray="0.1 9" stroke-linecap="round"/>
                 <path id="trailHalo" fill="none" stroke="url(#trailGrad)" stroke-width="12" stroke-linecap="round" opacity=".14" style="filter:blur(4px)"/>
                 <path id="trailActive" fill="none" stroke="url(#trailGrad)" stroke-width="2.6" stroke-linecap="round" filter="url(#trailGlow)"/>
@@ -1229,6 +1162,7 @@
                         <path d="M-3.6 -14 C-4.7 -6 -4.7 3 -4.1 11.5" stroke="#fff" stroke-width="1.1" opacity=".6" fill="none" stroke-linecap="round"/>
                     </g>
                 </g>
+                <g id="gateFront"></g>
             </svg>
             <!-- MINI VESMÍRNÁ ZÁKLADNA: přistávací plošina, naváděcí majáky, komunikační věž, světelný kruh -->
             <div class="lp" id="lp" aria-hidden="true">
@@ -1282,6 +1216,7 @@
             </div>
             <div class="u-b-inner" id="galerie">
                 <h2 class="u-big u-lit" style="font-size: clamp(2.8rem, 7vw, 7rem);">Cesta za<br><span style="color:#fff;text-shadow:4px 4px 0 #0e7490">mezinárodní špičkou</span></h2>
+                <p class="u-sub">Od prvních společných startů v Česku přes zahraniční kempy až po turnaje FIVB.</p>
 
                 <div class="u-hang">
                     <figure class="u-h1" data-par="0.10">
@@ -1314,7 +1249,7 @@
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg4)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/5"><img src="vyhra.jpg" loading="lazy" decoding="async" alt="Medailové radosti" style="object-position:center 30%"></div>
                         </div>
-                        <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 04</span><span class="pq-t">První společný turnaj – Letní pohár (bronz)</span><span class="pq-l">Česko · 3. místo</span><span class="pq-s">Premiéra se Šimonem a hned 3. místo na letním poháru</span></figcaption>
+                        <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 04</span><span class="pq-t">První společný turnaj – Letní pohár (bronz)</span><span class="pq-l">Česko · 3. místo</span><span class="pq-s">Společná premiéra se Šimonem – 3. místo na Letním poháru</span></figcaption>
                     </figure>
                     <figure class="u-h5" data-par="0.10">
                         <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
@@ -1328,25 +1263,25 @@
 
                 <div class="text-center relative" style="margin-top: clamp(6rem, 12vw, 11rem);">
                     <h2 class="u-big u-lit relative inline-block" style="font-size: clamp(2.8rem, 8vw, 8.5rem);">
-                        Každý turnaj<br>posouvá hranice
+                        Medaile<br>a mezinárodní starty
                         <span class="u-pill" style="top:-6%;left:-4%;background:#fff;color:#050914;transform:rotate(-8deg)">MČR U22</span>
                         <span class="u-pill" style="top:42%;right:-6%;background:#050914;color:#06B6D4;border:1px solid #06B6D4;transform:rotate(6deg)">MEVZA</span>
                         <span class="u-pill" style="bottom:-8%;left:12%;background:#10B981;color:#050914;transform:rotate(-4deg)">PRO TOUR</span>
                     </h2>
-                    <p class="u-slide max-w-xl mx-auto mt-10 text-slate-700 text-sm sm:text-base">Od juniorských mistrovství po světový okruh FIVB – každý start je další krok k pořádné špičce.</p>
+                    <p class="u-slide max-w-xl mx-auto mt-10 text-slate-700 text-sm sm:text-base">Dvě stříbrné medaile z mistrovství ČR juniorů a postup do hlavní soutěže FIVB Beach Pro Tour Futures v Brně.</p>
                 </div>
 
                 <div class="u-grid3">
                     <article class="u-col">
                         <span class="u-num u-slide">01</span>
                         <h3 class="u-slide font-display text-2xl font-bold mt-4">Vicemistr ČR U22</h3>
-                        <p class="u-slide text-sm text-slate-700 mt-2 mb-5">Stříbro z mistrovství republiky juniorů do 22 let. Výsledek týmové práce a tvrdé přípravy.</p>
+                        <p class="u-slide text-sm text-slate-700 mt-2 mb-5">Stříbro z mistrovství České republiky juniorů do 22 let.</p>
                         <div class="u-photo"><img src="images/mcr-u22.jpg" loading="lazy" decoding="async" alt="Vicemistr ČR U22" style="object-position:center 12%"></div>
                     </article>
                     <article class="u-col">
                         <span class="u-num u-slide">02</span>
                         <h3 class="u-slide font-display text-2xl font-bold mt-4">Vicemistr ČR U20</h3>
-                        <p class="u-slide text-sm text-slate-700 mt-2 mb-5">Druhé místo na MČR juniorů do 20 let. Další medaile a důkaz stabilní výkonnosti.</p>
+                        <p class="u-slide text-sm text-slate-700 mt-2 mb-5">Druhé místo na mistrovství České republiky juniorů do 20 let.</p>
                         <div class="u-photo"><img src="images/mcr-u20.jpg" loading="lazy" decoding="async" alt="Vicemistr ČR U20" style="object-position:center 18%"></div>
                     </article>
                     <article class="u-col">
@@ -1449,7 +1384,7 @@
     <script>
         (() => {
             const pars = [...document.querySelectorAll('#uspechy [data-par]')];
-            const trailSvg = document.querySelector('#uspechy .u-trail'), trailBase = document.getElementById('trailBase'), trailActive = document.getElementById('trailActive'), trailBall = document.getElementById('trailBall'), trailGrad = document.getElementById('trailGrad'), trailHalo = document.getElementById('trailHalo'), trailContrail = document.getElementById('trailContrail'), trailWps = document.getElementById('trailWps'), contrailGrad = document.getElementById('contrailGrad');
+            const trailSvg = document.querySelector('#uspechy .u-trail'), trailBase = document.getElementById('trailBase'), trailActive = document.getElementById('trailActive'), trailBall = document.getElementById('trailBall'), trailGrad = document.getElementById('trailGrad'), trailHalo = document.getElementById('trailHalo'), trailContrail = document.getElementById('trailContrail'), gateBack = document.getElementById('gateBack'), gateFront = document.getElementById('gateFront'), contrailGrad = document.getElementById('contrailGrad');
             const rowsEl = [...document.querySelectorAll('#uspechy .u-row, #uspechy .u-slide')];
             const io = new IntersectionObserver((es) => {
                 es.forEach(e => { if (e.isIntersecting) { const n = rowsEl.indexOf(e.target); e.target.style.transitionDelay = (e.target.classList.contains('u-slide') ? [...e.target.parentElement.querySelectorAll('.u-slide')].indexOf(e.target) : n % 4) * 120 + 'ms'; e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -1459,7 +1394,7 @@
             const tails = [...document.querySelectorAll('#uspechy .trail-tail')];
             const rocket = document.getElementById('trailRocket'), throttle = document.getElementById('rkThrottle');
             const padSvg = document.querySelector('#uspechy .lp-svg'), padTxt = document.getElementById('lp-st-t');
-            const rocks = [...document.querySelectorAll('#uspechy .sp-rock')], lays = [...document.querySelectorAll('#uspechy .sp-lay')];
+            const lays = [...document.querySelectorAll('#uspechy .sp-lay')];
             const cards = pars.map(el => el.querySelector('.u-card'));
             const wpNames = pars.map(el => { const l = el.querySelector('.pq-l'); return l ? l.textContent.split('·')[0].trim().toUpperCase() : ''; });
             // jednotlivé jemně blikající hvězdy, náhodně rozeseté po celé galerii
@@ -1476,7 +1411,7 @@
             const PAD_CX = 140 / 280, PAD_CY = 100 / 150;   // střed světelného kruhu ve viewBoxu základny
             const LEG = 21.6;                                // od těžiště rakety k patkám podvozku
             const f1 = v => v.toFixed(1), smooth = t => t * t * (3 - 2 * t);
-            let pathKey = '', L = 0, lastS = -1, landed = null, approach = null, hovering = null, rockY = null;
+            let pathKey = '', L = 0, lastS = -1, landed = null, approach = null, hovering = null, anch = [], sGate = [];
             const tick = () => {
                 const vh = window.innerHeight;
                 const br = ub.getBoundingClientRect();
@@ -1486,66 +1421,98 @@
                     const d = (b.top + b.height / 2 - vh / 2);
                     el.style.transform = `translate3d(0, ${(d * parseFloat(el.dataset.par) * 0.4).toFixed(1)}px, 0)`;
                 });
-                // meteority: lehký parallax, každý úlomek vlastní rychlostí (hloubka)
-                if (!rockY) rockY = rocks.map(r => r.offsetTop + r.offsetHeight / 2);
-                rocks.forEach((r, i) => { r.style.transform = `translate3d(0, ${f1((br.top + rockY[i] - vh / 2) * parseFloat(r.dataset.sp))}px, 0)`; });
                 // hvězdné vrstvy: pinované k obrazovce, při scrollu driftují různou rychlostí (smyčka = perioda dlaždice)
                 lays.forEach(l => { const t = parseFloat(getComputedStyle(l.firstElementChild).getPropertyValue('--t')) || 240; l.style.transform = `translate3d(0, ${f1((((br.top * parseFloat(l.dataset.r)) % t) + t) % t)}px, 0)`; });
-                // Navigační křivka: průletové body nad světelným nosníkem každého rámu → koridor u okraje → základna
+                // Navigační křivka: světelná brána nad každou fotkou → oblouk za kartu (u 2. a 4. fotky raketa zajede za kartu a níž se vynoří) → koridor → přistání
                 const W = br.width, H = br.height, clampX = x => Math.min(Math.max(x, 12), W - 12), sc = W < 640 ? .8 : 1;
-                const R = 30 * sc, R2 = 36 * sc;                   // poloměr slalomového oblouku kolem terče / přistávací otočky
-                const pts = cards.map(c => { const b = c.getBoundingClientRect(); return { x: b.left + b.width / 2 - br.left, y: b.top - 56 - br.top }; });
-                const last = pts[pts.length - 1];
-                const ir = inner.getBoundingClientRect(), innerR = ir.right - br.left, innerB = ir.bottom - br.top;
+                const R2 = 36 * sc, RHO = 36 * sc, GA = 30 * sc, GB = GA * .38;   // přistávací otočka / obrat nad kartou / poloosy brány
+                const ir = inner.getBoundingClientRect(), innerR = ir.right - br.left, innerB = ir.bottom - br.top, midX = (ir.left + ir.right) / 2 - br.left;
+                const cr = cards.map(c => { const b = c.getBoundingClientRect(); return { l: b.left - br.left, r: b.right - br.left, t: b.top - br.top, w: b.width, h: b.height, cx: b.left + b.width / 2 - br.left }; });
+                const outs = cr.map((c, i) => Math.sign(c.cx - midX) || (i % 2 ? 1 : -1));            // strana fotky (−1 vlevo, +1 vpravo) = směr průletu bránou
+                const hid = cr.map((_, i) => i % 2 === 1);                                              // za kartu zajede u 2. a 4. fotky
+                const gates = cr.map((c, i) => ({ x: c.cx, y: hid[i] ? c.t - 56 * sc : c.t - 48 * sc - 2 * RHO }));       // obrat nad kartou končí nad nosníkem projektorů
                 const xLane = Math.min(W - 12, innerR + Math.max(10, Math.min((W - innerR) * 0.5, 56)));
                 const figBottom = pars[pars.length - 1].getBoundingClientRect().bottom - br.top;
                 const pr = padSvg.getBoundingClientRect();
                 const T = { x: pr.left - br.left + pr.width * PAD_CX, y: pr.top - br.top + pr.height * PAD_CY - LEG * sc };   // dosednutí
-                const F = v => +v.toFixed(1), Pp = p => `${f1(p.x)} ${f1(p.y)}`;
-                // strana oblouku kolem každého terče: střídavě vlevo / vpravo (zig-zag fotek), bs = směr vjezdu do oblouku (−1 doleva, +1 doprava)
-                const b0 = pts.length > 1 && pts[1].x < pts[0].x ? 1 : -1, bs = pts.map((_, i) => i % 2 ? -b0 : b0);
+                const F = v => +v.toFixed(1), Pp = p => `${f1(p.x)} ${f1(p.y)}`, nrm = (x, y) => { const l = Math.hypot(x, y) || 1; return { x: x / l, y: y / l }; };
+                // skladba křivky: každý úsek nese i svou délku (kotvy scrollu se počítají bez dotazů na DOM)
+                let d = '', len = 0;
+                const A = [], sG = [];
+                const anchor = y => A.push({ s: len, y: A.length ? Math.max(y, A[A.length - 1].y + 1) : y });
+                const cubic = (a, c1, c2, b) => {
+                    let px = a.x, py = a.y;
+                    for (let k = 1; k <= 24; k++) { const t = k / 24, u = 1 - t, x = u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x, y = u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y; len += Math.hypot(x - px, y - py); px = x; py = y; }
+                    d += ` C${Pp(c1)} ${Pp(c2)} ${Pp(b)}`;
+                };
+                const herm = (a, ha, b, hb, f = .42) => { const k = Math.hypot(b.x - a.x, b.y - a.y) * f; cubic(a, { x: a.x + ha.x * k, y: a.y + ha.y * k }, { x: b.x - hb.x * k, y: b.y - hb.y * k }, b); };
+                const semi = (a, b, sw) => { const r = Math.hypot(F(b.x) - F(a.x), F(b.y) - F(a.y)) / 2; d += ` A${r} ${r} 0 0 ${sw} ${Pp(b)}`; len += Math.PI * r; };
+                const line = (a, b) => { d += ` L${Pp(b)}`; len += Math.hypot(b.x - a.x, b.y - a.y); };
+                const P0 = { x: clampX(gates[0].x - outs[0] * 220 * sc), y: Math.max(gates[0].y - 70, 0) };
+                d = `M${Pp(P0)}`; anchor(P0.y);
+                let prev = P0, prevH = nrm(outs[0], .25);
+                cr.forEach((c, i) => {
+                    const o = outs[i], G = gates[i], hG = { x: o, y: 0 }, xin = o > 0 ? c.l : c.r;
+                    herm(prev, prevH, G, hG); sG.push(len); anchor(G.y);                                  // průlet středem brány (směrem ven od středu stránky)
+                    if (hid[i]) {
+                        const D = { x: c.cx + o * .28 * c.w, y: c.t + .3 * c.h }, hD = { x: 0, y: 1 };   // oblouk dolů za kartu (raketa je pod kartou → zmizí)
+                        const X = { x: xin, y: c.t + .82 * c.h }, hX = nrm(-o * .8, .6);                // vynoření u spodního vnitřního rohu karty
+                        herm(G, hG, D, hD); herm(D, hD, X, hX);
+                        prev = X; prevH = hX;
+                    } else {
+                        const Bv = { x: G.x, y: G.y + 2 * RHO };                                       // ladný obrat nad kartou (půlkruh na vnější straně)
+                        semi(G, Bv, o > 0 ? 1 : 0);
+                        const C = { x: xin - o * (.1 * c.w + 34 * sc), y: c.t + .14 * c.h }, hC = nrm(-o * .45, .9);   // kolem vnitřního horního rohu karty (za koncem nosníku)
+                        herm(Bv, { x: -o, y: 0 }, C, hC);
+                        prev = C; prevH = hC;
+                    }
+                });
                 // závěr: koridor → S-křivka → půlkruhová přistávací otočka (180°) nad plošinou → výstup tryskou dolů → svislý sestup na střed
                 const rise = .9 * R2, x1 = T.x - 2 * R2;
                 let y0 = Math.max(T.y - Math.max(2.4 * R2, 130 * sc), innerB + rise + 8);
                 y0 = Math.min(y0, T.y - 2.2 * R2);
-                const E = { x: xLane, y: Math.max(last.y + 140, figBottom + 12) };                                          // vstup do koridoru
-                const B = { x: xLane, y: Math.max(E.y + 30, Math.min(innerB + 6, y0 - 70)) };                               // konec koridoru
+                const E = { x: xLane, y: Math.max(prev.y + 140, figBottom + 12) };                                            // vstup do koridoru
+                const B = { x: xLane, y: Math.max(E.y + 30, Math.min(innerB + 6, y0 - 70)) };                                 // konec koridoru
                 y0 = Math.max(y0, B.y + 60);
-                const P0 = { x: clampX(pts[0].x - bs[0] * 190), y: Math.max(pts[0].y - R - 80, 0) };
-                const Tp = i => ({ x: pts[i].x, y: pts[i].y - R }), Bp = i => ({ x: pts[i].x, y: pts[i].y + R });
-                // S-spoj s vodorovnými tečnami (stejný směr na obou koncích → plynulé napojení na oblouky)
-                const sC = (a, b, h) => { const k = Math.max(Math.abs(b.x - a.x) * .5, 30); return ` C${f1(a.x + h * k)} ${f1(a.y)} ${f1(b.x - h * k)} ${f1(b.y)} ${Pp(b)}`; };
-                const semi = (a, b, sw) => ` A${Math.hypot(F(b.x) - F(a.x), F(b.y) - F(a.y)) / 2} ${Math.hypot(F(b.x) - F(a.x), F(b.y) - F(a.y)) / 2} 0 0 ${sw} ${Pp(b)}`;
-                let d = `M${Pp(P0)}` + sC(P0, Tp(0), bs[0]);
-                pts.forEach((_, i) => { d += semi(Tp(i), Bp(i), bs[i] > 0 ? 1 : 0); if (i < pts.length - 1) d += sC(Bp(i), Tp(i + 1), bs[i + 1]); });   // slalomový oblouček kolem každého terče
-                const Bl = Bp(pts.length - 1), hx = -bs[pts.length - 1], kx = Math.max(Math.abs(E.x - Bl.x) * .55, 30), ky = (E.y - Bl.y) * .55;
-                d += ` C${f1(Bl.x + hx * kx)} ${f1(Bl.y)} ${f1(E.x)} ${f1(E.y - ky)} ${Pp(E)}`;                              // oblouk do koridoru
-                d += ` L${Pp(B)}`;                                                                                           // koridor
-                const dyC = y0 - B.y, xs = F(x1), y0r = F(y0), rr = R2, xe = F(xs + 2 * R2), apexY = F(y0 - rise);
-                d += ` C${f1(B.x)} ${f1(B.y + dyC * .5)} ${f1(xs)} ${f1(y0 - dyC * .5)} ${f1(xs)} ${f1(y0r)}`;              // stočení nad plošinu
-                const rrr = (xe - xs) / 2;
-                d += ` A${rrr} ${rrr} 0 0 0 ${f1(xe)} ${f1(y0r)}`;                                                          // přistávací otočka o 180° (tryska se srovná dolů)
-                d += ` L${f1(xe)} ${f1(apexY)} L${f1(xe)} ${f1(T.y)}`;                                                       // dosažení vrcholu → svislý sestup na střed plošiny
-                const Lf = Math.PI * rrr + (y0r - apexY) + (T.y - apexY);                                                    // délka závěru (otočka + výstup + sestup)
+                herm(prev, prevH, E, { x: 0, y: 1 }, .5); anchor(E.y);
+                line(E, B); anchor(B.y);
+                const xs = F(x1), y0r = F(y0), xe = F(xs + 2 * R2), apexY = F(y0 - rise), rrr = (xe - xs) / 2;
+                cubic(B, { x: B.x, y: B.y + (y0 - B.y) * .5 }, { x: xs, y: y0 - (y0 - B.y) * .5 }, { x: xs, y: y0r });          // stočení nad plošinu
+                const sS0m = len; anchor(y0r);
+                d += ` A${rrr} ${rrr} 0 0 0 ${f1(xe)} ${f1(y0r)}`; len += Math.PI * rrr;                                     // přistávací otočka o 180° (tryska se srovná dolů)
+                d += ` L${f1(xe)} ${f1(apexY)} L${f1(xe)} ${f1(T.y)}`; len += (y0r - apexY) + (T.y - apexY);                 // vrchol → svislý sestup na střed plošiny
+                const Lf = len - sS0m;
+                A.push({ s: len, y: y0r + Math.max(T.y - y0r, .5 * Lf) });
                 if (d !== pathKey) {
                     pathKey = d;
                     trailBase.setAttribute('d', d); trailActive.setAttribute('d', d); trailHalo.setAttribute('d', d); tails.forEach(t => t.setAttribute('d', d));
                     trailSvg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`);
                     trailGrad.setAttribute('y2', f1(H)); contrailGrad.setAttribute('y2', f1(H));
                     L = trailActive.getTotalLength(); lastS = -1;
-                    const wide = W >= 640 ? '1' : '0';
-                    if (trailWps.childNodes.length !== pts.length || trailWps.dataset.wide !== wide || trailWps.dataset.bs !== bs.join()) {
-                        trailWps.dataset.wide = wide; trailWps.dataset.bs = bs.join();
-                        trailWps.innerHTML = pts.map((_, i) => { const lbl = `WPT ${String(i + 1).padStart(2, '0')}${wide === '1' && wpNames[i] ? ' · ' + wpNames[i] : ''}`; const w = lbl.length * 6.5 + 14; return `<g class="wp"><circle class="wp-pulse" r="9"/><circle class="wp-ring" r="9"/><circle class="wp-core" r="2.6"/><g transform="translate(${bs[i] > 0 ? (-19 - w).toFixed(0) : 19} -8)"><rect class="wp-txt-bg" width="${w.toFixed(0)}" height="16" rx="8"/><text class="wp-txt" x="7" y="11">${lbl}</text></g></g>`; }).join('');
+                    const k = L / len;                                                                   // sjednocení s délkou měřenou prohlížečem
+                    anch = A.map(q => ({ s: q.s * k, y: q.y })); sGate = sG.map(v => v * k);
+                    // brány: zadní polovina prstence (pod raketou) + přední polovina (nad raketou) – raketa proletí vnitřkem očka
+                    const wide = W >= 640 ? '1' : '0', key = wide + outs.join() + GA;
+                    if (gateFront.childNodes.length !== cr.length || gateFront.dataset.key !== key) {
+                        gateFront.dataset.key = key;
+                        const half = sw => `M${-GA} 0 A${GA} ${GB} 0 0 ${sw} ${GA} 0`;
+                        gateBack.innerHTML = cr.map((_, i) => `<g class="gate"><g transform="rotate(${outs[i] > 0 ? 90 : -90})"><ellipse class="gt-film" rx="${GA}" ry="${GB}"/><g class="gt-back"><path class="gt-glow" d="${half(1)}"/><path class="gt-core" d="${half(1)}"/></g></g></g>`).join('');
+                        gateFront.innerHTML = cr.map((_, i) => {
+                            const lbl = `GATE ${String(i + 1).padStart(2, '0')}${wide === '1' && wpNames[i] ? ' · ' + wpNames[i] : ''}`, w = lbl.length * 6.3 + 14;
+                            return `<g class="gate"><g transform="rotate(${outs[i] > 0 ? 90 : -90})"><path class="gt-glow" d="${half(0)}"/><path class="gt-core" d="${half(0)}"/><path class="gt-hi" d="M${-GA * .7} ${GB * .72} A${GA} ${GB} 0 0 0 ${GA * .7} ${GB * .72}"/><circle class="gt-node" cx="${-GA}" r="2.4"/><circle class="gt-node" cx="${GA}" r="2.4"/></g>`
+                                + `<g transform="translate(${(-w / 2).toFixed(0)} ${(-GA - 26).toFixed(0)})"><rect class="gt-txt-bg" width="${w.toFixed(0)}" height="16" rx="8"/><text class="gt-txt" x="7" y="11">${lbl}</text></g></g>`;
+                        }).join('');
                     }
-                    [...trailWps.children].forEach((g, i) => g.setAttribute('transform', `translate(${f1(pts[i].x)} ${f1(pts[i].y)})`));
+                    [...gateBack.children].forEach((g, i) => g.setAttribute('transform', `translate(${Pp(gates[i])})`));
+                    [...gateFront.children].forEach((g, i) => g.setAttribute('transform', `translate(${Pp(gates[i])})`));
                 }
                 const targetY = vh * 0.62 - br.top;               // výška rakety vůči galerii
-                const sS0 = L - Lf, sArc = sS0 + Math.PI * rrr;   // začátek závěru / konec otočky (tryska dolů)
+                const sS0 = anch[anch.length - 2].s, sArc = sS0 + Math.PI * rrr * (L / len);   // začátek závěru / konec otočky (tryska dolů)
+                // scroll → poloha na dráze: po částech lineárně mezi kotvami (brány, koridor, závěr) – dráha nemusí být v ose Y monotónní
                 let s;
-                if (targetY <= P0.y) s = 0;
-                else if (targetY >= y0r) s = sS0 + Lf * Math.min(1, (targetY - y0r) / Math.max(T.y - y0r, .5 * Lf));   // závěr (nemonotónní v ose Y) řízený scrollem
-                else { let lo = 0, hi = sS0; for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (trailActive.getPointAtLength(mid).y < targetY) lo = mid; else hi = mid; } s = lo; }   // trasa až do závěru je v ose Y monotónní
+                if (targetY <= anch[0].y) s = 0;
+                else if (targetY >= anch[anch.length - 1].y) s = L;
+                else { let j = 0; while (targetY >= anch[j + 1].y) j++; const a0 = anch[j], a1 = anch[j + 1]; s = a0.s + (a1.s - a0.s) * (targetY - a0.y) / (a1.y - a0.y); }
                 if (Math.abs(s - lastS) < 0.5) return;
                 lastS = s;
                 trailActive.style.strokeDasharray = L; trailActive.style.strokeDashoffset = L - s;
@@ -1574,8 +1541,9 @@
                 const isHov = s >= sArc;
                 if (isHov !== hovering) { hovering = isHov; ub.classList.toggle('rk-hover', hovering); }
                 pars.forEach((el, i) => {
-                    const hit = s > 0 && tip.y >= pts[i].y - 6;
-                    if (trailWps.children[i]) trailWps.children[i].classList.toggle('on', hit);
+                    const hit = s > 0 && s >= sGate[i] - 2, pass = s > 0 && Math.abs(s - sGate[i]) < 30 * sc;
+                    if (gateFront.children[i]) { gateFront.children[i].classList.toggle('on', hit); gateFront.children[i].classList.toggle('pass', pass); }
+                    if (gateBack.children[i]) { gateBack.children[i].classList.toggle('on', hit); gateBack.children[i].classList.toggle('pass', pass); }
                     if (hit && !el.classList.contains('is-on')) {
                         el.classList.add('is-on', 'is-flick');
                         clearTimeout(el._ft);
@@ -1588,12 +1556,141 @@
             let raf = 0;
             const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); };
             window.addEventListener('scroll', req, { passive: true });
-            window.addEventListener('resize', () => { pathKey = ''; rockY = null; req(); });
-            window.addEventListener('load', () => { pathKey = ''; rockY = null; tick(); });
+            window.addEventListener('resize', () => { pathKey = ''; req(); });
+            window.addEventListener('load', () => { pathKey = ''; tick(); });
             tick();
         })();
     </script>
 
+    <script type="module">
+        // 3D asteroidy ve vesmírné galerii: procedurální kamenné úlomky (krátery, hluboký stín na odvrácené straně, kosmický lem hran)
+        import * as THREE from 'three';
+        (() => {
+            const cv = document.getElementById('sp-ast'), ub = document.querySelector('#uspechy .u-b');
+            if (!cv || !ub) return;
+            let renderer;
+            try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'low-power' }); } catch (e) { return; }
+            renderer.setClearColor(0x000000, 0);
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000);
+            scene.add(new THREE.AmbientLight(0x1a2238, 0.28));                                   // téměř černá odvrácená strana
+            const key = new THREE.DirectionalLight(0xfff3e4, 2.6); key.position.set(-0.75, 0.6, 0.55); scene.add(key);
+            const back = new THREE.DirectionalLight(0x5eead4, 1.1); back.position.set(0.9, -0.25, -0.5); scene.add(back);
+
+            // ---- deterministický šum (hodnotový 3D šum + fBm) ----
+            const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+            const hash = (x, y, z) => { let h = (x * 374761393 + y * 668265263 + z * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+            const fade = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+            const vnoise = (x, y, z) => {
+                const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), u = fade(x - xi), v = fade(y - yi), w = fade(z - zi);
+                const c = (i, j, k) => hash(xi + i, yi + j, zi + k);
+                return lerp(lerp(lerp(c(0, 0, 0), c(1, 0, 0), u), lerp(c(0, 1, 0), c(1, 1, 0), u), v), lerp(lerp(c(0, 0, 1), c(1, 0, 1), u), lerp(c(0, 1, 1), c(1, 1, 1), u), v), w) * 2 - 1;
+            };
+            const fbm = (x, y, z, o) => { let s = 0, a = .5, f = 1; for (let i = 0; i < o; i++) { s += a * vnoise(x * f, y * f, z * f); a *= .5; f *= 2.03; } return s; };
+
+            // ---- kamenný úlomek: zdeformovaná koule + krátery s valem, tmavší dna kráterů ----
+            const makeRock = seed => {
+                const rnd = mulberry(seed);
+                const src = new THREE.IcosahedronGeometry(1, innerWidth < 640 ? 14 : 20).attributes.position.array;
+                const map = new Map(), P = [], idx = [];
+                for (let i = 0; i < src.length; i += 3) {
+                    const k = `${src[i].toFixed(4)},${src[i + 1].toFixed(4)},${src[i + 2].toFixed(4)}`;
+                    let id = map.get(k);
+                    if (id === undefined) { id = P.length / 3; map.set(k, id); P.push(src[i], src[i + 1], src[i + 2]); }
+                    idx.push(id);
+                }
+                const craters = [], nC = 8 + Math.floor(rnd() * 7);
+                for (let k = 0; k < nC; k++) { const v = new THREE.Vector3(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize(); craters.push({ v, r: .1 + rnd() * rnd() * .42, d: .045 + rnd() * .07 }); }
+                const o = [rnd() * 40, rnd() * 40, rnd() * 40], sx = .82 + rnd() * .36, sy = .66 + rnd() * .26, sz = .74 + rnd() * .3;
+                const tint = [.9 + rnd() * .08, .88 + rnd() * .06, .86 + rnd() * .08];
+                const pos = new Float32Array(P.length), col = new Float32Array(P.length), dir = new THREE.Vector3();
+                for (let i = 0; i < P.length; i += 3) {
+                    dir.set(P[i], P[i + 1], P[i + 2]).normalize();
+                    let h = .2 * fbm(dir.x * 1.4 + o[0], dir.y * 1.4 + o[1], dir.z * 1.4 + o[2], 3) + .05 * fbm(dir.x * 5 + o[1], dir.y * 5 + o[2], dir.z * 5 + o[0], 3);
+                    let dark = 1;
+                    for (const c of craters) {
+                        const t = Math.acos(Math.min(1, Math.max(-1, dir.dot(c.v)))) / c.r;
+                        if (t < 1) { h -= c.d * (1 - t * t); dark *= .78 + .22 * t; }
+                        else if (t < 1.6) { const q = 1 - (t - 1) / .6; h += c.d * .45 * q * q; dark *= 1 + .08 * q; }
+                    }
+                    const r = 1 + h;
+                    pos[i] = dir.x * r * sx; pos[i + 1] = dir.y * r * sy; pos[i + 2] = dir.z * r * sz;
+                    const g = (.34 + .07 * fbm(dir.x * 9 + o[2], dir.y * 9, dir.z * 9 + o[0], 2)) * dark;
+                    col[i] = g * tint[0]; col[i + 1] = g * tint[1]; col[i + 2] = g * tint[2];
+                }
+                const geo = new THREE.BufferGeometry();
+                geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+                geo.setIndex(idx); geo.computeVertexNormals(); geo.computeBoundingSphere();
+                return geo;
+            };
+            const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .93, metalness: .04 });
+            // kosmický lem hran (fresnel, aditivně) – silnější na straně odvrácené od hlavního světla
+            const rimMat = new THREE.ShaderMaterial({
+                uniforms: { c: { value: new THREE.Color(0x8be9fd) } },
+                vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+                fragmentShader: 'uniform vec3 c; varying vec3 vN; void main(){ float f = pow(1.0 - max(vN.z, 0.0), 3.2); float side = 0.3 + 0.7 * smoothstep(-0.3, 0.9, dot(normalize(vN.xy + 1e-4), normalize(vec2(0.8, -0.35)))); gl_FragColor = vec4(c * f * side * 0.85, 1.0); }',
+                blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
+            });
+
+            // ---- rozestavení: f = výška v galerii (podíl), p = hloubka (paralaxa), sz = poloměr v px ----
+            const mob = innerWidth < 640;
+            const DRIFT = [
+                { f: .07, sz: 44, v: 13, dir: 1, p: .55 }, { f: .23, sz: 26, v: 19, dir: -1, p: .72 }, { f: .4, sz: 60, v: 9, dir: 1, p: .48 },
+                { f: .57, sz: 32, v: 16, dir: -1, p: .66 }, { f: .74, sz: 50, v: 11, dir: -1, p: .52 }, { f: .9, sz: 22, v: 21, dir: 1, p: .78 }
+            ].filter((_, i) => !mob || i % 3 !== 2);
+            const FLOAT = [{ fx: .06, f: .16, sz: 17, p: .42 }, { fx: .95, f: .48, sz: 21, p: .4 }, { fx: .09, f: .82, sz: 14, p: .45 }];
+            let rocks = null;
+            const build = () => {
+                const geos = [11, 23, 37, 59, 71].map(makeRock);
+                const rnd = mulberry(7);
+                const mk = (c, i, kind) => {
+                    const m = new THREE.Mesh(geos[i % geos.length], rockMat), rim = new THREE.Mesh(m.geometry, rimMat);
+                    rim.renderOrder = 1; m.add(rim);
+                    m.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6);
+                    m.userData = Object.assign({ kind, ph: rnd(), w: [(rnd() - .5) * .3, (rnd() - .5) * .3, (rnd() - .5) * .22] }, c);
+                    m.scale.setScalar(c.sz * (mob ? .72 : 1));
+                    scene.add(m); return m;
+                };
+                rocks = [...DRIFT.map((c, i) => mk(c, i, 'drift')), ...FLOAT.map((c, i) => mk(c, i + 2, 'float'))];
+            };
+            let vw = 0, vhh = 0;
+            const size = () => {
+                const w = cv.clientWidth, h = cv.clientHeight;
+                if (!w || !h || (w === vw && h === vhh)) return;
+                vw = w; vhh = h;
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                renderer.setSize(w, h, false);
+                cam.right = w; cam.bottom = -h; cam.updateProjectionMatrix();
+            };
+            let t = 0, last = 0, raf = 0, on = false;
+            const frame = now => {
+                raf = 0;
+                if (!on) return;
+                const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+                if (!reduce) t += dt;
+                size();
+                const br = ub.getBoundingClientRect(), H = br.height, W = vw, m = 120;
+                for (const r of rocks) {
+                    const u = r.userData, base = vhh / 2 + (u.f * H + br.top - vhh / 2) * u.p;
+                    if (u.kind === 'drift') {
+                        const span = W + 2 * m, x = ((u.ph * span + t * u.v) % span) - m;
+                        r.position.set(u.dir > 0 ? x : W - x, -(base + Math.sin(t * .25 + u.ph * 6) * 14), 0);   // plyne napříč sekcí a mizí za okrajem
+                    } else {
+                        r.position.set(u.fx * W, -(base + Math.sin(t * (2 * Math.PI / (6 + u.ph * 3)) + u.ph * 6) * 10), 0);   // levituje na místě
+                    }
+                    r.rotation.x += u.w[0] * dt; r.rotation.y += u.w[1] * dt; r.rotation.z += u.w[2] * dt;
+                }
+                renderer.render(scene, cam);
+                if (!reduce) raf = requestAnimationFrame(frame);
+            };
+            const start = () => { if (!rocks) build(); if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+            new IntersectionObserver(es => { on = es[0].isIntersecting && !document.hidden; if (on) start(); }, { rootMargin: '200px 0px' }).observe(ub);
+            document.addEventListener('visibilitychange', () => { if (document.hidden) on = false; else if (ub.getBoundingClientRect().bottom > 0 && ub.getBoundingClientRect().top < innerHeight) { on = true; start(); } });
+            if (reduce) window.addEventListener('scroll', () => { if (on && !raf) raf = requestAnimationFrame(frame); }, { passive: true });
+        })();
+    </script>
     <script>
         (() => {
             const heads = [...document.querySelectorAll('#uspechy .u-lit')];
@@ -1903,8 +2000,8 @@
     <section id="skauting" class="fg-card-layer py-24 sm:py-32 border-t border-white/10 rc-scope">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="b-kicker mb-4">HRÁČSKÁ ANALYTIKA &amp; 3D MODEL</div>
-            <h2 class="b-h rc-lit mb-3">3D Skauting<br><span style="color:#06B6D4">Analýza hry</span></h2>
-            <p class="text-sm sm:text-base text-slate-400 max-w-xl mb-12">Prohlédni si herní záběry a statistiky. Najeď nebo klikni na hotspot na kurtu.</p>
+            <h2 class="b-h rc-lit mb-3">Herní profil<br><span style="color:#06B6D4">a data ze zápasů</span></h2>
+            <p class="text-sm sm:text-base text-slate-400 max-w-xl mb-12">Rozbor herních činností, pohybu v poli a aktuální turnajové statistiky z FIVB / PlayaFeed.</p>
 
             <div class="grid lg:grid-cols-12 gap-8 items-center">
                 <!-- kurt -->
@@ -2084,7 +2181,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="mb-20">
                 <div class="b-kicker mb-3">ROADMAPA &amp; TURNAJOVÝ KALENDÁŘ</div>
-                <h2 class="b-h rc-lit" style="font-size:clamp(2.6rem,7vw,6rem)">Sezóna 2027<br><span style="color:#06B6D4">Cesta na World Tour</span></h2>
+                <h2 class="b-h rc-lit" style="font-size:clamp(2.6rem,7vw,6rem)">Plán<br><span style="color:#06B6D4">sezóny 2027</span></h2>
+                <p class="text-sm sm:text-base text-slate-400 max-w-xl mt-4">Hlavní turnajové zastávky, zahraniční soustředění a cíle pro nadcházející rok.</p>
             </div>
             <div class="rm-grid">
                 <div class="rm-line"></div>
@@ -2093,7 +2191,7 @@
                     <div class="rm-card"><span class="big">01</span>
                         <span class="rm-tag">ÚNOR • HALOVÁ SEZÓNA</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">01 • MUŽSKÉ HALOVÉ MISTROVSTVÍ ČESKÉ REPUBLIKY</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Ostrý vstup do sezóny v mužské kategorii pod střechou — herní prověrka pod tlakem proti nejlepším českým párům hned na začátku roku.</p>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Vstup do sezóny v mužské kategorii – halové mistrovství republiky proti nejlepším českým párům.</p>
                     </div>
                 </div>
                 <div class="rm-item slide-in from-b" style="transition-delay:0.15s">
@@ -2101,15 +2199,15 @@
                     <div class="rm-card"><span class="big">02</span>
                         <span class="rm-tag">KONEC DUBNA • 10 DNÍ</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">02 • TÝMOVÉ SOUSTŘEDĚNÍ – PESCARA (ITÁLIE)</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Intenzivní desetidenní týmový tréninkový blok přímo na italském pobřeží v Pescaře — dvoufázová příprava na písku a fyzická i herní akumulace před hlavní venkovní sezónou.</p>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Desetidenní týmový tréninkový blok v italské Pescaře – dvoufázová příprava na písku a kondiční příprava před hlavní venkovní sezónou.</p>
                     </div>
                 </div>
                 <div class="rm-item slide-in from-b" style="transition-delay:0.30s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="big">03</span>
                         <span class="rm-tag">BŘEZEN – SRPEN • MEZINÁRODNÍ OKRUH</span>
-                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">03 • MEVZA, FUTURES &amp; CHALLENGE WORLD TOUR</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Konfrontace se světovou a středoevropskou špičkou na turnajích MEVZA a světové sérii FIVB Beach Pro Tour (Futures &amp; Challenge) — posun herního tempa a sbírání mezinárodních zkušeností.</p>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">03 • MEVZA &amp; FIVB BEACH PRO TOUR</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Starty na turnajích středoevropské série MEVZA a světové FIVB Beach Pro Tour (Futures &amp; Challenge) – sbírání mezinárodních bodů a zkušeností.</p>
                     </div>
                 </div>
                 <div class="rm-item final slide-in from-r" style="transition-delay:0.45s">
@@ -2117,7 +2215,7 @@
                     <div class="rm-card"><span class="rm-badge">HLAVNÍ CÍL</span><span class="big">04</span>
                         <span class="rm-tag">SRPEN • HLAVNÍ VRCHOL SEZÓNY</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">04 • MČR U22 &amp; KVALIFIKACE NA ME DO 22 LET</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Útok na titul na Mistrovství České republiky do 22 let a boj o postup na Mistrovství Evropy U22 — hlavní srpnový vrchol, ke kterému směřuje celoroční příprava.</p>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Mistrovství České republiky do 22 let a kvalifikace na Mistrovství Evropy U22 – hlavní srpnový vrchol, na který směřuje celoroční příprava.</p>
                     </div>
                 </div>
             </div>
@@ -2128,9 +2226,9 @@
     <section id="partnerstvi" class="fg-card-layer py-24 sm:py-32 border-t border-white/10 rc-scope">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="b-kicker mb-4" style="color:#10B981">SPONZORING &amp; SPOLUPRÁCE</div>
-            <h2 class="b-h rc-lit mb-6" style="font-size:clamp(2.6rem,7.5vw,6.8rem)">Staň se součástí<br><span style="color:#06B6D4">cesty na světovou tour</span></h2>
+            <h2 class="b-h rc-lit mb-6" style="font-size:clamp(2.6rem,7.5vw,6.8rem)">Spolupráce<br><span style="color:#06B6D4">a partnerství</span></h2>
             <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-14">
-                Viditelnost značky na dresech, turnajích v ČR i zahraničí a autentický video obsah na Instagramu a TikToku (<span id="mediakit-ig-val" class="text-cyanVolt font-bold">36.5K</span> zhlédnutí Reels měsíčně).
+                Hledám partnery pro sezónu 2027. Nabízím přímou viditelnost značky na domácích i mezinárodních turnajích, v přenosech a na sociálních sítích.
             </p>
 
             <div class="grid lg:grid-cols-2 gap-14 items-start">
@@ -3165,7 +3263,7 @@
             window.addEventListener('scroll', upd, { passive: true }); upd();
         })();
 
-        // Průlet: 3 bloky zespodu nahoru za míčem; oponu (#uspechy) řeší CSS (margin-top:-100vh, z-index 20)
+        // Průlet: 4 bloky zespodu nahoru za míčem; oponu (#uspechy) řeší CSS (margin-top:-100vh, z-index 20)
         (() => {
             const stage = document.getElementById('kinetic-journey');
             const blocks = [...stage.querySelectorAll('.journey-block')];
@@ -3363,7 +3461,7 @@
             const season = $$('#sezona-2027 .rm-card').map((c, i) => `<li><em>0${i + 1}</em><div><small>${esc(txt('.rm-tag', c))}</small><b>${esc(T(txt('h3', c)).replace(/^\d+\s*•\s*/, ''))}</b></div></li>`).join('');
             const tiers = $$('#tiers .tier').map(t => `<div class="ps-tier${t.classList.contains('feat') ? ' feat' : ''}"><h3>${esc(txt('h3', t))}${t.classList.contains('feat') ? ' ★' : ''}</h3><ul>${$$('li', t).map(li => `<li>${esc(li.textContent)}</li>`).join('')}</ul></div>`).join('');
             const ben = $$('#partnerstvi .benefit').map(b => `<div><b>${esc(txt('h3', b))}</b>${esc(txt('p', b))}</div>`).join('');
-            const head = $('#partnerstvi .b-h'), lead = head && head.nextElementSibling ? head.nextElementSibling.textContent : '';
+            const lead = 'Jsem český beachvolejbalista (ročník 2006) z Prahy a student financí na VŠE. Sportu dávám plný profesionální režim – od zimní přípravy v hale přes jarní soustředění v Itálii až po turnaje českého okruhu, středoevropské série MEVZA a světové FIVB Beach Pro Tour. Mým cílem je stabilně sbírat mezinárodní body, posouvat se světovým žebříčkem a postupně se probojovat až na nejvyšší elitní mezinárodní úroveň.';
             const ig = T(txt('#ig-card-badge')) || '36.5K';
             let fivb = '';
             try {
@@ -3382,7 +3480,7 @@
                     <div><div class="ps-kick">Beach volleyball • Prague Beach Team • CZE</div><div class="ps-h1">David Vyoral</div><p class="ps-lead">${esc(lead)}</p>
                         <div class="ps-kick" style="margin-bottom:2mm">Proč sponzorovat tým • Media &amp; B2B metriky</div><div class="ps-stats">${stats}</div></div>
                 </section>
-                <section class="ps-cols"><div><h2 class="ps-h2">Klíčové úspěchy</h2><ul class="ps-list">${ach}</ul></div><div><h2 class="ps-h2">Sezóna 2027 • Cesta na World Tour</h2><ol class="ps-season">${season}</ol></div></section>
+                <section class="ps-cols"><div><h2 class="ps-h2">Dosavadní výsledky a milníky</h2><ul class="ps-list">${ach}</ul></div><div><h2 class="ps-h2">Plán sezóny 2027</h2><ol class="ps-season">${season}</ol></div></section>
                 <section class="ps-sec"><h2 class="ps-h2">Úrovně partnerství</h2><div class="ps-tiers">${tiers}</div></section>
                 <section class="ps-sec"><h2 class="ps-h2">Co partner získá</h2><div class="ps-ben">${ben}</div></section>
                 <div class="ps-cta">Domluvme schůzku – partnerství na míru vaší značce<span>${esc(MAIL)} • ${esc(TEL)}</span></div>
