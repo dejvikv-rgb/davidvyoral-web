@@ -366,7 +366,119 @@
             camera.position.set(0, 0.05, 4.4);
 
             const textureLoader = new THREE.TextureLoader();
-            textureLoader.load('mikasa-texture.jpg?v=aa953418', (map) => {
+            // Procedurální přebarvení textury: přední polokoule celá modrá, zadní žlutooranžová zóna
+            // je zvenku organicky zakulacená (bezierCurveTo) a obklopená modrým pláštěm.
+            // Bílé panely s nápisy (přední i zadní) i žlutý pás s logem MIKASA zůstávají z původní textury.
+            const paintBallTexture = (photo) => {
+                try {
+                    const img = photo.image;
+                    const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+                    const cv = document.createElement('canvas');
+                    cv.width = W; cv.height = H;
+                    const ctx = cv.getContext('2d', { willReadFrequently: true });
+                    ctx.drawImage(img, 0, 0, W, H);
+
+                    // 1) maska zadní žluto-oranžové zóny: bod kolem středu zadní strany (u = 0.75) převedený do UV,
+                    //    vnější obrys = hladká uzavřená křivka z kubických Bézierových oblouků (Catmull-Rom -> bezierCurveTo)
+                    const uvOf = (dx, dy, dz) => {
+                        const phi = (Math.atan2(dz, -dx) + Math.PI * 2) % (Math.PI * 2);
+                        return [phi / (Math.PI * 2) * W, Math.acos(Math.max(-1, Math.min(1, dy))) / Math.PI * H];
+                    };
+                    const N = 16, pts = [];
+                    for (let i = 0; i < N; i++) {
+                        const a = i / N * Math.PI * 2;
+                        const rho = (79 + 2.2 * Math.sin(2 * a + 0.6) + 1.2 * Math.sin(3 * a + 1.9)) * Math.PI / 180;
+                        const s = Math.sin(rho), c = Math.cos(rho);
+                        pts.push(uvOf(s * Math.cos(a), s * Math.sin(a), -c)); // střed zadní strany = (0, 0, -1)
+                    }
+                    const outline = (g) => {
+                        g.beginPath();
+                        g.moveTo(pts[0][0], pts[0][1]);
+                        for (let i = 0; i < N; i++) {
+                            const p0 = pts[(i + N - 1) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N];
+                            g.bezierCurveTo(
+                                p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6,
+                                p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6,
+                                p2[0], p2[1]
+                            );
+                        }
+                        g.closePath();
+                    };
+                    const mk = document.createElement('canvas');
+                    mk.width = W; mk.height = H;
+                    const mctx = mk.getContext('2d', { willReadFrequently: true });
+                    mctx.fillStyle = '#fff';
+                    outline(mctx);
+                    mctx.fill();
+                    const cap = mctx.getImageData(0, 0, W, H).data;
+
+                    // 2) teplé pixely (žlutá/oranžová) souvislé s okrajem textury = pozadí kolem bílých panelů
+                    //    (žlutý pás s MIKASA uvnitř bílého panelu s okrajem nesouvisí, takže zůstane)
+                    const img4 = ctx.getImageData(0, 0, W, H);
+                    const d = img4.data, n = W * H;
+                    const warm = new Uint8Array(n);
+                    for (let i = 0, j = 0; i < n; i++, j += 4) {
+                        const r = d[j], b = d[j + 2];
+                        if (r > 140 && b < 125 && r - b > 80) warm[i] = 1;
+                    }
+                    const bg = new Uint8Array(n), stack = new Int32Array(n);
+                    let sp = 0;
+                    const push = (i) => { if (warm[i] && !bg[i]) { bg[i] = 1; stack[sp++] = i; } };
+                    for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
+                    for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
+                    while (sp) {
+                        const i = stack[--sp], x = i % W;
+                        if (x > 0) push(i - 1);
+                        if (x < W - 1) push(i + 1);
+                        if (i >= W) push(i - W);
+                        if (i < n - W) push(i + W);
+                    }
+                    // rozšíření o 4 px (antialiasing a zlatý lem), dvě separabilní průchody
+                    const R = 4, tmp = new Uint8Array(n), area = new Uint8Array(n);
+                    for (let y = 0; y < H; y++) {
+                        let last = -1e9;
+                        for (let x = 0; x < W; x++) { if (bg[y * W + x]) last = x; if (x - last <= R) tmp[y * W + x] = 1; }
+                        last = 1e9;
+                        for (let x = W - 1; x >= 0; x--) { if (bg[y * W + x]) last = x; if (last - x <= R) tmp[y * W + x] = 1; }
+                    }
+                    for (let x = 0; x < W; x++) {
+                        let last = -1e9;
+                        for (let y = 0; y < H; y++) { if (tmp[y * W + x]) last = y; if (y - last <= R) area[y * W + x] = 1; }
+                        last = 1e9;
+                        for (let y = H - 1; y >= 0; y--) { if (tmp[y * W + x]) last = y; if (last - y <= R) area[y * W + x] = 1; }
+                    }
+
+                    // 3) modrá = odebraná z původního předního pláště (ladí s okrajem bílého pole); uvnitř zóny zůstává původní gradient
+                    const bi = (Math.round(H * 0.5) * W + Math.round(W * 0.03)) * 4;
+                    const BR = d[bi], BG = d[bi + 1], BB = d[bi + 2];
+                    const blue = (BB > 140 && BR < 60) ? [BR, BG, BB] : [0, 82, 165];
+                    for (let i = 0, j = 0; i < n; i++, j += 4) {
+                        if (!area[i]) continue;
+                        const t = cap[j + 3] / 255; // 1 = uvnitř zakulacené zadní zóny
+                        d[j]     = blue[0] * (1 - t) + d[j]     * t;
+                        d[j + 1] = blue[1] * (1 - t) + d[j + 1] * t;
+                        d[j + 2] = blue[2] * (1 - t) + d[j + 2] * t;
+                    }
+                    ctx.putImageData(img4, 0, 0);
+
+                    // 4) jemný šev po obvodu zadní zóny
+                    ctx.save();
+                    ctx.lineJoin = 'round';
+                    ctx.strokeStyle = 'rgba(8, 36, 96, 0.45)';
+                    ctx.lineWidth = Math.max(2, W / 900);
+                    outline(ctx);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    return new THREE.CanvasTexture(cv);
+                } catch (error) {
+                    console.warn('[Mikasa texture] Procedurální přebarvení se nepodařilo (použita původní textura).', error);
+                    return photo;
+                }
+            };
+
+            textureLoader.load('mikasa-texture.jpg?v=aa953418', (photo) => {
+                const map = paintBallTexture(photo);
                 map.flipY = true; // SphereGeometry (ne glTF): výchozí true = text není vzhůru nohama
                 map.colorSpace = THREE.SRGBColorSpace;
                 map.anisotropy = renderer.capabilities.getMaxAnisotropy();
