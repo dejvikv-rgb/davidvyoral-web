@@ -433,8 +433,10 @@
                         for (let y = H - 1; y >= 0; y--) { if (tmp[y * W + x]) last = y; if (last - y <= R) area[y * W + x] = 1; }
                     }
 
-                    // 3) rho0 = medián klíče vážený plochou přes plášť kolem panelů (pixely 'area'):
-                    //    polovina pláště leží uvnitř zadní zóny (žlutooranžová), polovina vně (modrá) -> přesně 50 : 50
+                    // 3) rho0 = kvantil klíče vážený plochou přes plášť kolem panelů (pixely 'area'):
+                    //    ZONE_SHARE = podíl pláště uvnitř oranžovo-žluté zóny. Dříve 50 %, nyní o ~22 % širší pás (61 %),
+                    //    takže zóna ukrojí odpovídající část z horního a dolního okraje modré plochy.
+                    const ZONE_SHARE = 0.61;
                     const BINS = 16384, lo = -MOD, span = Math.PI + 2 * MOD, hist = new Float64Array(BINS);
                     let total = 0;
                     for (let y = 0; y < H; y++) {
@@ -446,36 +448,45 @@
                         }
                     }
                     let acc = 0, bin = 0;
-                    while (bin < BINS - 1 && acc + hist[bin] < total / 2) acc += hist[bin++];
-                    const rho0 = lo + (bin + (hist[bin] ? (total / 2 - acc) / hist[bin] : 0.5)) / BINS * span;
+                    while (bin < BINS - 1 && acc + hist[bin] < total * ZONE_SHARE) acc += hist[bin++];
+                    const rho0 = lo + (bin + (hist[bin] ? (total * ZONE_SHARE - acc) / hist[bin] : 0.5)) / BINS * span;
                     window.__mikasaRho0 = rho0 * 180 / Math.PI;
 
-                    // 4) jediná modrá = originální odstín Mikasa z předního pláště (15,74,175); zadní zóna = jednotná oranžová
-                    //    z původního pláště (226,95,2) plynule přecházející do teplé zlatavé oranžové (žádná citrónová žlutá).
+                    // 4) jediná modrá = originální odstín Mikasa z předního pláště (15,74,175). Zadní zóna = plynulý přechod
+                    //    teplá oranžová #FF7A00 -> sytá sluneční žlutá #FFD000 -> zpět do oranžové (bez ostrých předělů):
+                    //    parametr s = sin^2 po hloubce zóny (hranice s modrou = oranžová, střed pásu = žlutá, okraj bílého panelu = oranžová),
+                    //    jemně rozvlněný podle azimutu, aby se barva přelévala i v bočních obloucích kolem panelů.
                     //    Bílé panely zůstávají nedotčené: v 'area' se bělost pixelu (min. kanál) odděluje od barevného podkladu,
                     //    takže okraje panelů zůstanou čistě bílé a barva jen vyplní pozadí kolem nich.
-                    const BLUE = [15, 74, 175], ORANGE = [226, 95, 2], GOLD = [244, 150, 10];
+                    const BLUE = [15, 74, 175], ORANGE = [255, 122, 0], YELLOW = [255, 208, 0];
                     const px = Math.PI / H;                 // úhlová velikost pixelu
                     const edgeW = 2 * px, seamW = 1.5 * px; // vyhlazení hrany a šířka jemné drážky
-                    const gradSpan = 30 * Math.PI / 180;    // dosah přechodu oranžová -> zlatavá směrem od hranice zóny
+                    let depthMax = 1e-6;                    // hloubka viditelného pláště zóny (od hranice po okraj panelů)
+                    for (let i = 0; i < n; i++) if (area[i]) { const dd = rho0 - key[i]; if (dd > depthMax) depthMax = dd; }
                     const sstep = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
-                    for (let i = 0, j = 0; i < n; i++, j += 4) {
-                        if (!area[i]) continue;
-                        const dist = rho0 - key[i];                // > 0 uvnitř zadní zóny
-                        const t = Math.max(0, Math.min(1, 0.5 + dist / edgeW)); // 1 = oranžová zóna, 0 = modrá
-                        const g = sstep(dist / gradSpan);
-                        const gr = ORANGE[0] + (GOLD[0] - ORANGE[0]) * g;
-                        const gg = ORANGE[1] + (GOLD[1] - ORANGE[1]) * g;
-                        const gb = ORANGE[2] + (GOLD[2] - ORANGE[2]) * g;
-                        // jemná reliéfní drážka na hranici zón: pouze ztmavení barvy podkladu (žádný tmavý fleck)
-                        const groove = 1 - 0.22 * Math.exp(-(dist / seamW) * (dist / seamW));
-                        const fr = (BLUE[0] * (1 - t) + gr * t) * groove;
-                        const fg = (BLUE[1] * (1 - t) + gg * t) * groove;
-                        const fb = (BLUE[2] * (1 - t) + gb * t) * groove;
-                        const w = sstep((Math.min(d[j], d[j + 1], d[j + 2]) - 90) / (235 - 90)); // bělost původního pixelu
-                        d[j]     = fr * (1 - w) + d[j]     * w;
-                        d[j + 1] = fg * (1 - w) + d[j + 1] * w;
-                        d[j + 2] = fb * (1 - w) + d[j + 2] * w;
+                    for (let y = 0; y < H; y++) {
+                        for (let x = 0; x < W; x++) {
+                            const i = y * W + x;
+                            if (!area[i]) continue;
+                            const j = i * 4;
+                            const dist = rho0 - key[i];                // > 0 uvnitř zadní zóny
+                            const t = Math.max(0, Math.min(1, 0.5 + dist / edgeW)); // 1 = oranžovo-žlutá zóna, 0 = modrá
+                            const k = Math.max(0, Math.min(1, dist / depthMax));
+                            const wave = 0.06 * Math.sin(2 * (x + 0.5) / W * Math.PI * 2 + 1.3); // jemné rozvlnění po obvodu
+                            const s = Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, k + wave))), 2);
+                            const gr = ORANGE[0] + (YELLOW[0] - ORANGE[0]) * s;
+                            const gg = ORANGE[1] + (YELLOW[1] - ORANGE[1]) * s;
+                            const gb = ORANGE[2] + (YELLOW[2] - ORANGE[2]) * s;
+                            // jemná reliéfní drážka na hranici zón: pouze ztmavení barvy podkladu (žádný tmavý fleck)
+                            const groove = 1 - 0.22 * Math.exp(-(dist / seamW) * (dist / seamW));
+                            const fr = (BLUE[0] * (1 - t) + gr * t) * groove;
+                            const fg = (BLUE[1] * (1 - t) + gg * t) * groove;
+                            const fb = (BLUE[2] * (1 - t) + gb * t) * groove;
+                            const w = sstep((Math.min(d[j], d[j + 1], d[j + 2]) - 90) / (235 - 90)); // bělost původního pixelu
+                            d[j]     = fr * (1 - w) + d[j]     * w;
+                            d[j + 1] = fg * (1 - w) + d[j + 1] * w;
+                            d[j + 2] = fb * (1 - w) + d[j + 2] * w;
+                        }
                     }
                     ctx.putImageData(img4, 0, 0);
 
