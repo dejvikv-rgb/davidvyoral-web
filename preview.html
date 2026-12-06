@@ -538,11 +538,11 @@
     <style>
         #uspechy .u-split { display: grid; grid-template-columns: 1fr; }
         @media (min-width: 900px) { #uspechy .u-split { grid-template-columns: 1fr 1fr; } }
-        #uspechy .u-left { background: #050914; padding: clamp(2rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: 6rem; min-height: 200vh; overflow: hidden; }
-        @media (max-width: 899px) { #uspechy .u-left { min-height: 0; } }
-        #uspechy .u-right { background: #050914; position: relative; }
-        #uspechy .u-right-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #06B6D4; }
-        @media (max-width: 899px) { #uspechy .u-right-sticky { position: relative; height: 70vh; } }
+        #uspechy .u-left { background: #050914; padding: clamp(2rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
+        /* oba sloupce = jeden kompaktní, přirozeně vysoký blok (bez sticky) → při scrollu jedou dolů společně */
+        #uspechy .u-right { background: #050914; position: relative; display: flex; }
+        #uspechy .u-right-sticky { position: relative; flex: 1 1 auto; width: 100%; min-height: clamp(560px, 82vh, 860px); overflow: hidden; background: #06B6D4; }
+        @media (max-width: 899px) { #uspechy .u-right-sticky { min-height: 0; } }
         /* Propojená koláž 2 fotek (MČR U22 + MČR U20) – diagonální stupňovité překrytí, světelné ohraničení, telemetrická linka, parallax */
         #uspechy .uc-scene { isolation: isolate; background: radial-gradient(ellipse 75% 60% at 55% 45%, #0e7490 0%, #083344 46%, #050914 100%); }
         @media (max-width: 899px) { #uspechy .uc-scene { height: clamp(540px, 128vw, 820px); } }
@@ -673,27 +673,6 @@
             transition: transform .5s cubic-bezier(.3,1.4,.5,1), background .4s ease, box-shadow .4s ease;
         }
         #uspechy .u-hang .u-pin { opacity: calc(.45 + .55 * var(--lit)); }
-        #uspechy .projector-left, #uspechy .projector-right { position: absolute; top: -34px; width: 60px; height: 72px; z-index: 4; pointer-events: none; transform-origin: 50% 66%; --rot: 0deg; }
-        #uspechy .projector-left { left: -26px; transform: rotate(-38deg) scale(.74); }
-        #uspechy .projector-right { right: -26px; transform: rotate(38deg) scale(.74); }
-        #uspechy .projector-left svg, #uspechy .projector-right svg { position: absolute; left: 0; top: 0; width: 60px; height: 72px; z-index: 1; overflow: visible; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
-        #uspechy .u-lens-lit { opacity: 0; filter: drop-shadow(0 0 7px rgba(255,235,170,.95)) drop-shadow(0 0 16px rgba(255,220,140,.8)); }
-        #uspechy .beam { position: absolute; left: 50%; top: 52px; width: 280px; height: 340px; margin-left: -140px; opacity: 0; transform-origin: top center; mix-blend-mode: screen; }
-        #uspechy .beam::before, #uspechy .beam::after { content: ""; position: absolute; inset: 0; transform-origin: top center; }
-        #uspechy .beam::before { clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%); background: linear-gradient(180deg, rgba(255,236,190,.38) 0%, rgba(190,225,255,.12) 55%, transparent 100%); filter: blur(16px); }
-        #uspechy .beam::after { left: 22%; right: 22%; clip-path: polygon(42% 0%, 58% 0%, 100% 85%, 0% 85%); background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,244,210,.22) 55%, transparent 100%); filter: blur(7px); }
-        #uspechy .u-hang figure.is-on .u-lens-lit { opacity: 1; }
-        #uspechy .u-hang figure.is-on .beam { opacity: .85; }
-        #uspechy .u-hang figure.is-flick .u-lens-lit { animation: spotFlickLens .45s steps(1, end) 1; }
-        #uspechy .u-hang figure.is-flick .beam { animation: spotFlickBeam .45s steps(1, end) 1; }
-        #uspechy .u-hang figure.is-flick .u-photo img { animation: spotFlickImg .45s steps(1, end) 1; }
-        @keyframes spotFlickLens { 0%{opacity:0} 12%{opacity:1} 26%{opacity:0} 42%{opacity:1} 54%{opacity:.1} 70%{opacity:1} 100%{opacity:1} }
-        @keyframes spotFlickBeam { 0%{opacity:0} 12%{opacity:.9} 26%{opacity:0} 42%{opacity:1} 54%{opacity:.15} 70%{opacity:.95} 100%{opacity:.85} }
-        @keyframes spotFlickImg {
-            0%{filter:grayscale(85%) brightness(.3) contrast(.95)} 12%{filter:grayscale(20%) brightness(1.2) contrast(1.05)}
-            26%{filter:grayscale(85%) brightness(.3) contrast(.95)} 42%{filter:grayscale(0%) brightness(1.25) contrast(1.05)}
-            54%{filter:grayscale(70%) brightness(.4) contrast(.95)} 70%{filter:grayscale(0%) brightness(1.1) contrast(1.05)}
-            100%{filter:grayscale(0%) brightness(1.05) contrast(1.05)} }
         #uspechy .u-cap { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #e2e8f0; }
         #uspechy .u-b .u-big, #uspechy .u-b h3 { color: #fff; }
         #uspechy .u-slide { opacity: 0; transform: translateX(48px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -726,19 +705,6 @@
         }
         #uspechy .u-hang .u-card::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(214,180,110,.35); pointer-events: none; z-index: 2; box-shadow: inset 0 0 0 5px rgba(5,8,14,.85); }
         #uspechy .u-hang .u-photo { box-shadow: inset 0 0 14px rgba(0,0,0,.8); }
-        #uspechy .truss { position: absolute; left: -9%; right: -9%; top: -30px; height: 11px; z-index: 5; pointer-events: none; border-radius: 2px;
-            background: linear-gradient(180deg, #6b7689 0, #1d2430 28%, #0a0d13 60%, #2c3544 100%);
-            box-shadow: 0 6px 14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.35); }
-        #uspechy .truss::before { content: ""; position: absolute; inset: 2px 3px; opacity: .55;
-            background: repeating-linear-gradient(115deg, transparent 0 9px, rgba(190,205,225,.55) 9px 10px, transparent 10px 18px); }
-        #uspechy .truss::after { content: ""; position: absolute; left: 6%; right: 6%; top: -9px; height: 9px; border-left: 2px solid #3b4658; border-right: 2px solid #3b4658; }
-        #uspechy .tr-cab { position: absolute; top: 9px; width: 18px; height: 46px; border: 2px solid #05070b; border-color: #05070b transparent transparent #05070b; border-radius: 22px 0 0 0; opacity: .9; }
-        #uspechy .tr-cab.tl { left: 6px; transform: rotate(-4deg); } #uspechy .tr-cab.trr { right: 6px; transform: scaleX(-1) rotate(-4deg); }
-        #uspechy .projector-left, #uspechy .projector-right { top: -26px; }
-        #uspechy .projector-left { left: -4%; transform: rotate(-24deg) scale(.8); } #uspechy .projector-right { right: -4%; transform: rotate(24deg) scale(.8); }
-        #uspechy .beam { width: 360px; height: 460px; margin-left: -180px; top: 52px; }
-        #uspechy .beam::before { background: linear-gradient(180deg, rgba(255,232,180,.36) 0%, rgba(160,205,255,.13) 55%, transparent 100%); filter: blur(22px); }
-        #uspechy .beam::after { background: linear-gradient(180deg, rgba(255,255,255,.8) 0%, rgba(255,244,210,.25) 55%, transparent 100%); }
         /* Space Telemetry Plate: tmavé průsvitné sklo, zkosené rohy, HUD brackets, světelný odlesk na horní hraně */
         #uspechy .u-plaque { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 3px; width: 92%; margin: 1.15rem auto 0; padding: .8rem 1rem .85rem; text-align: left; letter-spacing: .08em;
             background: linear-gradient(135deg, rgba(103,232,249,calc(.35 + .4 * var(--lit))), rgba(103,232,249,.1) 42%, rgba(251,191,36,calc(.22 + .4 * var(--lit))));
@@ -767,26 +733,7 @@
 
         /* ===== PREMIUM: stadionové PAR/LED reflektory, volumetrické kužely, záblesk, kovové štítky ===== */
         #uspechy .u-hang figure { z-index: 2; }
-        #uspechy .projector-left svg.pj-fix, #uspechy .projector-right svg.pj-fix { filter: drop-shadow(0 5px 4px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(0,0,0,.8)); }
-        #uspechy .pj-lens { position: absolute; left: 15.5px; top: 45.4px; width: 29px; height: 9.2px; border-radius: 50%; z-index: 2; opacity: 0; pointer-events: none;
-            background: repeating-radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0) 0 1.6px, rgba(255,255,255,.35) 1.8px 2.1px),
-                        radial-gradient(ellipse at 50% 50%, #ffffff 0 24%, #fff6d6 42%, #ffd98a 74%, #e9a845 100%);
-            box-shadow: 0 0 6px 1px rgba(255,244,214,.95), 0 0 18px 6px rgba(255,220,150,.65), 0 0 46px 14px rgba(255,205,120,.28); }
-        #uspechy .pj-flare { position: absolute; left: -30px; top: 48.5px; width: 120px; height: 3px; margin-top: -1.5px; z-index: 3; opacity: 0; pointer-events: none; border-radius: 50%;
-            background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.95), rgba(255,236,190,.35) 35%, transparent 70%); filter: blur(.6px); }
-        #uspechy .beam { top: 49px; width: 380px; height: 500px; margin-left: -190px;
-            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.5) 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.5) 72%, transparent 100%); }
-        #uspechy .beam::before { clip-path: polygon(46% 0%, 54% 0%, 100% 100%, 0% 100%); background: linear-gradient(180deg, rgba(255,238,200,.5) 0%, rgba(255,226,180,.22) 30%, rgba(170,210,255,.10) 62%, transparent 100%); filter: blur(20px); }
-        #uspechy .beam::after { left: 24%; right: 24%; clip-path: polygon(46% 0%, 54% 0%, 100% 88%, 0% 88%); background: linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,246,220,.3) 40%, transparent 100%); filter: blur(6px); }
-        #uspechy .beam-core { position: absolute; left: 50%; top: -6px; width: 34px; height: 120px; margin-left: -17px; border-radius: 50%;
-            background: radial-gradient(ellipse 50% 50% at 50% 12%, rgba(255,255,255,.95), rgba(255,240,200,.35) 35%, transparent 70%); filter: blur(5px); }
-        #uspechy .u-hang figure.is-on .pj-lens { opacity: 1; }
-        #uspechy .u-hang figure.is-on .pj-flare { opacity: .7; }
-        #uspechy .u-hang figure.is-on .beam { opacity: .9; }
         /* ostrý stroboskopický záblesk 3× při příletu, pak klidné svícení */
-        #uspechy .u-hang figure.is-flick .pj-lens { animation: strobeLens .95s steps(1, end) 1 both; }
-        #uspechy .u-hang figure.is-flick .pj-flare { animation: strobeFlare .95s steps(1, end) 1 both; }
-        #uspechy .u-hang figure.is-flick .beam { animation: strobeBeam .95s steps(1, end) 1 both; }
         #uspechy .u-hang figure.is-flick .u-photo img { animation: strobeImg .95s steps(1, end) 1 both; }
         #uspechy .u-hang figure.is-flick .u-photo::before { animation: strobeFlash .95s steps(1, end) 1 both; }
         @keyframes strobeLens { 0%{opacity:0} 6%{opacity:1;filter:brightness(1.8)} 13%{opacity:0} 27%{opacity:1;filter:brightness(1.8)} 33%{opacity:.05} 50%{opacity:1;filter:brightness(1.5)} 57%{opacity:.25;filter:none} 70%,100%{opacity:1;filter:none} }
@@ -857,31 +804,9 @@
         #uspechy .u-hang .u-card::before { inset: -1px 12% auto 12%; height: 1px; border: 0; z-index: 3;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent); box-shadow: 0 0 10px 1px rgba(186,230,253,calc(.2 + .35 * var(--lit))); }
         #uspechy .u-hang .u-photo { border-radius: 8px; }
-        #uspechy .u-hang .u-photo::after { background: radial-gradient(ellipse 60% 55% at 22% 0%, rgba(220,240,255,.85), transparent 70%), radial-gradient(ellipse 60% 55% at 78% 0%, rgba(220,240,255,.85), transparent 70%), linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)); }
+        #uspechy .u-hang .u-photo::after { background: radial-gradient(ellipse 85% 65% at 50% 0%, rgba(220,240,255,.9), transparent 72%), linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)); }
         #uspechy .u-hang figure::after { background: radial-gradient(ellipse 50% 60% at 50% 18%, rgba(125,211,252,.13), transparent 70%); }
 
-        /* orbitální projektory: tenký světelný nosník + titanové moduly (symbol #pjFixture) + čistý paprsek */
-        #uspechy .truss { left: -10%; right: -10%; top: -17px; height: 3px; z-index: 3; border-radius: 3px; overflow: hidden;
-            background: linear-gradient(90deg, rgba(56,189,248,.5) 0%, rgba(125,211,252,.72) 14%, rgba(224,247,255,.95) 50%, rgba(125,211,252,.72) 86%, rgba(56,189,248,.5) 100%);
-            box-shadow: 0 0 6px rgba(125,211,252,.7), 0 0 18px rgba(56,189,248,.35); }
-        #uspechy .truss::before { inset: -1px auto -1px 0; width: 16%; opacity: 1; background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
-            animation: barFlow 3.4s linear infinite; will-change: transform; }
-        #uspechy .truss::after { display: none; }
-        #uspechy .tr-cab { display: none; }
-        #uspechy .u-hang figure > .bar-node { position: absolute; top: -20px; width: 9px; height: 9px; z-index: 3; border-radius: 50%; pointer-events: none;
-            background: radial-gradient(circle, #fff7d6 0 30%, #fbbf24 55%, rgba(251,191,36,.25) 75%, transparent 100%); box-shadow: 0 0 10px rgba(251,191,36,.65); }
-        #uspechy .bar-node.l { left: calc(-10% - 4.5px); } #uspechy .bar-node.r { right: calc(-10% - 4.5px); }
-        @keyframes barFlow { from { transform: translate3d(-100%,0,0); } to { transform: translate3d(625%,0,0); } }
-        #uspechy .projector-left, #uspechy .projector-right { top: -30px; }
-        #uspechy .projector-left svg.pj-fix, #uspechy .projector-right svg.pj-fix { filter: drop-shadow(0 5px 5px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(0,0,0,.8)); }
-        #uspechy .pj-lens { left: 17.4px; top: 43px; width: 25.2px; height: 8px;
-            background: radial-gradient(ellipse at 50% 50%, #fff 0 22%, #e0f7ff 40%, #7dd3fc 70%, #38bdf8 88%, rgba(56,189,248,.6) 100%);
-            box-shadow: 0 0 5px 1px rgba(224,247,255,.95), 0 0 16px 5px rgba(56,189,248,.6), 0 0 40px 12px rgba(56,189,248,.22), 0 0 22px 3px rgba(251,191,36,.25); }
-        #uspechy .pj-flare { top: 47px; background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.95), rgba(186,230,253,.4) 35%, transparent 70%); }
-        #uspechy .beam { top: 48px; }
-        #uspechy .beam::before { background: linear-gradient(180deg, rgba(214,240,255,.5) 0%, rgba(160,210,255,.2) 32%, rgba(120,160,255,.08) 62%, transparent 100%); }
-        #uspechy .beam::after { background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(210,240,255,.3) 40%, transparent 100%); }
-        #uspechy .beam-core { background: radial-gradient(ellipse 50% 50% at 50% 12%, rgba(255,255,255,.95), rgba(186,230,253,.4) 35%, transparent 70%); }
 
         /* kosmická raketa na světelné dráze */
         #uspechy .rk-aura { transition: opacity .6s ease; }
@@ -954,54 +879,68 @@
         #uspechy .gt-txt-bg { fill: rgba(4,6,13,.82); stroke: rgba(103,232,249,.22); stroke-width: .8; transition: stroke .4s; }
         #uspechy .gate.on .gt-txt { fill: #fde68a; }
         #uspechy .gate.on .gt-txt-bg { stroke: rgba(251,191,36,.55); }
-        /* ===== ORBITAL LIGHT EMITTERS: kompaktní titanové kapsle (symbol #pjFixture) + svítící energetická čočka + jemný zaměřovací paprsek ===== */
-        #uspechy .ole { top: -28px; }
-        #uspechy .projector-left.ole { left: -3%; transform: rotate(-20deg) scale(.82); }
-        #uspechy .projector-right.ole { right: -3%; transform: rotate(20deg) scale(.82); }
-        #uspechy .ole svg.pj-fix { filter: drop-shadow(0 4px 5px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(0,0,0,.8)); }
-        #uspechy .ole .pj-lens { left: 21.6px; top: 41.9px; width: 16.8px; height: 5px;
-            background: radial-gradient(ellipse at 50% 50%, #fff 0 28%, #cffafe 46%, #22d3ee 78%, rgba(34,211,238,.5) 100%);
-            box-shadow: 0 0 4px 1px rgba(224,247,255,.95), 0 0 12px 4px rgba(34,211,238,.6), 0 0 30px 9px rgba(34,211,238,.22); }
-        #uspechy .ole .pj-flare { left: 2px; top: 44.4px; width: 56px; height: 2px; margin-top: -1px;
-            background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.95), rgba(165,243,252,.45) 35%, transparent 70%); }
-        #uspechy .ole .beam { top: 45px; width: 210px; height: 460px; margin-left: -105px;
-            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,.45) 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,.45) 72%, transparent 100%); }
-        #uspechy .ole .beam::before { inset: 0; clip-path: polygon(47% 0%, 53% 0%, 90% 100%, 10% 100%); filter: blur(14px);
-            background: linear-gradient(180deg, rgba(165,243,252,.42) 0%, rgba(103,232,249,.16) 38%, rgba(56,189,248,.06) 68%, transparent 100%); }
-        #uspechy .ole .beam::after { left: 30%; right: 30%; clip-path: polygon(46% 0%, 54% 0%, 100% 90%, 0% 90%); filter: blur(5px);
-            background: linear-gradient(180deg, rgba(240,253,255,.75) 0%, rgba(165,243,252,.22) 42%, transparent 100%); }
-        /* zaměřovací paprsek: tenká světelná linka z čočky k fotce */
-        #uspechy .ole .beam-core { left: 50%; top: 0; width: 1.5px; height: 78%; margin-left: -.75px; border-radius: 1px; filter: blur(.3px);
-            background: linear-gradient(180deg, #fff 0%, rgba(165,243,252,.85) 30%, rgba(34,211,238,.35) 70%, transparent 100%); box-shadow: 0 0 6px rgba(103,232,249,.85); }
-        #uspechy .u-hang figure.is-on .ole .beam { opacity: .85; }
+        /* ===== ORBITAL LIGHT BAR: jedna široká titanová LED lišta nad horním středem fotky – energetické jádro, HUD ticks, volumetrický kužel dolů ===== */
+        #uspechy .olb { position: absolute; left: -14%; right: -14%; top: -30px; bottom: 0; z-index: 4; pointer-events: none; }
+        #uspechy .olb-bar { position: absolute; left: 50%; top: 0; width: 46%; height: 12px; transform: translateX(-50%); border-radius: 3px 3px 7px 7px / 3px 3px 6px 6px;
+            background: linear-gradient(180deg, #a9b4c6 0%, #4b5567 13%, #1b2230 40%, #0b0f17 70%, #2a3343 100%);
+            box-shadow: 0 7px 14px -2px rgba(0,0,0,.7), 0 0 0 1px rgba(4,6,10,.92), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.85); }
+        /* aerodynamické zúžené koncovky */
+        #uspechy .olb-bar::before, #uspechy .olb-bar::after { content: ''; position: absolute; top: 2px; width: 11px; height: 8px;
+            background: linear-gradient(180deg, #8792a5 0%, #2a3242 35%, #0b0f17 75%, #232b3a 100%); }
+        #uspechy .olb-bar::before { left: -10px; clip-path: polygon(100% 0, 100% 100%, 0 62%, 0 38%); }
+        #uspechy .olb-bar::after { right: -10px; clip-path: polygon(0 0, 100% 38%, 100% 62%, 0 100%); }
+        /* HUD ticks + stavové LED */
+        #uspechy .olb-hud { position: absolute; top: 2px; width: 25%; height: 3px; opacity: .5; transition: opacity .4s ease;
+            background: repeating-linear-gradient(90deg, rgba(165,243,252,.85) 0 1px, transparent 1px 5px); }
+        #uspechy .olb-hud::after { content: ''; position: absolute; top: -1px; width: 1px; height: 5px; background: #a5f3fc; }
+        #uspechy .olb-hud.l { left: 9%; } #uspechy .olb-hud.l::after { left: 0; }
+        #uspechy .olb-hud.r { right: 9%; } #uspechy .olb-hud.r::after { right: 0; }
+        #uspechy .olb-led { position: absolute; top: 3px; width: 3px; height: 3px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 4px #fbbf24;
+            animation: pqPing 2.4s ease-in-out infinite; transition: background .4s ease, box-shadow .4s ease; }
+        #uspechy .olb-led.l { left: 4%; } #uspechy .olb-led.r { right: 4%; animation-delay: 1.2s; }
+        /* energetické jádro uprostřed */
+        #uspechy .olb-core { position: absolute; left: 50%; top: 2px; width: 22%; height: 6px; transform: translateX(-50%); border-radius: 4px;
+            background: linear-gradient(180deg, #0b3a4a, #051a26); box-shadow: inset 0 0 0 1px rgba(103,232,249,.35), 0 0 0 1px #04060a; }
+        #uspechy .olb-glow { position: absolute; inset: 0; border-radius: inherit; opacity: 0;
+            background: radial-gradient(ellipse at 50% 50%, #fff 0 26%, #cffafe 46%, #22d3ee 80%, #0891b2 100%);
+            box-shadow: 0 0 6px 1px rgba(224,247,255,.95), 0 0 16px 5px rgba(34,211,238,.6), 0 0 40px 12px rgba(34,211,238,.24); }
+        /* vyzařovací LED pás na spodní hraně lišty */
+        #uspechy .olb-strip { position: absolute; left: 7%; right: 7%; bottom: 1px; height: 2px; border-radius: 2px; opacity: .16;
+            background: linear-gradient(90deg, rgba(103,232,249,.4), #e0faff 30%, #fff 50%, #e0faff 70%, rgba(103,232,249,.4));
+            box-shadow: 0 0 5px rgba(165,243,252,.9), 0 2px 12px rgba(34,211,238,.55); }
+        #uspechy .olb-flare { position: absolute; left: 50%; top: 11px; width: 66%; height: 3px; transform: translate(-50%, -50%); opacity: 0; border-radius: 50%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.95), rgba(165,243,252,.4) 35%, transparent 70%); filter: blur(.6px); }
+        /* volumetrický světelný kužel dolů přes celou kartu */
+        #uspechy .olb-beam { position: absolute; left: 0; right: 0; top: 10px; bottom: 0; opacity: 0; mix-blend-mode: screen; filter: blur(3px);
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,.45) 74%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,.45) 74%, transparent 100%); }
+        #uspechy .olb-beam::before, #uspechy .olb-beam::after { content: ''; position: absolute; inset: 0; }
+        #uspechy .olb-beam::before { clip-path: polygon(27% 0%, 73% 0%, 100% 100%, 0% 100%); filter: blur(12px);
+            background: linear-gradient(180deg, rgba(186,240,255,.5) 0%, rgba(125,211,252,.2) 30%, rgba(56,189,248,.07) 66%, transparent 100%); }
+        #uspechy .olb-beam::after { clip-path: polygon(36% 0%, 64% 0%, 84% 100%, 16% 100%); filter: blur(3px);
+            background: linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(207,250,254,.2) 38%, transparent 82%); }
+        /* dopad světla na horní skleněnou hranu karty */
+        #uspechy .olb-edge { position: absolute; left: 50%; top: 30px; width: 60%; height: 2px; margin-top: -1px; transform: translateX(-50%); opacity: 0; border-radius: 50%;
+            background: linear-gradient(90deg, transparent, rgba(207,250,254,.8) 20%, #fff 50%, rgba(207,250,254,.8) 80%, transparent);
+            box-shadow: 0 0 10px 2px rgba(165,243,252,.55), 0 6px 26px 6px rgba(103,232,249,.18); }
+        #uspechy .u-hang figure.is-on .olb-glow, #uspechy .u-hang figure.is-on .olb-strip { opacity: 1; }
+        #uspechy .u-hang figure.is-on .olb-flare { opacity: .7; }
+        #uspechy .u-hang figure.is-on .olb-beam { opacity: .9; }
+        #uspechy .u-hang figure.is-on .olb-edge { opacity: 1; }
+        #uspechy .u-hang figure.is-on .olb-hud { opacity: .95; }
+        #uspechy .u-hang figure.is-on .olb-led { background: #67e8f9; box-shadow: 0 0 5px #22d3ee; }
+        #uspechy .u-hang figure.is-on:not(.is-flick) .olb-glow { animation: olbPulse 3.2s ease-in-out infinite; }
+        @keyframes olbPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.28); } }
+        /* startovací probliknutí 3× při příletu, pak plynulé svícení */
+        #uspechy .u-hang figure.is-flick .olb-glow, #uspechy .u-hang figure.is-flick .olb-strip { animation: strobeLens .95s steps(1, end) 1 both; }
+        #uspechy .u-hang figure.is-flick .olb-flare { animation: strobeFlare .95s steps(1, end) 1 both; }
+        #uspechy .u-hang figure.is-flick .olb-beam, #uspechy .u-hang figure.is-flick .olb-edge { animation: strobeBeam .95s steps(1, end) 1 both; }
 
         @media (prefers-reduced-motion: reduce) {
-            #uspechy .sp-s1, #uspechy .sp-s2, #uspechy .sp-s3, #uspechy .sp-tw, #uspechy .truss::before, #uspechy .rk-fl,
+            #uspechy .sp-s1, #uspechy .sp-s2, #uspechy .sp-s3, #uspechy .sp-tw, #uspechy .olb-led, #uspechy .olb-glow, #uspechy .rk-fl,
             #uspechy .lp-ring, #uspechy .lp-bcn, #uspechy .lp-bcn-glow, #uspechy .lp-tip, #uspechy .lp-st i, #uspechy .rk-landed .lp-puff { animation: none; }
             #uspechy .sp-tw { opacity: .7; }
         }
     </style>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<!-- Orbital Light Emitter: kompaktní titanová kapsle se svítící energetickou čočkou -->
-<linearGradient id="pjTi" x1="0" x2="1"><stop offset="0" stop-color="#05070b"/><stop offset=".16" stop-color="#1c2331"/><stop offset=".32" stop-color="#6b7688"/><stop offset=".44" stop-color="#2a3241"/><stop offset=".72" stop-color="#10151e"/><stop offset=".9" stop-color="#283141"/><stop offset="1" stop-color="#05070b"/></linearGradient>
-<linearGradient id="pjRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8c4d6"/><stop offset=".42" stop-color="#3b4658"/><stop offset="1" stop-color="#0a0e15"/></linearGradient>
-<radialGradient id="pjCore" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#e0f7ff"/><stop offset=".3" stop-color="#22d3ee"/><stop offset=".7" stop-color="#0e7490"/><stop offset="1" stop-color="#062033"/></radialGradient>
-<filter id="pjGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation=".9"/></filter>
-<symbol id="pjFixture" viewBox="0 0 60 72" overflow="visible">
-<circle cx="30" cy="4" r="3.2" fill="url(#pjRing)" stroke="#04060a" stroke-width=".5"/><circle cx="30" cy="4" r="1.2" fill="#bae6fd"/>
-<path d="M28.7 6.9 H31.3 L30.9 13 H29.1 Z" fill="url(#pjTi)" stroke="#04060a" stroke-width=".35"/>
-<path d="M20 22 A10 10 0 0 1 40 22 V38 C40 41.4 38.4 43.4 36.4 44 H23.6 C21.6 43.4 20 41.4 20 38 Z" fill="url(#pjTi)" stroke="#04060a" stroke-width=".7"/>
-<path d="M20.5 21.4 A9.5 9.5 0 0 1 39.5 21.4 Z" fill="#05070b" opacity=".4"/>
-<path d="M20.3 29.2 H39.7" stroke="#04060a" stroke-width="1"/>
-<path d="M20.7 30.2 H39.3" stroke="#22d3ee" stroke-width="1.1" opacity=".75" filter="url(#pjGlow)"/><path d="M20.7 30.2 H39.3" stroke="#cffafe" stroke-width=".35"/>
-<circle cx="30" cy="18.6" r="2" fill="#fbbf24" opacity=".6" filter="url(#pjGlow)"><animate attributeName="opacity" values=".7;.15;.7" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="30" cy="18.6" r=".8" fill="#fde68a"/>
-<path d="M23.6 15.6 C22.4 19.6 22.2 29 22.5 40.6" stroke="#e2e8f0" stroke-width=".7" opacity=".45" fill="none" stroke-linecap="round"/>
-<ellipse cx="30" cy="44" rx="10.6" ry="3.4" fill="url(#pjRing)" stroke="#04060a" stroke-width=".6"/>
-<ellipse cx="30" cy="44.4" rx="8" ry="2.5" fill="url(#pjCore)" stroke="#0b1220" stroke-width=".4"/>
-<ellipse cx="30" cy="44.4" rx="5.4" ry="1.6" fill="none" stroke="#a5f3fc" stroke-width=".35" opacity=".8"/>
-<ellipse cx="27.6" cy="43.6" rx="2.4" ry=".5" fill="#fff" opacity=".55"/>
-</symbol>
-</defs></svg>
 <section id="uspechy" class="curtain">
 
         <!-- ČÁST A: 50/50 split-screen -->
@@ -1181,40 +1120,35 @@
 
                 <div class="u-hang">
                     <figure class="u-h1" data-par="0.10">
-                        <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="olb" aria-hidden="true"><div class="olb-beam"></div><i class="olb-edge"></i><div class="olb-bar"><i class="olb-hud l"></i><i class="olb-hud r"></i><i class="olb-led l"></i><i class="olb-led r"></i><i class="olb-core"><i class="olb-glow"></i></i><i class="olb-strip"></i></div><i class="olb-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg1)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/fivb-brno.jpg" loading="lazy" decoding="async" alt="FIVB Futures Brno"></div>
                         </div>
                         <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 01</span><span class="pq-t">FIVB Futures</span><span class="pq-l">Brno · Česko</span></figcaption>
                     </figure>
                     <figure class="u-h2" data-par="0.18">
-                        <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="olb" aria-hidden="true"><div class="olb-beam"></div><i class="olb-edge"></i><div class="olb-bar"><i class="olb-hud l"></i><i class="olb-hud r"></i><i class="olb-led l"></i><i class="olb-led r"></i><i class="olb-core"><i class="olb-glow"></i></i><i class="olb-strip"></i></div><i class="olb-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg2)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:1/1"><img src="images/mevza-kypr.jpg" loading="lazy" decoding="async" alt="MEVZA Kypr" style="object-position:center 18%"></div>
                         </div>
                         <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 02</span><span class="pq-t">MEVZA</span><span class="pq-l">Kypr · stříbro</span></figcaption>
                     </figure>
                     <figure class="u-h3" data-par="0.12">
-                        <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="olb" aria-hidden="true"><div class="olb-beam"></div><i class="olb-edge"></i><div class="olb-bar"><i class="olb-hud l"></i><i class="olb-hud r"></i><i class="olb-led l"></i><i class="olb-led r"></i><i class="olb-core"><i class="olb-glow"></i></i><i class="olb-strip"></i></div><i class="olb-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg3)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/3"><img src="images/tym-slovensko.jpg" loading="lazy" decoding="async" alt="Slovenská tour"></div>
                         </div>
                         <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 03</span><span class="pq-t">Niké Summer Beach Tour</span><span class="pq-l">Slovensko · 1. místo</span></figcaption>
                     </figure>
                     <figure class="u-h4" data-par="0.15">
-                        <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="olb" aria-hidden="true"><div class="olb-beam"></div><i class="olb-edge"></i><div class="olb-bar"><i class="olb-hud l"></i><i class="olb-hud r"></i><i class="olb-led l"></i><i class="olb-led r"></i><i class="olb-core"><i class="olb-glow"></i></i><i class="olb-strip"></i></div><i class="olb-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg4)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/5"><img src="vyhra.jpg" loading="lazy" decoding="async" alt="Medailové radosti" style="object-position:center 30%"></div>
                         </div>
                         <figcaption class="u-slide u-plaque"><span class="pq-no"><i class="pq-dot"></i>SECTOR 04</span><span class="pq-t">První společný turnaj – Letní pohár (bronz)</span><span class="pq-l">Česko · 3. místo</span><span class="pq-s">Společná premiéra se Šimonem – 3. místo na Letním poháru</span></figcaption>
                     </figure>
                     <figure class="u-h5" data-par="0.10">
-                        <div class="truss" aria-hidden="true"></div><i class="bar-node l" aria-hidden="true"></i><i class="bar-node r" aria-hidden="true"></i>
-                        <div class="projector-left ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div><div class="projector-right ole" aria-hidden="true"><div class="beam"><i class="beam-core"></i></div><svg class="pj-fix" viewBox="0 0 60 72"><use href="#pjFixture"/></svg><i class="pj-lens"></i><i class="pj-flare"></i></div>
+                        <div class="olb" aria-hidden="true"><div class="olb-beam"></div><i class="olb-edge"></i><div class="olb-bar"><i class="olb-hud l"></i><i class="olb-hud r"></i><i class="olb-led l"></i><i class="olb-led r"></i><i class="olb-core"><i class="olb-glow"></i></i><i class="olb-strip"></i></div><i class="olb-flare"></i></div>
                         <div class="u-card"><svg class="u-pin" viewBox="0 0 30 38" aria-hidden="true"><defs><radialGradient id="pg5" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1010"/></radialGradient></defs><path d="M15 20 L16.6 37 L15 38 L13.4 37 Z" fill="#cbd5e1"/><ellipse cx="15" cy="20" rx="9" ry="3.2" fill="#991b1b"/><circle cx="15" cy="12" r="11" fill="url(#pg5)"/><ellipse cx="11.5" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".65" transform="rotate(-30 11.5 8)"/></svg>
                             <div class="u-photo" style="aspect-ratio:4/5"><img src="nahravka.jpg" loading="lazy" decoding="async" alt="Nahrávka u sítě" style="object-position:center 25%"></div>
                         </div>
@@ -1262,12 +1196,12 @@
             if (!scene || !split) return;
             const A = scene.querySelector('.uc-a'), B = scene.querySelector('.uc-b');
             const line = document.getElementById('uc-line'), flow = document.getElementById('uc-flow'), capA = document.getElementById('uc-cap-a'), capB = document.getElementById('uc-cap-b'), node = document.getElementById('uc-node');
-            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 900px)');
-            const AMP = 36;
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const AMP = 10;   // jemný vzájemný parallax obou fotek (±10 px → max. ~20 px mezi sebou)
             let raf = 0, visible = true;
             const draw = () => {
                 raf = 0;
-                const host = (wide.matches ? split : scene).getBoundingClientRect(), vh = innerHeight;
+                const host = scene.getBoundingClientRect(), vh = innerHeight;
                 const p = Math.max(0, Math.min(1, (vh - host.top) / (vh + host.height)));
                 const ya = reduce ? 0 : -(p - .5) * 2 * AMP, yb = reduce ? 0 : (p - .5) * 2 * AMP;
                 A.style.setProperty('--py', ya.toFixed(1) + 'px'); A.style.setProperty('--iy', (-ya * .35).toFixed(1) + 'px');
