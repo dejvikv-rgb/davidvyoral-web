@@ -150,14 +150,14 @@
         .journey-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 12; pointer-events: none; }   /* nad fixním míčem (z 10), pod oponou (z 20) → texty se za míč neschovají */
         .journey-block {
             position: absolute; top: 50%; right: 0; margin-top: 0;
-            font-size: clamp(2.1rem, 8.6vw, 9.8rem); line-height: 1.1;
+            font-size: clamp(2.1rem, 8.6vw, 9.8rem); line-height: 1.22; padding: .2em .24em .1em;
             white-space: nowrap; text-align: left; opacity: 0; will-change: transform;
             transform: translate3d(0, 200vh, 0);
         }
         .journey-block.jb-center { left: 0; right: 0; width: fit-content; margin-left: auto; margin-right: auto; text-align: center; }
         /* čitelnost: text je vždy nad míčem a fotkami, drží ho jemná tmavá „skleněná“ deska + stín písma */
         .journey-block { z-index: 8; }
-        .journey-block::before { content: ''; position: absolute; z-index: -1; inset: -.05em -.2em -.02em; border-radius: .16em; pointer-events: none;
+        .journey-block::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: .16em; pointer-events: none;
             background: linear-gradient(100deg, rgba(5,9,20,.62), rgba(5,9,20,.44)); border: 1px solid rgba(255,255,255,.09);
             -webkit-backdrop-filter: blur(7px) saturate(1.15); backdrop-filter: blur(7px) saturate(1.15);
             box-shadow: 0 18px 50px -12px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1); }
@@ -1958,13 +1958,17 @@
 
         /* --- TIER CARDS --- */
         .tiers { display:grid; gap:1.25rem; grid-template-columns:1fr; margin-top:4rem; }
-        @media (min-width:900px){ .tiers { grid-template-columns:repeat(3,1fr); align-items:stretch; } }
+        @media (min-width:900px){ .tiers { grid-template-columns:repeat(6,1fr); align-items:stretch; } .tiers .tier { grid-column:span 2; } .tiers .tier.wide { grid-column:span 3; } }
+        .tiers-head { margin-top:4rem; }
+        .tiers-head + .tiers { margin-top:1.75rem; }
+        .tier .price { margin-top:.8rem; font-family:'Anton',Impact,sans-serif; font-size:clamp(2rem,3.4vw,2.6rem); line-height:1.05; letter-spacing:.01em; color:#FFD400; }
+        .tier .tier-desc { margin-top:.6rem; font-size:.8rem; line-height:1.55; color:#94a3b8; }
         .tier { position:relative; display:flex; flex-direction:column; padding:1.6rem; border-radius:24px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); min-width:0; transition:transform .3s, border-color .3s; }
         .tier:hover { transform:translateY(-4px); border-color:rgba(6,182,212,.5); }
         .tier.feat { background:linear-gradient(160deg,rgba(6,182,212,.16),rgba(16,185,129,.08)); border-color:rgba(6,182,212,.6); box-shadow:0 20px 60px rgba(6,182,212,.15); }
         .tier .badge { position:absolute; top:-.7rem; left:1.4rem; padding:.3rem .7rem; border-radius:999px; background:#FFD400; color:#050914; font:800 .6rem/1 'Space Grotesk',sans-serif; letter-spacing:.14em; }
         .tier h3 { font:800 1.15rem/1.2 'Space Grotesk',sans-serif; letter-spacing:.08em; color:#fff; overflow-wrap:anywhere; }
-        .tier ul { margin:1.1rem 0 1.5rem; padding:0; list-style:none; display:grid; gap:.7rem; flex:1; }
+        .tier ul { margin:1.1rem 0 1.5rem; padding:0; list-style:none; display:grid; gap:.7rem; flex:1; align-content:start; }
         .tier li { font-size:.85rem; line-height:1.5; color:#cbd5e1; padding-left:1.3rem; position:relative; }
         .tier li::before { content:'✓'; position:absolute; left:0; color:#10B981; font-weight:800; }
         #tier-modal { position:fixed; inset:0; z-index:95; display:none; align-items:center; justify-content:center; padding:1rem; background:rgba(5,9,20,.82); backdrop-filter:blur(8px); overflow-y:auto; }
@@ -2234,7 +2238,7 @@
                 .pf-btn{display:inline-block;padding:.75rem 1.2rem;border-radius:999px;background:linear-gradient(90deg,#06B6D4,#22d3ee);color:#04202a;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
                 .pf-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.4)}
                 .pf-stats{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid rgba(255,255,255,.07)}
-                @media(min-width:768px){.pf-stats{grid-template-columns:repeat(4,1fr)}}
+                @media(min-width:768px){.pf-stats{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}}
                 .pf-stat{padding:1rem 1.25rem;border-right:1px solid rgba(255,255,255,.06);position:relative}
                 .pf-stat:last-child{border-right:0}
                 .pf-stat .v{font-family:'Anton',Impact,sans-serif;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -2287,17 +2291,17 @@
                             <div class="pf-bug"><span class="b-live"><span class="pf-live"><span class="pf-dot"></span>LIVE</span></span><span class="b-title"><span>FIVB &amp; PLAYAFEED TRACKER</span></span><span class="b-nat"><span>CZE</span></span></div>
                             <div class="pf-id"><b>DAVID VYORAL</b>FIVB ID #202726 • CZE</div>
                         </div>
-                        <a class="pf-btn" href="https://playafeed.com/p/202726" target="_blank" rel="noopener">OTEVŘÍT ŽIVÝ PROFIL &amp; ENTRY LISTY ↗</a>
+                        <a class="pf-btn" href="https://playafeed.com/p/202726" target="_blank" rel="noopener">OTEVŘÍT PROFIL &amp; STARTOVNÍ LISTINY ↗</a>
                     </div>
                     <div class="pf-stats" id="pf-stats" hidden>
-                        <div class="pf-stat hl"><div class="v" id="pf-s-pts">—</div><div class="k">FIVB entry body</div></div>
-                        <div class="pf-stat"><div class="v" id="pf-s-rank">—</div><div class="k">Entry rank (svět)</div></div>
+                        <div class="pf-stat hl"><div class="v" id="pf-s-pts">—</div><div class="k">FIVB body</div></div>
+                        <div class="pf-stat"><div class="v" id="pf-s-rank">—</div><div class="k">Body ze startů v profilu</div></div>
                         <div class="pf-stat"><div class="v" id="pf-s-tour">—</div><div class="k" id="pf-s-tour-k">Turnaje</div></div>
                         <div class="pf-stat"><div class="v" id="pf-s-cty">—</div><div class="k">Země startů</div></div>
                     </div>
                     <div class="pf-grid">
-                        <div class="pf-box"><div class="pf-lbl">AKTUÁLNÍ FIVB BODY &amp; ŽEBŘÍČEK</div><div class="pf-big pf-shimmer" id="pf-points">AKTIVNÍ FIVB RANKING • NAČÍTÁM BODY...</div><div class="pf-sub" style="color:#e2e8f0" id="pf-rank"></div><span class="pf-badge" style="color:#67e8f9">✔ Živě z PlayaFeed / FIVB</span></div>
-                        <div class="pf-box"><div class="pf-lbl">AKTUÁLNÍ PŘIHLÁŠENÉ TURNAJE (ENTRY LIST)</div><ul class="pf-list" id="pf-entries"><li class="pf-shimmer">NAČÍTÁM ENTRY LIST...</li></ul></div>
+                        <div class="pf-box"><div class="pf-lbl">AKTUÁLNÍ FIVB BODY &amp; BODOVÝ PROGRES</div><div class="pf-big pf-shimmer" id="pf-points">FIVB BODY • NAČÍTÁM...</div><div class="pf-sub" style="color:#e2e8f0" id="pf-rank"></div><span class="pf-badge" style="color:#67e8f9">✔ Živě z PlayaFeed / FIVB</span></div>
+                        <div class="pf-box"><div class="pf-lbl">AKTUÁLNÍ PŘIHLÁŠENÉ TURNAJE (STARTOVNÍ LISTINA)</div><ul class="pf-list" id="pf-entries"><li class="pf-shimmer">NAČÍTÁM STARTOVNÍ LISTINU...</li></ul></div>
                         <div class="pf-box"><div class="pf-lbl">POSLEDNÍ MEZINÁRODNÍ STARTY &amp; VÝSLEDKY</div><ul class="pf-list" id="pf-results"><li class="pf-shimmer">NAČÍTÁM VÝSLEDKY...</li></ul><a class="pf-btn pf-btn-big" href="https://playafeed.com/p/202726" target="_blank" rel="noopener">OTEVŘÍT KOMPLETNÍ PROFIL NA PLAYAFEED ↗</a></div>
                     </div>
                     <div class="pf-ticker" id="pf-ticker" hidden aria-hidden="true"><div id="pf-ticker-in"></div></div>
@@ -2328,7 +2332,7 @@
                 <div class="rm-item slide-in from-l" style="transition-delay:0.00s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="big">01</span>
-                        <span class="rm-tag">ÚNOR • HALOVÁ SEZÓNA</span>
+                        <span class="rm-tag">ÚNOR 2027 • HALOVÁ SEZÓNA</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">01 • MUŽSKÉ HALOVÉ MISTROVSTVÍ ČESKÉ REPUBLIKY</h3>
                         <p class="text-xs text-slate-300 mt-3 leading-relaxed">Vstup do sezóny v mužské kategorii – halové mistrovství republiky proti nejlepším českým párům.</p>
                     </div>
@@ -2336,23 +2340,23 @@
                 <div class="rm-item slide-in from-b" style="transition-delay:0.15s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="big">02</span>
-                        <span class="rm-tag">KONEC DUBNA • 10 DNÍ</span>
-                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">02 • TÝMOVÉ SOUSTŘEDĚNÍ – PESCARA (ITÁLIE)</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Desetidenní týmový tréninkový blok v italské Pescaře – dvoufázová příprava na písku a kondiční příprava před hlavní venkovní sezónou.</p>
+                        <span class="rm-tag">BŘEZEN–SRPEN 2027 • MEZINÁRODNÍ OKRUH</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">02 • MEVZA &amp; FIVB BEACH PRO TOUR</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Starty na turnajích středoevropské série MEVZA a světové FIVB Beach Pro Tour (Futures &amp; Challenge) – sbírání mezinárodních bodů a zkušeností.</p>
                     </div>
                 </div>
                 <div class="rm-item slide-in from-b" style="transition-delay:0.30s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="big">03</span>
-                        <span class="rm-tag">BŘEZEN – SRPEN • MEZINÁRODNÍ OKRUH</span>
-                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">03 • MEVZA &amp; FIVB BEACH PRO TOUR</h3>
-                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Starty na turnajích středoevropské série MEVZA a světové FIVB Beach Pro Tour (Futures &amp; Challenge) – sbírání mezinárodních bodů a zkušeností.</p>
+                        <span class="rm-tag">KONEC DUBNA 2027 • 10 DNÍ</span>
+                        <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">03 • TÝMOVÉ SOUSTŘEDĚNÍ – PESCARA (ITÁLIE)</h3>
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">Desetidenní týmový tréninkový blok v italské Pescaře – dvoufázová příprava na písku a kondiční příprava před hlavní venkovní sezónou.</p>
                     </div>
                 </div>
-                <div class="rm-item final slide-in from-r" style="transition-delay:0.45s">
+                <div class="rm-item final slide-in from-b" style="transition-delay:0.45s">
                     <i class="rm-node"></i>
                     <div class="rm-card"><span class="rm-badge">HLAVNÍ CÍL</span><span class="big">04</span>
-                        <span class="rm-tag">SRPEN • HLAVNÍ VRCHOL SEZÓNY</span>
+                        <span class="rm-tag">SRPEN 2027 • HLAVNÍ VRCHOL SEZÓNY</span>
                         <h3 class="font-display text-xl font-bold text-white mt-4 leading-tight">04 • MČR U22 &amp; KVALIFIKACE NA ME DO 22 LET</h3>
                         <p class="text-xs text-slate-300 mt-3 leading-relaxed">Mistrovství České republiky do 22 let a kvalifikace na Mistrovství Evropy U22 – hlavní srpnový vrchol, na který směřuje celoroční příprava.</p>
                     </div>
@@ -2366,9 +2370,32 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="b-kicker mb-4" style="color:#10B981">SPONZORING &amp; SPOLUPRÁCE</div>
             <h2 class="b-h rc-lit mb-6" style="font-size:clamp(2.6rem,7.5vw,6.8rem)">Spolupráce<br><span style="color:#06B6D4">a partnerství</span></h2>
-            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-14">
-                Hledám partnery pro sezónu 2027. Nabízím přímou viditelnost značky na domácích i mezinárodních turnajích, v přenosech a na sociálních sítích.
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-10">
+                Hledáme partnery pro sezónu 2027. Nabízíme přímou viditelnost značky na domácích i mezinárodních turnajích, v online přenosech a na sociálních sítích.
             </p>
+
+            <style>
+                .duo { display:grid; gap:1.25rem; margin:0 0 3.5rem; padding:clamp(1.2rem,3vw,2rem); border-radius:1.5rem; background:linear-gradient(160deg, rgba(6,182,212,.1), rgba(255,255,255,.03)); border:1px solid rgba(6,182,212,.3); }
+                @media (min-width:900px){ .duo { grid-template-columns:1.1fr 1fr; align-items:center; gap:2.5rem; } }
+                .duo h3 { font:800 clamp(1.3rem,2.6vw,1.8rem)/1.2 'Space Grotesk',sans-serif; color:#fff; margin-top:.4rem; }
+                .duo p { font-size:.9rem; line-height:1.7; color:#cbd5e1; margin-top:.7rem; }
+                .duo ul { list-style:none; margin:0; padding:0; display:grid; gap:.55rem; }
+                .duo li { position:relative; padding-left:1.4rem; font-size:.85rem; line-height:1.5; color:#e2e8f0; }
+                .duo li::before { content:'✓'; position:absolute; left:0; color:#10B981; font-weight:800; }
+            </style>
+            <div class="duo slide-in from-b" id="dvojice">
+                <div>
+                    <div class="b-kicker">DAVID JAKO JEDNOTLIVEC I SOUTĚŽNÍ DVOJICE</div>
+                    <h3>David Vyoral &amp; Šimon Tůma</h3>
+                    <p>Tento web představuje Davida Vyorala jako samostatného hráče i jako součást soutěžní dvojice se Šimonem Tůmou. David (19) a Šimon (20) jsou prezenční studenti 1. ročníku (VŠE a ČZU), trénují 8–10× týdně a společně míří mezi českou i mezinárodní špičku. Sponzorské balíčky níže platí pro dvojici Vyoral &amp; Tůma a odpovídají sponzorskému návrhu v PDF.</p>
+                </div>
+                <ul aria-label="Úspěchy dvojice">
+                    <li>Vícemistři ČR do 20 a do 22 let</li>
+                    <li>2. místo na MEVZA U20 na Kypru – první mezinárodní turnaj</li>
+                    <li>1. místo ve Slovenské tour</li>
+                    <li>Postup z kvalifikace do hlavní soutěže FIVB Futures v Brně</li>
+                </ul>
+            </div>
 
             <div class="grid lg:grid-cols-2 gap-14 items-start">
                 <div>
@@ -2389,13 +2416,14 @@
                         <div class="sheen"></div><div class="glare"></div><div class="sweep" aria-hidden="true"></div><div class="spec" aria-hidden="true"></div><div class="rim" aria-hidden="true"></div>
                         <div class="pass-inner">
                             <div class="flex items-start justify-between">
-                                <div><div class="font-display font-extrabold text-white tracking-widest text-sm">VIP PARTNER PASS</div><div class="text-[10px] tracking-[.3em] text-cyan-300 mt-1">SEASON 2027</div></div>
+                                <div><div class="font-display font-extrabold text-white tracking-widest text-sm">VIP PARTNERSKÁ KARTA</div><div class="text-[10px] tracking-[.3em] text-cyan-300 mt-1">SEZÓNA 2027</div></div>
                                 <div class="pass-chip"></div>
                             </div>
                             <div>
                                 <div class="text-[10px] tracking-[.3em] text-slate-300 mb-1">PRAGUE BEACH TEAM • FIVB • MEVZA • MČR</div>
                                 <div class="display-condensed text-white" style="font-size:clamp(1.8rem,5vw,2.9rem);line-height:1">DAVID VYORAL</div>
-                                <div class="mt-2"><div class="text-[11px] sm:text-xs font-bold tracking-[.22em] text-cyanVolt">OFFICIAL PARTNER PASS 2027</div></div>
+                                <div class="text-[11px] tracking-[.22em] text-slate-300 mt-2">&amp; ŠIMON TŮMA</div>
+                                <div class="mt-2"><div class="text-[11px] sm:text-xs font-bold tracking-[.22em] text-cyanVolt">OFICIÁLNÍ PARTNERSKÁ KARTA 2027</div></div>
                             </div>
                         </div>
                     </div>
@@ -2403,7 +2431,51 @@
                 </div>
             </div>
 
-            <!-- PRO-KIT STUDIO • VIP JERSEY CUSTOMIZER – vyzkoušej logo přímo u nabídky spolupráce -->
+            <div class="tiers-head" id="balicky">
+                <div class="b-kicker mb-2" style="color:#10B981">SPONZORSKÉ BALÍČKY • SEZÓNA 2027</div>
+                <h3 class="font-display font-extrabold text-white text-2xl sm:text-3xl">Zvolte úroveň spolupráce</h3>
+                <p class="text-sm text-slate-400 max-w-3xl mt-3 leading-relaxed">Cílem je získat 320 000 Kč na cestování a ubytování na turnajích – všechny prostředky od partnerů půjdou právě na ně. Jsme otevřeni individuální domluvě. Níže si hned můžete vyzkoušet, jak vypadá vaše logo na dresu.</p>
+                <a href="#pp-panel" class="inline-flex items-center gap-2 mt-4 text-xs font-bold uppercase tracking-widest text-cyanVolt hover:underline">Vyzkoušet logo na dresu ↓</a>
+            </div>
+            <div class="tiers" id="tiers">
+                <article class="tier  slide-in from-b" style="transition-delay:0.00s">
+                    <h3>BRONZOVÝ PARTNER</h3>
+                    <div class="price">10 000 Kč</div>
+                    <p class="tier-desc">Podpora mladých talentů pro místní firmy a podporovatele.</p>
+                    <ul><li>Logo na týmových mikinách</li><li>Poděkování a označení na sociálních sítích</li><li>Využití našich fotek pro vaše PR</li></ul>
+                    <button type="button" class="btn-main btn-ghost" data-tier="BRONZOVÝ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                </article>
+                <article class="tier  slide-in from-b" style="transition-delay:0.10s">
+                    <h3>STŘÍBRNÝ PARTNER</h3>
+                    <div class="price">30 000 Kč</div>
+                    <p class="tier-desc">Vstupní úroveň spolupráce s viditelností na dresech a v našem obsahu.</p>
+                    <ul><li>Logo na kraťasech a tréninkovém oblečení</li><li>Pravidelné označování na našich i klubových sítích</li><li>Obsah pro váš firemní LinkedIn a interní komunikaci</li><li>3 lístky pro hosty na turnaj kategorie Elite v Ostravě</li></ul>
+                    <button type="button" class="btn-main btn-ghost" data-tier="STŘÍBRNÝ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                </article>
+                <article class="tier  slide-in from-b" style="transition-delay:0.20s">
+                    <h3>HLAVNÍ PARTNER</h3>
+                    <div class="price">70 000 Kč</div>
+                    <p class="tier-desc">Výrazná viditelnost. Logo na prémiové pozici na hrudi dresů a zmínky na sociálních sítích.</p>
+                    <ul><li>Logo na hrudi dresů</li><li>Video/reels na míru</li><li>4 lístky pro hosty na turnaj kategorie Elite v Ostravě</li></ul>
+                    <button type="button" class="btn-main btn-copy" data-tier="HLAVNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                </article>
+                <article class="tier wide slide-in from-b" style="transition-delay:0.30s">
+                    <h3>GENERÁLNÍ PARTNER</h3>
+                    <div class="price">150 000 Kč</div>
+                    <p class="tier-desc">Exkluzivita. Nejvýraznější umístění loga na dresech a teambuilding pro firmu s naší účastí.</p>
+                    <ul><li>Logo na hrudi i na zádech dresů</li><li>Série videí/reels na míru a obsah pro váš LinkedIn</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li><li>Oborová exkluzivita a přednostní právo na prodloužení spolupráce</li><li>5 lístků pro hosty na turnaj kategorie Elite v Ostravě</li></ul>
+                    <button type="button" class="btn-main btn-ghost" data-tier="GENERÁLNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                </article>
+                <article class="tier wide slide-in from-b" style="transition-delay:0.40s">
+                    <h3>BALÍČEK NA MÍRU</h3>
+                    <div class="price">Dle domluvy</div>
+                    <p class="tier-desc">Domluvíme se podle vašich cílů a rozpočtu – stačí se nám ozvat.</p>
+                    <ul><li>Přijímáme i barterový obchod</li><li>Pozice loga a rozsah obsahu podle vašich představ</li></ul>
+                    <button type="button" class="btn-main btn-ghost" data-tier="BALÍČEK NA MÍRU" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                </article>
+            </div>
+
+            <!-- STUDIO SPONZORSKÉHO DRESU – konfigurátor loga přímo u balíčků spolupráce -->
             <style>
                 .jm-card { margin-top:4.5rem; position:relative; isolation:isolate; overflow:hidden; border-radius:1.75rem; padding:clamp(1rem,2.6vw,2rem);
                     background:linear-gradient(165deg, rgba(17,13,38,.96) 0%, rgba(8,9,20,.98) 55%, rgba(6,8,16,.99) 100%);
@@ -2554,8 +2626,8 @@
             <div id="pp-panel" class="jm-card">
                 <div class="jm-head">
                     <div>
-                        <div class="jm-kick">PRO-KIT STUDIO • JERSEY SPONSOR MOCKUP</div>
-                        <h3 class="jm-title">VIP Jersey <span>Customizer</span></h3>
+                        <div class="jm-kick">STUDIO SPONZORSKÉHO DRESU • NÁHLED LOGA</div>
+                        <h3 class="jm-title">Konfigurátor <span>sponzorského dresu</span></h3>
                         <p class="jm-sub">Vyzkoušej své logo přímo na zápasovém dresu Davida Vyorala – nahraj soubor nebo zvol ukázku, posuň logo na hrudník a aplikuj ho i s 3D záhyby látky.</p>
                     </div>
                     <ul class="jm-chips" aria-label="Vlastnosti náhledu"><li>Syté barvy loga</li><li>Ořez siluetou dresu</li><li>3D záhyby látky</li></ul>
@@ -2563,8 +2635,8 @@
                 <div class="jm-grid">
                     <div class="jm-studio">
                         <div class="jm-studio-bar">
-                            <span class="jm-live"><i aria-hidden="true"></i>LIVE JERSEY PREVIEW • OFFICIAL KIT</span>
-                            <span class="jm-sid">KIT 2027 · FIVB #202726</span>
+                            <span class="jm-live"><i aria-hidden="true"></i>NÁHLED DRESU • OFICIÁLNÍ SOUPRAVA</span>
+                            <span class="jm-sid">SOUPRAVA 2027 · FIVB #202726</span>
                         </div>
                         <div class="jm-frame">
                             <i class="jm-hud tl" aria-hidden="true"></i><i class="jm-hud tr" aria-hidden="true"></i><i class="jm-hud bl" aria-hidden="true"></i><i class="jm-hud br" aria-hidden="true"></i>
@@ -2573,7 +2645,7 @@
                                 <canvas id="jm-canvas" width="698" height="766" aria-label="Náhled dresu s logem sponzora"></canvas>
                                 <div class="jm-clip" id="jm-clip"><img id="jm-logo2" alt=""></div>
                                 <div class="jm-box" id="jm-box"><img id="jm-logo" alt="Logo sponzora"><span class="jm-handle" id="jm-handle" aria-label="Změnit velikost"></span></div>
-                                <span class="jm-target" aria-hidden="true"><b>LOGO ZONE</b></span>
+                                <span class="jm-target" aria-hidden="true"><b>ZÓNA LOGA</b></span>
                                 <span class="jm-done" aria-hidden="true">✓ Aplikováno • 3D záhyby</span>
                             </div>
                         </div>
@@ -2645,17 +2717,17 @@
                         <i class="mk-bar" aria-hidden="true"></i>
                     </article>
                     <article class="mk-stat">
-                        <div class="mk-top"><span>02</span><span class="mk-live">LIVE</span></div>
-                        <div class="mk-v" aria-hidden="true"><span class="mk-n" data-to="3" style="--d:1">3</span><span class="mk-u">PLATFORMY</span></div>
-                        <h4><span class="mk-sr">3 platformy: </span>TV &amp; LIVE STREAMY</h4>
-                        <p>Přenosy ČT Sport, YouTube &amp; FIVB Beach Volleyball World</p>
+                        <div class="mk-top"><span>02</span><i data-lucide="tv"></i></div>
+                        <div class="mk-v" aria-hidden="true"><span class="mk-u" style="font-size:.5em">ONLINE</span></div>
+                        <h4>PŘENOSY &amp; STREAMY</h4>
+                        <p>Online přenosy &amp; streamy z vybraných domácích i mezinárodních turnajů</p>
                         <i class="mk-bar" aria-hidden="true"></i>
                     </article>
                     <article class="mk-stat">
                         <div class="mk-top"><span>03</span><i data-lucide="receipt"></i></div>
-                        <div class="mk-v" aria-hidden="true"><span class="mk-n" data-to="100" style="--d:3">100</span><span class="mk-u sym">%</span></div>
-                        <h4><span class="mk-sr">100% </span>DAŇOVÁ UZNATELNOST</h4>
-                        <p>Možnost smlouvy o reklamě a propagaci nebo darovací smlouvy</p>
+                        <div class="mk-v" aria-hidden="true"><span class="mk-u" style="font-size:.5em">DAŇ</span></div>
+                        <h4>REKLAMA NEBO DAR</h4>
+                        <p>Smlouva o reklamě = daňově uznatelný náklad; dar lze odečíst od základu daně</p>
                         <i class="mk-bar" aria-hidden="true"></i>
                     </article>
                     <article class="mk-stat">
@@ -2669,10 +2741,10 @@
 
                 <article class="mk-ig" id="mk-ig" aria-labelledby="mk-ig-h">
                     <div>
-                        <div class="ig-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>05</span><span class="mk-live">LIVE</span></div>
+                        <div class="ig-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>05</span></div>
                         <div class="ig-v" id="mk-ig-views" aria-hidden="true">100 000+</div>
                         <h4 id="mk-ig-h"><span class="mk-sr" id="mk-ig-sr">100 000+ </span>INSTAGRAM &amp; REELS – CELKOVÁ ZHLÉDNUTÍ A DOSAH</h4>
-                        <div class="ig-meta"><span>Souhrnný organický dosah a zhlédnutí video obsahu na Instagramu</span><span>Účet <b id="mk-ig-handle">@d.vyoral</b></span><span>Aktualizováno <b id="mk-ig-upd">2026-12</b></span></div>
+                        <div class="ig-meta"><span>Souhrnný organický dosah a zhlédnutí video obsahu na Instagramu</span><span>Účet <b id="mk-ig-handle">@d.vyoral</b></span><span>Aktualizováno: <b id="mk-ig-upd">prosinec 2026</b></span></div>
                     </div>
                     <div>
                         <a class="mk-ig-btn" id="mk-ig-link" href="https://www.instagram.com/d.vyoral/reels/" target="_blank" rel="noopener noreferrer">OVĚŘIT REELS NA INSTAGRAMU ↗</a>
@@ -2681,25 +2753,6 @@
                     <i class="mk-bar" aria-hidden="true"></i>
                 </article>
             </section>
-
-            <div class="tiers" id="tiers">
-                <article class="tier slide-in from-l">
-                    <h3>SUPPORTER</h3>
-                    <ul><li>Logo na týmovém webu a sociálních sítích</li><li>Zmínky ze soustředění a turnajů</li><li>Daňově uznatelné darovací / reklamní plnění</li></ul>
-                    <button type="button" class="btn-main btn-ghost" data-tier="SUPPORTER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
-                </article>
-                <article class="tier feat slide-in from-l" style="transition-delay:.12s">
-                    <span class="badge">NEJVOLENĚJŠÍ</span>
-                    <h3>OFFICIAL PARTNER</h3>
-                    <ul><li>Logo na zápasových dresech a tréninkovém oblečení (MČR, MEVZA, FIVB Pro Tour)</li><li>Pravidelný video/foto obsah ze zákulisí pro kanály firmy</li></ul>
-                    <button type="button" class="btn-main btn-copy" data-tier="OFFICIAL PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
-                </article>
-                <article class="tier slide-in from-l" style="transition-delay:.24s">
-                    <h3>GENERÁLNÍ PARTNER TÝMU</h3>
-                    <ul><li>Hlavní pozice na dresech</li><li>Pojmenování týmu / exkluzivní B2B partnerství</li><li>Firemní beachvolejbalový event nebo trénink pro zaměstnance a klienty přímo na písku</li></ul>
-                    <button type="button" class="btn-main btn-ghost" data-tier="GENERÁLNÍ PARTNER TÝMU" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
-                </article>
-            </div>
         </div>
     </section>
 
@@ -2711,7 +2764,7 @@
                 <button id="tier-close" type="button" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="Zavřít">&times;</button>
             </div>
             <form id="tier-form" class="grid gap-3" novalidate>
-                <select name="tier" aria-label="Úroveň partnerství"><option>SUPPORTER</option><option>OFFICIAL PARTNER</option><option>GENERÁLNÍ PARTNER TÝMU</option></select>
+                <select name="tier" aria-label="Úroveň partnerství"><option>BRONZOVÝ PARTNER</option><option>STŘÍBRNÝ PARTNER</option><option>HLAVNÍ PARTNER</option><option>GENERÁLNÍ PARTNER</option><option>BALÍČEK NA MÍRU</option></select>
                 <input name="company" placeholder="Firma" required>
                 <input name="contact" placeholder="E-mail nebo telefon na firmu" required>
                 <textarea name="msg" rows="3" placeholder="Zpráva"></textarea>
@@ -2791,39 +2844,54 @@
         out.results.sort((a, b) => b.ts - a.ts);
         return out;
     }
-    const pfStatus = ph => ({ Reserve: ['RESERVE', '#f59e0b'], Main: ['MAIN DRAW', '#22c55e'], Quali: ['QUALIFICATION', '#38bdf8'] }[ph] || ['ENTRY LIST • PŘIHLÁŠENO', '#22c55e']);
-    const pfTier = n => /elite/i.test(n) ? ['FIVB ELITE', '#FFD400'] : /challenge/i.test(n) ? ['FIVB CHALLENGE', '#f472b6'] : /futures/i.test(n) ? ['FIVB FUTURES', '#22d3ee'] : /zonal|mevza|cev/i.test(n) ? ['SENIOR ZONAL', '#a78bfa'] : /national/i.test(n) ? ['NATIONAL TOUR', '#94a3b8'] : ['FIVB', '#06B6D4'];
-    const pfPlace = p => { const m = String(p).match(/^(\d+)(\w+)$/); return m ? `${m[1]}<sup>${m[2].toUpperCase()}</sup>` : pfEsc(p); };
-    const pfCount = (el, to, suffix) => {
+    const pfStatus = ph => ({ Reserve: ['PŘIHLÁŠEN', '#22d3ee'], Main: ['HLAVNÍ SOUTĚŽ', '#22c55e'], Quali: ['KVALIFIKACE', '#38bdf8'] }[ph] || ['PŘIHLÁŠEN', '#22d3ee']);
+    const pfTier = n => /elite/i.test(n) ? ['FIVB ELITE', '#FFD400'] : /challenge/i.test(n) ? ['FIVB CHALLENGE', '#f472b6'] : /futures/i.test(n) ? ['FIVB FUTURES', '#22d3ee'] : /zonal|mevza|cev/i.test(n) ? ['ZÓNOVÝ TURNAJ', '#a78bfa'] : /national/i.test(n) ? ['NÁRODNÍ TOUR', '#94a3b8'] : ['FIVB', '#06B6D4'];
+    const pfPlace = p => { const m = String(p).match(/^(\d+)(\w+)$/); return m ? `${m[1]}.` : pfEsc(p); };
+    const pfPlaceTxt = p => String(p).replace(/^(\d+)\w+$/, '$1.');
+    const PF_MON = { Jan: 'led', Feb: 'úno', Mar: 'bře', Apr: 'dub', May: 'kvě', Jun: 'čvn', Jul: 'čvc', Aug: 'srp', Sep: 'zář', Oct: 'říj', Nov: 'lis', Dec: 'pros.' };
+    const PF_CTY = { Czechia: 'Česko', 'Czech Republic': 'Česko', Slovakia: 'Slovensko', Poland: 'Polsko', Germany: 'Německo', Austria: 'Rakousko', Hungary: 'Maďarsko', Italy: 'Itálie', Slovenia: 'Slovinsko', Croatia: 'Chorvatsko', Cyprus: 'Kypr', Switzerland: 'Švýcarsko', Netherlands: 'Nizozemsko', Spain: 'Španělsko', France: 'Francie', Turkey: 'Turecko', Latvia: 'Lotyšsko', Lithuania: 'Litva', Luxembourg: 'Lucembursko', Brazil: 'Brazílie', Belgium: 'Belgie', Qatar: 'Katar', Greece: 'Řecko', Portugal: 'Portugalsko', Bulgaria: 'Bulharsko', Romania: 'Rumunsko', Serbia: 'Srbsko', Denmark: 'Dánsko', Sweden: 'Švédsko', Norway: 'Norsko', Finland: 'Finsko', Estonia: 'Estonsko', Mexico: 'Mexiko', Japan: 'Japonsko', Australia: 'Austrálie', 'United States': 'USA', USA: 'USA' };
+    const pfDates = t => String(t || '').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, m => PF_MON[m]);
+    const pfCty = t => PF_CTY[String(t || '').trim()] || String(t || '');
+    const pfCount = (el, to, suffix, prefix) => {
         if (!el) return;
+        const pre = prefix || '';
         const from = +(el.dataset.v || 0); el.dataset.v = to;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { el.innerHTML = to.toLocaleString('cs-CZ') + (suffix || ''); return; }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { el.innerHTML = pre + to.toLocaleString('cs-CZ') + (suffix || ''); return; }
         const t0 = performance.now(), D = 1100;
-        const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.innerHTML = Math.round(from + (to - from) * e).toLocaleString('cs-CZ') + (suffix || ''); if (k < 1) requestAnimationFrame(step); };
+        const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.innerHTML = pre + Math.round(from + (to - from) * e).toLocaleString('cs-CZ') + (suffix || ''); if (k < 1) requestAnimationFrame(step); };
         requestAnimationFrame(step);
     };
     function pfRender(d, meta) {
         const $e = id => document.getElementById(id);
-        if (d.points) { const e = $e('pf-points'); e.classList.remove('pf-shimmer'); e.classList.add('ready'); pfCount(e, d.points, '<small>FIVB PTS</small>'); }
-        if (d.rank) $e('pf-rank').textContent = 'Pořadí v žebříčku: #' + d.rank + ' • Entry rank • CZE';
-        if (d.points || d.rank) {
+        d.entries = Array.isArray(d.entries) ? d.entries : []; d.results = Array.isArray(d.results) ? d.results : [];   // starší / poškozená cache
+        const intlRes = d.results.filter(t => !/National Tour/i.test(t.name));
+        const recent = (intlRes.length ? intlRes : d.results).slice(0, 4).reduce((a, t) => a + (t.earned > 0 ? t.earned : 0), 0);
+        if (d.points) {   // číslo FIVB bodů je vidět jen jednou: velký box ukazuje bodový progres, pokud ho máme
+            const e = $e('pf-points'); e.classList.remove('pf-shimmer'); e.classList.add('ready');
+            if (recent > 0) pfCount(e, recent, '<small>BODŮ Z POSLEDNÍCH STARTŮ</small>', '+'); else pfCount(e, d.points, '<small>FIVB BODŮ</small>');
+        }
+        // bodový progres = body z posledních mezinárodních startů (pořadí v žebříčku se nezobrazuje)
+        const played = d.tournaments || d.results.length;
+        if (d.points) $e('pf-rank').textContent = 'Body získané na posledních mezinárodních turnajích' + (played ? ' • odehraných turnajů celkem: ' + played : '');
+        if (d.points || d.tournaments) {
             $e('pf-stats').hidden = false;
-            if (d.points) pfCount($e('pf-s-pts'), d.points, '<small>PTS</small>');
-            if (d.rank) $e('pf-s-rank').innerHTML = '#' + d.rank;
-            if (d.tournaments) { pfCount($e('pf-s-tour'), d.tournaments); $e('pf-s-tour-k').textContent = 'Turnaje' + (d.span ? ' ' + d.span : ''); }
+            if (d.points) pfCount($e('pf-s-pts'), d.points, '<small>BODŮ</small>');
+            $e('pf-s-rank').parentElement.style.display = 'none';
+            $e('pf-s-pts').parentElement.style.display = recent > 0 ? '' : 'none';   // bez progresu je číslo bodů už ve velkém boxu
+            if (d.tournaments) { pfCount($e('pf-s-tour'), d.tournaments); $e('pf-s-tour-k').textContent = 'Odehrané turnaje' + (d.span ? ' ' + d.span : ''); }
             if (d.countries) pfCount($e('pf-s-cty'), d.countries);
         }
         d.entries = Array.isArray(d.entries) ? d.entries : []; d.results = Array.isArray(d.results) ? d.results : [];   // starší / poškozená cache
-        $e('pf-entries').innerHTML = d.entries.length ? d.entries.map(t => { const [lbl, col] = pfStatus(t.phase); const [tl, tc] = pfTier(t.name); return `<li style="--c:${col}"><div class="tx"><b>${pfEsc(t.name)}<span class="pf-tier" style="--c:${tc}">${tl}</span></b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(t.dates)} · ${pfEsc(t.country)}${t.seed ? ' · seed ' + pfEsc(t.seed) : ''}${t.seedPts ? ' · ' + t.seedPts + ' seed pts' : ''}</small><span class="pf-st" style="color:${col}">${lbl}</span></div></li>`; }).join('') : '<li class="pf-note">Aktuálně žádný zapsaný turnaj.</li>';
+        $e('pf-entries').innerHTML = d.entries.length ? d.entries.map(t => { const [lbl, col] = pfStatus(t.phase); const [tl, tc] = pfTier(t.name); return `<li style="--c:${col}"><div class="tx"><b>${pfEsc(t.name)}<span class="pf-tier" style="--c:${tc}">${tl}</span></b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(pfDates(t.dates))} · ${pfEsc(pfCty(t.country))}</small><span class="pf-st" style="color:${col}">${lbl}</span></div></li>`; }).join('') : '<li class="pf-note">Aktuálně žádný zapsaný turnaj.</li>';
         const intl = d.results.filter(t => !/National Tour/i.test(t.name));
         const list = (intl.length ? intl : d.results).slice(0, 4);
-        $e('pf-results').innerHTML = list.length ? list.map(t => { const [tl, tc] = pfTier(t.name); return `<li style="--c:${tc}"><span class="pl">${pfPlace(t.place)}</span><div class="tx"><b>${pfEsc(t.name)}<span class="pf-tier" style="--c:${tc}">${tl}</span></b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(t.dates)}${t.year ? ' ' + t.year : ''} · ${pfEsc(t.country)}</small></div>${t.earned > 0 ? `<span class="pts">+${t.earned} PTS</span>` : ''}</li>`; }).join('') : '<li class="pf-note">Zatím žádné mezinárodní výsledky.</li>';
+        $e('pf-results').innerHTML = list.length ? list.map(t => { const [tl, tc] = pfTier(t.name); return `<li style="--c:${tc}"><span class="pl">${pfPlace(t.place)}</span><div class="tx"><b>${pfEsc(t.name)}<span class="pf-tier" style="--c:${tc}">${tl}</span></b><small>${t.cc ? `<span class="pf-cc">${pfEsc(t.cc)}</span>` : ''}${pfEsc(pfDates(t.dates))}${t.year ? ' ' + t.year : ''} · ${pfEsc(pfCty(t.country))}</small></div>${t.earned > 0 ? `<span class="pts">+${t.earned} BODŮ</span>` : ''}</li>`; }).join('') : '<li class="pf-note">Zatím žádné mezinárodní výsledky.</li>';
         // ticker (spodní lišta jako v TV přenosu)
         const items = [];
-        if (d.points) items.push(`${d.points} FIVB entry points`);
-        if (d.rank) items.push(`Entry rank #${d.rank}`);
-        d.entries.forEach(t => items.push(`${t.name} • ${t.country} • ${pfStatus(t.phase)[0]}`));
-        list.forEach(t => items.push(`${t.place} • ${t.name} • ${t.country}${t.earned > 0 ? ' • +' + t.earned + ' pts' : ''}`));
+        if (d.points) items.push(`${d.points} FIVB bodů`);
+        if (recent > 0) items.push(`+${recent} bodů z posledních startů`);
+        d.entries.forEach(t => items.push(`${t.name} • ${pfCty(t.country)} • ${pfStatus(t.phase)[0]}`));
+        list.forEach(t => items.push(`${pfPlaceTxt(t.place)} • ${t.name} • ${pfCty(t.country)}${t.earned > 0 ? ' • +' + t.earned + ' bodů' : ''}`));
         if (items.length) { const html = items.map(x => `<span>${pfEsc(x)}</span>`).join(''); $e('pf-ticker-in').innerHTML = html + html; $e('pf-ticker').hidden = false; }
         const up = $e('pf-upd');
         if (up && meta) { const tt = new Date(meta.t); up.innerHTML = (meta.cached ? 'Poslední uložená data • ' : 'Živě aktualizováno • ') + '<b>' + tt.toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + '</b>'; }
@@ -2847,7 +2915,7 @@
         if (c && c.d && c.t) { const fresh = Date.now() - c.t < PF_FRESH; pfRender(c.d, { t: c.t, cached: !fresh }); if (fresh) pfLastSync = c.t; }
     } catch (e) {}
     const pfFail = (offline) => {
-        const p = document.getElementById('pf-points'); if (p && !p.classList.contains('ready')) p.textContent = 'AKTIVNÍ FIVB RANKING • OTEVŘI PROFIL';
+        const p = document.getElementById('pf-points'); if (p && !p.classList.contains('ready')) p.textContent = 'FIVB BODY • OTEVŘI PROFIL';
         ['pf-entries', 'pf-results'].forEach(id => { const u = document.getElementById(id); if (u && u.querySelector('.pf-shimmer')) u.innerHTML = '<li class="pf-note">' + (offline ? 'Jsi offline – živá data se načtou po připojení.' : 'Živá data se nepodařilo načíst – otevři profil na PlayaFeed.') + '</li>'; });
         const up = document.getElementById('pf-upd'); if (up && /Synchron|nedostupné|Offline/.test(up.textContent)) up.textContent = offline ? 'Offline • čekám na připojení' : 'Živé spojení nedostupné';
     };
@@ -2915,8 +2983,11 @@
         addEventListener('scroll', luReq, { passive: true }); addEventListener('resize', luReq); addEventListener('load', lightUp); lightUp();
 
         /* ---- slide-in ---- */
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.05 });
         $$('.slide-in').forEach(el => io.observe(el));
+        /* pojistka: když je plán sezóny dosažen / projet, nesmí žádná karta zůstat vybledlá */
+        const rmFix = () => { const g = $('.rm-grid'); if (g && g.getBoundingClientRect().top < innerHeight * 0.75) $$('.rm-item', g).forEach(x => x.classList.add('in')); };
+        addEventListener('scroll', rmFix, { passive: true }); addEventListener('load', rmFix);
 
         /* ---- 3D SKAUTING ---- */
         // index = dráha na 3D kurtu (cp-0 … cp-3)
@@ -3616,7 +3687,12 @@
                 if (typeof d.totalReelsViewsFormatted === 'string' && d.totalReelsViewsFormatted.trim()) igState.formatted = d.totalReelsViewsFormatted.trim();
                 else if (Number.isFinite(n) && n > 0) igState.formatted = igFmt(n);
                 if (typeof d.instagramHandle === 'string' && /^@[\w.]{1,30}$/.test(d.instagramHandle.trim())) hEl.textContent = d.instagramHandle.trim();
-                if (typeof d.lastUpdated === 'string' && d.lastUpdated.trim()) uEl.textContent = d.lastUpdated.trim();
+                if (typeof d.lastUpdated === 'string' && d.lastUpdated.trim()) {
+                    // poctivý formát „prosinec 2026“ (žádné časové razítko)
+                    const lm = d.lastUpdated.trim().match(/^(\d{4})-(0[1-9]|1[0-2])$/);
+                    const MONTHS = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+                    uEl.textContent = lm ? MONTHS[+lm[2] - 1] + ' ' + lm[1] : d.lastUpdated.trim();
+                }
                 if (typeof d.instagramReelsUrl === 'string' && /^https:\/\/(www\.)?instagram\.com\//i.test(d.instagramReelsUrl.trim())) lEl.href = d.instagramReelsUrl.trim();
                 if (igState.animated || reduce) igFinal();   // animace už doběhla → rovnou aktualizovat číslo
             }).catch(() => { /* lokálně bez HTTP serveru zůstanou výchozí hodnoty z HTML */ });
