@@ -371,6 +371,9 @@
             //  • modrý pás kolem předního panelu = jedna plocha jediné modré, bez švů a čar; jeho vnější okraj je malá kružnice na kouli
             //    kolem osy předního panelu (BLUE_RADIUS), takže je v každém pohledu čistý oblouk bez špiček,
             //  • zbytek pláště = jedna plocha jediné oranžové (ORANGE) všude stejná, bez čar,
+            //  • tenké čáry švů 1,5 px (jako u pásů v panelech): rovníková čára od obou konců žlutého pásu MIKASA až po okraj modré a
+            //    čára na hranici modrá/oranžová; jsou i prohloubené v bump mapě,
+            //  • povrch: jemné dolíčky jako u původní fotky (bump mapa v soustředných řadách, rovnoměrně po celé kouli, kromě bílých panelů),
             //  • hranice modrá/oranžová a okraje panelů jsou vyhlazené (antialiasing ~1 px).
             const BLUE_RADIUS = 88 * Math.PI / 180;  // úhlový poloměr modré plochy kolem přední osy (90° = celá přední polokoule)
             const ORANGE = [242, 120, 0];
@@ -440,24 +443,39 @@
                     }
                     const BLUE = bc ? [br / bc, bg / bc, bb / bc] : [15, 74, 175];
 
-                    // 3) překreslení: modrá = úhlová vzdálenost od přední osy (u = 0,25; v = 0,5) menší než BLUE_RADIUS, jinak oranžová
+                    // 3) překreslení: modrá = úhlová vzdálenost od přední osy (u = 0,25; v = 0,5) menší než BLUE_RADIUS, jinak oranžová;
+                    //    + čáry švů a dolíčky (bump mapa)
+                    const groove = (sd) => clamp(1.25 - Math.abs(sd), 0, 1);   // pokrytí pixelu čárou širokou 1,5 px
+                    const SEAM_DARK = 0.45, DIMPLE_DARK = 0.09;
+                    const DEG = Math.PI / 180, DSTEP = 2.0 * DEG, DSIG = 0.62 * DEG, rows = Math.round(Math.PI / DSTEP);
+                    const bumpCv = document.createElement('canvas');
+                    bumpCv.width = W; bumpCv.height = H;
+                    const bctx = bumpCv.getContext('2d');
+                    const bimg = bctx.createImageData(W, H), bd = bimg.data;
                     const sinT = new Float64Array(H), cosT = new Float64Array(H), sinP = new Float64Array(W + 1);
                     for (let y = 0; y < H; y++) { const t = (y + 0.5) / H * Math.PI; sinT[y] = Math.sin(t); cosT[y] = Math.cos(t); }
                     for (let x = 0; x <= W; x++) sinP[x] = Math.sin((x + 0.5) / W * Math.PI * 2);
                     const angle = (x, y) => Math.acos(clamp(sinP[x] * sinT[y], -1, 1)); // úhel od +z = přední pól
                     for (let y = 0; y < H; y++) {
                         const y1 = Math.min(y + 1, H - 1);
+                        // dolíčky: řady po 2° od pólu, v každé řadě počet dolíčků úměrný obvodu (rovnoměrná hustota po kouli)
+                        const th = (y + 0.5) / H * Math.PI, ri = clamp(Math.floor(th / DSTEP), 0, rows - 1), thc = (ri + 0.5) * DSTEP;
+                        const sc = Math.max(Math.sin(thc), 0.02), nPhi = Math.max(1, Math.round(2 * Math.PI * sc / DSTEP));
+                        const stepPhi = 2 * Math.PI / nPhi, off = (ri % 2) * 0.5 * stepPhi, dth = th - thc;
                         for (let x = 0; x < W; x++) {
                             const i = y * W + x, j = i * 4;
-                            if (panel[i]) continue;                       // panely s nápisy beze změny
+                            if (panel[i]) { bd[j] = bd[j + 1] = bd[j + 2] = 190; bd[j + 3] = 255; continue; } // panely s nápisy beze změny, hladké
                             const f = angle(x, y);
-                            let aB; // podíl modré (hladký přechod široký ~1 px kolmo na hranici)
+                            let aB, seam = 0; // podíl modré (hladký přechod široký ~1 px kolmo na hranici)
                             const e = BLUE_RADIUS - f;
                             if (Math.abs(e) > 0.03) aB = e > 0 ? 1 : 0;
                             else {
                                 const g = Math.hypot(angle(Math.min(x + 1, W - 1), y) - f, angle(x, y1) - f) || 1e-6;
                                 aB = clamp(e / g + 0.5, 0, 1);
+                                seam = groove(e / g);                       // čára na hranici modrá / oranžová
                             }
+                            // rovníková čára od konců žlutého pásu až po okraj modré (na obě strany)
+                            if (aB > 0) seam = Math.max(seam, groove(y + 0.5 - H / 2) * aB);
                             let r = ORANGE[0] + (BLUE[0] - ORANGE[0]) * aB;
                             let g2 = ORANGE[1] + (BLUE[1] - ORANGE[1]) * aB;
                             let b = ORANGE[2] + (BLUE[2] - ORANGE[2]) * aB;
@@ -469,11 +487,26 @@
                                     r += (255 - r) * t; g2 += (255 - g2) * t; b += (255 - b) * t;
                                 } else { r = sr; g2 = sg; b = sb; }
                             }
-                            d[j] = r; d[j + 1] = g2; d[j + 2] = b;
+                            const ph = (x + 0.5) / W * Math.PI * 2;
+                            const kk = Math.round((ph - off) / stepPhi), dph = (ph - off - kk * stepPhi) * sc;
+                            const dimple = Math.exp(-(dth * dth + dph * dph) / (DSIG * DSIG));
+                            const shade = (1 - SEAM_DARK * seam) * (1 - DIMPLE_DARK * dimple * (1 - seam));
+                            d[j] = r * shade; d[j + 1] = g2 * shade; d[j + 2] = b * shade;
+                            bd[j] = bd[j + 1] = bd[j + 2] = clamp(190 - 120 * dimple * (1 - seam) - 80 * seam, 0, 255);
+                            bd[j + 3] = 255;
                         }
                     }
+                    bctx.putImageData(bimg, 0, 0);
                     ctx.putImageData(img4, 0, 0);
-                    return new THREE.CanvasTexture(cv);
+                    const map = new THREE.CanvasTexture(cv);
+                    const bump = new THREE.CanvasTexture(bumpCv);
+                    bump.flipY = true;
+                    bump.wrapS = bump.wrapT = THREE.ClampToEdgeWrapping;
+                    bump.anisotropy = renderer.capabilities.getMaxAnisotropy();
+                    bump.minFilter = THREE.LinearMipmapLinearFilter;
+                    bump.magFilter = THREE.LinearFilter;
+                    map.userData.bump = bump;
+                    return map;
                 } catch (error) {
                     console.warn('[Mikasa texture] Úprava textury se nepodařila (použita původní fotka).', error);
                     return photo;
@@ -504,8 +537,8 @@
 
                 const material = new THREE.MeshStandardMaterial({
                     map,
-                    bumpMap: map,
-                    bumpScale: 0.015,
+                    bumpMap: map.userData.bump || map,
+                    bumpScale: map.userData.bump ? 0.4 : 0.015,
                     roughness: 0.42,
                     metalness: 0.05
                 });
