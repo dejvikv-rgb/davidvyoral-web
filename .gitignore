@@ -22,3 +22,6 @@ run.js
 portfolio.html
 update_data.py
 data.json
+
+# původní index.html používá 3D avatar
+!avatar.glb
