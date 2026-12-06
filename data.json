@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T18:36:12.243413+00:00",
+  "updatedAt": "2026-12-06T06:50:39.441873+00:00",
   "fxRate": 22.49,
   "prices": {
     "CSPX": 791.26,
@@ -16,28 +16,6 @@
   },
   "news": [
     {
-      "title": "A US government stake in Nvidia would cost more than $300 billion: Chart of the Day",
-      "impact": "Neutrální",
-      "tickers": [
-        "CSPX",
-        "NVDA",
-        "NOW"
-      ],
-      "summary": "Uncle Sam's portfolio swings like a meme-stock fund, and Nvidia would be by far his biggest bet.",
-      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
-    },
-    {
-      "title": "Why Cerebras Systems Stock Surged This Week",
-      "impact": "Neutrální",
-      "tickers": [
-        "CSPX",
-        "NVDA",
-        "NOW"
-      ],
-      "summary": "The Nvidia rally is mostly gone. Here's what it means for Cerebras investors.",
-      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
-    },
-    {
       "title": "Dow Jones Futures: S&P 500 Breaks Support, Nvidia Delays 10-Q; Four Stocks In Buy Areas",
       "impact": "Neutrální",
       "tickers": [
@@ -49,36 +27,58 @@
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Microsoft Stock Just Had Its Worst Week Since March 2020",
+      "title": "‘It Would Be Precisely the Wrong Person Today,’ Jensen Huang Just Sent Nvidia Shareholders a Message About Who Runs the Company After Him. The Stock Lost More Than $1 Trillion While He Was Gone",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Wall Street still sees huge room to run, yet the market just dumped Microsoft in a way it hasn't since the COVID crash. Between an OpenAI scare and a spending spree, one number may decide who is right.",
+      "summary": "Jensen Huang told senators that an heir apparent named ten years ago would be \"precisely the wrong person today.\" Nvidia lost more than $1 trillion of market value while he was gone in November. Here is what that did to ",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Is OpenAI's Pain Anthropic's Gain?",
+      "title": "Bill Gates Just Warned AI Will Erase Jobs. His Foundation Sold Its Last Microsoft Share, and Garbage Trucks Now Pay Him and the Foundation About $1 Million a Day",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "AI stocks plunged on Friday on downbeat news from OpenAI, but Anthropic was a winner.",
+      "summary": "Bill Gates just warned AI will erase jobs. Dividends from three trash haulers pay him and his foundation about $1 million a day, and the foundation’s trust no longer owns a share of Microsoft.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     },
     {
-      "title": "Buffett Said “Buy Into A Business That’s Doing So Well An Idiot Could Run It, Because Sooner Or Later, One Will.” Here’s What It Means For A 62-Year-Old Trying To Decide What To Do With 1,000 Nvidia Shares",
+      "title": "Apple, Google and Microsoft issue a rare warning on encryption",
       "impact": "Neutrální",
       "tickers": [
         "CSPX",
         "NVDA",
         "NOW"
       ],
-      "summary": "Nvidia's business passes Buffett's idiot test with ease, but its leadership and controls now face a harder one. For a 62-year-old holding 1,000 shares, the real risk may be hiding in the tax bill and a Medicare lookback.",
+      "summary": "Eight tech giants, rivals on almost everything, just backed an urgent U.S. push to replace the encryption that guards your bank logins.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "History Shows: Since 1946, 8 of 13 S&P 500 Bear Markets Also Had Recessions. Here's Why the Recent Stock Market Correction Might Not Be That Bad.",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "The stock market is not the economy. Even if the market crashes, there’s no guarantee of a recession in 2027.",
+      "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
+    },
+    {
+      "title": "Prediction: The AI Trade Will Do This by the End of 2027",
+      "impact": "Neutrální",
+      "tickers": [
+        "CSPX",
+        "NVDA",
+        "NOW"
+      ],
+      "summary": "The artificial intelligence industry will still exist and may even be more profitable than it is now. Investors’ standards, however, are apt to be much higher now that the sweeping euphoria is fading.",
       "action": "Sleduj reakci trhu a drž se maximální váhy pozice v kalkulačce rizika."
     }
   ],
