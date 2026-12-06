@@ -366,9 +366,9 @@
             camera.position.set(0, 0.05, 4.4);
 
             const textureLoader = new THREE.TextureLoader();
-            // Procedurální přebarvení textury: přední strana modrá, zadní žlutooranžová zóna; hranice mezi nimi
-            // je hladká uzavřená křivka na kouli a její poloha se dopočítá tak, aby plášť kolem bílých panelů
-            // byl přesně z 50 % modrý a z 50 % žlutooranžový (barevné odstíny zůstávají původní).
+            // Procedurální přebarvení textury: přední strana modrá (jediný odstín), zadní zóna plynulá oranžová; hranice
+            // mezi nimi je hladká uzavřená křivka na kouli a její poloha se dopočítá tak, aby plášť kolem bílých panelů
+            // byl přesně z 50 % modrý a z 50 % oranžový.
             // Bílé panely s nápisy (přední i zadní) i žlutý pás s logem MIKASA zůstávají z původní textury.
             const paintBallTexture = (photo) => {
                 try {
@@ -418,8 +418,8 @@
                         if (i >= W) push(i - W);
                         if (i < n - W) push(i + W);
                     }
-                    // rozšíření o 4 px (antialiasing a zlatý lem), dvě separabilní průchody
-                    const R = 4, tmp = new Uint8Array(n), area = new Uint8Array(n);
+                    // rozšíření o 6 px (antialiasing a zlatý lem), dvě separabilní průchody
+                    const R = 6, tmp = new Uint8Array(n), area = new Uint8Array(n);
                     for (let y = 0; y < H; y++) {
                         let last = -1e9;
                         for (let x = 0; x < W; x++) { if (bg[y * W + x]) last = x; if (x - last <= R) tmp[y * W + x] = 1; }
@@ -450,27 +450,32 @@
                     const rho0 = lo + (bin + (hist[bin] ? (total / 2 - acc) / hist[bin] : 0.5)) / BINS * span;
                     window.__mikasaRho0 = rho0 * 180 / Math.PI;
 
-                    // 4) modrá = odebraná z původního předního pláště (ladí s okrajem bílého pole); uvnitř zóny zůstává původní gradient
-                    const bi = (Math.round(H * 0.5) * W + Math.round(W * 0.03)) * 4;
-                    const BR = d[bi], BG = d[bi + 1], BB = d[bi + 2];
-                    const blue = (BB > 140 && BR < 60) ? [BR, BG, BB] : [0, 82, 165];
+                    // 4) jediná modrá = originální odstín Mikasa z předního pláště (15,74,175); zadní zóna = jednotná oranžová
+                    //    z původního pláště (226,95,2) plynule přecházející do teplé zlatavé oranžové (žádná citrónová žlutá).
+                    //    Bílé panely zůstávají nedotčené: v 'area' se bělost pixelu (min. kanál) odděluje od barevného podkladu,
+                    //    takže okraje panelů zůstanou čistě bílé a barva jen vyplní pozadí kolem nich.
+                    const BLUE = [15, 74, 175], ORANGE = [226, 95, 2], GOLD = [244, 150, 10];
                     const px = Math.PI / H;                 // úhlová velikost pixelu
-                    const edgeW = 2 * px, seamW = 1.5 * px; // vyhlazení hrany a šířka jemného švu
-                    const seam = [8, 36, 96];
+                    const edgeW = 2 * px, seamW = 1.5 * px; // vyhlazení hrany a šířka jemné drážky
+                    const gradSpan = 30 * Math.PI / 180;    // dosah přechodu oranžová -> zlatavá směrem od hranice zóny
+                    const sstep = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
                     for (let i = 0, j = 0; i < n; i++, j += 4) {
-                        const dist = rho0 - key[i]; // > 0 uvnitř zadní zóny
-                        if (area[i]) {
-                            const t = Math.max(0, Math.min(1, 0.5 + dist / edgeW));
-                            d[j]     = blue[0] * (1 - t) + d[j]     * t;
-                            d[j + 1] = blue[1] * (1 - t) + d[j + 1] * t;
-                            d[j + 2] = blue[2] * (1 - t) + d[j + 2] * t;
-                        }
-                        if (dist > -4 * seamW && dist < 4 * seamW) { // jemný šev po obvodu zadní zóny
-                            const f = 0.45 * Math.exp(-(dist / seamW) * (dist / seamW));
-                            d[j]     = d[j]     * (1 - f) + seam[0] * f;
-                            d[j + 1] = d[j + 1] * (1 - f) + seam[1] * f;
-                            d[j + 2] = d[j + 2] * (1 - f) + seam[2] * f;
-                        }
+                        if (!area[i]) continue;
+                        const dist = rho0 - key[i];                // > 0 uvnitř zadní zóny
+                        const t = Math.max(0, Math.min(1, 0.5 + dist / edgeW)); // 1 = oranžová zóna, 0 = modrá
+                        const g = sstep(dist / gradSpan);
+                        const gr = ORANGE[0] + (GOLD[0] - ORANGE[0]) * g;
+                        const gg = ORANGE[1] + (GOLD[1] - ORANGE[1]) * g;
+                        const gb = ORANGE[2] + (GOLD[2] - ORANGE[2]) * g;
+                        // jemná reliéfní drážka na hranici zón: pouze ztmavení barvy podkladu (žádný tmavý fleck)
+                        const groove = 1 - 0.22 * Math.exp(-(dist / seamW) * (dist / seamW));
+                        const fr = (BLUE[0] * (1 - t) + gr * t) * groove;
+                        const fg = (BLUE[1] * (1 - t) + gg * t) * groove;
+                        const fb = (BLUE[2] * (1 - t) + gb * t) * groove;
+                        const w = sstep((Math.min(d[j], d[j + 1], d[j + 2]) - 90) / (235 - 90)); // bělost původního pixelu
+                        d[j]     = fr * (1 - w) + d[j]     * w;
+                        d[j + 1] = fg * (1 - w) + d[j + 1] * w;
+                        d[j + 2] = fb * (1 - w) + d[j + 2] * w;
                     }
                     ctx.putImageData(img4, 0, 0);
 
