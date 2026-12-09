@@ -35,7 +35,6 @@
         };
     </script>
     <script>document.documentElement.classList.add('hero-intro'); setTimeout(function () { document.documentElement.classList.remove('hero-intro'); }, 4000);</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script type="importmap">
         {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js"}}
     </script>
@@ -344,7 +343,7 @@
             const onTexture = (map, bump) => {
                 map.flipY = true; // SphereGeometry (ne glTF): výchozí true = text není vzhůru nohama
                 map.colorSpace = THREE.SRGBColorSpace;
-                map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+                map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
                 map.wrapS = THREE.RepeatWrapping;
                 map.wrapT = THREE.ClampToEdgeWrapping;
                 map.minFilter = THREE.LinearMipmapLinearFilter;
@@ -382,6 +381,16 @@
                 scene.add(rim);
 
                 let autoSpin = 0, sS = window.scrollY, tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
+                // adaptivní kvalita: když zařízení nestíhá (průměr snímku > 26 ms), míč se postupně vykresluje s menším rozlišením
+                // a nakonec jen každý druhý snímek; posun míče při scrollu zůstává plynulý (jen transform), kvalita se nikdy nevrací nahoru (žádné kmitání)
+                const PR = [Math.min(window.devicePixelRatio, 1.5), 1, 0.75];
+                let tier = 0, ema = 16.7, slow = 0, warm = 0, skipHalf = false, fno = 0;
+                const adapt = (ms) => {
+                    if (ms > 100 || ++warm < 40) return;           // rozjezd, přepnutí karty
+                    ema += (ms - ema) * 0.1;
+                    if (ema > 26) { if (++slow > 45) { slow = 0; ema = 16.7; if (tier < 2) { tier++; renderer.setPixelRatio(PR[tier]); } else skipHalf = true; } }
+                    else slow = 0;
+                };
                 let lastT = performance.now(), size = 600, startY = 0, hideAt = Infinity;
                 const smooth = (k) => k * k * (3 - 2 * k);
                 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
@@ -415,6 +424,7 @@
                 const animate = () => {
                     raf = 0;
                     const now = performance.now();
+                    adapt(now - lastT);
                     const dt = Math.min((now - lastT) / 1000, 0.05);
                     lastT = now;
                     const vh = window.innerHeight;
@@ -439,7 +449,7 @@
                         if (inView && sy < hideAt && !document.hidden) raf = requestAnimationFrame(animate);   // doběh zpět nad oponu
                         return;                                         // jinak smyčka stojí, probudí ji scroll zpět
                     }
-                    renderer.render(scene, camera);
+                    if (!skipHalf || (++fno & 1)) renderer.render(scene, camera);
                     if (inView && !document.hidden) raf = requestAnimationFrame(animate);
                 };
                 const wake = () => { if (!raf && inView && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(animate); } };
@@ -537,23 +547,26 @@
     <!-- 3. KLÍČOVÉ ÚSPĚCHY – split-screen + propojená koláž 2 fotek              -->
     <!-- ======================================================================= -->
     <style>
-        #uspechy .u-split { display: grid; grid-template-columns: 1fr; }
-        @media (min-width: 900px) { #uspechy .u-split { grid-template-columns: 1fr 1fr; } }
-        #uspechy .u-left { background: #050914; padding: clamp(2rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
-        /* oba sloupce = jeden kompaktní, přirozeně vysoký blok (bez sticky) → při scrollu jedou dolů společně */
-        /* kompaktní mřížka 4 náhledů (max 240 px na výšku), žádný parallax ani obří fotky */
-        #uspechy .u-right { background: radial-gradient(ellipse 80% 70% at 55% 45%, #0b3a4a 0%, #071a2a 55%, #050914 100%); position: relative; display: flex; align-items: center; }
-        #uspechy .u-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; padding: clamp(1.25rem, 5vw, 4.5rem); }
-        @media (min-width: 900px) { #uspechy .u-thumbs { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } }   /* desktop: 4 fotky pod sebou, vyplní výšku levého sloupce */
-        #uspechy .u-th { position: relative; margin: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; cursor: pointer; background: #0a1226;
+        /* jedna souvislá sekce: každý milník má svou fotku přímo vedle textu (stejné pořadí, nic oddělené) */
+        #uspechy .u-split { display: block; background: radial-gradient(ellipse 70% 55% at 85% 38%, #0b3a4a 0%, #071a2a 45%, #050914 100%); }
+        #uspechy .u-left { padding: clamp(2rem, 6vw, 6rem); display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); max-width: 1080px; margin: 0 auto; }
+        #uspechy .u-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: 1.4rem 0; border-top: 1px solid rgba(255,255,255,.12); }
+        #uspechy .u-row:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
+        #uspechy .u-row .u-badge { align-self: start; }
+        #uspechy .u-th { position: relative; margin: 0; grid-column: 1 / -1; width: min(100%, 340px); aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; cursor: pointer; background: #0a1226;
             border: 1px solid rgba(103,232,249,.22); box-shadow: 0 18px 40px -20px rgba(0,0,0,.85); transition: transform .3s ease, border-color .3s ease; }
+        @media (min-width: 700px) {
+            #uspechy .u-row.u-has { grid-template-columns: 3.5rem minmax(0, 1fr) clamp(200px, 26vw, 340px); gap: 1.5rem; }
+            #uspechy .u-th { grid-column: 3; grid-row: 1; width: 100%; }
+            #uspechy .u-row .u-badge { align-self: center; }
+        }
         #uspechy .u-th img { display: block; width: 100%; height: 100%; object-fit: cover; }
         #uspechy .u-th::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(5,9,20,.88) 0%, rgba(5,9,20,.2) 48%, transparent 70%); }
         #uspechy .u-th figcaption { position: absolute; z-index: 1; left: .8rem; right: .8rem; bottom: .7rem; color: #fff; }
         #uspechy .u-th b { display: block; font: 800 .72rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
         #uspechy .u-th small { display: block; margin-top: .2rem; font-size: .7rem; line-height: 1.3; color: #a5f3fc; }
         #uspechy .u-th:hover, #uspechy .u-th:focus-visible { transform: translateY(-3px); border-color: rgba(103,232,249,.65); }
-        @media (max-width: 520px) { #uspechy .u-thumbs { gap: 10px; } #uspechy .u-th { border-radius: 12px; } #uspechy .u-th small { display: none; } }
+        @media (max-width: 520px) { #uspechy .u-th { border-radius: 12px; } #uspechy .u-th small { display: none; } }
         @media (prefers-reduced-motion: reduce) { #uspechy .u-th { transition: none; } #uspechy .u-th:hover { transform: none; } }
 
         #uspechy .reveal-word { display: inline-block; white-space: nowrap; }
@@ -561,8 +574,6 @@
         #uspechy .reveal-char.lit { opacity: 1; }
         #uspechy .reveal-accent .reveal-char.lit { text-shadow: 0 0 18px rgba(6,182,212,.65), 0 0 40px rgba(6,182,212,.3); }
         #uspechy .u-big { font-family: 'Anton','Space Grotesk',Impact,sans-serif; text-transform: uppercase; line-height: 1.16; padding-top: .04em; letter-spacing: -0.01em; }
-        #uspechy .u-row { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.4rem 0; border-top: 1px solid rgba(255,255,255,.12); }
-        #uspechy .u-row:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
         #uspechy .u-row { opacity: 0; transform: translateX(48px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
         #uspechy .u-row.in { opacity: 1; transform: translateX(0); }
         #uspechy .u-badge { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: #06B6D4; color: #050914; display: flex; align-items: center; justify-content: center; }
@@ -578,55 +589,58 @@
                     <p class="text-sm sm:text-base text-slate-400 max-w-md mt-6 leading-relaxed">Přehled klíčových turnajů, které tvoří základ pro další mezinárodní sezónu.</p>
                 </div>
 
-                <div>
-                    <div class="u-row">
+                <div class="u-rows" id="u-thumbs">
+                    <div class="u-row u-has">
                         <div class="u-badge"><svg class="lucide lucide-medal w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg></div>
-                        <div><h3 class="font-display text-xl font-bold text-white">Vicemistr ČR U22 &amp; U20</h3>
-                        <p class="text-sm text-slate-400 mt-1">Dvě stříbrné medaile z mistrovství České republiky juniorů (ČVS).</p></div>
+                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">Vicemistr ČR U22</h3>
+                        <p class="text-sm text-slate-400 mt-1">Stříbro z mistrovství České republiky do 22 let, hraje se Šimonem.</p></div>
+                        <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U22" data-t="MČR U22" data-s="Vicemistr ČR do 22 let • se Šimonem">
+                        <img src="img/hug.webp" alt="David Vyoral se Šimonem na MČR U22" width="800" height="1000" loading="lazy" decoding="async" sizes="(min-width:900px) 300px, 70vw" style="object-position:center 22%">
+                        <figcaption><b>MČR U22</b><small>Vicemistr ČR do 22 let • se Šimonem</small></figcaption>
+                    </figure>
                     </div>
-                    <div class="u-row">
+                    <div class="u-row u-has">
+                        <div class="u-badge"><svg class="lucide lucide-medal w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg></div>
+                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">Vicemistr ČR U20</h3>
+                        <p class="text-sm text-slate-400 mt-1">Stříbrná medaile z mistrovství České republiky do 20 let (ČVS).</p></div>
+                        <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U20 – stříbro" data-t="MČR U20 – stříbro" data-s="Vicemistr ČR do 20 let">
+                        <img src="img/u20hmcr.webp" alt="David Vyoral slaví stříbro na MČR U20" width="800" height="640" loading="lazy" decoding="async" sizes="(min-width:900px) 300px, 70vw" style="object-position:center 40%">
+                        <figcaption><b>MČR U20 – stříbro</b><small>Vicemistr ČR do 20 let</small></figcaption>
+                    </figure>
+                    </div>
+                    <div class="u-row u-has">
                         <div class="u-badge"><svg class="lucide lucide-globe w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-                        <div><h3 class="font-display text-xl font-bold text-white">2. místo – MEVZA Kypr</h3>
+                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">2. místo – MEVZA Kypr</h3>
                         <p class="text-sm text-slate-400 mt-1">Stříbro na turnaji středoevropské série MEVZA na Kypru.</p></div>
+                        <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MEVZA Kypr" data-t="MEVZA Kypr" data-s="2. místo – první mezinárodní turnaj">
+                        <img src="img/mevza-kypr.webp" alt="David Vyoral na turnaji MEVZA na Kypru" width="800" height="516" loading="lazy" decoding="async" sizes="(min-width:900px) 300px, 70vw" style="object-position:center 18%">
+                        <figcaption><b>MEVZA Kypr</b><small>2. místo – první mezinárodní turnaj</small></figcaption>
+                    </figure>
+                    </div>
+                    <div class="u-row u-has">
+                        <div class="u-badge"><svg class="lucide lucide-flag w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
+                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">Hlavní soutěž – FIVB Futures Brno</h3>
+                        <p class="text-sm text-slate-400 mt-1">FIVB Beach Pro Tour Futures – postup z kvalifikace do main draw.</p></div>
+                        <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: FIVB Futures Brno" data-t="FIVB Futures Brno" data-s="Postup do hlavní soutěže">
+                        <img src="img/fivb-brno.webp" alt="David Vyoral na FIVB Futures v Brně" width="800" height="640" loading="lazy" decoding="async" sizes="(min-width:900px) 300px, 70vw" style="object-position:center 30%">
+                        <figcaption><b>FIVB Futures Brno</b><small>Postup do hlavní soutěže</small></figcaption>
+                    </figure>
                     </div>
                     <div class="u-row">
                         <div class="u-badge"><svg class="lucide lucide-trophy w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
-                        <div><h3 class="font-display text-xl font-bold text-white">1. místo – Slovenská tour</h3>
+                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">1. místo – Slovenská tour</h3>
                         <p class="text-sm text-slate-400 mt-1">Niké Summer Beach Tour – vítězství v mužské kategorii.</p></div>
-                    </div>
-                    <div class="u-row">
-                        <div class="u-badge"><svg class="lucide lucide-flag w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-                        <div><h3 class="font-display text-xl font-bold text-white">Hlavní soutěž – FIVB Futures Brno</h3>
-                        <p class="text-sm text-slate-400 mt-1">FIVB Beach Pro Tour Futures – postup z kvalifikace do main draw.</p></div>
+                        
                     </div>
                     <div class="u-row">
                         <div class="u-badge"><svg class="lucide lucide-award w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div>
-                        <div><h3 class="font-display text-xl font-bold text-white">Pravidelné účasti na MČR</h3>
+                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">Pravidelné účasti na MČR</h3>
                         <p class="text-sm text-slate-400 mt-1">Stálé starty na mistrovství republiky v juniorských i mužských kategoriích – včetně medailí.</p></div>
+                        
                     </div>
                 </div>
 
                 <p class="u-big u-lit text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Od juniorských medailí<br><span style="color:#06B6D4">k FIVB Pro Tour.</span></p>
-            </div>
-            <div class="u-right">
-                <div class="u-thumbs" id="u-thumbs">
-                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U22" data-t="MČR U22" data-s="Vicemistr ČR do 22 let • se Šimonem">
-                        <img src="img/hug.webp" alt="David Vyoral se Šimonem na MČR U22" width="800" height="1000" loading="lazy" decoding="async" style="object-position:center 22%">
-                        <figcaption><b>MČR U22</b><small>Vicemistr ČR do 22 let • se Šimonem</small></figcaption>
-                    </figure>
-                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U20 – stříbro" data-t="MČR U20 – stříbro" data-s="Vicemistr ČR do 20 let">
-                        <img src="img/u20hmcr.webp" alt="David Vyoral slaví stříbro na MČR U20" width="800" height="640" loading="lazy" decoding="async" style="object-position:center 40%">
-                        <figcaption><b>MČR U20 – stříbro</b><small>Vicemistr ČR do 20 let</small></figcaption>
-                    </figure>
-                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MEVZA Kypr" data-t="MEVZA Kypr" data-s="2. místo – první mezinárodní turnaj">
-                        <img src="img/mevza-kypr.webp" alt="David Vyoral na turnaji MEVZA na Kypru" width="800" height="516" loading="lazy" decoding="async" style="object-position:center 18%">
-                        <figcaption><b>MEVZA Kypr</b><small>2. místo – první mezinárodní turnaj</small></figcaption>
-                    </figure>
-                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: FIVB Futures Brno" data-t="FIVB Futures Brno" data-s="Postup do hlavní soutěže">
-                        <img src="img/fivb-brno.webp" alt="David Vyoral na FIVB Futures v Brně" width="800" height="640" loading="lazy" decoding="async" style="object-position:center 30%">
-                        <figcaption><b>FIVB Futures Brno</b><small>Postup do hlavní soutěže</small></figcaption>
-                    </figure>
-                </div>
             </div>
         </div>
 
@@ -634,7 +648,7 @@
     <script>
         // kompaktní karty úspěchů: klik / Enter / mezerník → detail fotky (lightbox)
         (() => {
-            document.querySelectorAll('#u-thumbs .u-th').forEach(f => {
+            document.querySelectorAll('#uspechy .u-th').forEach(f => {
                 const open = () => { const im = f.querySelector('img'); if (window.dvLightbox && im) window.dvLightbox(im.currentSrc || im.src, im.alt, f.dataset.t, f.dataset.s); };
                 f.addEventListener('click', open);
                 f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
@@ -2350,7 +2364,6 @@
     </script>
 
     <script>
-        // CDN pojistka: výpadek GSAP nesmí shodit hero ani průlet
         { const fy = document.getElementById('foot-year'); if (fy) fy.textContent = new Date().getFullYear(); }
 
 
@@ -2375,13 +2388,18 @@
         const plAnim = (() => { const el = document.getElementById('preloader'); try { return el && el.getAnimations ? el.getAnimations().find(a => /plLift|plFade/.test(a.animationName)) : null; } catch (e) { return null; } })();
         const heroDelay = plAnim ? Math.max(0.05, (500 - (plAnim.currentTime || 0)) / 1000) : 0.05;
         document.documentElement.classList.remove('hero-intro');   // ve stejném tasku jako start tweenů → žádné probliknutí
-        if (!reduceMotion && window.gsap) {
-            gsap.fromTo('#hero-name',
-                { yPercent: 38, opacity: 0, filter: 'blur(14px)', clipPath: 'inset(0% 0% 100% 0%)', letterSpacing: '0.04em' },
-                { yPercent: 0, opacity: 1, filter: 'blur(0px)', clipPath: 'inset(-20% -5% -20% -5%)', letterSpacing: '-0.01em', duration: 1.35, ease: 'expo.out', delay: heroDelay,
-                  onComplete: () => { const h = document.getElementById('hero-name'); h.style.clipPath = ''; h.style.filter = ''; fitHero(); } });
-            gsap.from('.hero-stagger', { y: 32, opacity: 0, filter: 'blur(6px)', duration: 1.05, stagger: 0.14, ease: 'power3.out', delay: heroDelay + .33, clearProps: 'filter' });
-            gsap.from('#scroll-cue', { opacity: 0, y: 16, duration: .9, delay: heroDelay + .93, ease: 'power2.out' });
+        // nativní Web Animations API (bez GSAP: o ~70 kB méně JS a žádný blokující skript z CDN)
+        if (!reduceMotion && Element.prototype.animate) {
+            const hn = document.getElementById('hero-name');
+            hn.animate([
+                { transform: 'translateY(38%)', opacity: 0, filter: 'blur(14px)', clipPath: 'inset(0% 0% 100% 0%)', letterSpacing: '0.04em' },
+                { transform: 'translateY(0)', opacity: 1, filter: 'blur(0px)', clipPath: 'inset(-20% -5% -20% -5%)', letterSpacing: '-0.01em' }
+            ], { duration: 1350, delay: heroDelay * 1000, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }).onfinish = fitHero;
+            document.querySelectorAll('.hero-stagger').forEach((el, i) => el.animate([
+                { transform: 'translateY(32px)', opacity: 0, filter: 'blur(6px)' }, { transform: 'translateY(0)', opacity: 1, filter: 'blur(0px)' }
+            ], { duration: 1050, delay: (heroDelay + .33 + i * .14) * 1000, easing: 'cubic-bezier(.215,.61,.355,1)', fill: 'backwards' }));
+            const cue = document.getElementById('scroll-cue');
+            if (cue) cue.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 900, delay: (heroDelay + .93) * 1000, easing: 'cubic-bezier(.25,.46,.45,.94)', fill: 'backwards' });
         }
 
         // Scroll indikace zmizí po prvním posunu
