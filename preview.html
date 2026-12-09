@@ -82,6 +82,8 @@
             z-index: 10;
             overflow: hidden;
             pointer-events: none;
+            contain: layout paint;           /* vykreslení míče nepřepočítává zbytek stránky */
+            transform: translateZ(0);        /* vlastní GPU vrstva, scroll ji jen posouvá */
         }
         #mikasa-model {
             position: absolute;
@@ -380,7 +382,7 @@
                 rim.position.set(4.0, -2.5, 2.5);
                 scene.add(rim);
 
-                let autoSpin = 0, spinBoost = 0, sS = window.scrollY, lastY = sS;
+                let autoSpin = 0, sS = window.scrollY, tiltX = 0, tiltY = 0, tgtX = 0, tgtY = 0;
                 let lastT = performance.now(), size = 600, startY = 0, hideAt = Infinity;
                 const smooth = (k) => k * k * (3 - 2 * k);
                 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
@@ -418,20 +420,17 @@
                     lastT = now;
                     const vh = window.innerHeight;
                     const sy = window.scrollY;
-                    sS += (sy - sS) * Math.min(dt * 9, 1);          // vyhlazený scroll
-                    const vel = Math.abs(sy - lastY) / Math.max(dt, 0.001);
-                    lastY = sy;
-                    spinBoost += (Math.min(vel * 0.003, 8) - spinBoost) * Math.min(dt * 6, 1);
-                    autoSpin += dt * (0.3 + spinBoost);
+                    sS += (sy - sS) * Math.min(dt * 9, 1);          // vyhlazená poloha pro posun míče (jen transform, žádné čtení layoutu)
+                    autoSpin += dt * 0.35;                          // míč se otáčí sám, bez vazby na rychlost scrollu
+                    tiltX += (tgtX - tiltX) * Math.min(dt * 5, 1);  // jemný náklon za kurzorem
+                    tiltY += (tgtY - tiltY) * Math.min(dt * 5, 1);
 
                     // e: 0 = hero (míč dole), 1 = míč ve středu (po jednom viewportu scrollu)
                     const e = smooth(clamp01(sS / vh));
                     const y = startY * (1 - e);
                     const scale = HERO_SCALE + (FLIGHT_SCALE - HERO_SCALE) * e;
-                    // náklon osy ~25° + volné převalování ve všech osách při dalším scrollu
-                    const rotX = e * 0.3 + sS * 0.0011 * e;
-                    const rotZ = e * 0.44 + sS * 0.0007 * e;
-                    ball.rotation.set(rotX, autoSpin, rotZ);
+                    // náklon osy ~25° (podle fáze průletu) + jemná reakce na kurzor; rotace samotná běží v rAF, ne ze scrollu
+                    ball.rotation.set(e * 0.3 + tiltX, autoSpin + tiltY, e * 0.44);
 
                     const gone = sS >= hideAt;
                     if (gone !== mount._gone) { mount._gone = gone; mount.style.visibility = gone ? 'hidden' : 'visible'; }
@@ -445,6 +444,11 @@
                     if (inView && !document.hidden) raf = requestAnimationFrame(animate);
                 };
                 const wake = () => { if (!raf && inView && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(animate); } };
+                // kurzor/prst: jen uloží cílový náklon (číslo), vykreslení řeší rAF; žádná práce navíc při scrollu
+                window.addEventListener('pointermove', (ev) => {
+                    tgtX = ((ev.clientY / window.innerHeight) - 0.5) * 0.35;
+                    tgtY = ((ev.clientX / window.innerWidth) - 0.5) * 0.6;
+                }, { passive: true });
                 // probuzení po návratu nad oponu (#uspechy) – jen levná kontrola čísla, žádné čtení layoutu
                 window.addEventListener('scroll', () => { if (!raf && inView && window.scrollY < hideAt) { mount._gone = undefined; wake(); } }, { passive: true });
                 // IntersectionObserver: míč (fixní canvas) je vidět jen nad hero a průletem; jakmile obě sekce opustí obrazovku,
@@ -455,7 +459,7 @@
                     inView = seen.size > 0;
                     if (inView) { mount._gone = undefined; wake(); }
                     else { mount.style.visibility = 'hidden'; mount._gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-                }, { rootMargin: '0px' });
+                }, { rootMargin: '250px 0px 250px 0px' });   // vykreslování se vypne až bezpečně mimo zorné pole, ne na hraně obrazovky
                 ['hero', 'kinetic-journey'].forEach((id) => { const el = document.getElementById(id); if (el) ballIO.observe(el); });
                 document.addEventListener('visibilitychange', wake);
 
@@ -543,8 +547,8 @@
         /* oba sloupce = jeden kompaktní, přirozeně vysoký blok (bez sticky) → při scrollu jedou dolů společně */
         /* kompaktní mřížka 4 náhledů (max 240 px na výšku), žádný parallax ani obří fotky */
         #uspechy .u-right { background: radial-gradient(ellipse 80% 70% at 55% 45%, #0b3a4a 0%, #071a2a 55%, #050914 100%); position: relative; display: flex; align-items: center; }
-        #uspechy .u-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 1.4vw, 1rem); width: 100%; padding: clamp(1.25rem, 5vw, 4.5rem); }
-        #uspechy .u-th { position: relative; margin: 0; height: clamp(170px, 19vw, 240px); border-radius: 16px; overflow: hidden; cursor: pointer; background: #0a1226;
+        #uspechy .u-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; padding: clamp(1.25rem, 5vw, 4.5rem); }
+        #uspechy .u-th { position: relative; margin: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; cursor: pointer; background: #0a1226;
             border: 1px solid rgba(103,232,249,.22); box-shadow: 0 18px 40px -20px rgba(0,0,0,.85); transition: transform .3s ease, border-color .3s ease; }
         #uspechy .u-th img { display: block; width: 100%; height: 100%; object-fit: cover; }
         #uspechy .u-th::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(5,9,20,.88) 0%, rgba(5,9,20,.2) 48%, transparent 70%); }
@@ -552,7 +556,7 @@
         #uspechy .u-th b { display: block; font: 800 .72rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
         #uspechy .u-th small { display: block; margin-top: .2rem; font-size: .7rem; line-height: 1.3; color: #a5f3fc; }
         #uspechy .u-th:hover, #uspechy .u-th:focus-visible { transform: translateY(-3px); border-color: rgba(103,232,249,.65); }
-        @media (max-width: 520px) { #uspechy .u-th { height: 160px; border-radius: 12px; } #uspechy .u-th small { display: none; } }
+        @media (max-width: 520px) { #uspechy .u-thumbs { gap: 10px; } #uspechy .u-th { border-radius: 12px; } #uspechy .u-th small { display: none; } }
         @media (prefers-reduced-motion: reduce) { #uspechy .u-th { transition: none; } #uspechy .u-th:hover { transform: none; } }
 
         #uspechy .reveal-word { display: inline-block; white-space: nowrap; }
