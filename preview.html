@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Vyoral — vrcholový beachvolejbalista</title>
-    <meta name="description" content="David Vyoral – vrcholový beachvolejbalista a student financí na VŠE v programu Duální kariéra. Vicemistr ČR do 20 i do 22 let, hlavní soutěž FIVB Futures Brno. Spolupráce a kontakt pro partnery.">
+    <title>David Vyoral — Beach volleyball player</title>
+    <meta name="description" content="David Vyoral – beach volleyball player a student na VŠE. Vicemistr ČR do 20 i do 22 let, hlavní soutěž FIVB Futures Brno. Spolupráce a kontakt pro partnery.">
     <meta name="theme-color" content="#050914">
     <link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:site_name" content="David Vyoral">
     <meta property="og:url" content="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">
-    <meta property="og:title" content="David Vyoral — vrcholový beachvolejbalista">
-    <meta property="og:description" content="Vrcholový beachvolejbalista a student financí na VŠE (Duální kariéra). Vicemistr ČR U20 a U22, FIVB Futures Brno.">
+    <meta property="og:title" content="David Vyoral — Beach volleyball player">
+    <meta property="og:description" content="Beach volleyball player a student na VŠE. Vicemistr ČR U20 a U22, FIVB Futures Brno.">
     <meta property="og:image" content="https://dejvikv-rgb.github.io/davidvyoral-web/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="David Vyoral – vrcholový beachvolejbalista">
+    <meta property="og:image:alt" content="David Vyoral – beach volleyball player">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="David Vyoral — vrcholový beachvolejbalista">
-    <meta name="twitter:description" content="Vrcholový beachvolejbalista a student financí na VŠE (Duální kariéra). Vicemistr ČR U20 a U22.">
+    <meta name="twitter:title" content="David Vyoral — Beach volleyball player">
+    <meta name="twitter:description" content="Beach volleyball player a student na VŠE. Vicemistr ČR U20 a U22.">
     <meta name="twitter:image" content="https://dejvikv-rgb.github.io/davidvyoral-web/og-image.jpg">
     <!-- hero se odhalí až synchronně s odjezdem preloaderu (pojistka: nejpozději za 4 s i bez JS knihoven) -->
     <script>
@@ -64,20 +64,14 @@
         /* filmové zrno: jemně „žije“ (posun po krocích = levné, jen transform na GPU) */
         .noise-overlay {
             position: fixed;
-            inset: -50%;
+            inset: 0;
             pointer-events: none;
             z-index: 40;
             opacity: 0.025;   /* ultrajemný filmový grain */
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
             background-size: 240px 240px;
-            will-change: transform;
-            animation: grain 1.1s steps(6) infinite;
         }
-        @keyframes grain {
-            0% { transform: translate3d(0,0,0); } 17% { transform: translate3d(-3%,2%,0); } 34% { transform: translate3d(2%,-4%,0); }
-            51% { transform: translate3d(-4%,-1%,0); } 68% { transform: translate3d(3%,3%,0); } 85% { transform: translate3d(-1%,4%,0); } 100% { transform: translate3d(0,0,0); }
-        }
-        @media (prefers-reduced-motion: reduce) { .noise-overlay { animation: none; } }
+        @media (max-width: 899px), (hover: none) { .noise-overlay { display: none; } }
         section[id] { scroll-margin-top: 4rem; }
         :focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; border-radius: 6px; }
         #mikasa-embed {
@@ -168,11 +162,10 @@
         /* čitelnost: text je vždy nad míčem a fotkami, drží ho jemná tmavá „skleněná“ deska + stín písma */
         .journey-block { z-index: 8; }
         .journey-block::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: .16em; pointer-events: none;
-            background: linear-gradient(100deg, rgba(5,9,20,.62), rgba(5,9,20,.44)); border: 1px solid rgba(255,255,255,.09);
-            -webkit-backdrop-filter: blur(7px) saturate(1.15); backdrop-filter: blur(7px) saturate(1.15);
+            background: linear-gradient(100deg, rgba(5,9,20,.8), rgba(5,9,20,.66)); border: 1px solid rgba(255,255,255,.09);
             box-shadow: 0 18px 50px -12px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1); }
         .journey-block .display-condensed { text-shadow: 0 2px 3px rgba(5,9,20,.9), 0 6px 26px rgba(5,9,20,.8); }
-        .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 2px 3px rgba(5,9,20,.85)) drop-shadow(0 6px 22px rgba(5,9,20,.7)); }
+        .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 2px 3px rgba(5,9,20,.85)); }
         .jp { position: absolute; top: 0; left: 0; width: clamp(145px, 17vw, 250px); background: linear-gradient(170deg, #fffef9, #f3efe4); padding: 6px 6px 16px 6px; border-radius: 2px;
             /* vrstvený, realistický stín: kontaktní + měkký + ambientní */
             box-shadow: 0 1px 1px rgba(0,0,0,.25), 0 4px 8px rgba(0,0,0,.28), 0 18px 34px -6px rgba(0,0,0,.55), 0 40px 70px -20px rgba(0,0,0,.6);
@@ -282,11 +275,11 @@
             .court-stage, .jm-stage, .hs { -webkit-tap-highlight-color: transparent; }
         }
         .hero-sub2 { opacity: .9; }
-        #kontakt { background: #050914; position: relative; overflow: hidden; }
+        #kontakt { scroll-margin-top: 6rem; }
 
     </style>
     <!-- statické Tailwind CSS (dříve cdn.tailwindcss.com); pořadí na konci <head> odpovídá původnímu vložení z CDN -->
-    <link rel="stylesheet" href="preview-tailwind.css?v=1">
+    <link rel="stylesheet" href="preview-tailwind.css?v=2">
 </head>
 <body class="antialiased selection:bg-cyanVolt selection:text-midnight">
 
@@ -320,13 +313,13 @@
 
             let renderer;
             try {
-                renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
             } catch (error) {
                 reportProblem('WebGL renderer se nepodařilo spustit.', error);
                 return;
             }
 
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));   // max 1.5× – o ~44 % méně pixelů na snímek než 2×
             renderer.outputColorSpace = THREE.SRGBColorSpace;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.08;
@@ -356,7 +349,7 @@
                 bump.anisotropy = map.anisotropy;
                 bump.needsUpdate = true;
 
-                const geometry = new THREE.SphereGeometry(1.18, 96, 96);
+                const geometry = new THREE.SphereGeometry(1.18, 48, 32);   // 48×32 segmentů (dříve 96×96) – hladké stínování, zlomek vrcholů
                 geometry.computeVertexNormals();
 
                 // UV se neořezávají: textura je v ose u spojitá (šev u = 0/1 se zabaluje), jinak by se přes šev vynechal pruh ~3° a hrana barev by tam skočila
@@ -390,18 +383,21 @@
                 const HERO_SCALE = 0.78, FLIGHT_SCALE = 0.60; // míč v hero menší (nezakrývá podtitul), při průletu textů menší a vzdálenější
                 const curtainEl = document.getElementById('uspechy');
 
+                let lastW = 0, lastH = 0;
                 const resize = () => {
-                    const rect = mount.getBoundingClientRect();
-                    const width = Math.max(rect.width, 1);
-                    const height = Math.max(rect.height, 1);
+                    // buffer odpovídá viditelné velikosti míče (CSS scale ≤ HERO_SCALE), ne celé ploše plátna → méně pixelů na snímek
+                    const width = Math.max(Math.round(size * HERO_SCALE), 1);
+                    const height = width;
+                    if (width === lastW && height === lastH) return;
+                    lastW = width; lastH = height;
                     renderer.setSize(width, height, false);
                     camera.aspect = width / height;
                     camera.updateProjectionMatrix();
                 };
                 const computeLayout = () => {
                     const vw = window.innerWidth, vh = window.innerHeight;
-                    size = Math.min(vw * 0.78, vh * 0.95, 860);
-                    mount.style.width = mount.style.height = size + 'px';
+                    size = Math.round(Math.min(vw * 0.78, vh * 0.95, 860));
+                    if (mount._size !== size) { mount._size = size; mount.style.width = mount.style.height = size + 'px'; }
                     const r0 = BALL_RATIO * size;
                     // střed míče 0.24 r nad spodní hranou => ~62 % výšky míče vyčnívá nad hranu
                     startY = vh / 2 - 0.24 * r0 * HERO_SCALE;
@@ -434,22 +430,27 @@
 
                     const gone = sS >= hideAt;
                     if (gone !== mount._gone) { mount._gone = gone; mount.style.visibility = gone ? 'hidden' : 'visible'; }
-                    mount.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(4)})`;
-                    mount.dataset.scale = scale.toFixed(4);
-                    mount.dataset.rotationY = ball.rotation.y.toFixed(4);
-                    mount.dataset.rotationX = rotX.toFixed(4);
-                    mount.dataset.rotationZ = rotZ.toFixed(4);
-                    if (!gone) renderer.render(scene, camera);
+                    const tf = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(4)})`;
+                    if (tf !== mount._tf) { mount._tf = tf; mount.style.transform = tf; }
+                    if (gone) {                                         // míč je schovaný za oponou → nic se nevykresluje
+                        if (inView && sy < hideAt && !document.hidden) raf = requestAnimationFrame(animate);   // doběh zpět nad oponu
+                        return;                                         // jinak smyčka stojí, probudí ji scroll zpět
+                    }
+                    renderer.render(scene, camera);
                     if (inView && !document.hidden) raf = requestAnimationFrame(animate);
                 };
                 const wake = () => { if (!raf && inView && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(animate); } };
-                // míč se vykresluje jen dokud je vidět hero nebo průlet; mimo ně smyčka stojí (a znovu se rozběhne při návratu)
+                // probuzení po návratu nad oponu (#uspechy) – jen levná kontrola čísla, žádné čtení layoutu
+                window.addEventListener('scroll', () => { if (!raf && inView && window.scrollY < hideAt) { mount._gone = undefined; wake(); } }, { passive: true });
+                // IntersectionObserver: míč (fixní canvas) je vidět jen nad hero a průletem; jakmile obě sekce opustí obrazovku,
+                // requestAnimationFrame se okamžitě zastaví (žádné vykreslování na GPU) a znovu se spustí až při návratu
                 const seen = new Set();
                 const ballIO = new IntersectionObserver((es) => {
                     es.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
                     inView = seen.size > 0;
-                    if (inView) { mount._gone = undefined; wake(); } else mount.style.visibility = 'hidden';
-                }, { rootMargin: '120px 0px' });
+                    if (inView) { mount._gone = undefined; wake(); }
+                    else { mount.style.visibility = 'hidden'; mount._gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+                }, { rootMargin: '0px' });
                 ['hero', 'kinetic-journey'].forEach((id) => { const el = document.getElementById(id); if (el) ballIO.observe(el); });
                 document.addEventListener('visibilitychange', wake);
 
@@ -488,10 +489,10 @@
         <div class="bg-typo-layer text-center select-none" style="padding-top:7.2rem;">
             <h1 id="hero-name" class="display-condensed hero-gradient-text" style="white-space:nowrap; line-height:1.12; margin-top:-.11em; padding:0 .06em .04em; display:inline-block; overflow:visible;">DAVID VYORAL</h1>
             <div class="hero-stagger hero-sub mt-3 sm:mt-4 font-display font-bold text-[11px] sm:text-sm md:text-lg tracking-[0.28em] text-slate-200 uppercase">
-                VRCHOLOVÝ BEACHVOLEJBALISTA
+                BEACH VOLLEYBALL PLAYER
             </div>
             <div class="hero-stagger hero-sub2 mt-2 font-display font-bold text-[9px] sm:text-[11px] md:text-xs tracking-[0.22em] text-cyan-300/80 uppercase">
-                STUDENT FINANCÍ NA VŠE • PROGRAM DUÁLNÍ KARIÉRA
+                STUDENT NA VŠE
             </div>
         </div>
 
@@ -535,59 +536,19 @@
         @media (min-width: 900px) { #uspechy .u-split { grid-template-columns: 1fr 1fr; } }
         #uspechy .u-left { background: #050914; padding: clamp(2rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
         /* oba sloupce = jeden kompaktní, přirozeně vysoký blok (bez sticky) → při scrollu jedou dolů společně */
-        #uspechy .u-right { background: #050914; position: relative; display: flex; }
-        #uspechy .u-right-sticky { position: relative; flex: 1 1 auto; width: 100%; min-height: clamp(560px, 82vh, 860px); overflow: hidden; background: #06B6D4; }
-        @media (max-width: 899px) { #uspechy .u-right-sticky { min-height: 0; } }
-        /* Propojená koláž 2 fotek (MČR U22 + MČR U20) – diagonální stupňovité překrytí, světelné ohraničení, telemetrická linka, parallax */
-        #uspechy .uc-scene { isolation: isolate; background: radial-gradient(ellipse 75% 60% at 55% 45%, #0e7490 0%, #083344 46%, #050914 100%); }
-        @media (max-width: 899px) { #uspechy .uc-scene { height: clamp(540px, 128vw, 820px); } }
-        #uspechy .uc-scene::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55; z-index: -1;
-            background: linear-gradient(rgba(103,232,249,.07) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(103,232,249,.07) 1px, transparent 1px) 0 0 / 44px 44px;
-            -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, #000, transparent 78%); mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, #000, transparent 78%); }
-        /* diagonální světelný pás za fotkami – vizuálně spojuje obě karty */
-        #uspechy .uc-scene::after { content: ''; position: absolute; left: -20%; right: -20%; top: 50%; height: 34%; margin-top: -17%; z-index: -1; pointer-events: none; transform: rotate(-38deg);
-            background: linear-gradient(180deg, transparent, rgba(103,232,249,.10) 45%, rgba(251,191,36,.07) 55%, transparent); filter: blur(10px); }
-        #uspechy .uc-ph { position: absolute; margin: 0; padding: 7px; border-radius: 18px; cursor: pointer; will-change: transform;
-            transform: translate3d(0, var(--py, 0px), 0); transition: box-shadow .5s ease;
-            background: linear-gradient(145deg, rgba(165,243,252,.75), rgba(255,255,255,.12) 32%, rgba(255,255,255,.06) 62%, rgba(253,230,138,.7));
-            box-shadow: 0 40px 80px -24px rgba(0,0,0,.92), 0 0 0 1px rgba(255,255,255,.08), 0 0 34px rgba(103,232,249,.22); }
-        #uspechy .uc-ph::before { content: ''; position: absolute; inset: 1px; border-radius: 17px; background: #050914; z-index: 0; }
-        #uspechy .uc-a { left: 6%; top: 6%; width: 58%; height: 55%; z-index: 1; }
-        #uspechy .uc-b { right: 6%; bottom: 6%; width: 52%; height: 57%; z-index: 2; }
-        #uspechy .uc-in { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 12px; overflow: hidden; }
-        #uspechy .uc-in img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06) translate3d(0, var(--iy, 0px), 0); transition: filter .5s ease; }
-        #uspechy .uc-in::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-            background: linear-gradient(180deg, rgba(255,255,255,.12), transparent 22%, transparent 62%, rgba(5,9,20,.55)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
-        /* tenká světelná hrana na horním okraji */
-        #uspechy .uc-ph > i { position: absolute; z-index: 2; top: 0; left: 14%; right: 14%; height: 1px; pointer-events: none;
-            background: linear-gradient(90deg, transparent, #fff, transparent); box-shadow: 0 0 12px 1px rgba(165,243,252,.75); }
-        #uspechy .uc-ph:hover { box-shadow: 0 46px 90px -24px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.2), 0 0 46px rgba(103,232,249,.42); }
-        #uspechy .uc-ph:hover img { filter: brightness(1.06) saturate(1.06); }
-        /* skleněný odznak turnaje */
-        #uspechy .uc-badge { position: absolute; z-index: 3; left: 1.1rem; bottom: 1.1rem; display: flex; align-items: center; gap: .6rem; max-width: calc(100% - 2.2rem); padding: .55rem .95rem .55rem .6rem;
-            border-radius: 999px; background: rgba(5,9,20,.45); border: 1px solid rgba(255,255,255,.38); color: #fff;
-            -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(0,0,0,.45); }
-        #uspechy .uc-b .uc-badge { left: auto; right: 1.1rem; }
-        #uspechy .uc-ico { width: 1.9rem; height: 1.9rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); font-size: .95rem; }
-        #uspechy .uc-badge b { display: block; font: 800 .7rem/1.15 'Space Grotesk', sans-serif; letter-spacing: .14em; }
-        #uspechy .uc-badge small { display: block; font-size: .64rem; color: #cffafe; margin-top: .15rem; letter-spacing: .02em; }
-        @media (max-width: 520px) { #uspechy .uc-badge { left: .7rem; bottom: .7rem; padding: .45rem .7rem .45rem .45rem; } #uspechy .uc-b .uc-badge { right: .7rem; } #uspechy .uc-badge small { display: none; } }
-        /* propojovací linka + telemetrický bod */
-        #uspechy .uc-link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
-        #uspechy .uc-line { fill: none; stroke: rgba(165,243,252,.55); stroke-width: 1.2; }
-        #uspechy .uc-flow { fill: none; stroke: #fde68a; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 10; animation: ucFlow 1.6s linear infinite; filter: drop-shadow(0 0 3px rgba(251,191,36,.9)); }
-        #uspechy .uc-cap { fill: #a5f3fc; filter: drop-shadow(0 0 4px #22d3ee); }
-        @keyframes ucFlow { to { stroke-dashoffset: -24; } }
-        #uspechy .uc-node { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; transform: translate3d(var(--nx, -99px), var(--ny, -99px), 0); }
-        #uspechy .uc-node i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.2), 0 0 14px #fbbf24; }
-        #uspechy .uc-node i::before, #uspechy .uc-node i::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #fbbf24; animation: ucPing 2.4s ease-out infinite; }
-        #uspechy .uc-node i::after { animation-delay: 1.2s; }
-        @keyframes ucPing { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
-        #uspechy .uc-node span { position: absolute; left: 14px; top: -24px; white-space: nowrap; padding: .3rem .55rem; border-radius: 4px;
-            background: rgba(5,9,20,.82); border: 1px solid rgba(251,191,36,.45); color: #fde68a; font: 800 .54rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .2em; }
-        #uspechy .uc-node.flip span { left: auto; right: 14px; }
-        #uspechy .uc-node span em { display: block; font-style: normal; color: #67e8f9; letter-spacing: .16em; margin-top: .15rem; }
-        @media (prefers-reduced-motion: reduce) { #uspechy .uc-flow, #uspechy .uc-node i::before, #uspechy .uc-node i::after { animation: none; } }
+        /* kompaktní mřížka 4 náhledů (max 240 px na výšku), žádný parallax ani obří fotky */
+        #uspechy .u-right { background: radial-gradient(ellipse 80% 70% at 55% 45%, #0b3a4a 0%, #071a2a 55%, #050914 100%); position: relative; display: flex; align-items: center; }
+        #uspechy .u-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 1.4vw, 1rem); width: 100%; padding: clamp(1.25rem, 5vw, 4.5rem); }
+        #uspechy .u-th { position: relative; margin: 0; height: clamp(170px, 19vw, 240px); border-radius: 16px; overflow: hidden; cursor: pointer; background: #0a1226;
+            border: 1px solid rgba(103,232,249,.22); box-shadow: 0 18px 40px -20px rgba(0,0,0,.85); transition: transform .3s ease, border-color .3s ease; }
+        #uspechy .u-th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        #uspechy .u-th::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(5,9,20,.88) 0%, rgba(5,9,20,.2) 48%, transparent 70%); }
+        #uspechy .u-th figcaption { position: absolute; z-index: 1; left: .8rem; right: .8rem; bottom: .7rem; color: #fff; }
+        #uspechy .u-th b { display: block; font: 800 .72rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+        #uspechy .u-th small { display: block; margin-top: .2rem; font-size: .7rem; line-height: 1.3; color: #a5f3fc; }
+        #uspechy .u-th:hover, #uspechy .u-th:focus-visible { transform: translateY(-3px); border-color: rgba(103,232,249,.65); }
+        @media (max-width: 520px) { #uspechy .u-th { height: 160px; border-radius: 12px; } #uspechy .u-th small { display: none; } }
+        @media (prefers-reduced-motion: reduce) { #uspechy .u-th { transition: none; } #uspechy .u-th:hover { transform: none; } }
 
         #uspechy .reveal-word { display: inline-block; white-space: nowrap; }
         #uspechy .reveal-char { opacity: 0.2; transition: opacity 0.35s ease, color 0.35s ease, text-shadow 0.35s ease; }
@@ -642,59 +603,33 @@
                 <p class="u-big u-lit text-white" style="font-size: clamp(2.6rem, 6vw, 6rem);">Od juniorských medailí<br><span style="color:#06B6D4">k FIVB Pro Tour.</span></p>
             </div>
             <div class="u-right">
-                <div class="u-right-sticky uc-scene" id="uc-scene">
-                    <figure class="uc-ph uc-a" data-pf="-1" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U22">
-                        <i aria-hidden="true"></i>
-                        <div class="uc-in"><img src="img/hug.webp" alt="David Vyoral se Šimonem na MČR U22" decoding="async" style="object-position:center 22%" width="820" height="1025" loading="lazy"></div>
-                        <figcaption class="uc-badge"><span class="uc-ico" aria-hidden="true">🥈</span><span><b>MČR U22</b><small>Vicemistr ČR do 22 let • se Šimonem</small></span></figcaption>
+                <div class="u-thumbs" id="u-thumbs">
+                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U22" data-t="MČR U22" data-s="Vicemistr ČR do 22 let • se Šimonem">
+                        <img src="img/hug.webp" alt="David Vyoral se Šimonem na MČR U22" width="800" height="1000" loading="lazy" decoding="async" style="object-position:center 22%">
+                        <figcaption><b>MČR U22</b><small>Vicemistr ČR do 22 let • se Šimonem</small></figcaption>
                     </figure>
-                    <figure class="uc-ph uc-b" data-pf="1" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U20 – stříbro">
-                        <i aria-hidden="true"></i>
-                        <div class="uc-in"><img src="img/u20hmcr.webp" alt="David Vyoral slaví stříbro na MČR U20" decoding="async" style="object-position:center 28%" width="820" height="1225" loading="lazy"></div>
-                        <figcaption class="uc-badge"><span class="uc-ico" aria-hidden="true">🥈</span><span><b>MČR U20 – STŘÍBRO</b><small>Vicemistr ČR do 20 let</small></span></figcaption>
+                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MČR U20 – stříbro" data-t="MČR U20 – stříbro" data-s="Vicemistr ČR do 20 let">
+                        <img src="img/u20hmcr.webp" alt="David Vyoral slaví stříbro na MČR U20" width="800" height="640" loading="lazy" decoding="async" style="object-position:center 40%">
+                        <figcaption><b>MČR U20 – stříbro</b><small>Vicemistr ČR do 20 let</small></figcaption>
                     </figure>
-                    <svg class="uc-link" id="uc-link" aria-hidden="true"><path class="uc-line" id="uc-line"/><path class="uc-flow" id="uc-flow"/><circle class="uc-cap" id="uc-cap-a" r="2.6"/><circle class="uc-cap" id="uc-cap-b" r="2.6"/></svg>
-                    <div class="uc-node" id="uc-node" aria-hidden="true"><i></i><span>TLM · LINK U22 ⇄ U20<em>2× STŘÍBRO MČR</em></span></div>
+                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: MEVZA Kypr" data-t="MEVZA Kypr" data-s="2. místo – první mezinárodní turnaj">
+                        <img src="img/mevza-kypr.webp" alt="David Vyoral na turnaji MEVZA na Kypru" width="800" height="516" loading="lazy" decoding="async" style="object-position:center 18%">
+                        <figcaption><b>MEVZA Kypr</b><small>2. místo – první mezinárodní turnaj</small></figcaption>
+                    </figure>
+                    <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: FIVB Futures Brno" data-t="FIVB Futures Brno" data-s="Postup do hlavní soutěže">
+                        <img src="img/fivb-brno.webp" alt="David Vyoral na FIVB Futures v Brně" width="800" height="640" loading="lazy" decoding="async" style="object-position:center 30%">
+                        <figcaption><b>FIVB Futures Brno</b><small>Postup do hlavní soutěže</small></figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
 
     </section>
     <script>
-        /* ===== Propojená koláž 2 fotek – parallax při scrollu + telemetrická propojovací linka ===== */
+        // kompaktní karty úspěchů: klik / Enter / mezerník → detail fotky (lightbox)
         (() => {
-            const scene = document.getElementById('uc-scene'), split = document.getElementById('u-split');
-            if (!scene || !split) return;
-            const A = scene.querySelector('.uc-a'), B = scene.querySelector('.uc-b');
-            const line = document.getElementById('uc-line'), flow = document.getElementById('uc-flow'), capA = document.getElementById('uc-cap-a'), capB = document.getElementById('uc-cap-b'), node = document.getElementById('uc-node');
-            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const AMP = 10;   // jemný vzájemný parallax obou fotek (±10 px → max. ~20 px mezi sebou)
-            let raf = 0, visible = true;
-            const draw = () => {
-                raf = 0;
-                const host = scene.getBoundingClientRect(), vh = innerHeight;
-                const p = Math.max(0, Math.min(1, (vh - host.top) / (vh + host.height)));
-                const ya = reduce ? 0 : -(p - .5) * 2 * AMP, yb = reduce ? 0 : (p - .5) * 2 * AMP;
-                A.style.setProperty('--py', ya.toFixed(1) + 'px'); A.style.setProperty('--iy', (-ya * .35).toFixed(1) + 'px');
-                B.style.setProperty('--py', yb.toFixed(1) + 'px'); B.style.setProperty('--iy', (-yb * .35).toFixed(1) + 'px');
-                // linka: pravá hrana horní fotky → horní hrana spodní fotky (zalomená, se zaobleným rohem)
-                const x1 = A.offsetLeft + A.offsetWidth, y1 = A.offsetTop + ya + A.offsetHeight * .28;
-                const x2 = B.offsetLeft + B.offsetWidth * .62, y2 = B.offsetTop + yb;
-                const r = Math.max(0, Math.min(16, (x2 - x1) / 2, (y2 - y1) / 2));
-                const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} H${(x2 - r).toFixed(1)} Q${x2.toFixed(1)} ${y1.toFixed(1)} ${x2.toFixed(1)} ${(y1 + r).toFixed(1)} V${y2.toFixed(1)}`;
-                line.setAttribute('d', d); flow.setAttribute('d', d);
-                capA.setAttribute('cx', x1); capA.setAttribute('cy', y1); capB.setAttribute('cx', x2); capB.setAttribute('cy', y2);
-                node.style.setProperty('--nx', x2.toFixed(1) + 'px'); node.style.setProperty('--ny', y1.toFixed(1) + 'px');
-                node.classList.toggle('flip', x2 + 180 > scene.clientWidth);
-            };
-            const req = () => { if (!raf && visible) raf = requestAnimationFrame(draw); };
-            if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; req(); }).observe(scene);
-            addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); addEventListener('load', req);
-            draw();
-            // klik / Enter na fotku → DETAIL (lightbox)
-            [A, B].forEach(f => {
-                const open = () => { const im = f.querySelector('img'), b = f.querySelector('.uc-badge b'), s = f.querySelector('.uc-badge small');
-                    if (window.dvLightbox && im) window.dvLightbox(im.currentSrc || im.src, im.alt, b && b.textContent, s && s.textContent); };
+            document.querySelectorAll('#u-thumbs .u-th').forEach(f => {
+                const open = () => { const im = f.querySelector('img'); if (window.dvLightbox && im) window.dvLightbox(im.currentSrc || im.src, im.alt, f.dataset.t, f.dataset.s); };
                 f.addEventListener('click', open);
                 f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
             });
@@ -857,13 +792,7 @@
         .sc-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.1); overflow:hidden; }
         .sc-bar > i { display:block; height:100%; width:0; border-radius:99px; background: linear-gradient(90deg,#06B6D4,#10B981); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
 
-        /* --- MARQUEE + SEZÓNA --- */
-        #marquee { background:#050914; overflow:hidden; padding: 2.5rem 0; position:relative; border-top:1px solid rgba(255,255,255,.08); }
-        .mq-row { display:flex; width:max-content; will-change: transform; font-family:'Anton',Impact,sans-serif; text-transform:uppercase; font-size: clamp(3.5rem, 11vw, 10rem); line-height:1.05; white-space:nowrap; }
-        .mq-row span { padding-right: .35em; }
-        .mq-fill { color:#fff; }
-        .mq-line { color: transparent; -webkit-text-stroke: 2px #06B6D4; }
-        .mq-wrap { transform: skewX(var(--sk,0deg)); will-change: transform; }
+        /* --- SEZÓNA --- */
         #sezona { background:#050914; position:relative; overflow:hidden; }
         #sezona::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 50% 60% at 85% 10%, rgba(6,182,212,.18), transparent 70%); pointer-events:none; }
         .rm-grid { position:relative; display:grid; grid-template-columns:1fr; gap:1.5rem; }
@@ -891,7 +820,7 @@
 
         /* --- GLASS NAVBAR + PROGRESS --- */
         html { scroll-behavior:smooth; }
-        #glass-nav { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(5,5,8,.72); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.08); }
+        #glass-nav { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(5,7,12,.92); border-bottom:1px solid rgba(255,255,255,.08); }
         .gn-in { max-width:80rem; margin:0 auto; height:3.5rem; padding:0 1rem; display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
         .gn-logo { display:flex; align-items:center; gap:.55rem; font:800 .78rem/1 'Space Grotesk',sans-serif; letter-spacing:.14em; color:#fff; white-space:nowrap; }
         .gn-logo b { color:#06B6D4; }
@@ -914,7 +843,7 @@
         @media (min-width:900px){ .gn-links { display:flex; } .gn-in { padding:0 2rem; } .gn-burger, .gn-menu { display:none !important; } }
         @media (max-width:380px){ .gn-logo span:last-child { font-size:.68rem; letter-spacing:.08em; } }
         #scroll-progress { position:absolute; left:0; bottom:-2px; height:2px; width:100%; background:linear-gradient(90deg,#06B6D4,#10B981); transform-origin:left; transform:scaleX(0); will-change:transform; }
-        #partnerstvi, #kontakt { scroll-margin-top:4rem; }
+        #partnerstvi { scroll-margin-top:4rem; }
 
         /* --- TIER CARDS --- */
         .tiers { display:grid; gap:1.25rem; grid-template-columns:1fr; margin-top:4rem; }
@@ -1192,7 +1121,8 @@
                 .pf-bug .b-nat{background:#0b1730;color:#67e8f9;border:1px solid rgba(103,232,249,.35)}
                 .pf-live{display:flex;align-items:center;gap:.5rem}
                 .pf-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pfPulse 1.6s infinite}
-                @keyframes pfPulse{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+                /* pulz jen přes opacity + transform (běží na kompozitoru, bez překreslování stínu na každém snímku) */
+                @keyframes pfPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
                 .pf-id{font-size:.68rem;letter-spacing:.16em;color:#94a3b8;margin-top:.55rem;font-weight:700}
                 .pf-id b{color:#fff;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:.04em;margin-right:.6rem}
                 .pf-btn{display:inline-block;padding:.75rem 1.2rem;border-radius:999px;background:linear-gradient(90deg,#06B6D4,#22d3ee);color:#04202a;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
@@ -1271,14 +1201,6 @@
         </div>
     </section>
 
-    <!-- KINETIC MARQUEE -->
-    <section id="marquee" class="fg-card-layer" aria-label="FIVB Beach Pro Tour • MEVZA • MČR U22 • Praha">
-        <div class="mq-wrap" id="mq-wrap">
-            <div class="mq-row mq-fill" id="mq-a"></div>
-            <div class="mq-row mq-line" id="mq-b"></div>
-        </div>
-    </section>
-
     <!-- ======================================================================= -->
     <!-- AKTUÁLNÍ SEZÓNA & HLEDÁNÍ PARTNERŮ                                       -->
     <!-- Všechny sezónní texty jsou JEN v objektu SEASON ve skriptu pod sekcí.     -->
@@ -1287,21 +1209,13 @@
     <!-- ======================================================================= -->
     <style>
         .sz-lead { color:#cbd5e1; font-size:clamp(.95rem,1.4vw,1.1rem); line-height:1.75; max-width:48rem; margin-top:1.25rem; }
-        .sz-top { display:grid; gap:1.25rem; margin:0 0 3.5rem; }
-        @media (min-width:900px) { .sz-top { grid-template-columns:1.1fr 1fr; align-items:stretch; } }
+        .sz-top { display:grid; gap:1.25rem; margin:0 0 3.5rem; max-width:62rem; }
         .sz-card { min-width:0; padding:clamp(1.2rem,3vw,2rem); border-radius:1.5rem; background:linear-gradient(160deg, rgba(6,182,212,.1), rgba(255,255,255,.03)); border:1px solid rgba(6,182,212,.3); }
-        .sz-card.alt { background:linear-gradient(160deg, rgba(16,185,129,.1), rgba(255,255,255,.03)); border-color:rgba(16,185,129,.35); }
         .sz-card h3 { font:800 clamp(1.3rem,2.6vw,1.8rem)/1.2 'Space Grotesk',sans-serif; color:#fff; margin-top:.45rem; }
         .sz-card p { font-size:.9rem; line-height:1.7; color:#cbd5e1; margin-top:.7rem; }
         .sz-card ul { list-style:none; margin:1.1rem 0 0; padding:0; display:grid; gap:.55rem; }
         .sz-card li { position:relative; padding-left:1.4rem; font-size:.85rem; line-height:1.5; color:#e2e8f0; }
         .sz-card li::before { content:'✓'; position:absolute; left:0; color:#10B981; font-weight:800; }
-        .sz-goals { margin-top:.9rem; }
-        .sz-goal { display:grid; grid-template-columns:minmax(0,8.5rem) minmax(0,1fr); gap:.4rem 1rem; align-items:baseline; padding:.95rem 0; border-top:1px solid rgba(255,255,255,.1); }
-        .sz-goal:last-child { border-bottom:1px solid rgba(255,255,255,.1); }
-        .sz-goal b { font:400 clamp(1.35rem,2.6vw,1.9rem)/1.05 'Anton','Space Grotesk',Impact,sans-serif; text-transform:uppercase; color:#fff; letter-spacing:.01em; }
-        .sz-goal span { font-size:.85rem; line-height:1.55; color:#cbd5e1; }
-        @media (max-width:420px) { .sz-goal { grid-template-columns:1fr; } }
         .sz-cta { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2.75rem; }
         .sz-cta .btn-main { justify-content:center; }
     </style>
@@ -1318,11 +1232,6 @@
                     <h3 data-season="teamName"></h3>
                     <p data-season="teamText"></p>
                     <ul id="sz-results" aria-label="Úspěchy dvojice"></ul>
-                </div>
-                <div class="sz-card alt slide-in from-r">
-                    <div class="b-kicker" style="color:#10B981">KAM S PARTNERY MÍŘÍME</div>
-                    <h3 data-season="goalsTitle"></h3>
-                    <div class="sz-goals" id="sz-goals"></div>
                 </div>
             </div>
             <div class="b-kicker mb-6" data-season="planTitle"></div>
@@ -1346,18 +1255,12 @@
         partner: 'Šimon Tůma',
         lead: 'V této sezóně hraji v týmu se Šimonem Tůmou. Společně hledáme partnery a sponzory, kteří nám pomohou pokrýt cestování a starty na turnajích MČR U22, MEVZA a World Tour (FIVB Beach Pro Tour).',
         teamName: 'David Vyoral & Šimon Tůma',
-        teamText: 'David studuje finance na VŠE v programu Duální kariéra, Šimon studuje na ČZU. Trénujeme 8–10× týdně a společně míříme mezi českou i mezinárodní špičku. Sponzorské balíčky níže platí pro naši dvojici a odpovídají sponzorskému návrhu v PDF.',
+        teamText: 'David studuje na VŠE, Šimon studuje na ČZU. Trénujeme 8–10× týdně a společně míříme mezi českou i mezinárodní špičku. Sponzorské balíčky níže platí pro naši dvojici a odpovídají sponzorskému návrhu v PDF.',
         teamResults: [
             'Vicemistři ČR do 20 a do 22 let',
             '2. místo na MEVZA U20 na Kypru – první mezinárodní turnaj',
             '1. místo ve Slovenské tour',
             'Postup z kvalifikace do hlavní soutěže FIVB Futures v Brně'
-        ],
-        goalsTitle: 'Turnaje, na které hledáme sponzory',
-        goals: [
-            { name: 'MČR U22', text: 'Mistrovství ČR do 22 let a kvalifikace na ME U22 – hlavní vrchol sezóny.' },
-            { name: 'MEVZA', text: 'Mezinárodní turnaje středoevropské série MEVZA.' },
-            { name: 'World Tour', text: 'FIVB Beach Pro Tour (Futures & Challenge) – sbírání mezinárodních bodů.' }
         ],
         budget: '320 000 Kč',
         planTitle: 'PLÁN SEZÓNY 2027',
@@ -1381,7 +1284,6 @@
         const sec = document.getElementById('sezona');
         fill(sec);
         document.getElementById('sz-results').innerHTML = S.teamResults.map(t => `<li>${esc(t)}</li>`).join('');
-        document.getElementById('sz-goals').innerHTML = S.goals.map(g => `<div class="sz-goal"><b>${esc(g.name)}</b><span>${esc(g.text)}</span></div>`).join('');
         document.getElementById('sz-plan').insertAdjacentHTML('beforeend', S.plan.map((p, i) => {
             const n = String(i + 1).padStart(2, '0');
             return `<div class="rm-item${p.main ? ' final' : ''} slide-in from-${i ? 'b' : 'l'}" style="transition-delay:${(i * 0.15).toFixed(2)}s">
@@ -1413,7 +1315,7 @@
                     <div class="benefit slide-in from-l" style="transition-delay:.12s"><span class="n">02</span><div><h3 class="font-display font-bold text-white text-lg">MČR, MEVZA &amp; FIVB Pro Tour</h3><p class="text-sm text-slate-400 mt-1">Propojení se značkou na turnajích v ČR i na mezinárodním okruhu.</p></div></div>
                     <div class="benefit slide-in from-l" style="transition-delay:.24s; border-bottom:1px solid rgba(255,255,255,.14)"><span class="n">03</span><div><h3 class="font-display font-bold text-white text-lg">B2B &amp; event aktivace</h3><p class="text-sm text-slate-400 mt-1">Společné akce, tréninky a obsah na míru pro vaše klienty a tým.</p></div></div>
 
-                    <div class="grid grid-cols-3 gap-3 mt-8">
+                    <div class="grid grid-cols-3 gap-3 mt-8" id="kontakt" aria-label="Kontakt: e-mail, Instagram, telefon">
                         <a id="copy-mail" href="mailto:david.vyoral@icloud.com?subject=Spolupr%C3%A1ce%20%E2%80%93%20David%20Vyoral%20(beach%20volejbal)" class="btn-main btn-copy" style="justify-content:center;min-height:3.4rem" aria-label="Napsat e-mail (adresa se zároveň zkopíruje)" title="Napsat e-mail (adresa se zároveň zkopíruje)"><svg class="lucide lucide-mail w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="copy-mail-t" class="hidden text-[10px] leading-tight text-center"></span></a>
                         <a href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer" class="btn-main btn-ghost" style="justify-content:center;min-height:3.4rem" aria-label="Instagram @d.vyoral" title="Instagram @d.vyoral"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
                         <button id="call-btn" class="btn-main btn-ghost" style="justify-content:center;min-height:3.4rem" aria-label="Zavolat" title="Zavolat"><svg class="lucide lucide-phone w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
@@ -1556,7 +1458,7 @@
                     border:1.5px dashed rgba(253,230,138,.8); background:rgba(11,10,24,.22); box-shadow:inset 0 0 22px rgba(251,191,36,.16); animation:jmPulse 2.4s ease-in-out infinite; }
                 .jm-target b { font:800 .56rem/1 'Space Grotesk',sans-serif; letter-spacing:.22em; color:#fef3c7; text-shadow:0 1px 6px rgba(0,0,0,.75); }
                 .jm-stage:not(.empty) .jm-target { display:none; }
-                @keyframes jmPulse { 50% { border-color:#fde68a; box-shadow:inset 0 0 34px rgba(251,191,36,.34), 0 0 18px rgba(251,191,36,.25); } }
+                @keyframes jmPulse { 50% { opacity:.6; } }   /* jen opacity – bez překreslování rámečku a stínu */
                 .jm-done { position:absolute; left:50%; bottom:.8rem; transform:translate(-50%, 8px); opacity:0; pointer-events:none; white-space:nowrap; padding:.48rem .85rem; border-radius:999px;
                     background:rgba(6,8,16,.8); border:1px solid rgba(34,197,94,.5); color:#bbf7d0; font:800 .58rem/1 'Space Grotesk',sans-serif; letter-spacing:.16em; text-transform:uppercase;
                     -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:opacity .4s ease, transform .4s ease; }
@@ -1763,32 +1665,6 @@
         </div>
     </section>
 
-    <!-- ======================================================================= -->
-    <!-- KONTAKT – čistý a přímý (e-mail, telefon, Instagram)                     -->
-    <!-- ======================================================================= -->
-    <style>
-        .ct-grid { display:grid; gap:1rem; margin-top:2.5rem; }
-        @media (min-width:768px) { .ct-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-        .ct { display:flex; align-items:center; gap:1rem; min-width:0; padding:1.25rem 1.4rem; border-radius:1.25rem; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.12); color:#fff; text-decoration:none; transition:border-color .25s ease, background .25s ease, transform .25s ease; }
-        .ct:hover, .ct:focus-visible { border-color:#06B6D4; background:rgba(6,182,212,.08); transform:translateY(-2px); }
-        .ct svg { flex:none; width:1.6rem; height:1.6rem; color:#06B6D4; }
-        .ct span { display:block; font:800 .62rem/1 'Space Grotesk',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#94a3b8; }
-        .ct b { display:block; margin-top:.4rem; font:700 clamp(1rem,1.6vw,1.15rem)/1.3 'Space Grotesk',sans-serif; overflow-wrap:anywhere; }
-        @media (prefers-reduced-motion: reduce) { .ct { transition:none; } .ct:hover { transform:none; } }
-    </style>
-    <section id="kontakt" class="fg-card-layer py-20 sm:py-28 border-t border-white/10 rc-scope" aria-labelledby="ct-title">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="b-kicker mb-3">KONTAKT</div>
-            <h2 class="b-h rc-lit" id="ct-title" style="font-size:clamp(2.4rem,6.5vw,5.6rem)">Ozvěte se<br><span style="color:#06B6D4">přímo</span></h2>
-            <p class="text-sm sm:text-base text-slate-400 max-w-xl mt-4 leading-relaxed">David Vyoral – vrcholový beachvolejbalista a student financí na VŠE (Duální kariéra). Na e-maily, telefonáty i zprávy odpovídám osobně.</p>
-            <div class="ct-grid">
-                <a class="ct" href="mailto:david.vyoral@icloud.com?subject=Spolupr%C3%A1ce%20%E2%80%93%20David%20Vyoral"><svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><div class="min-w-0"><span>E-mail</span><b>david.vyoral@icloud.com</b></div></a>
-                <a class="ct" href="tel:+420773465532"><svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div class="min-w-0"><span>Telefon</span><b>+420 773 465 532</b></div></a>
-                <a class="ct" href="https://instagram.com/d.vyoral" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg><div class="min-w-0"><span>Instagram</span><b>@d.vyoral</b></div></a>
-            </div>
-        </div>
-    </section>
-
     <!-- Modal: úrovně spolupráce -->
     <div id="tier-modal" role="dialog" aria-modal="true" aria-label="Zájem o spolupráci">
         <div class="m-in">
@@ -1830,10 +1706,7 @@
 
     <footer class="fg-card-layer border-t border-white/10 py-10 bg-midnight site-foot">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
-            <div class="font-display font-extrabold text-base tracking-wider text-white">DAVID <span class="text-cyanVolt">VYORAL</span> <span class="block md:inline text-[10px] font-medium tracking-normal text-slate-500 md:ml-2">© <span id="foot-year">2026</span> • Vrcholový beachvolejbalista</span></div>
-            <nav class="flex flex-wrap justify-center gap-5 font-bold uppercase tracking-widest">
-                <a href="#uspechy">Úspěchy</a><a href="#skauting">3D Skauting</a><a href="#sezona">Sezóna</a><a href="#partnerstvi">Partnerství</a><a href="#kontakt">Kontakt</a>
-            </nav>
+            <div class="font-display font-extrabold text-base tracking-wider text-white">DAVID <span class="text-cyanVolt">VYORAL</span> <span class="block md:inline text-[10px] font-medium tracking-normal text-slate-500 md:ml-2">© <span id="foot-year">2026</span> • Beach volleyball player</span></div>
             <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 font-bold uppercase tracking-widest hover:border-cyanVolt hover:text-cyanVolt transition-colors">Nahoru <svg class="lucide lucide-arrow-up w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
         </div>
     </footer>
@@ -2345,29 +2218,6 @@
             stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
         }
 
-        /* ---- MARQUEE ---- */
-        const TXT = 'FIVB BEACH PRO TOUR • MEVZA • MČR U22 • PRAHA •';
-        const a = $('#mq-a'), b = $('#mq-b'), wrap = $('#mq-wrap'), sec = $('#marquee');
-        [a, b].forEach(r => { for (let i = 0; i < 4; i++) { const s = document.createElement('span'); s.textContent = TXT; if (i) s.setAttribute('aria-hidden', 'true'); r.appendChild(s); } });
-        let pos = 0, lastY = scrollY, vel = 0, vis = true, mraf = 0;
-        const mqWake = () => { if (!mraf && vis && !document.hidden) { lastY = scrollY; mraf = requestAnimationFrame(loop); } };
-        new IntersectionObserver(es => { vis = es[0].isIntersecting; mqWake(); }).observe(sec);
-        document.addEventListener('visibilitychange', () => mqWake());
-        const loop = () => {
-            mraf = 0;
-            const y = scrollY; vel = vel * 0.9 + (y - lastY) * 0.1; lastY = y;
-            if (vis) {
-                const w = a.firstElementChild.getBoundingClientRect().width || 1;
-                pos += reduce ? 0 : 0.7 + Math.abs(vel) * 0.9;
-                const m = pos % w;
-                a.style.transform = `translate3d(${-m}px,0,0)`;
-                b.style.transform = `translate3d(${-w + m}px,0,0)`;
-                wrap.style.setProperty('--sk', Math.max(-8, Math.min(8, -vel * 0.35)).toFixed(2) + 'deg');
-            }
-            if (vis && !document.hidden) mraf = requestAnimationFrame(loop);
-        };
-        loop();
-
         /* ---- VIP PASS (myš i dotyk, plynulé dotažení v rAF) ---- */
         const pass = $('#pass'), ps = $('#pass-stage');
         if (!reduce) {
@@ -2565,12 +2415,9 @@
                     const ph = p.offsetHeight;
                     const y = Math.min(Math.max((0.60 - 1.2 * k * f) * vh - ph / 2, -1.1 * vh - ph), 1.1 * vh);
                     // filmová hloubka ostrosti: ostré kolem středu obrazu, rozostřené u okrajů; vzdálenější fotky (f<1) jemně měkčí
-                    const dist = Math.abs(y + ph / 2 - vh / 2) / (vh / 2);
-                    const blur = Math.min(6, Math.max(0, (dist - 0.35) * 5) + (f < 1 ? 0.9 : 0));
                     const sc = 0.92 + 0.08 * f;
+                    // jen transform (běží na kompozitoru); dřívější dynamický blur se při scrollu přepočítával a sekal
                     p.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${p.dataset.rot}deg) scale(${sc.toFixed(3)})`;
-                    const bq = Math.round(blur * 4) / 4;
-                    if (bq !== p._b) { p._b = bq; p.style.filter = bq ? `blur(${bq}px)` : 'none'; }
                 });
             };
             let raf = 0;
