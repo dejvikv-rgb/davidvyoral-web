@@ -274,6 +274,11 @@
             .jm-handle::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
             .court-stage, .jm-stage, .hs { -webkit-tap-highlight-color: transparent; }
         }
+        /* mobil / tablet: karty uvnitř sekcí bez backdrop-filter (GPU ho při scrollu přepočítává na každém snímku);
+           karty mají vlastní tmavé pozadí nad tmavou sekcí, vzhled zůstává prakticky stejný. Modální okna a lightbox mimo sekce blur ponechávají. */
+        @media (hover: none), (max-width: 899px) {
+            section *, section *::before, section *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+        }
         .hero-sub2 { opacity: .9; }
         #kontakt { scroll-margin-top: 6rem; }
 
@@ -671,13 +676,15 @@
             heads.forEach(h => { const chars = []; split(h, chars); h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); items.push({ h, chars }); });
             const tick = () => {
                 const vh = window.innerHeight;
-                items.forEach(({ h, chars }) => {
-                    const r = h.getBoundingClientRect();
-                    const start = vh * 0.88, end = vh * 0.45;
-                    const p = Math.min(Math.max((start - r.top) / Math.max(start - end, 1), 0), 1);
-                    const n = Math.round(p * chars.length);
+                const start = vh * 0.88, end = vh * 0.45;
+                // 1) jen čtení layoutu (žádné střídání čtení/zápisu = žádný vynucený přepočet layoutu)
+                const tops = items.map(({ h }) => h.getBoundingClientRect().top);
+                // 2) jen zápisy – a jen u písmen, jejichž stav se opravdu změnil
+                items.forEach(({ h, chars }, j) => {
+                    const p = Math.min(Math.max((start - tops[j]) / Math.max(start - end, 1), 0), 1);
+                    const n = Math.round(p * chars.length), o = h._n || 0;
                     if (n === h._n) return; h._n = n;
-                    chars.forEach((c, i) => c.classList.toggle('lit', i < n));
+                    for (let i = Math.min(n, o); i < Math.max(n, o); i++) chars[i].classList.toggle('lit', i < n);
                 });
             };
             let raf = 0;
@@ -1880,14 +1887,13 @@
         };
         $$('.rc-lit').forEach(h => { const chars = []; const label = h.textContent.replace(/\s+/g, ' ').trim(); split(h, chars); h.setAttribute('aria-label', label); items.push({ h, chars }); });
         const lightUp = () => {
-            const vh = innerHeight;
-            items.forEach(({ h, chars }) => {
-                const r = h.getBoundingClientRect();
-                const start = vh * 0.9, end = vh * 0.45;
-                const p = Math.min(Math.max((start - r.top) / (start - end), 0), 1);
-                const n = Math.round(p * chars.length);
+            const vh = innerHeight, start = vh * 0.9, end = vh * 0.45;
+            const tops = items.map(({ h }) => h.getBoundingClientRect().top);   // nejdřív všechna měření…
+            items.forEach(({ h, chars }, j) => {                                 // …pak jen nutné zápisy
+                const p = Math.min(Math.max((start - tops[j]) / (start - end), 0), 1);
+                const n = Math.round(p * chars.length), o = h._n || 0;
                 if (n === h._n) return; h._n = n;
-                chars.forEach((c, i) => c.classList.toggle('lit', i < n));
+                for (let i = Math.min(n, o); i < Math.max(n, o); i++) chars[i].classList.toggle('lit', i < n);
             });
         };
         let luRaf = 0;
@@ -1898,7 +1904,13 @@
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.05 });
         $$('.slide-in').forEach(el => io.observe(el));
         /* pojistka: když je plán sezóny dosažen / projet, nesmí žádná karta zůstat vybledlá */
-        const rmFix = () => { const g = $('.rm-grid'); if (g && g.getBoundingClientRect().top < innerHeight * 0.75) $$('.rm-item', g).forEach(x => x.classList.add('in')); };
+        const rmFix = () => {
+            const g = $('.rm-grid');
+            if (g && g.getBoundingClientRect().top < innerHeight * 0.75) {
+                $$('.rm-item', g).forEach(x => x.classList.add('in'));
+                removeEventListener('scroll', rmFix); removeEventListener('resize', rmFix);   // hotovo → už nic nepočítat při scrollu
+            }
+        };
         addEventListener('scroll', rmFix, { passive: true }); addEventListener('load', rmFix); addEventListener('resize', rmFix); rmFix();
 
         /* ---- 3D SKAUTING ---- */
@@ -2326,10 +2338,13 @@
         matchMedia('(min-width:900px)').addEventListener('change', e => { if (e.matches) set(false); });
     })();
     (function(){
-        const bar = document.getElementById('scroll-progress'); let tick = false;
-        const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; tick = false; };
+        const bar = document.getElementById('scroll-progress'); let tick = false, H = 1;
+        const measure = () => { H = document.documentElement.scrollHeight - innerHeight; upd(); };
+        const upd = () => { bar.style.transform = `scaleX(${H > 0 ? Math.min(1, scrollY / H) : 0})`; tick = false; };
         addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-        addEventListener('resize', upd); upd();
+        addEventListener('resize', measure); addEventListener('load', measure);
+        if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+        measure();
     })();
     </script>
 
@@ -2391,6 +2406,9 @@
                     const w = Math.max(...[...b.children].map(c => c.scrollWidth));
                     if (w > max) b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * max / w).toFixed(1) + 'px';
                 });
+                // výšky se měří jen tady (resize / načtení fontů), smyčka při scrollu je už jen čte z paměti
+                blocks.forEach(b => { b._h = b.offsetHeight; });
+                jps.forEach(p => { p._h = p.offsetHeight; });
                 stageTop = stage.getBoundingClientRect().top + window.scrollY;
             };
             const update = () => {
@@ -2402,7 +2420,7 @@
                     const k = (o - i * S) / S;
                     if (k <= 0 || k >= 1) { if (b._v !== 0) { b._v = 0; b.style.opacity = 0; b.style.transform = `translate3d(0, ${k <= 0 ? 200 : -200}vh, 0)`; } return; }
                     b._v = 1;
-                    const bh = b.offsetHeight;
+                    const bh = b._h;
                     const y = (0.60 - 1.2 * k) * vh - bh / 2;   // od +60vh do -60vh kolem středu
                     const fade = smooth(Math.min(1, k / 0.14)) * smooth(Math.min(1, (1 - k) / 0.14));
                     b.style.opacity = fade.toFixed(3);
@@ -2412,9 +2430,8 @@
                     // stejný výpočet jako u textových bloků, rozšířený na celý průjezd 110vh -> -110vh
                     const f = +(p.dataset.f || 1);
                     const k = (o - (+p.dataset.block) * S) / S;
-                    const ph = p.offsetHeight;
+                    const ph = p._h;
                     const y = Math.min(Math.max((0.60 - 1.2 * k * f) * vh - ph / 2, -1.1 * vh - ph), 1.1 * vh);
-                    // filmová hloubka ostrosti: ostré kolem středu obrazu, rozostřené u okrajů; vzdálenější fotky (f<1) jemně měkčí
                     const sc = 0.92 + 0.08 * f;
                     // jen transform (běží na kompozitoru); dřívější dynamický blur se při scrollu přepočítával a sekal
                     p.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${p.dataset.rot}deg) scale(${sc.toFixed(3)})`;
@@ -2426,6 +2443,7 @@
             window.addEventListener('scroll', req, { passive: true });
             window.addEventListener('resize', refit);
             window.addEventListener('load', refit);
+            jps.forEach(p => { const im = p.querySelector('img'); if (im && !im.complete) im.addEventListener('load', refit, { once: true }); });
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
             refit();
         })();
