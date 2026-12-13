@@ -170,7 +170,7 @@
         .jp { position: absolute; top: 0; left: 0; width: clamp(145px, 17vw, 250px); background: linear-gradient(170deg, #fffef9, #f3efe4); padding: 6px 6px 16px 6px; border-radius: 2px;
             /* vrstvený, realistický stín: kontaktní + měkký + ambientní */
             box-shadow: 0 1px 1px rgba(0,0,0,.25), 0 4px 8px rgba(0,0,0,.28), 0 18px 34px -6px rgba(0,0,0,.55), 0 40px 70px -20px rgba(0,0,0,.6);
-            opacity: 1; transform: translate3d(0, 110vh, 0); will-change: transform, filter; z-index: 6; pointer-events: none; backface-visibility: hidden; }
+            opacity: 1; transform: translate3d(0, 110vh, 0); will-change: transform; z-index: 6; pointer-events: none; backface-visibility: hidden; }
         .jp::after { content: ''; position: absolute; inset: 6px 6px 16px 6px; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 38%, transparent 70%, rgba(0,0,0,.14)); }
         .jp img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
         .jp .jp-pin { position: absolute; top: -10px; left: 50%; width: 18px; height: 23px; margin-left: -9px; z-index: 2; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.45)) drop-shadow(4px 7px 4px rgba(0,0,0,.35)); }
@@ -282,6 +282,27 @@
         }
         #kontakt { scroll-margin-top: 6rem; }
 
+        /* nekonečné dekorativní animace stojí, když je sekce mimo obrazovku (třídu přepíná IntersectionObserver) */
+        .anim-off, .anim-off::before, .anim-off::after, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+
+        /* mobil / tablet: méně velkých rozmazaných stínů, záře a animovaných gradientů (FPS při rychlém scrollu) */
+        @media (hover: none), (max-width: 899px) {
+            html #skauting::after, html #sezona::after, html #partnerstvi::after, html .site-foot::before { animation: none; will-change: auto; opacity: .85;
+                background: linear-gradient(90deg, transparent 8%, rgba(103,232,249,.45) var(--ax, 50%), transparent 92%) top / 100% 1px no-repeat,
+                            radial-gradient(ellipse 34% 55% at var(--ax, 50%) 0%, rgba(6,182,212,.1), transparent 70%); }
+            html .journey-block::before { box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); }
+            html .journey-block .display-condensed { text-shadow: 0 2px 3px rgba(5,9,20,.9); }
+            html .journey-block .hero-gradient-text { filter: none; }
+            html #hero-name { filter: none; }
+            html .hero-sub { text-shadow: 0 1px 6px rgba(5,9,20,.9); }
+            html #uspechy .reveal-accent .reveal-char.lit, html .rc-scope .reveal-accent .reveal-char.lit { text-shadow: none; }
+            html #uspechy .reveal-char, html .rc-scope .reveal-char { transition: opacity .35s ease; }
+            html #uspechy .u-th { box-shadow: 0 10px 20px -14px rgba(0,0,0,.8); }
+            html .pass-stage::after { filter: none; }
+            html .pass { box-shadow: 0 24px 40px -20px rgba(0,0,0,.8), 0 0 30px rgba(6,182,212,.18); }
+            html .achievement-card:hover { box-shadow: 0 0 0 1px rgba(6,182,212,.6); }
+        }
+
     </style>
     <!-- statické Tailwind CSS (dříve cdn.tailwindcss.com); pořadí na konci <head> odpovídá původnímu vložení z CDN -->
     <link rel="stylesheet" href="preview-tailwind.css?v=2">
@@ -391,7 +412,9 @@
                     if (ema > 26) { if (++slow > 45) { slow = 0; ema = 16.7; if (tier < 2) { tier++; renderer.setPixelRatio(PR[tier]); } else skipHalf = true; } }
                     else slow = 0;
                 };
-                let lastT = performance.now(), size = 600, startY = 0, hideAt = Infinity;
+                let lastT = performance.now(), size = 600, startY = 0, hideAt = Infinity, lastScroll = -1e9;
+                // během scrollu se WebGL kreslí jen každý 2. snímek (dotyk: každý 3.), v klidu na dotyku každý 2.; posun míče (transform) běží na každém snímku
+                const COARSE = matchMedia('(hover: none), (pointer: coarse)').matches;
                 const smooth = (k) => k * k * (3 - 2 * k);
                 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
                 const BALL_RATIO = 0.44; // viditelný poloměr koule / šířka canvasu
@@ -429,7 +452,7 @@
                     lastT = now;
                     const vh = window.innerHeight;
                     const sy = window.scrollY;
-                    sS += (sy - sS) * Math.min(dt * 9, 1);          // vyhlazená poloha pro posun míče (jen transform, žádné čtení layoutu)
+                    sS = sy;                                        // přímá vazba na scroll: žádné JS vyhlazování ani zpoždění, mění se jen transform
                     autoSpin += dt * 0.35;                          // míč se otáčí sám, bez vazby na rychlost scrollu
                     tiltX += (tgtX - tiltX) * Math.min(dt * 5, 1);  // jemný náklon za kurzorem
                     tiltY += (tgtY - tiltY) * Math.min(dt * 5, 1);
@@ -449,17 +472,18 @@
                         if (inView && sy < hideAt && !document.hidden) raf = requestAnimationFrame(animate);   // doběh zpět nad oponu
                         return;                                         // jinak smyčka stojí, probudí ji scroll zpět
                     }
-                    if (!skipHalf || (++fno & 1)) renderer.render(scene, camera);
+                    const every = (now - lastScroll < 180 ? (COARSE ? 3 : 2) : (COARSE ? 2 : 1)) * (skipHalf ? 2 : 1);
+                    if (++fno % every === 0) renderer.render(scene, camera);   // míč se točí pomalu (0,35 rad/s), nižší frekvence kreslení není vidět
                     if (inView && !document.hidden) raf = requestAnimationFrame(animate);
                 };
                 const wake = () => { if (!raf && inView && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(animate); } };
                 // kurzor/prst: jen uloží cílový náklon (číslo), vykreslení řeší rAF; žádná práce navíc při scrollu
-                window.addEventListener('pointermove', (ev) => {
+                if (!COARSE) window.addEventListener('pointermove', (ev) => {
                     tgtX = ((ev.clientY / window.innerHeight) - 0.5) * 0.35;
                     tgtY = ((ev.clientX / window.innerWidth) - 0.5) * 0.6;
                 }, { passive: true });
                 // probuzení po návratu nad oponu (#uspechy) – jen levná kontrola čísla, žádné čtení layoutu
-                window.addEventListener('scroll', () => { if (!raf && inView && window.scrollY < hideAt) { mount._gone = undefined; wake(); } }, { passive: true });
+                window.addEventListener('scroll', () => { lastScroll = performance.now(); if (!raf && inView && window.scrollY < hideAt) { mount._gone = undefined; wake(); } }, { passive: true });
                 // IntersectionObserver: míč (fixní canvas) je vidět jen nad hero a průletem; jakmile obě sekce opustí obrazovku,
                 // requestAnimationFrame se okamžitě zastaví (žádné vykreslování na GPU) a znovu se spustí až při návratu
                 const seen = new Set();
@@ -695,14 +719,15 @@
                 });
             };
             heads.forEach(h => { const chars = []; split(h, chars); h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); items.push({ h, chars }); });
+            // polohy nadpisů se měří jen při změně layoutu (resize, načtení fontů/obrázků); při scrollu se počítá jen se scrollY
+            // → žádné getBoundingClientRect po zápisech stylů z jiných animací = žádný vynucený přepočet layoutu
+            let absTops = [];
+            const measure = () => { const sy = window.scrollY; absTops = items.map(({ h }) => h.getBoundingClientRect().top + sy); tick(); };
             const tick = () => {
-                const vh = window.innerHeight;
+                const vh = window.innerHeight, sy = window.scrollY;
                 const start = vh * 0.88, end = vh * 0.45;
-                // 1) jen čtení layoutu (žádné střídání čtení/zápisu = žádný vynucený přepočet layoutu)
-                const tops = items.map(({ h }) => h.getBoundingClientRect().top);
-                // 2) jen zápisy – a jen u písmen, jejichž stav se opravdu změnil
                 items.forEach(({ h, chars }, j) => {
-                    const p = Math.min(Math.max((start - tops[j]) / Math.max(start - end, 1), 0), 1);
+                    const p = Math.min(Math.max((start - (absTops[j] - sy)) / Math.max(start - end, 1), 0), 1);
                     const n = Math.round(p * chars.length), o = h._n || 0;
                     if (n === h._n) return; h._n = n;
                     for (let i = Math.min(n, o); i < Math.max(n, o); i++) chars[i].classList.toggle('lit', i < n);
@@ -710,10 +735,14 @@
             };
             let raf = 0;
             const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); };
+            let mraf = 0;
+            const remeasure = () => { if (!mraf) mraf = requestAnimationFrame(() => { mraf = 0; measure(); }); };
             window.addEventListener('scroll', req, { passive: true });
-            window.addEventListener('resize', req);
-            window.addEventListener('load', tick);
-            tick();
+            window.addEventListener('resize', remeasure);
+            window.addEventListener('load', remeasure);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+            if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
+            measure();
         })();
     </script>
 
@@ -896,7 +925,7 @@
         #partnerstvi { background:#050914; position:relative; overflow:hidden; }
         #partnerstvi::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 50% 60% at 75% 45%, rgba(6,182,212,.16), transparent 70%), radial-gradient(ellipse 40% 40% at 10% 90%, rgba(16,185,129,.1), transparent 70%); pointer-events:none; }
         .pass-stage { perspective: 1000px; }
-        .pass { position:relative; width:100%; max-width:480px; aspect-ratio: 1.586; margin:0 auto; border-radius:24px; transform-style: preserve-3d;
+        .pass { position:relative; width:100%; max-width:480px; aspect-ratio: 1.586; margin:0 auto; border-radius:24px; isolation:isolate;
             transform: perspective(1000px) rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); overflow:hidden;
             background: linear-gradient(135deg, #1b3350 0%, #0b1a30 45%, #16314f 70%, #0a1426 100%); border:1px solid rgba(255,255,255,.25);
             box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), 0 0 70px rgba(6,182,212,.25), inset 0 0 0 1px rgba(255,255,255,.06); }
@@ -905,7 +934,15 @@
         .pass .sheen { position:absolute; inset:-20%; pointer-events:none; mix-blend-mode: color-dodge; opacity:.55;
             background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.85), transparent 35%), conic-gradient(from calc(var(--mx-n,0) * 360deg) at var(--mx,50%) var(--my,50%), #ff6ec7, #ffd400, #10b981, #06b6d4, #7c5cff, #ff6ec7); filter: saturate(1.2); }
         .pass .glare { position:absolute; inset:0; pointer-events:none; background: linear-gradient(105deg, transparent calc(var(--mx,50%) - 18%), rgba(255,255,255,.22) var(--mx,50%), transparent calc(var(--mx,50%) + 18%)); }
-        .pass-inner { position:absolute; inset:0; padding: 7% 7%; display:flex; flex-direction:column; justify-content:space-between; transform: translateZ(40px); }
+        .pass-inner { position:absolute; inset:0; padding: 7% 7%; display:flex; flex-direction:column; justify-content:space-between; }
+        /* holografické vrstvy v samostatném ořezovém kontejneru: overflow + radius + isolation + maska → odlesky nikdy nepřetečou přes zaoblené rohy
+           (ani v Safari při 3D naklonění); vnější stín karty zůstává na .pass, maska ho neořízne */
+        .pass-clip { position:absolute; inset:0; z-index:1; border-radius:inherit; overflow:hidden; isolation:isolate; pointer-events:none;
+            -webkit-mask-image: -webkit-radial-gradient(white, black); mask-image: radial-gradient(white, black); }
+        .pass::before { border-radius:inherit; }
+        /* dotyk: jen lehké naklonění s plynulou CSS transition, žádný přepočet při každém pohybu prstu */
+        .pass.touch { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+        .pass.touch .spec, .pass.touch .sheen { transition: opacity .45s ease; }
         .pass-chip { width:52px; height:38px; border-radius:8px; background: linear-gradient(135deg,#f5d77a,#b98a1d 60%,#f5d77a); position:relative; }
         .pass-chip::after { content:''; position:absolute; inset:6px 10px; border:1px solid rgba(0,0,0,.35); border-radius:4px; }
         .btn-main { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; padding:.95rem 1.3rem; border-radius:14px; font: 800 .78rem/1 'Space Grotesk',sans-serif; letter-spacing:.1em; text-transform:uppercase; transition: all .25s; cursor:pointer; border:0; }
@@ -1089,8 +1126,8 @@
                         <div class="cam-hud" id="cam-hud" aria-live="polite"><i class="rec" aria-hidden="true"></i><span class="cam-t"><b id="cam-no">CAM 01</b> · <span id="cam-name">PŘÍJEM</span><em class="cam-sub" id="cam-sub"></em></span></div>
                         <div class="hs-layer">
                             <button class="hs" data-i="1"><span class="hs-dot"></span><span class="hs-label">PŘÍJEM PODÁNÍ</span></button>
-                            <button class="hs" data-i="0"><span class="hs-dot"></span><span class="hs-label">ZÁKROKY V POLI</span></button>
-                            <button class="hs" data-i="2"><span class="hs-dot"></span><span class="hs-label">SMEČAŘSKÝ &amp; TECHNICKÝ ÚDER</span></button>
+                            <button class="hs" data-i="0"><span class="hs-dot"></span><span class="hs-label">OBRANA</span></button>
+                            <button class="hs" data-i="2"><span class="hs-dot"></span><span class="hs-label">ÚTOČNÝ ÚDER</span></button>
                             <button class="hs" data-i="3"><span class="hs-dot"></span><span class="hs-label">PODÁNÍ</span></button>
                         </div>
                     </div>
@@ -1125,8 +1162,8 @@
                 <h3 class="sk-h">HLAVNÍ SILNÉ STRÁNKY</h3>
                 <div class="sk-cards" id="sc-chips">
                     <button type="button" class="sk-card" data-i="1" aria-pressed="false"><span class="sk-n">01</span><b>PŘÍJEM PODÁNÍ</b><span class="sk-d">Stabilní přihrávka podání a přesné založení ztráty (side-out).</span><i class="sk-bar" aria-hidden="true"></i></button>
-                    <button type="button" class="sk-card" data-i="0" aria-pressed="false"><span class="sk-n">02</span><b>ZÁKROKY V POLI</b><span class="sk-d">Pohyb v zadní části kurtu, čtení útoku soupeře a vykrývání míčů v obraně.</span><i class="sk-bar" aria-hidden="true"></i></button>
-                    <button type="button" class="sk-card" data-i="2" aria-pressed="false"><span class="sk-n">03</span><b>SMEČAŘSKÝ &amp; TECHNICKÝ ÚDER</b><span class="sk-d">Kombinace razantního smečařského zakončení i technického umístění míče podle postavení obrany.</span><i class="sk-bar" aria-hidden="true"></i></button>
+                    <button type="button" class="sk-card" data-i="0" aria-pressed="false"><span class="sk-n">02</span><b>OBRANA</b><span class="sk-d">Pohyb v zadní části kurtu a vykrývání míčů v obraně.</span><i class="sk-bar" aria-hidden="true"></i></button>
+                    <button type="button" class="sk-card" data-i="2" aria-pressed="false"><span class="sk-n">03</span><b>ÚTOČNÝ ÚDER</b><span class="sk-d">Smečařský nebo technický úder.</span><i class="sk-bar" aria-hidden="true"></i></button>
                     <button type="button" class="sk-card" data-i="3" aria-pressed="false"><span class="sk-n">04</span><b>PODÁNÍ</b><span class="sk-d">Variabilní plachtící i rotované podání cílené na narušení příjmu soupeře.</span><i class="sk-bar" aria-hidden="true"></i></button>
                 </div>
             </div>
@@ -1244,6 +1281,9 @@
         .sz-card ul { list-style:none; margin:1.1rem 0 0; padding:0; display:grid; gap:.55rem; }
         .sz-card li { position:relative; padding-left:1.4rem; font-size:.85rem; line-height:1.5; color:#e2e8f0; }
         .sz-card li::before { content:'✓'; position:absolute; left:0; color:#10B981; font-weight:800; }
+        .sz-card li { display:flex; align-items:flex-start; gap:.55rem; }
+        .sz-ico { flex:none; display:inline-grid; place-items:center; width:1.6rem; height:1.6rem; margin-top:-.16rem; border-radius:.5rem; background:rgba(6,182,212,.1); border:1px solid rgba(6,182,212,.22);
+            font:1rem/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; }
         .sz-cta { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2.75rem; }
         .sz-cta .btn-main { justify-content:center; }
     </style>
@@ -1283,12 +1323,13 @@
         partner: 'Šimon Tůma',
         lead: 'V této sezóně hraji v týmu se Šimonem Tůmou. Společně hledáme partnery a sponzory, kteří nám pomohou pokrýt cestování a starty na turnajích MČR U22, MEVZA a World Tour (FIVB Beach Pro Tour).',
         teamName: 'David Vyoral & Šimon Tůma',
-        teamText: 'David studuje na VŠE, Šimon studuje na ČZU. Trénujeme 8–10× týdně a společně míříme mezi českou i mezinárodní špičku. Sponzorské balíčky níže platí pro naši dvojici a odpovídají sponzorskému návrhu v PDF.',
+        teamText: 'Jsme studenti vysokých škol a společně trénujeme 8–10× týdně s jasným cílem – prosadit se mezi českou i mezinárodní beachvolejbalovou špičkou. Nabízené sponzorské balíčky platí pro celou naši dvojici a odpovídají oficiálnímu sponzorskému návrhu v PDF.',
+        // icon = ikona před textem (volitelná; stačí i prostý text)
         teamResults: [
-            'Vicemistři ČR do 20 a do 22 let',
-            '2. místo na MEVZA U20 na Kypru – první mezinárodní turnaj',
-            '1. místo ve Slovenské tour',
-            'Postup z kvalifikace do hlavní soutěže FIVB Futures v Brně'
+            { icon: '🥈', text: 'Vicemistři ČR do 20 a do 22 let' },
+            { icon: '🥈', text: '2. místo na MEVZA U20 na Kypru – první mezinárodní turnaj' },
+            { icon: '🥇', text: '1. místo ve Slovenské tour' },
+            { icon: '🌍', text: 'Postup z kvalifikace do hlavní soutěže FIVB Futures v Brně' }
         ],
         budget: '320 000 Kč',
         planTitle: 'PLÁN SEZÓNY 2027',
@@ -1311,7 +1352,7 @@
         });
         const sec = document.getElementById('sezona');
         fill(sec);
-        document.getElementById('sz-results').innerHTML = S.teamResults.map(t => `<li>${esc(t)}</li>`).join('');
+        document.getElementById('sz-results').innerHTML = S.teamResults.map(t => typeof t === 'string' ? `<li>${esc(t)}</li>` : `<li>${t.icon ? `<span class="sz-ico" aria-hidden="true">${esc(t.icon)}</span>` : ''}${esc(t.text)}</li>`).join('');
         document.getElementById('sz-plan').insertAdjacentHTML('beforeend', S.plan.map((p, i) => {
             const n = String(i + 1).padStart(2, '0');
             return `<div class="rm-item${p.main ? ' final' : ''} slide-in from-${i ? 'b' : 'l'}" style="transition-delay:${(i * 0.15).toFixed(2)}s">
@@ -1353,10 +1394,10 @@
 
                 <div class="pass-stage slide-in from-r" id="pass-stage">
                     <div class="pass" id="pass">
-                        <div class="sheen"></div><div class="glare"></div><div class="sweep" aria-hidden="true"></div><div class="spec" aria-hidden="true"></div><div class="rim" aria-hidden="true"></div>
+                        <div class="pass-clip" aria-hidden="true"><div class="sheen"></div><div class="glare"></div><div class="sweep"></div><div class="spec"></div><div class="rim"></div></div>
                         <div class="pass-inner">
                             <div class="flex items-start justify-between">
-                                <div><div class="font-display font-extrabold text-white tracking-widest text-sm">VIP PARTNERSKÁ KARTA</div><div class="text-[10px] tracking-[.3em] text-cyan-300 mt-1" data-season="labelUpper">SEZÓNA 2027</div></div>
+                                <div><div class="font-display font-extrabold text-white tracking-widest text-sm">PARTNERSKÁ KARTA</div><div class="text-[10px] tracking-[.3em] text-cyan-300 mt-1" data-season="labelUpper">SEZÓNA 2027</div></div>
                                 <div class="pass-chip"></div>
                             </div>
                             <div>
@@ -1680,8 +1721,8 @@
                     <div>
                         <div class="ig-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>05</span></div>
                         <div class="ig-v" id="mk-ig-views" aria-hidden="true">100 000+</div>
-                        <h4 id="mk-ig-h"><span class="mk-sr" id="mk-ig-sr">100 000+ </span>INSTAGRAM &amp; REELS – CELKOVÁ ZHLÉDNUTÍ A DOSAH</h4>
-                        <div class="ig-meta"><span>Souhrnný organický dosah a zhlédnutí video obsahu na Instagramu</span><span>Účet <b id="mk-ig-handle">@d.vyoral</b></span><span>Aktualizováno: <b id="mk-ig-upd">prosinec 2026</b></span></div>
+                        <h4 id="mk-ig-h"><span class="mk-sr" id="mk-ig-sr">100 000+ </span>ZHLÉDNUTÍ / MĚSÍC NA INSTAGRAMU &amp; REELS</h4>
+                        <div class="ig-meta"><span>Měsíční organický dosah a zhlédnutí video obsahu na Instagramu</span><span>Účet <b id="mk-ig-handle">@d.vyoral</b></span><span>Aktualizováno: <b id="mk-ig-upd">prosinec 2026</b></span></div>
                     </div>
                     <div>
                         <a class="mk-ig-btn" id="mk-ig-link" href="https://www.instagram.com/d.vyoral/reels/" target="_blank" rel="noopener noreferrer">OVĚŘIT REELS NA INSTAGRAMU ↗</a>
@@ -1907,11 +1948,13 @@
             });
         };
         $$('.rc-lit').forEach(h => { const chars = []; const label = h.textContent.replace(/\s+/g, ' ').trim(); split(h, chars); h.setAttribute('aria-label', label); items.push({ h, chars }); });
+        // polohy nadpisů v dokumentu se měří jen při změně layoutu; při scrollu žádné čtení layoutu
+        let luTops = [];
+        const luMeasure = () => { const sy = scrollY; luTops = items.map(({ h }) => h.getBoundingClientRect().top + sy); lightUp(); };
         const lightUp = () => {
-            const vh = innerHeight, start = vh * 0.9, end = vh * 0.45;
-            const tops = items.map(({ h }) => h.getBoundingClientRect().top);   // nejdřív všechna měření…
-            items.forEach(({ h, chars }, j) => {                                 // …pak jen nutné zápisy
-                const p = Math.min(Math.max((start - tops[j]) / (start - end), 0), 1);
+            const vh = innerHeight, sy = scrollY, start = vh * 0.9, end = vh * 0.45;
+            items.forEach(({ h, chars }, j) => {
+                const p = Math.min(Math.max((start - (luTops[j] - sy)) / (start - end), 0), 1);
                 const n = Math.round(p * chars.length), o = h._n || 0;
                 if (n === h._n) return; h._n = n;
                 for (let i = Math.min(n, o); i < Math.max(n, o); i++) chars[i].classList.toggle('lit', i < n);
@@ -1919,27 +1962,30 @@
         };
         let luRaf = 0;
         const luReq = () => { if (!luRaf) luRaf = requestAnimationFrame(() => { luRaf = 0; lightUp(); }); };
-        addEventListener('scroll', luReq, { passive: true }); addEventListener('resize', luReq); addEventListener('load', lightUp); lightUp();
+        let luM = 0;
+        const luRemeasure = () => { if (!luM) luM = requestAnimationFrame(() => { luM = 0; luMeasure(); }); };
+        addEventListener('scroll', luReq, { passive: true }); addEventListener('resize', luRemeasure); addEventListener('load', luRemeasure);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(luRemeasure);
+        if ('ResizeObserver' in window) new ResizeObserver(luRemeasure).observe(document.body);
+        luMeasure();
 
         /* ---- slide-in ---- */
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.05 });
         $$('.slide-in').forEach(el => io.observe(el));
         /* pojistka: když je plán sezóny dosažen / projet, nesmí žádná karta zůstat vybledlá */
-        const rmFix = () => {
-            const g = $('.rm-grid');
-            if (g && g.getBoundingClientRect().top < innerHeight * 0.75) {
-                $$('.rm-item', g).forEach(x => x.classList.add('in'));
-                removeEventListener('scroll', rmFix); removeEventListener('resize', rmFix);   // hotovo → už nic nepočítat při scrollu
-            }
-        };
-        addEventListener('scroll', rmFix, { passive: true }); addEventListener('load', rmFix); addEventListener('resize', rmFix); rmFix();
+        // (IntersectionObserver místo měření při každém scrollu)
+        const rmGrid = $('.rm-grid');
+        if (rmGrid) {
+            const rmIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting || e.boundingClientRect.top < 0)) { $$('.rm-item', rmGrid).forEach(x => x.classList.add('in')); rmIO.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+            rmIO.observe(rmGrid);
+        }
 
         /* ---- 3D SKAUTING ---- */
         // index = dráha na 3D kurtu (cp-0 … cp-3)
         const SC = [
-            { src: 'img/akce-rybicka.webp', title: 'Zákroky v poli', sub: 'Obrana • čtení útoku soupeře' },
+            { src: 'img/akce-rybicka.webp', title: 'Obrana', sub: 'Pohyb v zadní části kurtu a vykrývání míčů v obraně' },
             { src: 'img/prijem.webp', fb: 'img/akce-signal.webp', title: 'Příjem podání', sub: 'Přihrávka • založení side-outu' },
-            { src: 'img/utok.webp', fb: 'img/akce-smec.webp', title: 'Smečařský & technický úder', sub: 'Smeč • technické umístění' },
+            { src: 'img/utok.webp', fb: 'img/akce-smec.webp', title: 'Útočný úder', sub: 'Smečařský nebo technický úder' },
             { src: 'img/akce-smec.webp', title: 'Podání', sub: 'Plachtící a rotovaný servis' }
         ];
         // kamerové pohledy na 3D kurt: sklon (rx), natočení (rz), přiblížení (s) a posun (x, y) – pro každou silnou stránku jiný záběr
@@ -2263,6 +2309,7 @@
             };
             const pgo = () => { if (!praf) praf = requestAnimationFrame(pstep); };
             const pmove = e => {
+                if (e.pointerType !== 'mouse') return;                 // dotyk/pero řeší ptouch níže
                 const r = pass.getBoundingClientRect();
                 tpx = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1); tpy = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
                 pass.classList.add('live'); pgo();
@@ -2270,7 +2317,22 @@
             ps.addEventListener('pointermove', pmove);
             ps.addEventListener('pointerdown', pmove);
             const pleave = () => { pass.classList.remove('live'); tpx = .5; tpy = .5; pgo(); };
-            ps.addEventListener('pointerleave', pleave); ps.addEventListener('pointercancel', pleave); ps.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') pleave(); });
+            ps.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pleave(); });
+            // dotyk: jeden výpočet při položení prstu, malé naklonění (max ~5°) a návrat po zvednutí; animaci obstará CSS transition
+            const tset = (x, y) => {
+                pass.style.setProperty('--pry', ((x - .5) * 10).toFixed(2) + 'deg'); pass.style.setProperty('--prx', (-(y - .5) * 10).toFixed(2) + 'deg');
+                pass.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); pass.style.setProperty('--my', (y * 100).toFixed(1) + '%'); pass.style.setProperty('--mx-n', x.toFixed(3));
+            };
+            let tOut = 0;
+            ps.addEventListener('pointerdown', e => {
+                if (e.pointerType === 'mouse') return;
+                clearTimeout(tOut);
+                const r = pass.getBoundingClientRect();
+                pass.classList.add('touch', 'live');
+                tset(Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1));
+            });
+            const tend = e => { if (e.pointerType === 'mouse') return; pass.classList.remove('live'); tset(.5, .5); clearTimeout(tOut); tOut = setTimeout(() => pass.classList.remove('touch'), 500); };
+            ps.addEventListener('pointerup', tend); ps.addEventListener('pointercancel', tend); ps.addEventListener('pointerleave', tend);
             // úrovně spolupráce: odlesk sleduje kurzor
             $$('.tier').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--tx', (e.clientX - r.left).toFixed(0) + 'px'); t.style.setProperty('--ty', (e.clientY - r.top).toFixed(0) + 'px'); }));
         }
@@ -2348,6 +2410,14 @@
     </script>
 
     <script>
+    /* nekonečné CSS animace (pulzy, odlesky, ticker, dráhy na kurtu…) běží jen ve viditelných sekcích */
+    (function(){
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('anim-off', !e.isIntersecting)), { rootMargin: '200px 0px' });
+        document.querySelectorAll('body > section, body > footer, body > div > section').forEach(el => io.observe(el));
+    })();
+    </script>
+    <script>
     (function(){
         const btn = document.getElementById('gn-burger'), menu = document.getElementById('gn-menu');
         if (!btn || !menu) return;
@@ -2411,8 +2481,9 @@
         // Scroll indikace zmizí po prvním posunu
         (() => {
             const cue = document.getElementById('scroll-cue');
-            const upd = () => cue.classList.toggle('gone', window.scrollY > window.innerHeight * 0.12);
-            window.addEventListener('scroll', upd, { passive: true }); upd();
+            let on = null, t = 0;
+            const upd = () => { t = 0; const g = window.scrollY > window.innerHeight * 0.12; if (g !== on) { on = g; cue.classList.toggle('gone', g); } };
+            window.addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(upd); }, { passive: true }); upd();
         })();
 
         // Průlet: 4 bloky zespodu nahoru za míčem; oponu (#uspechy) řeší CSS (margin-top:-100vh, z-index 20)
