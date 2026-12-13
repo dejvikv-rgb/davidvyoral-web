@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David Vyoral — Beach volleyball player</title>
-    <meta name="description" content="David Vyoral – beach volleyball player a student na VŠE. Vicemistr ČR do 20 i do 22 let, hlavní soutěž FIVB Futures Brno. Spolupráce a kontakt pro partnery.">
+    <meta name="description" content="David Vyoral – beach volleyball player a student na VŠE. Vicemistr ČR do 20 i do 22 let, FIVB Futures Brno. Spolupráce a kontakt pro partnery.">
     <meta name="theme-color" content="#050914">
     <link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">
     <meta property="og:type" content="website">
@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" href="img/mikasa-ball-clean.webp?v=2" as="image" type="image/webp" crossorigin>
+    <link rel="preload" href="img/mikasa-ball-clean.webp?v=2" as="image" type="image/webp" crossorigin media="(min-width: 768px)">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&family=Anton&display=swap" rel="stylesheet">
     <style>
         body { overflow-x: hidden; }   /* propaguje se na viewport – sticky zůstává funkční */
@@ -175,6 +175,27 @@
         .jp img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
         .jp .jp-pin { position: absolute; top: -10px; left: 50%; width: 18px; height: 23px; margin-left: -9px; z-index: 2; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.45)) drop-shadow(4px 7px 4px rgba(0,0,0,.35)); }
         @media (max-width: 639px) { .jp { display: none; } }
+        /* MOBIL (< 768 px): bez 3D míče a bez sticky průletu → čistý vertikální příběh: text, fotka, text, fotka… s lehkým fade-in */
+        @media (max-width: 767px) {
+            #mikasa-embed { display: none; }
+            html #hero { height: 62vh !important; height: 62svh !important; min-height: 24rem; }   /* bez míče by spodek hero zůstal prázdný */
+            .journey-stage { height: auto; padding: 3.5rem 1.25rem 4.5rem; }
+            .journey-sticky { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; pointer-events: auto; }
+            .journey-block, .journey-block.jb-center { position: relative; top: auto; left: auto; right: auto; margin: 0 auto; width: fit-content; max-width: 100%;
+                font-size: clamp(2rem, 10.5vw, 3.1rem); line-height: 1.18; white-space: normal; text-align: center; will-change: auto;
+                opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+            .jp { display: block; position: relative; top: auto; left: auto !important; right: auto !important; width: min(76vw, 300px); will-change: auto; z-index: 1;
+                box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 26px -10px rgba(0,0,0,.6);
+                opacity: 0; transform: translate3d(0, 22px, 0) rotate(var(--r, 0deg)); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+            .journey-block.in { opacity: 1; transform: none; }
+            .jp.in { opacity: 1; transform: rotate(var(--r, 0deg)); }
+            .journey-sticky > .journey-block:nth-child(1) { order: 1; } .jp[data-block="0"] { order: 2; --r: -2.5deg; }
+            .journey-sticky > .journey-block:nth-child(2) { order: 3; } .jp[data-block="1"] { order: 4; --r: 2deg; }
+            .journey-sticky > .journey-block:nth-child(3) { order: 5; } .jp[data-block="2"] { order: 6; --r: -1.5deg; }
+            .journey-sticky > .journey-block:nth-child(4) { order: 7; } .jp[data-block="3"] { order: 8; --r: 2.5deg; }
+            html .curtain { margin-top: 0; }   /* opona nesmí překrýt konec příběhu */
+        }
+        @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .journey-block, .jp { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; } .journey-block { transform: none; } }
         /* scroll indikace v hero */
         .scroll-cue { position: absolute; right: clamp(1rem, 3vw, 3rem); bottom: clamp(1.5rem, 4vh, 2.75rem); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: .7rem; color: #cbd5e1; font: 700 .62rem/1 'Inter', sans-serif; letter-spacing: .32em; text-transform: uppercase; transition: opacity .5s ease, transform .5s ease; }
         .scroll-cue .sc-mouse { width: 22px; height: 36px; border: 1.5px solid rgba(203,213,225,.55); border-radius: 12px; position: relative; box-shadow: 0 0 18px rgba(6,182,212,.15); }
@@ -324,8 +345,14 @@
     </div>
     <div id="mikasa-load-error" role="alert" aria-live="assertive" hidden></div>
     <script type="module">
-        import * as THREE from 'three';
-
+        // 3D míč jen na tabletu a desktopu (≥ 768 px). Na mobilu se three.js ani textury nestahují a nic se nevykresluje;
+        // místo průletu za míčem se tam ukáže vertikální příběh s fotkami (CSS @media max-width: 767px).
+        const BALL_MQ = matchMedia('(min-width: 768px)');
+        let ballBooted = false;
+        const bootBall = async () => {
+        if (ballBooted) return; ballBooted = true;
+        let THREE;
+        try { THREE = await import('three'); } catch (error) { console.error('[Mikasa] three.js se nepodařilo načíst', error); return; }
         (() => {
             const mount = document.getElementById('mikasa-model');
             const errorNotice = document.getElementById('mikasa-load-error');
@@ -446,6 +473,7 @@
                 let raf = 0, inView = true;
                 const animate = () => {
                     raf = 0;
+                    if (!BALL_MQ.matches) return;                   // mobilní šířka: míč je skrytý, nic nekreslit
                     const now = performance.now();
                     adapt(now - lastT);
                     const dt = Math.min((now - lastT) / 1000, 0.05);
@@ -496,6 +524,7 @@
                 ['hero', 'kinetic-journey'].forEach((id) => { const el = document.getElementById(id); if (el) ballIO.observe(el); });
                 document.addEventListener('visibilitychange', wake);
 
+                BALL_MQ.addEventListener('change', () => { computeLayout(); wake(); });
                 computeLayout();
                 animate();
                 window.addEventListener('resize', computeLayout);
@@ -506,6 +535,9 @@
                 .then(([map, bump]) => { try { onTexture(map, bump); } catch (error) { reportProblem('3D míč se nepodařilo připravit.', error); } })
                 .catch((error) => reportProblem('Texturu míče se nepodařilo načíst.', error));
         })();
+        };
+        if (BALL_MQ.matches) bootBall();
+        else BALL_MQ.addEventListener('change', (e) => { if (e.matches) bootBall(); });
     </script>
 
     <!-- NAVIGATION -->
@@ -643,11 +675,11 @@
                     </div>
                     <div class="u-row u-has">
                         <div class="u-badge"><svg class="lucide lucide-flag w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></div>
-                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">Hlavní soutěž – FIVB Futures Brno</h3>
-                        <p class="text-sm text-slate-400 mt-1">FIVB Beach Pro Tour Futures – postup z kvalifikace do main draw.</p></div>
-                        <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: FIVB Futures Brno" data-t="FIVB Futures Brno" data-s="Postup do hlavní soutěže">
+                        <div class="u-txt"><h3 class="font-display text-xl font-bold text-white">FIVB Futures Brno</h3>
+                        <p class="text-sm text-slate-400 mt-1">Turnaj světové série FIVB Beach Pro Tour.</p></div>
+                        <figure class="u-th" tabindex="0" role="button" aria-label="Zobrazit detail: FIVB Futures Brno" data-t="FIVB Futures Brno" data-s="FIVB Beach Pro Tour">
                         <img src="img/fivb-brno.webp" alt="David Vyoral na FIVB Futures v Brně" width="800" height="640" loading="lazy" decoding="async" sizes="(min-width:900px) 300px, 70vw" style="object-position:center 30%">
-                        <figcaption><b>FIVB Futures Brno</b><small>Postup do hlavní soutěže</small></figcaption>
+                        <figcaption><b>FIVB Futures Brno</b><small>FIVB Beach Pro Tour</small></figcaption>
                     </figure>
                     </div>
                     <div class="u-row u-has">
@@ -1162,7 +1194,7 @@
                 <h3 class="sk-h">HLAVNÍ SILNÉ STRÁNKY</h3>
                 <div class="sk-cards" id="sc-chips">
                     <button type="button" class="sk-card" data-i="1" aria-pressed="false"><span class="sk-n">01</span><b>PŘÍJEM PODÁNÍ</b><span class="sk-d">Stabilní přihrávka podání a přesné založení ztráty (side-out).</span><i class="sk-bar" aria-hidden="true"></i></button>
-                    <button type="button" class="sk-card" data-i="0" aria-pressed="false"><span class="sk-n">02</span><b>OBRANA</b><span class="sk-d">Pohyb v zadní části kurtu a vykrývání míčů v obraně.</span><i class="sk-bar" aria-hidden="true"></i></button>
+                    <button type="button" class="sk-card" data-i="0" aria-pressed="false"><span class="sk-n">02</span><b>OBRANA</b><span class="sk-d">Vykrývání míčů v obraně.</span><i class="sk-bar" aria-hidden="true"></i></button>
                     <button type="button" class="sk-card" data-i="2" aria-pressed="false"><span class="sk-n">03</span><b>ÚTOČNÝ ÚDER</b><span class="sk-d">Smečařský nebo technický úder.</span><i class="sk-bar" aria-hidden="true"></i></button>
                     <button type="button" class="sk-card" data-i="3" aria-pressed="false"><span class="sk-n">04</span><b>PODÁNÍ</b><span class="sk-d">Variabilní plachtící i rotované podání cílené na narušení příjmu soupeře.</span><i class="sk-bar" aria-hidden="true"></i></button>
                 </div>
@@ -1329,7 +1361,7 @@
             { icon: '🥈', text: 'Vicemistři ČR do 20 a do 22 let' },
             { icon: '🥈', text: '2. místo na MEVZA U20 na Kypru – první mezinárodní turnaj' },
             { icon: '🥇', text: '1. místo ve Slovenské tour' },
-            { icon: '🌍', text: 'Postup z kvalifikace do hlavní soutěže FIVB Futures v Brně' }
+            { icon: '🌍', text: 'Start na turnaji FIVB Futures v Brně' }
         ],
         budget: '320 000 Kč',
         planTitle: 'PLÁN SEZÓNY 2027',
@@ -1983,7 +2015,7 @@
         /* ---- 3D SKAUTING ---- */
         // index = dráha na 3D kurtu (cp-0 … cp-3)
         const SC = [
-            { src: 'img/akce-rybicka.webp', title: 'Obrana', sub: 'Pohyb v zadní části kurtu a vykrývání míčů v obraně' },
+            { src: 'img/akce-rybicka.webp', title: 'Obrana', sub: 'Vykrývání míčů v obraně' },
             { src: 'img/prijem.webp', fb: 'img/akce-signal.webp', title: 'Příjem podání', sub: 'Přihrávka • založení side-outu' },
             { src: 'img/utok.webp', fb: 'img/akce-smec.webp', title: 'Útočný úder', sub: 'Smečařský nebo technický úder' },
             { src: 'img/akce-smec.webp', title: 'Podání', sub: 'Plachtící a rotovaný servis' }
@@ -2494,7 +2526,13 @@
             const smooth = k => k * k * (3 - 2 * k);
             let stageTop = 0;
             // texty nikdy nepřetečou šířku okna (mobil i úzká okna)
+            const MOB = matchMedia('(max-width: 767px)');
+            if ('IntersectionObserver' in window) {
+                const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+                [...blocks, ...jps].forEach(el => fio.observe(el));
+            } else [...blocks, ...jps].forEach(el => el.classList.add('in'));
             const fitBlocks = () => {
+                if (MOB.matches) { blocks.forEach(b => { b.style.fontSize = ''; }); return; }   // mobil: text se zalamuje, žádné zmenšování
                 const vw = document.documentElement.clientWidth;
                 blocks.forEach(b => {
                     b.style.fontSize = '';
@@ -2508,6 +2546,11 @@
                 stageTop = stage.getBoundingClientRect().top + window.scrollY;
             };
             const update = () => {
+                if (MOB.matches) {                              // mobil: statický příběh, inline styly z desktopu pryč
+                    if (!stage._mob) { stage._mob = true; [...blocks, ...jps].forEach(el => { el.style.transform = ''; el.style.opacity = ''; el._v = undefined; }); }
+                    return;
+                }
+                stage._mob = false;
                 const vh = window.innerHeight;
                 const o = window.scrollY - stageTop;
                 const S = vh * 0.72; // scroll na jeden blok
