@@ -175,27 +175,39 @@
         .jp img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
         .jp .jp-pin { position: absolute; top: -10px; left: 50%; width: 18px; height: 23px; margin-left: -9px; z-index: 2; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.45)) drop-shadow(4px 7px 4px rgba(0,0,0,.35)); }
         @media (max-width: 639px) { .jp { display: none; } }
-        /* MOBIL (< 768 px): bez 3D míče a bez sticky průletu → čistý vertikální příběh: text, fotka, text, fotka… s lehkým fade-in */
+        /* MOBIL (< 768 px): bez 3D míče a bez sticky průletu → textové bloky pod sebou, fotky jako koláž v pozadí
+           (menší, střídavě vlevo/vpravo, natočené jako na desktopu, ztlumené, pod textem); lehký fade-in, žádný JS na scroll */
         @media (max-width: 767px) {
             #mikasa-embed { display: none; }
             html #hero { height: 62vh !important; height: 62svh !important; min-height: 24rem; }   /* bez míče by spodek hero zůstal prázdný */
-            .journey-stage { height: auto; padding: 3.5rem 1.25rem 4.5rem; }
-            .journey-sticky { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; pointer-events: auto; }
-            .journey-block, .journey-block.jb-center { position: relative; top: auto; left: auto; right: auto; margin: 0 auto; width: fit-content; max-width: 100%;
+            .journey-stage { height: auto; padding: 3rem 1rem 4.5rem; overflow: hidden; }
+            /* každá dvojice text + fotka sdílí jeden řádek mřížky → fotka leží v pozadí za textem */
+            .journey-sticky { position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 3.25rem; pointer-events: auto; }
+            .journey-block, .journey-block.jb-center { position: relative; z-index: 2; top: auto; left: auto; right: auto; margin: 0 auto; width: fit-content; max-width: 100%;
+                grid-column: 1; align-self: center; justify-self: center;
                 font-size: clamp(2rem, 10.5vw, 3.1rem); line-height: 1.18; white-space: normal; text-align: center; will-change: auto;
                 opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-            .jp { display: block; position: relative; top: auto; left: auto !important; right: auto !important; width: min(76vw, 300px); will-change: auto; z-index: 1;
-                box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 26px -10px rgba(0,0,0,.6);
+            .jp { display: block; position: relative; z-index: 1; top: auto; left: auto !important; right: auto !important; grid-column: 1;
+                width: min(44vw, 190px); padding: 4px 4px 11px; will-change: auto; pointer-events: none;
+                box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 12px 22px -10px rgba(0,0,0,.6);
                 opacity: 0; transform: translate3d(0, 22px, 0) rotate(var(--r, 0deg)); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+            .jp img { filter: brightness(.72) saturate(.9); }
+            .jp::after { inset: 4px 4px 11px 4px; }
+            .jp .jp-pin { top: -8px; width: 14px; height: 18px; margin-left: -7px; }
             .journey-block.in { opacity: 1; transform: none; }
-            .jp.in { opacity: 1; transform: rotate(var(--r, 0deg)); }
-            .journey-sticky > .journey-block:nth-child(1) { order: 1; } .jp[data-block="0"] { order: 2; --r: -2.5deg; }
-            .journey-sticky > .journey-block:nth-child(2) { order: 3; } .jp[data-block="1"] { order: 4; --r: 2deg; }
-            .journey-sticky > .journey-block:nth-child(3) { order: 5; } .jp[data-block="2"] { order: 6; --r: -1.5deg; }
-            .journey-sticky > .journey-block:nth-child(4) { order: 7; } .jp[data-block="3"] { order: 8; --r: 2.5deg; }
+            .jp.in { opacity: .62; transform: rotate(var(--r, 0deg)); }
+            /* řádky mřížky: blok i a jeho fotka; fotky střídavě vlevo / vpravo, vyčnívají nad / pod text */
+            .journey-sticky > .journey-block:nth-child(1), .jp[data-block="0"] { grid-row: 1; }
+            .journey-sticky > .journey-block:nth-child(2), .jp[data-block="1"] { grid-row: 2; }
+            .journey-sticky > .journey-block:nth-child(3), .jp[data-block="2"] { grid-row: 3; }
+            .journey-sticky > .journey-block:nth-child(4), .jp[data-block="3"] { grid-row: 4; }
+            .jp[data-block="0"], .jp[data-block="2"] { justify-self: start; align-self: start; margin: -2.25rem 0 0 -.25rem; --r: -4deg; }
+            .jp[data-block="1"], .jp[data-block="3"] { justify-self: end; align-self: end; margin: 0 -.25rem -2.25rem 0; --r: 4deg; }
+            /* gradientní nadpis: žádný text-shadow (přes průhlednou výplň by text ztmavil) */
+            html .journey-block .hero-gradient-text { text-shadow: none; filter: none; }
             html .curtain { margin-top: 0; }   /* opona nesmí překrýt konec příběhu */
         }
-        @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .journey-block, .jp { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; } .journey-block { transform: none; } }
+        @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .journey-block, .jp { transition: none; } .journey-block { opacity: 1; transform: none; } .jp { opacity: .62; transform: rotate(var(--r, 0deg)); } }
         /* scroll indikace v hero */
         .scroll-cue { position: absolute; right: clamp(1rem, 3vw, 3rem); bottom: clamp(1.5rem, 4vh, 2.75rem); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: .7rem; color: #cbd5e1; font: 700 .62rem/1 'Inter', sans-serif; letter-spacing: .32em; text-transform: uppercase; transition: opacity .5s ease, transform .5s ease; }
         .scroll-cue .sc-mouse { width: 22px; height: 36px; border: 1.5px solid rgba(203,213,225,.55); border-radius: 12px; position: relative; box-shadow: 0 0 18px rgba(6,182,212,.15); }
@@ -312,7 +324,7 @@
                 background: linear-gradient(90deg, transparent 8%, rgba(103,232,249,.45) var(--ax, 50%), transparent 92%) top / 100% 1px no-repeat,
                             radial-gradient(ellipse 34% 55% at var(--ax, 50%) 0%, rgba(6,182,212,.1), transparent 70%); }
             html .journey-block::before { box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); }
-            html .journey-block .display-condensed { text-shadow: 0 2px 3px rgba(5,9,20,.9); }
+            html .journey-block .display-condensed:not(.hero-gradient-text) { text-shadow: 0 2px 3px rgba(5,9,20,.9); }
             html .journey-block .hero-gradient-text { filter: none; }
             html #hero-name { filter: none; }
             html .hero-sub { text-shadow: 0 1px 6px rgba(5,9,20,.9); }
@@ -1355,7 +1367,7 @@
         partner: 'Šimon Tůma',
         lead: 'V této sezóně hraji v týmu se Šimonem Tůmou. Společně hledáme partnery a sponzory, kteří nám pomohou pokrýt cestování a starty na turnajích MČR U22, MEVZA a World Tour (FIVB Beach Pro Tour).',
         teamName: 'David Vyoral & Šimon Tůma',
-        teamText: 'Jsme studenti vysokých škol a společně trénujeme 8–10× týdně s jasným cílem – prosadit se mezi českou i mezinárodní beachvolejbalovou špičkou. Nabízené sponzorské balíčky platí pro celou naši dvojici a odpovídají oficiálnímu sponzorskému návrhu v PDF.',
+        teamText: 'Jsme studenti vysokých škol a společně trénujeme 8–10× týdně s jasným cílem – prosadit se mezi českou i mezinárodní beachvolejbalovou špičkou. Máme za sebou dvě velká stříbra z MČR U22 i MEVZA a v sezóně 2027 jdeme udělat poslední krok – přetavit druhá místa v tituly a stabilně bodovat v Evropě. Nabízené sponzorské balíčky platí pro celou naši dvojici a odpovídají oficiálnímu sponzorskému návrhu v PDF.',
         // icon = ikona před textem (volitelná; stačí i prostý text)
         teamResults: [
             { icon: '🥈', text: 'Vicemistři ČR do 20 a do 22 let' },
