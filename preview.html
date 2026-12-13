@@ -183,18 +183,19 @@
             .journey-stage { height: auto; padding: 2.5rem 1rem 3rem; overflow: hidden; }
             /* pořadí v mřížce: nadpis 1, fotka 1, nadpis 2, fotka 2, … (každý prvek vlastní řádek) */
             .journey-sticky { position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; pointer-events: auto; }
-            .journey-block, .journey-block.jb-center { position: relative; z-index: 2; top: auto; left: auto; right: auto; margin: 0 auto; width: fit-content; max-width: 100%;
+            .journey-block, .journey-block.jb-center { position: relative; z-index: 2; top: auto; left: auto; right: auto; margin: 0 auto 1.75rem; width: fit-content; max-width: 100%;
                 grid-column: 1; justify-self: center;
                 font-size: clamp(2rem, 10.5vw, 3.1rem); line-height: 1.18; white-space: normal; text-align: center; will-change: auto;
                 opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
             /* jemný stín písma: každý okraj čitelný i tam, kde pod nadpis zasahuje fotka */
-            html body .journey-block .display-condensed:not(.hero-gradient-text) { text-shadow: 0 1px 2px rgba(5,9,20,.95), 0 3px 12px rgba(5,9,20,.75); }
-            html body .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 1px 2px rgba(5,9,20,.9)) drop-shadow(0 3px 8px rgba(5,9,20,.6)); }
+            html body .journey-block .display-condensed:not(.hero-gradient-text) { text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+            html body .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 2px 10px rgba(0,0,0,.8)); }   /* stejný stín; text-shadow by gradientní text ztmavil */
             .jp { display: block; position: relative; z-index: 1; top: auto; left: auto !important; right: auto !important; grid-column: 1;
-                width: min(54vw, 240px); padding: 5px 5px 13px; margin: -.5rem 0; will-change: auto; pointer-events: none;
+                width: min(54vw, 240px); padding: 5px 5px 13px; margin: -2.25rem 0 1.25rem; will-change: auto; pointer-events: none;
                 box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 26px -10px rgba(0,0,0,.6);
                 opacity: 0; transform: translate3d(0, 22px, 0) rotate(var(--r, 0deg)); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-            .jp::after { inset: 5px 5px 13px 5px; }
+            .jp::after { display: none; }   /* žádný překryv přes fotku */
+            .jp img { filter: none; opacity: 1; }
             .jp .jp-pin { top: -9px; width: 15px; height: 19px; margin-left: -7.5px; }
             .journey-block.in { opacity: 1; transform: none; }
             .jp.in { opacity: 1; transform: rotate(var(--r, 0deg)); }
