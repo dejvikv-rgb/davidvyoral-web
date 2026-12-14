@@ -503,7 +503,7 @@
                         mVh = heroEl.clientHeight;                  // 100svh: stabilní, míč neposkakuje s adresním řádkem
                         size = Math.round(Math.min(vw * 0.78, mVh * 0.95, 860));
                         if (mount._size !== size) { mount._size = size; mount.style.width = mount.style.height = size + 'px'; }
-                        startY = mVh / 2 - BALL_RATIO * size * HERO_SCALE - mVh * 0.03;   // celý míč nad spodní hranou (stejný vzorec jako na desktopu)
+                        startY = mVh / 2 - BALL_RATIO * size * HERO_SCALE - mVh * 0.03;   // jen mobil (< 768 px): celý míč nad spodní hranou
                         mount._tf = mount._gone = undefined;          // viditelnost nastaví první snímek (nebo zůstane skrytý za #uspechy)
                         measureDoc(); resize(); wake();
                         return;
@@ -512,8 +512,8 @@
                     size = Math.round(Math.min(vw * 0.78, vh * 0.95, 860));
                     if (mount._size !== size) { mount._size = size; mount.style.width = mount.style.height = size + 'px'; }
                     const r0 = BALL_RATIO * size;
-                    // po načtení je vidět celý míč: spodní okraj koule ~3 % výšky okna nad spodní hranou (dráha pádu při scrollu se nemění)
-                    startY = vh / 2 - r0 * HERO_SCALE - vh * 0.03;
+                    // desktop/tablet (≥ 768 px): střed míče 0.24 r nad spodní hranou => ~62 % výšky míče vyčnívá, nepřekrývá podtitul v hero
+                    startY = vh / 2 - 0.24 * r0 * HERO_SCALE;
                     measureDoc();
                     resize();
                 };
