@@ -414,16 +414,27 @@
             const onTexture = (map, bump) => {
                 map.flipY = true; // SphereGeometry (ne glTF): výchozí true = text není vzhůru nohama
                 map.colorSpace = THREE.SRGBColorSpace;
-                map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
                 map.wrapS = THREE.RepeatWrapping;
                 map.wrapT = THREE.ClampToEdgeWrapping;
-                map.minFilter = THREE.LinearMipmapLinearFilter;
                 map.magFilter = THREE.LinearFilter;
+                if (LITE) {
+                    // mobil: textura zmenšená na 512×512 (UV jsou normalizované, vzhled koule zůstává), bez mipmap → menší upload i paměť GPU
+                    const c = document.createElement('canvas');
+                    c.width = c.height = 512;
+                    c.getContext('2d').drawImage(map.image, 0, 0, 512, 512);
+                    map.image = c;
+                    map.generateMipmaps = false;
+                    map.minFilter = THREE.LinearFilter;
+                    map.anisotropy = 1;
+                } else {
+                    map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+                    map.minFilter = THREE.LinearMipmapLinearFilter;
+                    bump.wrapS = THREE.RepeatWrapping;
+                    bump.wrapT = THREE.ClampToEdgeWrapping;
+                    bump.anisotropy = map.anisotropy;
+                    bump.needsUpdate = true;
+                }
                 map.needsUpdate = true;
-                bump.wrapS = THREE.RepeatWrapping;
-                bump.wrapT = THREE.ClampToEdgeWrapping;
-                bump.anisotropy = map.anisotropy;
-                bump.needsUpdate = true;
 
                 const geometry = LITE ? new THREE.SphereGeometry(1.18, 24, 24)   // mobil: 24×24 segmentů (hladké normály)
                                       : new THREE.SphereGeometry(1.18, 64, 64);  // desktop: 64×64 segmentů
@@ -492,7 +503,7 @@
                         mVh = heroEl.clientHeight;                  // 100svh: stabilní, míč neposkakuje s adresním řádkem
                         size = Math.round(Math.min(vw * 0.78, mVh * 0.95, 860));
                         if (mount._size !== size) { mount._size = size; mount.style.width = mount.style.height = size + 'px'; }
-                        startY = mVh / 2 - 0.24 * BALL_RATIO * size * HERO_SCALE;   // stejný vzorec jako na desktopu
+                        startY = mVh / 2 - BALL_RATIO * size * HERO_SCALE - mVh * 0.03;   // celý míč nad spodní hranou (stejný vzorec jako na desktopu)
                         mount._tf = mount._gone = undefined;          // viditelnost nastaví první snímek (nebo zůstane skrytý za #uspechy)
                         measureDoc(); resize(); wake();
                         return;
@@ -501,8 +512,8 @@
                     size = Math.round(Math.min(vw * 0.78, vh * 0.95, 860));
                     if (mount._size !== size) { mount._size = size; mount.style.width = mount.style.height = size + 'px'; }
                     const r0 = BALL_RATIO * size;
-                    // střed míče 0.24 r nad spodní hranou => ~62 % výšky míče vyčnívá nad hranu
-                    startY = vh / 2 - 0.24 * r0 * HERO_SCALE;
+                    // po načtení je vidět celý míč: spodní okraj koule ~3 % výšky okna nad spodní hranou (dráha pádu při scrollu se nemění)
+                    startY = vh / 2 - r0 * HERO_SCALE - vh * 0.03;
                     measureDoc();
                     resize();
                 };
@@ -597,12 +608,16 @@
 
                 MOB.addEventListener('change', () => { computeLayout(); sync(); });
                 computeLayout();
+                // předkompilace shaderů a nahrání textury na GPU hned při inicializaci (ne až v prvním snímku během scrollu)
+                renderer.compile(scene, camera);
+                renderer.initTexture(map);
                 sync();
                 window.addEventListener('resize', computeLayout);
                 window.addEventListener('load', computeLayout);
             };
             const loadTex = (url) => new Promise((res, rej) => textureLoader.load(url, res, undefined, rej));
-            Promise.all([loadTex('img/mikasa-ball-clean.webp?v=2'), loadTex('img/mikasa-ball-bump.webp?v=2')])
+            // mobil nepoužívá bump mapu (Lambert) → stahuje se jen barevná textura
+            Promise.all([loadTex('img/mikasa-ball-clean.webp?v=2'), LITE ? null : loadTex('img/mikasa-ball-bump.webp?v=2')])
                 .then(([map, bump]) => { try { onTexture(map, bump); } catch (error) { reportProblem('3D míč se nepodařilo připravit.', error); } })
                 .catch((error) => reportProblem('Texturu míče se nepodařilo načíst.', error));
         })();
@@ -1437,7 +1452,7 @@
         planTitle: 'PLÁN SEZÓNY 2027',
         plan: [
             { when: 'ÚNOR 2027 • HALOVÁ SEZÓNA', title: 'MUŽSKÉ HALOVÉ MISTROVSTVÍ ČESKÉ REPUBLIKY', text: 'Vstup do sezóny v mužské kategorii – halové mistrovství republiky proti nejlepším českým párům.' },
-            { when: 'BŘEZEN–SRPEN 2027 • MEZINÁRODNÍ OKRUH', title: 'MEVZA & FIVB BEACH PRO TOUR', text: 'Starty na turnajích středoevropské série MEVZA a světové FIVB Beach Pro Tour (Futures & Challenge) – sbírání mezinárodních bodů a zkušeností.' },
+            { when: 'BŘEZEN–SRPEN 2027 • MEZINÁRODNÍ OKRUH', title: 'MEVZA & FIVB BEACH PRO TOUR', text: 'Starty na turnajích středoevropské série MEVZA a světové FIVB Beach Pro Tour – sbírání mezinárodních bodů a zkušeností.' },
             { when: 'KONEC DUBNA 2027 • 10 DNÍ', title: 'TÝMOVÉ SOUSTŘEDĚNÍ – PESCARA (ITÁLIE)', text: 'Desetidenní týmový tréninkový blok v italské Pescaře – dvoufázová příprava na písku a kondiční příprava před hlavní venkovní sezónou.' },
             { when: 'SRPEN 2027 • HLAVNÍ VRCHOL SEZÓNY', title: 'MČR U22 & KVALIFIKACE NA ME DO 22 LET', text: 'Mistrovství České republiky do 22 let a kvalifikace na Mistrovství Evropy U22 – hlavní srpnový vrchol, na který směřuje celoroční příprava.', main: true }
         ]
@@ -1530,19 +1545,19 @@
                 <article class="tier  slide-in from-b" style="transition-delay:0.10s">
                     <h3>STŘÍBRNÝ PARTNER</h3>
                     <p class="tier-desc">Vstupní úroveň spolupráce s viditelností na dresech a v našem obsahu.</p>
-                    <ul><li>Logo na kraťasech a tréninkovém oblečení</li><li>Pravidelné označování na našich i klubových sítích</li><li>Obsah pro váš firemní LinkedIn a interní komunikaci</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
+                    <ul><li>Logo na kraťasech a tréninkovém oblečení</li><li>Pravidelné označování na našich i klubových sítích</li><li>Obsah pro váš firemní LinkedIn a interní komunikaci</li><li>Beachvolejbalový workshop / trénink pro až 6 vašich lidí přímo s námi</li></ul>
                     <button type="button" class="btn-main btn-ghost" data-tier="STŘÍBRNÝ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier  slide-in from-b" style="transition-delay:0.20s">
                     <h3>HLAVNÍ PARTNER</h3>
                     <p class="tier-desc">Výrazná viditelnost. Logo na prémiové pozici na hrudi dresů a zmínky na sociálních sítích.</p>
-                    <ul><li>Logo na hrudi dresů</li><li>Video/reels na míru</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
+                    <ul><li>Logo na hrudi dresů</li><li>Video/reels na míru</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
                     <button type="button" class="btn-main btn-copy" data-tier="HLAVNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier wide slide-in from-b" style="transition-delay:0.30s">
                     <h3>GENERÁLNÍ PARTNER</h3>
                     <p class="tier-desc">Exkluzivita. Nejvýraznější umístění loga na dresech a teambuilding pro firmu s naší účastí.</p>
-                    <ul><li>Logo na hrudi i na zádech dresů</li><li>Série videí/reels na míru a obsah pro váš LinkedIn</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li><li>Oborová exkluzivita a přednostní právo na prodloužení spolupráce</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
+                    <ul><li>Logo na přední straně dresů (na hrudi)</li><li>Série videí/reels na míru a obsah pro váš LinkedIn</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li><li>Oborová exkluzivita a přednostní právo na prodloužení spolupráce</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě (počet dle individuální domluvy)</li></ul>
                     <button type="button" class="btn-main btn-ghost" data-tier="GENERÁLNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier wide slide-in from-b" style="transition-delay:0.40s">
