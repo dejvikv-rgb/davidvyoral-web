@@ -84,10 +84,6 @@
             contain: layout paint;           /* vykreslení míče nepřepočítává zbytek stránky */
             transform: translateZ(0);        /* vlastní GPU vrstva, scroll ji jen posouvá */
         }
-        /* mobil: plátno přímo v hero (absolutně), scroll ho nese nativně; dotyk nikdy neblokuje posouvání stránky */
-        #mikasa-embed.in-hero { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: pan-y; }
-        #mikasa-embed.in-hero, #mikasa-embed.in-hero * { pointer-events: none; }
-        #mikasa-embed.in-hero #mikasa-model { top: 0; }   /* svislou polohu určuje transform (px od horní hrany hero) */
         #mikasa-model {
             position: absolute;
             left: 50%;
@@ -178,39 +174,27 @@
         .jp::after { content: ''; position: absolute; inset: 6px 6px 16px 6px; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 38%, transparent 70%, rgba(0,0,0,.14)); }
         .jp img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
         .jp .jp-pin { position: absolute; top: -10px; left: 50%; width: 18px; height: 23px; margin-left: -9px; z-index: 2; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.45)) drop-shadow(4px 7px 4px rgba(0,0,0,.35)); }
-        @media (max-width: 639px) { .jp { display: none; } }
-        /* MOBIL (< 768 px): 3D míč jen v hero (viz #mikasa-embed.in-hero), bez sticky průletu → nadpisy pod sebou, fotky v mezerách mezi nimi
-           (střídavě vlevo/vpravo, natočené jako na desktopu, plně viditelné; okrajem jen jemně zasahují pod sousední nadpis); lehký fade-in, žádný JS na scroll */
+        /* MOBIL (< 768 px): stejná skladba jako na desktopu (sticky průlet textů a fotek, fixní míč), jen v menším měřítku */
         @media (max-width: 767px) {
-            html #hero { height: 100vh !important; height: 100svh !important; }   /* svh: výška se nemění při schovávání adresního řádku → míč neposkakuje */
-            .journey-stage { height: auto; padding: 2.5rem 1rem 3rem; overflow: hidden; }
-            /* pořadí v mřížce: nadpis 1, fotka 1, nadpis 2, fotka 2, … (každý prvek vlastní řádek) */
-            .journey-sticky { position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; pointer-events: auto; }
-            .journey-block, .journey-block.jb-center { position: relative; z-index: 2; top: auto; left: auto; right: auto; margin: 0 auto 1.75rem; width: fit-content; max-width: 100%;
-                grid-column: 1; justify-self: center;
-                font-size: clamp(2rem, 10.5vw, 3.1rem); line-height: 1.18; white-space: normal; text-align: center; will-change: auto;
-                opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-            /* jemný stín písma: každý okraj čitelný i tam, kde pod nadpis zasahuje fotka */
+            /* míč: fixní celoobrazovková vrstva POD obsahem po celé stránce, dotyk neblokuje */
+            #mikasa-embed { z-index: 1; touch-action: pan-y; }
+            #mikasa-embed, #mikasa-embed * { pointer-events: none; }
+            #mikasa-model { top: 0; transition: opacity .6s ease; }   /* svislou polohu určuje transform (px), stabilní i při schování adresního řádku */
+            html #hero, html #kinetic-journey { position: relative; z-index: 10; }
+            html #uspechy, html #skauting, html #sezona, html #partnerstvi, html .site-foot { z-index: 20; background-color: transparent; }
+            html #uspechy .u-split { background: radial-gradient(ellipse 70% 55% at 85% 38%, rgba(11,58,74,.45) 0%, rgba(7,26,42,.25) 45%, transparent 100%); }
+            html #hero { height: 100vh !important; height: 100svh !important; }
+            .journey-stage { height: 390vh; height: 390svh; }           /* 4 bloky × 0.72 + obrazovka; Úspěchy navazují bez překrytí */
+            .journey-sticky { height: 100vh; height: 100svh; }
+            html .curtain { margin-top: 0; }
+            .jp { width: 34vw; padding: 4px 4px 11px; }
+            .jp::after { inset: 4px 4px 11px 4px; }
+            .jp .jp-pin { top: -8px; width: 14px; height: 18px; margin-left: -7px; }
             html body .journey-block .display-condensed:not(.hero-gradient-text) { text-shadow: 0 2px 10px rgba(0,0,0,.8); }
-            html body .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 2px 10px rgba(0,0,0,.8)); }   /* stejný stín; text-shadow by gradientní text ztmavil */
-            .jp { display: block; position: relative; z-index: 1; top: auto; left: auto !important; right: auto !important; grid-column: 1;
-                width: min(54vw, 240px); padding: 5px 5px 13px; margin: -2.25rem 0 1.25rem; will-change: auto; pointer-events: none;
-                box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 26px -10px rgba(0,0,0,.6);
-                opacity: 0; transform: translate3d(0, 22px, 0) rotate(var(--r, 0deg)); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-            .jp::after { display: none; }   /* žádný překryv přes fotku */
-            .jp img { filter: none; opacity: 1; }
-            .jp .jp-pin { top: -9px; width: 15px; height: 19px; margin-left: -7.5px; }
-            .journey-block.in { opacity: 1; transform: none; }
-            .jp.in { opacity: 1; transform: rotate(var(--r, 0deg)); }
-            .journey-sticky > .journey-block:nth-child(1) { grid-row: 1; } .jp[data-block="0"] { grid-row: 2; }
-            .journey-sticky > .journey-block:nth-child(2) { grid-row: 3; } .jp[data-block="1"] { grid-row: 4; }
-            .journey-sticky > .journey-block:nth-child(3) { grid-row: 5; } .jp[data-block="2"] { grid-row: 6; }
-            .journey-sticky > .journey-block:nth-child(4) { grid-row: 7; } .jp[data-block="3"] { grid-row: 8; margin-bottom: 0; }
-            .jp[data-block="0"], .jp[data-block="2"] { justify-self: start; margin-left: 4vw; --r: -4deg; }
-            .jp[data-block="1"], .jp[data-block="3"] { justify-self: end; margin-right: 4vw; --r: 4deg; }
-            html .curtain { margin-top: 0; }   /* opona nesmí překrýt konec příběhu */
+            html body .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
+            /* texty nad míčem: jemný stín pro čitelnost */
+            #uspechy .u-txt, #skauting p, #sezona p, #sezona li, #partnerstvi p { text-shadow: 0 1px 8px rgba(5,9,20,.95); }
         }
-        @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .journey-block, .jp { transition: none; } .journey-block { opacity: 1; transform: none; } .jp { opacity: 1; transform: rotate(var(--r, 0deg)); } }
         /* scroll indikace v hero */
         .scroll-cue { position: absolute; right: clamp(1rem, 3vw, 3rem); bottom: clamp(1.5rem, 4vh, 2.75rem); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: .7rem; color: #cbd5e1; font: 700 .62rem/1 'Inter', sans-serif; letter-spacing: .32em; text-transform: uppercase; transition: opacity .5s ease, transform .5s ease; }
         .scroll-cue .sc-mouse { width: 22px; height: 36px; border: 1.5px solid rgba(203,213,225,.55); border-radius: 12px; position: relative; box-shadow: 0 0 18px rgba(6,182,212,.15); }
@@ -362,8 +346,8 @@
     <script type="module">
         // 3D míč Mikasa BV550C – dva režimy:
         //  • desktop/tablet (≥ 768 px): fixní plátno, míč v hero a pak prolétá úvodní sekcí (plná kvalita, bump mapa, PBR materiál)
-        //  • mobil (< 768 px): plátno je přímo v hero (scrolluje nativně se stránkou), lehký materiál bez odlesků, 32×32 segmentů,
-        //    rotace a jemná paralaxa se jen interpolují (lerp) v rAF ze scrollY; mimo hero se smyčka úplně zastaví
+        //  • mobil (< 768 px): stejná fixní vrstva a dráha jako na desktopu, ale POD obsahem po celé stránce až k patičce;
+        //    lehký materiál bez odlesků, 32×32 segmentů, pozice a rotace se interpolují (lerp) v rAF z progresu scrollu
         const MOB = matchMedia('(max-width: 767px)');
         const bootBall = async () => {
         let THREE;
@@ -462,13 +446,13 @@
                 const BALL_RATIO = 0.44; // viditelný poloměr koule / šířka canvasu
                 const HERO_SCALE = 0.78, FLIGHT_SCALE = 0.60; // míč v hero menší (nezakrývá podtitul), při průletu textů menší a vzdálenější
                 const curtainEl = document.getElementById('uspechy');
-                const embed = document.getElementById('mikasa-embed'), heroEl = document.getElementById('hero');
-                const embedHome = embed.nextElementSibling;     // původní místo v <body> (pro návrat do desktopového režimu)
-                const heroSub = heroEl && heroEl.querySelector('.hero-sub');
-                let mobile = false, mTop = 0, heroH = 0;
-                // mobilní paralaxa a rotace: cíle ze scrollY, aktuální hodnoty se k nim plynule blíží (lerp) v rAF
-                let pY = 0, rX = 0, rZ = 0;
-
+                const heroEl = document.getElementById('hero');
+                let mobile = false, mVh = 0, docMax = 1, rot = 0;
+                // rozměry dokumentu (mění se při načítání obrázků a dat) – jen při změně velikosti, nikdy při scrollu
+                const measureDoc = () => {
+                    docMax = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                    hideAt = curtainEl ? curtainEl.getBoundingClientRect().top + window.scrollY : Infinity;
+                };
                 let lastW = 0, lastH = 0;
                 const resize = () => {
                     // buffer odpovídá viditelné velikosti míče (CSS scale ≤ HERO_SCALE), ne celé ploše plátna → méně pixelů na snímek
@@ -483,30 +467,23 @@
                 const computeLayout = () => {
                     const vw = window.innerWidth, vh = window.innerHeight;
                     mobile = MOB.matches && !!heroEl;
-                    embed.classList.toggle('in-hero', mobile);
-                    if (mobile && embed.parentNode !== heroEl) heroEl.appendChild(embed);
-                    else if (!mobile && embed.parentNode !== embedHome.parentNode) embedHome.parentNode.insertBefore(embed, embedHome);
                     if (mobile) {
-                        // výšky z hero (100svh = stabilní při schovávání adresního řádku), míč vycentrovaný v ploše pod podtitulem
-                        heroH = heroEl.clientHeight;
-                        // offsetTop (ne getBoundingClientRect): nezávisí na vstupní animaci podtitulu (translateY)
-                        let subB = heroH * 0.35;
-                        if (heroSub) { subB = heroSub.offsetHeight; for (let n = heroSub; n && n !== heroEl; n = n.offsetParent) subB += n.offsetTop; }
-                        const avail = Math.max(heroH - subB - 24, 120);
-                        const d = Math.min(vw * 0.7, avail * 0.8, 420);            // viditelný průměr míče
-                        size = Math.round(d / (2 * BALL_RATIO * HERO_SCALE));
+                        mVh = heroEl.clientHeight;                  // 100svh: stabilní, míč neposkakuje s adresním řádkem
+                        size = Math.round(Math.min(vw * 0.78, mVh * 0.95, 860));
                         if (mount._size !== size) { mount._size = size; mount.style.width = mount.style.height = size + 'px'; }
-                        mTop = subB + 12 + avail / 2;
-                        mount._tf = '';
-                        resize();
+                        startY = mVh / 2 - 0.24 * BALL_RATIO * size * HERO_SCALE;   // stejný vzorec jako na desktopu
+                        mount.style.visibility = 'visible';
+                        mount._tf = mount._gone = undefined;
+                        measureDoc(); resize();
                         return;
                     }
+                    mount.style.opacity = ''; mount._op = undefined;
                     size = Math.round(Math.min(vw * 0.78, vh * 0.95, 860));
                     if (mount._size !== size) { mount._size = size; mount.style.width = mount.style.height = size + 'px'; }
                     const r0 = BALL_RATIO * size;
                     // střed míče 0.24 r nad spodní hranou => ~62 % výšky míče vyčnívá nad hranu
                     startY = vh / 2 - 0.24 * r0 * HERO_SCALE;
-                    hideAt = curtainEl ? curtainEl.getBoundingClientRect().top + window.scrollY : Infinity;
+                    measureDoc();
                     resize();
                 };
 
@@ -518,17 +495,21 @@
                     const dt = Math.min((now - lastT) / 1000, 0.05);
                     lastT = now;
                     if (mobile) {
-                        const sy = Math.min(Math.max(window.scrollY, 0), heroH);   // jen pasivní čtení čísla, žádný layout
-                        const k = 1 - Math.exp(-dt * 9);                          // lerp nezávislý na FPS
-                        pY += (-sy * 0.22 - pY) * k;                              // jemná paralaxa: míč odjíždí nahoru o něco rychleji než stránka (spodní hrana hero ho nikdy neořízne)
-                        rX += (sy * 0.0032 - rX) * k;                             // scroll pootočí míč dopředu
-                        rZ += (sy * 0.0009 - rZ) * k;
+                        const sy = window.scrollY;                                  // jen pasivní čtení čísla, žádný layout
+                        const k = 1 - Math.exp(-dt * 10);                           // lerp nezávislý na FPS
+                        sS += (sy - sS) * k;
+                        rot += (Math.min(Math.max(sy / docMax, 0), 1) * Math.PI * 4 - rot) * k;   // dvě otočky přes celou stránku
                         autoSpin += dt * 0.35;
-                        ball.rotation.set(0.12 + rX, autoSpin, 0.18 + rZ);
-                        const tf = `translate3d(-50%, calc(-50% + ${(mTop + pY).toFixed(1)}px), 0) scale(${HERO_SCALE})`;
+                        const e = smooth(clamp01(sS / mVh));                        // stejná dráha a měřítko jako na desktopu
+                        const y = mVh / 2 + startY * (1 - e);
+                        const scale = HERO_SCALE + (FLIGHT_SCALE - HERO_SCALE) * e;
+                        ball.rotation.set(e * 0.3 + rot, autoSpin, e * 0.44);
+                        const tf = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(4)})`;
                         if (tf !== mount._tf) { mount._tf = tf; mount.style.transform = tf; }
-                        if (!skipHalf || (++fno & 1)) renderer.render(scene, camera);
-                        if (inView && !document.hidden) raf = requestAnimationFrame(animate);
+                        const op = sy > hideAt - mVh * 0.5 ? '0.3' : '1';           // v textových sekcích míč ztlumený, ať nesnižuje čitelnost
+                        if (op !== mount._op) { mount._op = op; mount.style.opacity = op; }
+                        if (++fno % (skipHalf ? 4 : 2) === 0) renderer.render(scene, camera);
+                        if (!document.hidden) raf = requestAnimationFrame(animate);
                         return;
                     }
                     const vh = window.innerHeight;
@@ -567,11 +548,10 @@
                 window.addEventListener('scroll', () => { lastScroll = performance.now(); if (!mobile && !raf && inView && window.scrollY < hideAt) { mount._gone = undefined; wake(); } }, { passive: true });
                 // IntersectionObserver: míč (fixní canvas) je vidět jen nad hero a průletem; jakmile obě sekce opustí obrazovku,
                 // requestAnimationFrame se okamžitě zastaví (žádné vykreslování na GPU) a znovu se spustí až při návratu
-                // na mobilu rozhoduje jen hero: jakmile zmizí z obrazovky, smyčka stojí (0 % CPU/GPU), při návratu se hned rozběhne
+                // desktop: mimo hero a průlet se smyčka zastaví; mobil: míč je vidět po celé stránce, smyčka běží (stojí jen ve skryté kartě)
                 const seen = new Set();
-                let heroVisible = true;
                 const sync = () => {
-                    inView = mobile ? heroVisible : seen.size > 0;
+                    inView = mobile || seen.size > 0;
                     if (inView) { mount._gone = undefined; if (mobile) mount.style.visibility = 'visible'; wake(); }
                     else { mount.style.visibility = 'hidden'; mount._gone = true; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
                 };
@@ -580,12 +560,12 @@
                     sync();
                 }, { rootMargin: '250px 0px 250px 0px' });   // desktop: vykreslování se vypne až bezpečně mimo zorné pole
                 ['hero', 'kinetic-journey'].forEach((id) => { const el = document.getElementById(id); if (el) ballIO.observe(el); });
-                if (heroEl) new IntersectionObserver((es) => { heroVisible = es[es.length - 1].isIntersecting; sync(); }).observe(heroEl);
+                if ('ResizeObserver' in window) new ResizeObserver(measureDoc).observe(document.body);
                 document.addEventListener('visibilitychange', wake);
 
                 MOB.addEventListener('change', () => { computeLayout(); sync(); });
                 computeLayout();
-                animate();
+                sync();
                 window.addEventListener('resize', computeLayout);
                 window.addEventListener('load', computeLayout);
             };
@@ -2584,13 +2564,10 @@
             const smooth = k => k * k * (3 - 2 * k);
             let stageTop = 0;
             // texty nikdy nepřetečou šířku okna (mobil i úzká okna)
-            const MOB = matchMedia('(max-width: 767px)');
-            if ('IntersectionObserver' in window) {
-                const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-                [...blocks, ...jps].forEach(el => fio.observe(el));
-            } else [...blocks, ...jps].forEach(el => el.classList.add('in'));
+            const sticky = stage.querySelector('.journey-sticky');
+            let stageVh = 0;
             const fitBlocks = () => {
-                if (MOB.matches) { blocks.forEach(b => { b.style.fontSize = ''; }); return; }   // mobil: text se zalamuje, žádné zmenšování
+                stageVh = sticky.clientHeight;   // 100vh (mobil 100svh) – stabilní i při schování adresního řádku
                 const vw = document.documentElement.clientWidth;
                 blocks.forEach(b => {
                     b.style.fontSize = '';
@@ -2604,12 +2581,7 @@
                 stageTop = stage.getBoundingClientRect().top + window.scrollY;
             };
             const update = () => {
-                if (MOB.matches) {                              // mobil: statický příběh, inline styly z desktopu pryč
-                    if (!stage._mob) { stage._mob = true; [...blocks, ...jps].forEach(el => { el.style.transform = ''; el.style.opacity = ''; el._v = undefined; }); }
-                    return;
-                }
-                stage._mob = false;
-                const vh = window.innerHeight;
+                const vh = stageVh || window.innerHeight;
                 const o = window.scrollY - stageTop;
                 const S = vh * 0.72; // scroll na jeden blok
                 if (o < -vh || o > 6 * vh) return;
