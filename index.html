@@ -6,24 +6,24 @@
     <title>David Vyoral — Beach volleyball player | Partnerství a sponzoring</title>
     <meta name="description" content="David Vyoral – beach volleyball player. Vicemistr ČR do 20 i do 22 let, hlavní soutěž FIVB Beach Pro Tour v Brně. Sponzorské balíčky a kontakt pro partnery.">
     <meta name="theme-color" content="#050914">
-    <link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/">
-    <link rel="alternate" hreflang="cs" href="https://dejvikv-rgb.github.io/davidvyoral-web/">
-    <link rel="alternate" hreflang="en" href="https://dejvikv-rgb.github.io/davidvyoral-web/en.html">
-    <link rel="alternate" hreflang="x-default" href="https://dejvikv-rgb.github.io/davidvyoral-web/">
+    <link rel="canonical" href="https://davidvyoral.com/">
+    <link rel="alternate" hreflang="cs" href="https://davidvyoral.com/">
+    <link rel="alternate" hreflang="en" href="https://davidvyoral.com/en.html">
+    <link rel="alternate" hreflang="x-default" href="https://davidvyoral.com/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:site_name" content="David Vyoral">
-    <meta property="og:url" content="https://dejvikv-rgb.github.io/davidvyoral-web/">
+    <meta property="og:url" content="https://davidvyoral.com/">
     <meta property="og:title" content="David Vyoral — Beach volleyball player">
     <meta property="og:description" content="Beach volleyball player. Vicemistr ČR U20 a U22, hlavní soutěž FIVB Beach Pro Tour v Brně. Hledáme partnery pro sezónu.">
-    <meta property="og:image" content="https://dejvikv-rgb.github.io/davidvyoral-web/og-image.jpg">
+    <meta property="og:image" content="https://davidvyoral.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="David Vyoral – beach volleyball player">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="David Vyoral — Beach volleyball player">
     <meta name="twitter:description" content="Beach volleyball player. Vicemistr ČR U20 a U22. Hledáme partnery pro sezónu.">
-    <meta name="twitter:image" content="https://dejvikv-rgb.github.io/davidvyoral-web/og-image.jpg">
+    <meta name="twitter:image" content="https://davidvyoral.com/og-image.jpg">
     <!-- hero se odhalí až synchronně s odjezdem preloaderu (pojistka: nejpozději za 4 s i bez JS knihoven) -->
     <script>
         window.DV_EN = document.documentElement.lang === 'en';   // en.html se generuje z index.html (tools/i18n/build-en.js)
@@ -2615,6 +2615,7 @@
                 clearTimeout(to); tierBusy = false; btn.disabled = false; btn.textContent = o;
             }
             const su = encodeURIComponent(subject), bo = encodeURIComponent(body.replace(/\n/g, '\r\n'));
+            if (sent && window.goatcounter && goatcounter.count) goatcounter.count({ path: 'poptavka-odeslana-' + (DV_EN ? 'en' : 'cz'), event: true });
             tierDone(sent, { text: `${MAIL}\n${subject}\n\n${body}`, gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${su}&body=${bo}` });
             if (!sent) location.href = `mailto:${MAIL}?subject=${su}&body=${bo}`;
         });
@@ -2920,5 +2921,14 @@
 
     })();
     </script>
+    <!-- Návštěvnost: GoatCounter (bez cookies), přehled na https://davex.goatcounter.com -->
+    <script>
+    (function(){
+        const l = DV_EN ? '-en' : '-cz', mark = (q, n) => document.querySelectorAll(q).forEach(el => { el.dataset.goatcounterClick = n(el) + l; });
+        mark('a[href$=".pdf"]', () => 'pdf-stazeni');
+        mark('[data-tier]', el => 'zajem-' + el.dataset.tier);
+    })();
+    </script>
+    <script data-goatcounter="https://davex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
