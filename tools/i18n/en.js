@@ -289,6 +289,7 @@ module.exports = [
 ['<span>Zpráva (nepovinné)', '<span>Message (optional)'],
 ['Co od spolupráce očekáváte?', 'What do you expect from the partnership?'],
 ['Ozveme se vám do 24 hodin s konkrétním návrhem a vizualizací vašeho loga na našich dresech.', 'We will get back to you within 24 hours with a specific proposal and a visualisation of your logo on our jerseys.'],
+['Údaje z formuláře použijeme jen k vyřízení vaší poptávky. Zpracovává je David Vyoral prostřednictvím služby Formspree a na požádání je smažeme: david.vyoral@icloud.com.', 'We will use the details from this form only to handle your enquiry. They are processed by David Vyoral via Formspree, and we will delete them on request: david.vyoral@icloud.com.'],
 ['>Odeslat poptávku<', '>Send enquiry<'],
 ['>Zkopírovat kontakt<', '>Copy contact details<'],
 ['E-mail se neotevřel?', 'Email didn’t open?'],
