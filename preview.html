@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,9 @@
     <meta name="description" content="David Vyoral – beach volleyball player. Vicemistr ČR do 20 i do 22 let, hlavní soutěž FIVB Beach Pro Tour v Brně. Sponzorské balíčky a kontakt pro partnery.">
     <meta name="theme-color" content="#050914">
     <link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">
+    <link rel="alternate" hreflang="cs" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">
+    <link rel="alternate" hreflang="en" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview-en.html">
+    <link rel="alternate" hreflang="x-default" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:site_name" content="David Vyoral">
@@ -23,6 +26,7 @@
     <meta name="twitter:image" content="https://dejvikv-rgb.github.io/davidvyoral-web/og-image.jpg">
     <!-- hero se odhalí až synchronně s odjezdem preloaderu (pojistka: nejpozději za 4 s i bez JS knihoven) -->
     <script>
+        window.DV_EN = document.documentElement.lang === 'en';   // preview-en.html se generuje z preview.html (tools/i18n/build-en.js)
         // líná inicializace: fn() se spustí, až se prvek přiblíží k viewportu (šetří síť i CPU při načtení)
         window.whenNear = function (target, fn, margin) {
             var el = typeof target === 'string' ? document.querySelector(target) : target;
@@ -632,6 +636,7 @@
             <nav class="gn-links" aria-label="Rychlá navigace">
                 <a href="#uspechy">Úspěchy</a><a href="#skauting">3D Skauting</a><a href="#sezona">Sezóna</a><a href="#kontakt">Kontakt</a>
             </nav>
+            <div class="gn-lang" role="group" aria-label="Jazyk / Language"><a href="preview.html" lang="cs" hreflang="cs" aria-label="Čeština" aria-current="true">CZ</a><i aria-hidden="true">|</i><a href="preview-en.html" lang="en" hreflang="en" aria-label="English">EN</a></div>
             <a href="#partnerstvi" class="gn-cta">Pro sponzory</a>
             <button type="button" class="gn-burger" id="gn-burger" aria-expanded="false" aria-controls="gn-menu" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
         </div>
@@ -1003,6 +1008,11 @@
         .gn-links a { transition:color .2s; } .gn-links a:hover { color:#06B6D4; }
         .gn-cta { padding:.6rem 1rem; border-radius:999px; background:linear-gradient(90deg,#06B6D4,#10B981); color:#050914; font:800 .68rem/1 'Space Grotesk',sans-serif; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; box-shadow:0 6px 20px rgba(6,182,212,.3); transition:transform .2s; }
         .gn-cta:hover { transform:translateY(-1px); }
+        .gn-lang { display:flex; align-items:center; margin-left:auto; flex:none; font:700 .68rem/1 'Inter',sans-serif; letter-spacing:.1em; color:#475569; }
+        .gn-lang a { display:inline-flex; align-items:center; justify-content:center; min-width:36px; min-height:44px; color:#94a3b8; transition:color .2s; }
+        .gn-lang i { font-style:normal; font-weight:400; }
+        .gn-lang a:hover, .gn-lang a:focus-visible { color:#06B6D4; }
+        .gn-lang a[aria-current] { color:#fff; }
         .gn-burger { display:inline-flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:44px; height:44px; margin-right:-.5rem; border-radius:12px; background:transparent; border:0; cursor:pointer; color:#fff; flex:none; }
         .gn-burger span { display:block; width:22px; height:2px; border-radius:2px; background:currentColor; transition:transform .25s ease, opacity .2s ease; }
         .gn-burger[aria-expanded="true"] span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
@@ -1014,8 +1024,9 @@
         .gn-menu a:hover, .gn-menu a:focus-visible { color:#06B6D4; }
         .gn-menu .gn-menu-cta { margin-top:.75rem; justify-content:center; border:0; border-radius:12px; background:linear-gradient(90deg,#06B6D4,#10B981); color:#050914; }
         @media (max-width:520px){ .gn-cta { display:none; } }
-        @media (min-width:900px){ .gn-links { display:flex; } .gn-in { padding:0 2rem; } .gn-burger, .gn-menu { display:none !important; } }
+        @media (min-width:900px){ .gn-links { display:flex; } .gn-in { padding:0 2rem; } .gn-lang { margin-left:0; } .gn-burger, .gn-menu { display:none !important; } }
         @media (max-width:380px){ .gn-logo span:last-child { font-size:.68rem; letter-spacing:.08em; } }
+        @media (max-width:340px){ .gn-lang a { min-width:30px; } }
         #scroll-progress { position:absolute; left:0; bottom:-2px; height:2px; width:100%; background:linear-gradient(90deg,#06B6D4,#10B981); transform-origin:left; transform:scaleX(0); will-change:transform; }
         #partnerstvi { scroll-margin-top:4rem; }
 
@@ -1037,7 +1048,29 @@
         #tier-modal { position:fixed; inset:0; z-index:95; display:none; align-items:center; justify-content:center; padding:1rem; background:rgba(5,9,20,.82); backdrop-filter:blur(8px); overflow-y:auto; }
         #tier-modal.open { display:flex; }
         #tier-modal .m-in { max-height:92vh; overflow-y:auto; }
-        #tier-modal select { width:100%; background:#0f1a33; border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:.75rem .9rem; color:#fff; font-size:.85rem; }
+        .tf-tiers { min-width:0; margin:0; padding:0; border:0; }
+        .tf-tiers legend, .tf-f > span { display:block; margin-bottom:.4rem; padding:0; font:600 .75rem/1.3 'Inter',sans-serif; color:#cbd5e1; }
+        .tf-chips { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+        .tf-chip { position:relative; display:block; min-width:0; cursor:pointer; }
+        .tf-chip:last-child { grid-column:1 / -1; }
+        .tf-chip input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+        .tf-chip span { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; height:100%; min-height:48px; padding:.5rem .6rem; text-align:center;
+            border-radius:12px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.16); transition:background .2s, border-color .2s, box-shadow .2s; }
+        .tf-chip b { font:700 .8rem/1.2 'Space Grotesk',sans-serif; color:#fff; }
+        .tf-chip small { font:500 .72rem/1.2 'Inter',sans-serif; color:#94a3b8; }
+        .tf-chip:hover span { border-color:rgba(6,182,212,.6); }
+        .tf-chip input:checked + span { background:rgba(6,182,212,.18); border-color:#06B6D4; box-shadow:inset 0 0 0 1px #06B6D4; }
+        .tf-chip input:checked + span small { color:#a5f3fc; }
+        .tf-chip input:focus-visible + span { outline:2px solid #67e8f9; outline-offset:2px; }
+        .tf-f { display:block; }
+        .tf-note { font:500 .8rem/1.55 'Inter',sans-serif; color:#a7f3d0; }
+        .tf-done { display:grid; gap:.9rem; text-align:center; outline:none; }
+        .tf-done[hidden], .tf-alt[hidden], #tier-form[hidden] { display:none; }
+        .tf-ok { justify-self:center; display:grid; place-items:center; width:3.2rem; height:3.2rem; border-radius:50%; background:#10B981; color:#050914; font:900 1.5rem/1 'Inter',sans-serif; }
+        .tf-done h4 { font:800 1.15rem/1.3 'Space Grotesk',sans-serif; color:#fff; }
+        .tf-done p:not(.tf-note) { font-size:.85rem; line-height:1.6; color:#cbd5e1; }
+        .tf-alt { display:grid; gap:.5rem; padding-top:.9rem; border-top:1px solid rgba(255,255,255,.12); }
+        @media (pointer:coarse) { #tier-modal input, #tier-modal textarea { font-size:16px; } }   /* iOS jinak při psaní přiblíží stránku */
         /* --- PARTNERSTVÍ --- */
         #partnerstvi { background:#050914; position:relative; overflow:hidden; }
         #partnerstvi::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 50% 60% at 75% 45%, rgba(6,182,212,.16), transparent 70%), radial-gradient(ellipse 40% 40% at 10% 90%, rgba(16,185,129,.1), transparent 70%); pointer-events:none; }
@@ -1117,8 +1150,8 @@
         .btn-main::after { content:''; position:absolute; inset:0; pointer-events:none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translate3d(-120%,0,0); transition: transform .7s ease; }
         .btn-main:hover::after { transform: translate3d(120%,0,0); }
         .btn-main.sent { background:#10B981 !important; color:#050914 !important; }
-        .m-in input, .m-in textarea, .m-in select { transition: border-color .2s, box-shadow .2s, background .2s; }
-        .m-in input:focus, .m-in textarea:focus, #tier-modal select:focus { box-shadow: 0 0 0 3px rgba(6,182,212,.18); }
+        .m-in input, .m-in textarea { transition: border-color .2s, box-shadow .2s, background .2s; }
+        .m-in input:focus, .m-in textarea:focus { box-shadow: 0 0 0 3px rgba(6,182,212,.18); }
         .m-in .is-bad { border-color:#f87171 !important; box-shadow: 0 0 0 3px rgba(248,113,113,.15) !important; animation: fieldShake .35s ease; }
         .m-in .is-ok { border-color: rgba(16,185,129,.7) !important; }
         @keyframes fieldShake { 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
@@ -1541,32 +1574,32 @@
                     <h3>BRONZOVÝ PARTNER</h3>
                     <p class="tier-desc">Podpora mladých talentů pro místní firmy a podporovatele.</p>
                     <ul><li>Logo na týmových mikinách</li><li>Poděkování a označení na sociálních sítích</li><li>Využití našich fotek pro vaše PR</li></ul>
-                    <button type="button" class="btn-main btn-ghost" data-tier="BRONZOVÝ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                    <button type="button" class="btn-main btn-ghost" data-tier="bronze" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier  slide-in from-b" style="transition-delay:0.10s">
                     <h3>STŘÍBRNÝ PARTNER</h3>
                     <p class="tier-desc">Vstupní úroveň spolupráce s viditelností na oblečení, v obsahu a společným tréninkem.</p>
                     <ul><li>Logo na kraťasech a tréninkovém oblečení</li><li>Pravidelné označování na našich i klubových sítích</li><li>Obsah pro váš firemní LinkedIn a interní komunikaci</li><li>Beachvolejbalový workshop / trénink pro až 6 vašich lidí přímo s námi</li></ul>
-                    <button type="button" class="btn-main btn-ghost" data-tier="STŘÍBRNÝ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                    <button type="button" class="btn-main btn-ghost" data-tier="silver" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier  slide-in from-b" style="transition-delay:0.20s">
                     <h3>HLAVNÍ PARTNER</h3>
                     <p class="tier-desc">Výrazná viditelnost. Logo na prémiové pozici na přední části dresů, workshopy a obsah na míru.</p>
                     <ul><li>Logo na přední části dresů</li><li>Video/reels na míru</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li></ul>
-                    <button type="button" class="btn-main btn-copy" data-tier="HLAVNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                    <button type="button" class="btn-main btn-copy" data-tier="main" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier wide slide-in from-b" style="transition-delay:0.30s">
                     <h3>GENERÁLNÍ PARTNER</h3>
                     <p class="tier-desc">Exkluzivita. Nejvýraznější umístění loga na přední části dresů a teambuilding pro firmu s naší účastí.</p>
                     <ul><li>Logo na přední části dresů</li><li>Série videí/reels na míru a obsah pro váš LinkedIn</li><li>Beachvolejbalový workshop / trénink pro až 12 vašich lidí přímo s námi</li><li>Oborová exkluzivita a přednostní právo na prodloužení spolupráce</li><li>Vstupenky pro hosty na turnaj kategorie Elite v Ostravě dle domluvy</li></ul>
-                    <button type="button" class="btn-main btn-ghost" data-tier="GENERÁLNÍ PARTNER" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                    <button type="button" class="btn-main btn-ghost" data-tier="title" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
                 <article class="tier wide slide-in from-b" style="transition-delay:0.40s">
                     <h3>BALÍČEK NA MÍRU</h3>
                     <div class="price">Dle domluvy</div>
                     <p class="tier-desc">Domluvíme se podle vašich cílů a rozpočtu – stačí se nám ozvat.</p>
                     <ul><li>Přijímáme i barterový obchod</li><li>Pozice loga a rozsah obsahu podle vašich představ</li></ul>
-                    <button type="button" class="btn-main btn-ghost" data-tier="BALÍČEK NA MÍRU" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
+                    <button type="button" class="btn-main btn-ghost" data-tier="custom" style="justify-content:center;white-space:normal;text-align:center">Mám zájem o spolupráci</button>
                 </article>
             </div>
             <p class="text-sm text-slate-400 max-w-3xl mt-6 leading-relaxed">Ceny jednotlivých balíčků najdete ve <a href="./Sponzorsky_navrh_DS.pdf?v=2" download="Sponzorsky-navrh-David-Vyoral-Simon-Tuma.pdf" target="_blank" rel="noopener" class="text-cyanVolt hover:underline">Sponzorském návrhu (PDF)</a> – rádi je upravíme podle cílů a rozpočtu vaší firmy.</p>
@@ -1853,21 +1886,44 @@
     </section>
 
     <!-- Modal: úrovně spolupráce -->
-    <div id="tier-modal" role="dialog" aria-modal="true" aria-label="Zájem o spolupráci">
+    <div id="tier-modal" role="dialog" aria-modal="true" aria-labelledby="tier-h">
         <div class="m-in">
             <div class="flex justify-between items-start mb-4">
-                <div><div class="b-kicker mb-1">SPOLUPRÁCE</div><h3 class="font-display font-extrabold text-white text-xl">Mám zájem o spolupráci</h3></div>
+                <div><div class="b-kicker mb-1">SPOLUPRÁCE</div><h3 id="tier-h" class="font-display font-extrabold text-white text-xl">Mám zájem o spolupráci</h3></div>
                 <button id="tier-close" type="button" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="Zavřít">&times;</button>
             </div>
             <form id="tier-form" class="grid gap-3" novalidate>
-                <select name="tier" aria-label="Úroveň partnerství"><option>BRONZOVÝ PARTNER</option><option>STŘÍBRNÝ PARTNER</option><option>HLAVNÍ PARTNER</option><option>GENERÁLNÍ PARTNER</option><option>BALÍČEK NA MÍRU</option></select>
-                <input name="company" placeholder="Název firmy" aria-label="Název firmy" autocomplete="organization" required>
-                <input name="contact" placeholder="Váš e-mail nebo telefon" aria-label="Váš e-mail nebo telefon" autocomplete="email" required>
-                <textarea name="msg" rows="3" placeholder="Zpráva (nepovinné) – co od spolupráce očekáváte" aria-label="Zpráva"></textarea>
+                <fieldset class="tf-tiers">
+                    <legend>Vyberte balíček</legend>
+                    <div class="tf-chips">
+                        <label class="tf-chip"><input type="radio" name="tier" value="bronze"><span><b>Bronzový partner</b><small>od 20 000 Kč</small></span></label>
+                        <label class="tf-chip"><input type="radio" name="tier" value="silver"><span><b>Stříbrný partner</b><small>od 40 000 Kč</small></span></label>
+                        <label class="tf-chip"><input type="radio" name="tier" value="main"><span><b>Hlavní partner</b><small>od 70 000 Kč</small></span></label>
+                        <label class="tf-chip"><input type="radio" name="tier" value="title"><span><b>Generální partner</b><small>od 150 000 Kč</small></span></label>
+                        <label class="tf-chip"><input type="radio" name="tier" value="custom"><span><b>Individuální / Barter</b></span></label>
+                    </div>
+                </fieldset>
+                <label class="tf-f"><span>Jméno *</span><input name="name" autocomplete="name" required></label>
+                <label class="tf-f"><span>Firma *</span><input name="company" autocomplete="organization" required></label>
+                <label class="tf-f"><span>E-mail nebo telefon *</span><input name="contact" autocomplete="email" required></label>
+                <label class="tf-f"><span>Zpráva (nepovinné)</span><textarea name="msg" rows="3" placeholder="Co od spolupráce očekáváte?"></textarea></label>
                 <p class="f-err" data-err aria-live="assertive"></p>
+                <p class="tf-note">Ozveme se vám do 24 hodin s konkrétním návrhem a vizualizací vašeho loga na našich dresech.</p>
                 <button type="submit" class="btn-main btn-copy" style="justify-content:center">Odeslat poptávku e-mailem</button>
                 <button type="button" id="tier-copy" class="btn-main btn-ghost" style="justify-content:center">Zkopírovat kontakt</button>
             </form>
+            <div id="tier-done" class="tf-done" tabindex="-1" role="status" hidden>
+                <span class="tf-ok" aria-hidden="true">✓</span>
+                <h4 id="tier-done-h"></h4>
+                <p id="tier-done-p"></p>
+                <p class="tf-note">Ozveme se vám do 24 hodin s konkrétním návrhem a vizualizací vašeho loga na našich dresech.</p>
+                <div id="tier-alt" class="tf-alt">
+                    <p>E-mail se neotevřel?</p>
+                    <a id="tier-gmail" class="btn-main btn-ghost" target="_blank" rel="noopener">Otevřít v Gmailu</a>
+                    <button type="button" id="tier-copy-msg" class="btn-main btn-ghost">Zkopírovat text poptávky</button>
+                </div>
+                <button type="button" id="tier-done-close" class="btn-main btn-copy">Hotovo</button>
+            </div>
         </div>
     </div>
 
@@ -1943,12 +1999,12 @@
     const pfIsMevzaLux = t => /zonal/i.test(t.name) && /^Luxembourg$/i.test(String(t.country || '').trim());
     const pfName = t => pfIsMevzaLux(t) ? 'MEVZA (Lucembursko)' : t.name;
     const pfBadge = t => { if (pfIsMevzaLux(t)) return ''; const [l, c] = pfTier(t.name); return `<span class="pf-tier" style="--c:${c}">${l}</span>`; };
-    const pfPlace = p => { const m = String(p).match(/^(\d+)(\w+)$/); return m ? `${m[1]}.` : pfEsc(p); };
-    const pfPlaceTxt = p => String(p).replace(/^(\d+)\w+$/, '$1.');
+    const pfPlace = p => { if (DV_EN) return pfEsc(p); const m = String(p).match(/^(\d+)(\w+)$/); return m ? `${m[1]}.` : pfEsc(p); };
+    const pfPlaceTxt = p => DV_EN ? String(p) : String(p).replace(/^(\d+)\w+$/, '$1.');
     const PF_MON = { Jan: 'led', Feb: 'úno', Mar: 'bře', Apr: 'dub', May: 'kvě', Jun: 'čvn', Jul: 'čvc', Aug: 'srp', Sep: 'zář', Oct: 'říj', Nov: 'lis', Dec: 'pros.' };
     const PF_CTY = { Czechia: 'Česko', 'Czech Republic': 'Česko', Slovakia: 'Slovensko', Poland: 'Polsko', Germany: 'Německo', Austria: 'Rakousko', Hungary: 'Maďarsko', Italy: 'Itálie', Slovenia: 'Slovinsko', Croatia: 'Chorvatsko', Cyprus: 'Kypr', Switzerland: 'Švýcarsko', Netherlands: 'Nizozemsko', Spain: 'Španělsko', France: 'Francie', Turkey: 'Turecko', Latvia: 'Lotyšsko', Lithuania: 'Litva', Luxembourg: 'Lucembursko', Brazil: 'Brazílie', Belgium: 'Belgie', Qatar: 'Katar', Greece: 'Řecko', Portugal: 'Portugalsko', Bulgaria: 'Bulharsko', Romania: 'Rumunsko', Serbia: 'Srbsko', Denmark: 'Dánsko', Sweden: 'Švédsko', Norway: 'Norsko', Finland: 'Finsko', Estonia: 'Estonsko', Mexico: 'Mexiko', Japan: 'Japonsko', Australia: 'Austrálie', 'United States': 'USA', USA: 'USA' };
-    const pfDates = t => String(t || '').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, m => PF_MON[m]);
-    const pfCty = t => PF_CTY[String(t || '').trim()] || String(t || '');
+    const pfDates = t => DV_EN ? String(t || '') : String(t || '').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, m => PF_MON[m]);
+    const pfCty = t => DV_EN ? String(t || '') : PF_CTY[String(t || '').trim()] || String(t || '');
     const pfCount = (el, to, suffix, prefix) => {
         if (!el) return;
         const pre = prefix || '';
@@ -2501,22 +2557,67 @@
         cm.addEventListener('click', e => { if (e.target === cm) closeCall(); });
         addEventListener('keydown', e => { if (e.key === 'Escape') closeCall(); });
 
-        /* ---- tier modal ---- */
-        const tm = $('#tier-modal'), tf = $('#tier-form');
+        /* ---- poptávkový formulář ---- */
+        // Volitelný endpoint (např. https://formspree.io/f/XXXX): vyplněný = poptávka se odešle přímo z webu (POST JSON).
+        // Prázdný = otevře se předvyplněný e-mail, který návštěvník odešle sám. Stejně se postupuje, když endpoint selže.
+        const FORM_ENDPOINT = '';
+        const tm = $('#tier-modal'), tf = $('#tier-form'), td = $('#tier-done');
         const closeTier = () => tm.classList.remove('open');
-        document.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => { tf.tier.value = b.dataset.tier; tm.classList.add('open'); tf.company.focus(); }));
+        const openTier = key => {
+            tf.hidden = false; td.hidden = true;
+            tf.querySelectorAll('[name=tier]').forEach(x => { x.checked = x.value === key; });
+            tm.classList.add('open'); tm.querySelector('.m-in').scrollTop = 0;
+            (tf.querySelector('[name=tier]:checked') || tf.querySelector('[name=tier]')).focus({ preventScroll: true });   // ne textové pole: klávesnice by na mobilu zakryla výběr
+        };
+        document.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => openTier(b.dataset.tier)));
         $('#tier-close').addEventListener('click', closeTier);
+        $('#tier-done-close').addEventListener('click', closeTier);
         tm.addEventListener('click', e => { if (e.target === tm) closeTier(); });
         addEventListener('keydown', e => { if (e.key === 'Escape') closeTier(); });
-        const tierBody = () => { const f = new FormData(tf); return `Úroveň: ${f.get('tier')}\nFirma: ${f.get('company')}\nKontakt: ${f.get('contact')}\n\n${f.get('msg') || ''}`; };
-        tf.addEventListener('submit', e => {
+        const tierLabel = () => {
+            const c = tf.querySelector('[name=tier]:checked'); if (!c) return 'Zatím nevybráno';
+            const n = c.parentElement.querySelector('b').textContent, p = c.parentElement.querySelector('small');
+            return n + (p ? ' (' + p.textContent + ')' : '');
+        };
+        const tierDone = (sent, mail) => {
+            $('#tier-done-h').textContent = sent ? 'Poptávka odeslána' : 'Poptávka je připravena ve vašem e-mailu';
+            $('#tier-done-p').textContent = sent ? 'Děkujeme za zájem o spolupráci.' : 'Zbývá poslední krok: v otevřeném e-mailu klikněte na Odeslat.';
+            $('#tier-alt').hidden = sent;
+            if (!sent) { $('#tier-gmail').href = mail.gmail; $('#tier-copy-msg').dataset.txt = mail.text; }
+            tf.hidden = true; td.hidden = false; td.focus();
+            tf.reset(); tf.querySelectorAll('.is-ok').forEach(x => x.classList.remove('is-ok'));
+        };
+        let tierBusy = false;
+        tf.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!validate(tf, [['company', v => v.length >= 2, 'Doplňte prosím název firmy.'], ['contact', v => EMAIL_RE.test(v) || /^\+?[\d\s()-]{9,}$/.test(v), 'Zadejte platný e-mail nebo telefon.']])) return;
-            const body = tierBody(); copyText(body);
-            sentState(tf.querySelector('button:not([type=button])'), 'Poptávka připravena ✓');
-            toast('Poptávka „' + tf.tier.value + '“ připravena – otevírám e-mail.');
-            setTimeout(() => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Partnerství – ' + tf.tier.value)}&body=${encodeURIComponent(body)}`; }, 450);
-            setTimeout(() => { closeTier(); tf.reset(); tf.querySelectorAll('.is-ok').forEach(x => x.classList.remove('is-ok')); }, 1500);
+            if (tierBusy) return;
+            if (!validate(tf, [
+                ['name', v => v.length >= 2, 'Doplňte prosím své jméno.'],
+                ['company', v => v.length >= 2, 'Doplňte prosím název firmy.'],
+                ['contact', v => EMAIL_RE.test(v) || (/^\+?[\d\s()./-]+$/.test(v) && v.replace(/\D/g, '').length >= 9), 'Zadejte platný e-mail nebo telefon.']
+            ])) return;
+            const val = n => tf.elements[n].value.trim(), tier = tierLabel(), msg = val('msg');
+            const subject = 'Partnerství – ' + tier + ' – ' + val('company');
+            const body = `Balíček: ${tier}\nJméno: ${val('name')}\nFirma: ${val('company')}\nKontakt: ${val('contact')}` + (msg ? `\n\n${msg}` : '');
+            let sent = false;
+            if (FORM_ENDPOINT) {
+                const btn = tf.querySelector('[type=submit]'), o = btn.textContent;
+                tierBusy = true; btn.disabled = true; btn.textContent = 'Odesílám…';
+                const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+                try {
+                    const data = { subject, tier, name: val('name'), company: val('company'), contact: val('contact'), message: msg };
+                    if (EMAIL_RE.test(data.contact)) data.email = data.contact;   // adresa pro odpověď
+                    sent = (await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl.signal })).ok;
+                } catch (_) { /* síť / timeout → předvyplněný e-mail */ }
+                clearTimeout(to); tierBusy = false; btn.disabled = false; btn.textContent = o;
+            }
+            const su = encodeURIComponent(subject), bo = encodeURIComponent(body.replace(/\n/g, '\r\n'));
+            tierDone(sent, { text: `${MAIL}\n${subject}\n\n${body}`, gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${su}&body=${bo}` });
+            if (!sent) location.href = `mailto:${MAIL}?subject=${su}&body=${bo}`;
+        });
+        $('#tier-copy-msg').addEventListener('click', async e => {
+            const btn = e.currentTarget;
+            if (await copyText(btn.dataset.txt)) sentState(btn, 'Zkopírováno ✓'); else toast('Kopírování se nepodařilo – e-mail: ' + MAIL, true);
         });
         $('#tier-copy').addEventListener('click', async e => {
             const btn = e.currentTarget, txt = `David Vyoral • ${MAIL} • +420 773 465 532`;
@@ -2545,6 +2646,15 @@
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
         document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('#glass-nav')) set(false); });
         matchMedia('(min-width:900px)').addEventListener('change', e => { if (e.matches) set(false); });
+    })();
+    (function(){
+        // přepnutí jazyka zůstane u sekce, kterou si návštěvník právě čte
+        const ids = ['kontakt', 'balicky', 'pp-panel', 'media-kit', 'partnerstvi', 'sezona', 'skauting', 'uspechy'];
+        document.querySelectorAll('.gn-lang a').forEach(a => a.addEventListener('click', () => {
+            let best = '', top = -Infinity;
+            ids.forEach(id => { const el = document.getElementById(id); if (!el) return; const t = el.getBoundingClientRect().top; if (t <= innerHeight * 0.4 && t > top) { top = t; best = id; } });
+            a.hash = best;
+        }));
     })();
     (function(){
         const bar = document.getElementById('scroll-progress'); let tick = false, H = 1;
@@ -2791,7 +2901,7 @@
             fetch('./stats.json?t=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
                 const n = Number(d.totalReelsViews);
                 if (Number.isFinite(n) && n > 0) igState.total = n;
-                if (typeof d.totalReelsViewsFormatted === 'string' && d.totalReelsViewsFormatted.trim()) igState.formatted = d.totalReelsViewsFormatted.trim();
+                if (typeof d.totalReelsViewsFormatted === 'string' && d.totalReelsViewsFormatted.trim()) igState.formatted = DV_EN ? d.totalReelsViewsFormatted.trim().replace(/(\d)\s(?=\d)/g, '$1,') : d.totalReelsViewsFormatted.trim();
                 else if (Number.isFinite(n) && n > 0) igState.formatted = igFmt(n);
                 if (typeof d.instagramHandle === 'string' && /^@[\w.]{1,30}$/.test(d.instagramHandle.trim())) hEl.textContent = d.instagramHandle.trim();
                 if (typeof d.lastUpdated === 'string' && d.lastUpdated.trim()) {
