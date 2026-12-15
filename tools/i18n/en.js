@@ -117,7 +117,6 @@ module.exports = [
 ['NAČÍTÁM STARTOVNÍ LISTINU...', 'LOADING ENTRY LIST...'],
 ['POSLEDNÍ MEZINÁRODNÍ STARTY &amp; VÝSLEDKY', 'LATEST INTERNATIONAL RESULTS'],
 ['NAČÍTÁM VÝSLEDKY...', 'LOADING RESULTS...'],
-['OTEVŘÍT KOMPLETNÍ PROFIL NA PLAYAFEED ↗', 'OPEN FULL PROFILE ON PLAYAFEED ↗'],
 ['<span>Zdroj: <b>', '<span>Source: <b>'],
 ['>Synchronizuji…<', '>Synchronising…<'],
 // ---------- sezóna ----------
