@@ -1750,6 +1750,7 @@
                 .jm-btn.pri:disabled { filter:saturate(.5); }
                 .jm-row2 { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.65rem; }
                 .jm-msg { min-height:1.2em; font-size:.74rem; color:#94a3b8; }
+                @media (max-width:340px) { .jm-row2 { grid-template-columns:1fr; } }
                 @media (prefers-reduced-motion: reduce) { .jm-live i, .jm-target { animation:none; } .jm-btn.pri::after { display:none; } }
             </style>
             <div id="pp-panel" class="jm-card">
@@ -2584,6 +2585,7 @@
             $('#tier-done-p').textContent = sent ? 'Děkujeme za zájem o spolupráci.' : 'Zbývá poslední krok: v otevřeném e-mailu klikněte na Odeslat.';
             $('#tier-alt').hidden = sent;
             if (!sent) { $('#tier-gmail').href = mail.gmail; $('#tier-copy-msg').dataset.txt = mail.text; }
+            toastEl.classList.remove('show');   // případná chybová hláška z předchozího pokusu
             tf.hidden = true; td.hidden = false; td.focus();
             tf.reset(); tf.querySelectorAll('.is-ok').forEach(x => x.classList.remove('is-ok'));
         };
