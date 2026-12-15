@@ -1911,7 +1911,7 @@
                 <label class="tf-f"><span>Message (optional)</span><textarea name="msg" rows="3" placeholder="What do you expect from the partnership?"></textarea></label>
                 <p class="f-err" data-err aria-live="assertive"></p>
                 <p class="tf-note">We will get back to you within 24 hours with a specific proposal and a visualisation of your logo on our jerseys.</p>
-                <button type="submit" class="btn-main btn-copy" style="justify-content:center">Send enquiry by email</button>
+                <button type="submit" class="btn-main btn-copy" style="justify-content:center">Send enquiry</button>
                 <button type="button" id="tier-copy" class="btn-main btn-ghost" style="justify-content:center">Copy contact details</button>
             </form>
             <div id="tier-done" class="tf-done" tabindex="-1" role="status" hidden>
@@ -2562,7 +2562,7 @@
         /* ---- poptávkový formulář ---- */
         // Volitelný endpoint (např. https://formspree.io/f/XXXX): vyplněný = poptávka se odešle přímo z webu (POST JSON).
         // Prázdný = otevře se předvyplněný e-mail, který návštěvník odešle sám. Stejně se postupuje, když endpoint selže.
-        const FORM_ENDPOINT = '';
+        const FORM_ENDPOINT = 'https://formspree.io/f/mzeggjdo';
         const tm = $('#tier-modal'), tf = $('#tier-form'), td = $('#tier-done');
         const closeTier = () => tm.classList.remove('open');
         const openTier = key => {

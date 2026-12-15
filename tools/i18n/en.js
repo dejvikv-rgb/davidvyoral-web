@@ -289,7 +289,7 @@ module.exports = [
 ['<span>Zpráva (nepovinné)', '<span>Message (optional)'],
 ['Co od spolupráce očekáváte?', 'What do you expect from the partnership?'],
 ['Ozveme se vám do 24 hodin s konkrétním návrhem a vizualizací vašeho loga na našich dresech.', 'We will get back to you within 24 hours with a specific proposal and a visualisation of your logo on our jerseys.'],
-['>Odeslat poptávku e-mailem<', '>Send enquiry by email<'],
+['>Odeslat poptávku<', '>Send enquiry<'],
 ['>Zkopírovat kontakt<', '>Copy contact details<'],
 ['E-mail se neotevřel?', 'Email didn’t open?'],
 ['>Otevřít v Gmailu<', '>Open in Gmail<'],
