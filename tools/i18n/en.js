@@ -205,8 +205,8 @@ module.exports = [
 ['>Mám zájem o spolupráci</button>', '>I’m interested</button>'],
 ['Ceny jednotlivých balíčků najdete ve <a', 'You will find the price of each package in our <a'],
 ['>Sponzorském návrhu (PDF)</a> – rádi je upravíme podle cílů a rozpočtu vaší firmy.', '>sponsorship proposal (PDF{{PDF_NOTE}})</a> – we are happy to adapt them to your company’s goals and budget.'],
-['./Sponzorsky_navrh_DS.pdf?v=3', '{{PDF}}'],
-['download="Sponzorsky-navrh-David-Vyoral-Simon-Tuma.pdf"', 'download="Sponsorship-Proposal-David-Vyoral-Simon-Tuma.pdf"'],
+['./Sponzorsky-navrh-David-Vyoral-Simon-Tuma-CZ.pdf', '{{PDF}}'],
+['download="Sponzorsky-navrh-David-Vyoral-Simon-Tuma-CZ.pdf"', 'download="Sponsorship-Proposal-David-Vyoral-Simon-Tuma-EN.pdf"'],
 // ---------- studio dresu ----------
 ['STUDIO SPONZORSKÉHO DRESU • NÁHLED LOGA', 'SPONSOR JERSEY STUDIO • LOGO PREVIEW'],
 ['Konfigurátor <span>sponzorského dresu</span>', 'Sponsor jersey <span>configurator</span>'],

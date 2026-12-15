@@ -6,7 +6,7 @@ const root = path.join(__dirname, '../..');
 const pairs = require('./en.js');
 const src = fs.readFileSync(path.join(root, 'preview.html'), 'utf8');
 
-const EN_PDF = 'sponzorsky_navrh_ds_en.pdf';                    // až bude v kořeni projektu, použije se automaticky
+const EN_PDF = 'Sponsorship-Proposal-David-Vyoral-Simon-Tuma-EN.pdf';                    // až bude v kořeni projektu, použije se automaticky
 const hasPdf = fs.existsSync(path.join(root, EN_PDF));
 const jpgSize = f => {                                          // rozměry JPEG z hlavičky SOF
     const b = fs.readFileSync(path.join(root, f)); let i = 2;
@@ -16,7 +16,7 @@ const jpgSize = f => {                                          // rozměry JPEG
 // náhled pro sdílení: og-image-en.jpg, dokud neexistuje, fotka bez textu (og-image.jpg je česky)
 const OG = fs.existsSync(path.join(root, 'og-image-en.jpg')) ? 'og-image-en.jpg' : 'images/akce-smec.jpg';
 const [OG_W, OG_H] = jpgSize(OG);
-const vars = { OG, OG_W, OG_H, PDF: hasPdf ? './' + EN_PDF : './Sponzorsky_navrh_DS.pdf?v=3', PDF_NOTE: hasPdf ? '' : ', in Czech' };
+const vars = { OG, OG_W, OG_H, PDF: hasPdf ? './' + EN_PDF : './Sponzorsky-navrh-David-Vyoral-Simon-Tuma-CZ.pdf', PDF_NOTE: hasPdf ? '' : ', in Czech' };
 
 const map = new Map(pairs), used = new Set();
 if (map.size !== pairs.length) { console.error('Duplicitní klíče:', pairs.map(p => p[0]).filter((k, i, a) => a.indexOf(k) !== i)); process.exit(1); }
