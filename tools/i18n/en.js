@@ -1,13 +1,13 @@
-/* Anglický překlad pro preview-en.html: [přesný český text z preview.html, anglický text].
-   Po změně českého textu v preview.html uprav i odpovídající řádek zde a spusť: node tools/i18n/build-en.js
+/* Anglický překlad pro en.html: [přesný český text z index.html, anglický text].
+   Po změně českého textu v index.html uprav i odpovídající řádek zde a spusť: node tools/i18n/build-en.js
    Texty uvnitř JS jsou v jednoduchých uvozovkách → v angličtině používej ’ místo '. */
 module.exports = [
 // ---------- <head> ----------
 ['<html lang="cs">', '<html lang="en">'],
 ['<title>David Vyoral — Beach volleyball player | Partnerství a sponzoring</title>', '<title>David Vyoral — Beach volleyball player | Partnership & Sponsorship</title>'],
 ['David Vyoral – beach volleyball player. Vicemistr ČR do 20 i do 22 let, hlavní soutěž FIVB Beach Pro Tour v Brně. Sponzorské balíčky a kontakt pro partnery.', 'David Vyoral – beach volleyball player. Czech U20 and U22 silver medallist, FIVB Beach Pro Tour main draw in Brno. Sponsorship packages and contact for partners.'],
-['<link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">', '<link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/preview-en.html">'],
-['<meta property="og:url" content="https://dejvikv-rgb.github.io/davidvyoral-web/preview.html">', '<meta property="og:url" content="https://dejvikv-rgb.github.io/davidvyoral-web/preview-en.html">'],
+['<link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/">', '<link rel="canonical" href="https://dejvikv-rgb.github.io/davidvyoral-web/en.html">'],
+['<meta property="og:url" content="https://dejvikv-rgb.github.io/davidvyoral-web/">', '<meta property="og:url" content="https://dejvikv-rgb.github.io/davidvyoral-web/en.html">'],
 ['content="cs_CZ"', 'content="en_GB"'],
 ['Beach volleyball player. Vicemistr ČR U20 a U22, hlavní soutěž FIVB Beach Pro Tour v Brně. Hledáme partnery pro sezónu.', 'Beach volleyball player. Czech U20 and U22 silver medallist, FIVB Beach Pro Tour main draw in Brno. We are looking for partners for the season.'],
 ['Beach volleyball player. Vicemistr ČR U20 a U22. Hledáme partnery pro sezónu.', 'Beach volleyball player. Czech U20 and U22 silver medallist. We are looking for partners for the season.'],
@@ -25,8 +25,8 @@ module.exports = [
 ['>Sezóna</a>', '>Season</a>'],
 ['>Kontakt</a>', '>Contact</a>'],
 ['>Pro sponzory</a>', '>For sponsors</a>'],
-['<a href="preview.html" lang="cs" hreflang="cs" aria-label="Čeština" aria-current="true">', '<a href="preview.html" lang="cs" hreflang="cs" aria-label="Čeština">'],
-['<a href="preview-en.html" lang="en" hreflang="en" aria-label="English">', '<a href="preview-en.html" lang="en" hreflang="en" aria-label="English" aria-current="true">'],
+['<a href="./" lang="cs" hreflang="cs" aria-label="Čeština" aria-current="true">', '<a href="./" lang="cs" hreflang="cs" aria-label="Čeština">'],
+['<a href="en.html" lang="en" hreflang="en" aria-label="English">', '<a href="en.html" lang="en" hreflang="en" aria-label="English" aria-current="true">'],
 ['Otevřít menu', 'Open menu'],
 ['Zavřít menu', 'Close menu'],
 ['aria-label="Posunout dolů"', 'aria-label="Scroll down"'],

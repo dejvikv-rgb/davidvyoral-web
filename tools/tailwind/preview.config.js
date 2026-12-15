@@ -1,8 +1,8 @@
-/* Statické CSS pro preview.html (nahrazuje cdn.tailwindcss.com – žádné generování CSS v prohlížeči):
+/* Statické CSS pro index.html (nahrazuje cdn.tailwindcss.com – žádné generování CSS v prohlížeči):
    npm i --no-save tailwindcss@3 && npx tailwindcss -c tools/tailwind/preview.config.js -i tools/tailwind/input.css -o preview-tailwind.css --minify
-   Po přidání nových Tailwind tříd do preview.html je potřeba CSS znovu sestavit. */
+   Po přidání nových Tailwind tříd do index.html je potřeba CSS znovu sestavit. */
 module.exports = {
-  content: ['./preview.html'],
+  content: ['./index.html'],
   theme: {
     extend: {
       fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
