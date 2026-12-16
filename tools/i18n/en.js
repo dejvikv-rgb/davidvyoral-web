@@ -173,7 +173,7 @@ module.exports = [
 ['SPONZORSKÉ BALÍČKY • ', 'SPONSORSHIP PACKAGES • '],
 ['Zvolte úroveň spolupráce', 'Choose your level of partnership'],
 ['Cílem je získat <span', 'Our goal is to raise <span'],
-['</span> na cestování a ubytování na turnajích – všechny prostředky od partnerů půjdou právě na ně. Jsme otevřeni individuální domluvě i barteru. Níže si hned můžete vyzkoušet, jak bude vaše logo vypadat na dresu.', '</span> for tournament travel and accommodation – all partner funding goes directly towards these costs. We are open to tailored agreements and barter deals. You can try out how your logo will look on our jersey right below.'],
+['</span> na cestování a ubytování na turnajích. Veškerá podpora od partnerů půjde přednostně na tuto částku. Jakmile ji pokryjeme, další prostředky investujeme do kondiční přípravy, regenerace a doplňků stravy. Jsme otevřeni individuální domluvě i barteru. Níže si hned můžete vyzkoušet, jak bude vaše logo vypadat na dresu.', '</span> for tournament travel and accommodation. All partner support goes towards this amount first. Once it is covered, we will invest any further funds in strength and conditioning, recovery and supplements. We are open to tailored agreements and barter deals. You can try out how your logo will look on our jersey right below.'],
 ['Vyzkoušet logo na dresu ↓', 'Try your logo on the jersey ↓'],
 ['<h3>BRONZOVÝ PARTNER', '<h3>BRONZE PARTNER'],
 ['<h3>STŘÍBRNÝ PARTNER', '<h3>SILVER PARTNER'],
