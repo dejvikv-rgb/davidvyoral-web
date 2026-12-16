@@ -29,6 +29,26 @@
     <script>
         window.DV_EN = document.documentElement.lang === 'en';   // en.html se generuje z index.html (tools/i18n/build-en.js)
         // líná inicializace: fn() se spustí, až se prvek přiblíží k viewportu (šetří síť i CPU při načtení)
+        // resize jen při skutečné změně rozložení: na dotyku se ignoruje změna samotné výšky (zajíždění adresního řádku během scrollu)
+        window.onLayoutResize = function (fn) {
+            var touch = matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)'), w = innerWidth;
+            addEventListener('resize', function () { if (touch.matches && innerWidth === w) return; w = innerWidth; fn(); });
+        };
+        // mobil: společná vyhlazená poloha scrollu pro míč, texty i fotky. Krok proběhne jednou za snímek (klíčem je čas z rAF),
+        // takže všechny prvky jedou ze stejné hodnoty; end = začátek neprůhledné sekce #uspechy (za ní se nic nedotahuje)
+        window.flight = (function () {
+            var f = { target: scrollY, pos: scrollY, end: Infinity, vh: innerHeight }, last = 0;
+            addEventListener('scroll', function () { f.target = scrollY; }, { passive: true });
+            f.step = function (ts) {
+                if (ts === last) return f.pos;
+                var dt = ts - last > 100 ? 1 / 60 : (ts - last) / 1000, d = f.target - f.pos;
+                last = ts;
+                if (Math.abs(d) < 0.25 || Math.abs(d) > 1.5 * f.vh || f.target >= f.end) f.pos = f.target;
+                else f.pos += d * (1 - Math.exp(-12 * dt));      // tlumení nezávislé na FPS
+                return f.pos;
+            };
+            return f;
+        })();
         window.whenNear = function (target, fn, margin) {
             var el = typeof target === 'string' ? document.querySelector(target) : target;
             if (!el) return;
@@ -191,13 +211,18 @@
             html #uspechy { background-color: #050914; }
             html #hero { height: 100vh !important; height: 100svh !important; }
             .journey-stage { height: 268vh; height: 268svh; }           /* rychlý průlet: 3 × 0.45 + 0.55 − 0.25 náběh + obrazovka */
-            .journey-sticky { height: 100vh; height: 100svh; }
+            /* průlet je fixní vrstva stejně jako míč: nativní posun (sticky) se nemíchá s JS, vše řídí jeden transform */
+            .journey-sticky { position: fixed; left: 0; right: 0; height: 100vh; height: 100svh; contain: layout paint; }
+            .journey-block { will-change: transform, opacity; }
+            /* pozadí se při zajíždění adresního řádku nepřekresluje (stálá výška) */
+            body::before { bottom: auto; height: 100vh; height: 100lvh; }
             html .curtain { margin-top: 0; }
-            .jp { width: 34vw; padding: 4px 4px 11px; }
+            .jp { width: 34vw; padding: 4px 4px 11px; box-shadow: 0 6px 14px -4px rgba(0,0,0,.55); }
             .jp::after { inset: 4px 4px 11px 4px; }
-            .jp .jp-pin { top: -8px; width: 14px; height: 18px; margin-left: -7px; }
-            html body .journey-block .display-condensed:not(.hero-gradient-text) { text-shadow: 0 2px 10px rgba(0,0,0,.8); }
-            html body .journey-block .hero-gradient-text { text-shadow: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.8)); }
+            .jp .jp-pin { top: -8px; width: 14px; height: 18px; margin-left: -7px; filter: none; }
+            html body .journey-block::before { box-shadow: none; }
+            html body .journey-block .display-condensed:not(.hero-gradient-text) { text-shadow: 0 2px 3px rgba(5,9,20,.9); }
+            html body .journey-block .hero-gradient-text { text-shadow: none; filter: none; }
             /* texty nad míčem: jemný stín pro čitelnost */
             #uspechy .u-txt, #skauting p, #sezona p, #sezona li, #partnerstvi p { text-shadow: 0 1px 8px rgba(5,9,20,.95); }
             /* kompaktní rozložení: kratší sekce, menší mezery mezi texty a fotkami */
@@ -372,8 +397,8 @@
         // 3D míč Mikasa BV550C – dva režimy:
         //  • desktop/tablet (≥ 768 px): fixní plátno, míč v hero a pak prolétá úvodní sekcí (plná kvalita, bump mapa, PBR materiál)
         //  • mobil (< 768 px): stejná fixní vrstva a dráha jako na desktopu, ale POD obsahem po celé stránce až k patičce;
-        //    lehký Lambert materiál bez odlesků, 24×24 segmentů, bez antialiasu; scroll listener jen uloží cíl (targetScrollY),
-        //    pozice a rotace se v rAF exponenciálně dotahují nezávisle na FPS a kreslí se KAŽDÝ snímek (žádné přeskakování = žádné cukání);
+        //    lehký Lambert materiál bez odlesků, 24×24 segmentů, bez antialiasu; poloha i rotace vychází ze společné vyhlazené
+        //    hodnoty window.flight (stejná jako u textů a fotek průletu) a kreslí se KAŽDÝ snímek (žádné přeskakování = žádné cukání);
         //    jakmile míč zajede za neprůhlednou sekci #uspechy, schová se a smyčka se zastaví (probudí ji až návrat nahoru)
         const MOB = matchMedia('(max-width: 767px)');
         const bootBall = async () => {
@@ -485,7 +510,7 @@
                 const HERO_SCALE = 0.78, FLIGHT_SCALE = 0.60; // míč v hero menší (nezakrývá podtitul), při průletu textů menší a vzdálenější
                 const curtainEl = document.getElementById('uspechy');
                 const heroEl = document.getElementById('hero');
-                let mobile = false, mVh = 0, rot = 0, targetScrollY = window.scrollY;
+                let mobile = false, mVh = 0;
                 // rozměry dokumentu (mění se při načítání obrázků a dat) – jen při změně velikosti, nikdy při scrollu
                 const measureDoc = () => {
                     hideAt = curtainEl ? curtainEl.getBoundingClientRect().top + window.scrollY : Infinity;
@@ -524,32 +549,27 @@
                 };
 
                 let raf = 0, inView = true;
-                const animate = () => {
+                const animate = (ts) => {
                     raf = 0;
                     const now = performance.now();
                     adapt(now - lastT);
                     const dt = Math.min((now - lastT) / 1000, 0.05);
                     lastT = now;
                     if (mobile) {
-                        const sy = targetScrollY;                                   // cíl uložený scroll listenerem (žádné čtení v rAF)
+                        const pos = flight.step(ts);                                // společná vyhlazená poloha (míč + texty + fotky)
                         // míč zajel za neprůhlednou sekci výsledků a milníků → schovat a zastavit smyčku (probudí ji scroll nad #uspechy)
-                        if (sy >= hideAt) {
+                        if (flight.target >= hideAt) {
                             if (mount._gone !== true) { mount._gone = true; mount.style.visibility = 'hidden'; }
                             return;
                         }
-                        if (mount._gone !== false) {                                // návrat nad sekci: bez doběhu ze staré polohy
-                            mount._gone = false; mount.style.visibility = 'visible';
-                            sS = sy; rot = clamp01(sy / hideAt) * Math.PI * 2;
-                        }
-                        const k = 1 - Math.exp(-10 * dt);                           // exponenciální vyhlazení nezávislé na FPS
-                        sS += (sy - sS) * k;
-                        rot += (clamp01(sy / hideAt) * Math.PI * 2 - rot) * k;      // jedna otočka od hero po sekci výsledků
+                        if (mount._gone !== false) { mount._gone = false; mount.style.visibility = 'visible'; }
+                        const rot = clamp01(pos / hideAt) * Math.PI * 2;            // jedna otočka od hero po sekci výsledků
                         autoSpin += dt * 0.35;
-                        const e = smooth(clamp01(sS / mVh));                        // stejná dráha a měřítko jako na desktopu
+                        const e = smooth(clamp01(pos / mVh));                       // stejná dráha a měřítko jako na desktopu
                         const y = mVh / 2 + startY * (1 - e);
                         const scale = HERO_SCALE + (FLIGHT_SCALE - HERO_SCALE) * e;
                         ball.rotation.set(e * 0.3 + rot, autoSpin, e * 0.44);
-                        const tf = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(4)})`;
+                        const tf = `translate3d(-50%, ${(y - size / 2).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
                         if (tf !== mount._tf) { mount._tf = tf; mount.style.transform = tf; }
                         renderer.render(scene, camera);                             // každý snímek: rotace i posun jedou synchronně
                         if (inView && !document.hidden) raf = requestAnimationFrame(animate);
@@ -582,10 +602,9 @@
                     if (inView && !document.hidden) raf = requestAnimationFrame(animate);
                 };
                 const wake = () => { if (!raf && inView && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(animate); } };
-                // scroll listener jen uloží cílovou hodnotu; vše ostatní (poloha, rotace, kreslení) řeší rAF
+                // mobil: scroll jen probudí smyčku; cíl ukládá window.flight, vše ostatní (poloha, rotace, kreslení) řeší rAF
                 window.addEventListener('scroll', () => {
-                    targetScrollY = window.scrollY;
-                    if (mobile && !raf && targetScrollY < hideAt) wake();
+                    if (mobile && !raf && window.scrollY < hideAt) wake();
                 }, { passive: true });
                 // kurzor/prst: jen uloží cílový náklon (číslo), vykreslení řeší rAF; žádná práce navíc při scrollu
                 if (!COARSE) window.addEventListener('pointermove', (ev) => {
@@ -617,7 +636,7 @@
                 renderer.compile(scene, camera);
                 renderer.initTexture(map);
                 sync();
-                window.addEventListener('resize', computeLayout);
+                onLayoutResize(computeLayout);
                 window.addEventListener('load', computeLayout);
             };
             const loadTex = (url) => new Promise((res, rej) => textureLoader.load(url, res, undefined, rej));
@@ -861,7 +880,7 @@
             let mraf = 0;
             const remeasure = () => { if (!mraf) mraf = requestAnimationFrame(() => { mraf = 0; measure(); }); };
             window.addEventListener('scroll', req, { passive: true });
-            window.addEventListener('resize', remeasure);
+            onLayoutResize(remeasure);
             window.addEventListener('load', remeasure);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
             if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
@@ -2141,7 +2160,7 @@
         const luReq = () => { if (!luRaf) luRaf = requestAnimationFrame(() => { luRaf = 0; lightUp(); }); };
         let luM = 0;
         const luRemeasure = () => { if (!luM) luM = requestAnimationFrame(() => { luM = 0; luMeasure(); }); };
-        addEventListener('scroll', luReq, { passive: true }); addEventListener('resize', luRemeasure); addEventListener('load', luRemeasure);
+        addEventListener('scroll', luReq, { passive: true }); onLayoutResize(luRemeasure); addEventListener('load', luRemeasure);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(luRemeasure);
         if ('ResizeObserver' in window) new ResizeObserver(luRemeasure).observe(document.body);
         luMeasure();
@@ -2666,7 +2685,7 @@
         const measure = () => { H = document.documentElement.scrollHeight - innerHeight; upd(); };
         const upd = () => { bar.style.transform = `scaleX(${H > 0 ? Math.min(1, scrollY / H) : 0})`; tick = false; };
         addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-        addEventListener('resize', measure); addEventListener('load', measure);
+        onLayoutResize(measure); addEventListener('load', measure);
         if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
         measure();
     })();
@@ -2689,7 +2708,7 @@
             h.style.fontSize = Math.max(28, Math.min(byW, byH)).toFixed(1) + 'px';
         };
         fitHero();
-        window.addEventListener('resize', fitHero);
+        onLayoutResize(fitHero);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
 
         // Hero entrance: jméno vyjede zpod masky s jemným doostřením, pak podtitul a CTA
@@ -2725,7 +2744,7 @@
             const blocks = [...stage.querySelectorAll('.journey-block')];
             const jps = [...stage.querySelectorAll('.jp')];
             const smooth = k => k * k * (3 - 2 * k);
-            let stageTop = 0;
+            let stageTop = 0, stageEnd = 0;
             // texty nikdy nepřetečou šířku okna (mobil i úzká okna)
             const sticky = stage.querySelector('.journey-sticky');
             let stageVh = 0;
@@ -2742,6 +2761,8 @@
                 blocks.forEach(b => { b._h = b.offsetHeight; });
                 jps.forEach(p => { p._h = p.offsetHeight; });
                 stageTop = stage.getBoundingClientRect().top + window.scrollY;
+                stageEnd = stageTop + stage.offsetHeight;
+                flight.vh = stageVh; flight.end = stageEnd;
             };
             const MOBJ = matchMedia('(max-width: 767px)');
             const update = () => {
@@ -2749,7 +2770,13 @@
                 // mobil: kompaktní a svižný průlet – bloky jdou těsně za sebou (krok 0.45 obrazovky, každý je vidět 0.55 → plynulé předání),
                 // první blok najíždí už s doběhem hero (náběh 0.25 obrazovky), dráha ±52vh; desktop beze změny
                 const mob = MOBJ.matches;
-                const o = window.scrollY - stageTop + (mob ? 0.25 * vh : 0);
+                const pos = mob ? flight.pos : window.scrollY;
+                const off = mob && pos >= stageEnd;      // mobil: fixní vrstva je celá za sekcí výsledků
+                if (off !== sticky._off) { sticky._off = off; sticky.style.visibility = off ? 'hidden' : ''; }
+                if (off) return;
+                // mobil: příjezd a odjezd scény (dříve nativní posun sticky) je součástí transformu
+                const nat = !mob ? 0 : pos < stageTop ? stageTop - pos : Math.min(0, stageEnd - vh - pos);
+                const o = pos - stageTop + (mob ? 0.25 * vh : 0);
                 const STEP = vh * (mob ? 0.45 : 0.72);   // scroll mezi začátky bloků
                 const S = vh * (mob ? 0.55 : 0.72);      // scroll, po který je jeden blok na scéně
                 const A = mob ? 0.52 : 0.60;             // polovina svislé dráhy (v obrazovkách)
@@ -2760,29 +2787,37 @@
                     if (k <= 0 || k >= 1) { if (b._v !== 0) { b._v = 0; b.style.opacity = 0; b.style.transform = `translate3d(0, ${k <= 0 ? 200 : -200}vh, 0)`; } return; }
                     b._v = 1;
                     const bh = b._h;
-                    const y = (A - 2 * A * k) * vh - bh / 2;   // od +A do -A kolem středu
+                    const y = (A - 2 * A * k) * vh - bh / 2 + nat;   // od +A do -A kolem středu
                     const fade = smooth(Math.min(1, k / FE)) * smooth(Math.min(1, (1 - k) / FE));
                     b.style.opacity = fade.toFixed(3);
-                    b.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+                    b.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
                 });
                 jps.forEach(p => {
                     // stejný výpočet jako u textových bloků, rozšířený na celý průjezd 110vh -> -110vh
                     const f = +(p.dataset.f || 1);
                     const k = (o - (+p.dataset.block) * STEP) / S;
                     const ph = p._h;
-                    const y = Math.min(Math.max((A - 2 * A * k * f) * vh - ph / 2, -1.1 * vh - ph), 1.1 * vh);
+                    const y = Math.min(Math.max((A - 2 * A * k * f) * vh - ph / 2, -1.1 * vh - ph), 1.1 * vh) + nat;
                     const sc = 0.92 + 0.08 * f;
                     // jen transform (běží na kompozitoru); dřívější dynamický blur se při scrollu přepočítával a sekal
-                    p.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${p.dataset.rot}deg) scale(${sc.toFixed(3)})`;
+                    const tf = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${p.dataset.rot}deg) scale(${sc.toFixed(3)})`;
+                    if (tf !== p._tf) { p._tf = tf; p.style.transform = tf; }   // fotky mimo obraz se nezapisují
                 });
             };
             let raf = 0;
-            const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
+            const frame = (ts) => {
+                raf = 0;
+                if (MOBJ.matches) flight.step(ts);
+                update();
+                if (MOBJ.matches && flight.pos !== flight.target) raf = requestAnimationFrame(frame);   // doběh vyhlazení
+            };
+            const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
             const refit = () => { fitBlocks(); update(); };
             window.addEventListener('scroll', req, { passive: true });
-            window.addEventListener('resize', refit);
+            onLayoutResize(refit);
             window.addEventListener('load', refit);
-            jps.forEach(p => { const im = p.querySelector('img'); if (im && !im.complete) im.addEventListener('load', refit, { once: true }); });
+            // výška fotek je daná poměrem stran v CSS → po načtení se nic nepřeměřuje; mobil je stáhne a dekóduje předem, ne až při průletu
+            window.addEventListener('load', () => { if (MOBJ.matches) jps.forEach(p => { const im = p.querySelector('img'); im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); }); });
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
             refit();
         })();
