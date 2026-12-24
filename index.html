@@ -2,6 +2,8 @@
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
+    <!-- Zabezpečení (CSP): prohlížeč pustí jen vyjmenované servery. Nová externí služba (skript, písmo, API, video) se musí doplnit sem, jinak se nenačte. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://davex.goatcounter.com; connect-src 'self' https://r.jina.ai https://api.allorigins.win https://formspree.io https://davex.goatcounter.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David Vyoral — Beach volleyball player | Partnerství a sponzoring</title>
     <meta name="description" content="David Vyoral – beach volleyball player. Vicemistr ČR do 20 i do 22 let, hlavní soutěž FIVB Beach Pro Tour v Brně. Sponzorské balíčky a kontakt pro partnery.">
@@ -60,13 +62,12 @@
     </script>
     <script>document.documentElement.classList.add('hero-intro'); setTimeout(function () { document.documentElement.classList.remove('hero-intro'); }, 4000);</script>
     <script type="importmap">
-        {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.min.js"}}
+        {"imports":{"three":"./vendor/three.module.min.js"}}
     </script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preload" href="img/mikasa-ball-clean.webp?v=2" as="image" type="image/webp" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&family=Anton&display=swap" rel="stylesheet">
     <style>
@@ -1923,10 +1924,11 @@
                         <label class="tf-chip"><input type="radio" name="tier" value="custom"><span><b>Individuální / Barter</b></span></label>
                     </div>
                 </fieldset>
-                <label class="tf-f"><span>Jméno *</span><input name="name" autocomplete="name" required></label>
-                <label class="tf-f"><span>Firma *</span><input name="company" autocomplete="organization" required></label>
-                <label class="tf-f"><span>E-mail nebo telefon *</span><input name="contact" autocomplete="email" required></label>
-                <label class="tf-f"><span>Zpráva (nepovinné)</span><textarea name="msg" rows="3" placeholder="Co od spolupráce očekáváte?"></textarea></label>
+                <label class="tf-f"><span>Jméno *</span><input name="name" autocomplete="name" maxlength="100" required></label>
+                <label class="tf-f"><span>Firma *</span><input name="company" autocomplete="organization" maxlength="150" required></label>
+                <label class="tf-f"><span>E-mail nebo telefon *</span><input name="contact" autocomplete="email" maxlength="150" required></label>
+                <label class="tf-f"><span>Zpráva (nepovinné)</span><textarea name="msg" rows="3" maxlength="3000" placeholder="Co od spolupráce očekáváte?"></textarea></label>
+                <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <p class="f-err" data-err aria-live="assertive"></p>
                 <p class="tf-note">Ozveme se vám do 24 hodin s konkrétním návrhem a vizualizací vašeho loga na našich dresech.</p>
                 <p class="tf-gdpr">Údaje z formuláře použijeme jen k vyřízení vaší poptávky. Zpracovává je David Vyoral prostřednictvím služby Formspree a na požádání je smažeme: david.vyoral@icloud.com.</p>
@@ -2037,6 +2039,10 @@
     };
     function pfRender(d, meta) {
         const $e = id => document.getElementById(id);
+        // čísla jdou do innerHTML bez escapování → z cache pustit opravdu jen čísla
+        const num = v => Number.isFinite(v) ? v : null;
+        ['points', 'tournaments', 'countries'].forEach(k => { d[k] = num(d[k]); });
+        [d.entries, d.results].forEach(l => { if (Array.isArray(l)) l.forEach(t => { t.earned = num(t.earned); t.year = num(t.year); }); });
         d.entries = Array.isArray(d.entries) ? d.entries : []; d.results = Array.isArray(d.results) ? d.results : [];   // starší / poškozená cache
         const intlRes = d.results.filter(t => !/National Tour/i.test(t.name));
         const recent = (intlRes.length ? intlRes : d.results).slice(0, 4).reduce((a, t) => a + (t.earned > 0 ? t.earned : 0), 0);
@@ -2627,7 +2633,7 @@
                 tierBusy = true; btn.disabled = true; btn.textContent = 'Odesílám…';
                 const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
                 try {
-                    const data = { subject, tier, name: val('name'), company: val('company'), contact: val('contact'), message: msg };
+                    const data = { subject, tier, name: val('name'), company: val('company'), contact: val('contact'), message: msg, _gotcha: val('_gotcha') };   // _gotcha = past na roboty (Formspree vyplněnou zahodí)
                     if (EMAIL_RE.test(data.contact)) data.email = data.contact;   // adresa pro odpověď
                     sent = (await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl.signal })).ok;
                 } catch (_) { /* síť / timeout → předvyplněný e-mail */ }
@@ -2964,6 +2970,6 @@
         mark('[data-tier]', el => 'zajem-' + el.dataset.tier);
     })();
     </script>
-    <script data-goatcounter="https://davex.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://davex.goatcounter.com/count" async src="vendor/count.js"></script>
 </body>
 </html>
