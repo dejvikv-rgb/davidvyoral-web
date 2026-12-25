@@ -141,7 +141,7 @@ module.exports = [
 ['MUŽSKÉ HALOVÉ MISTROVSTVÍ ČESKÉ REPUBLIKY', 'CZECH MEN’S INDOOR CHAMPIONSHIPS'],
 ['Vstup do sezóny v mužské kategorii – halové mistrovství republiky proti nejlepším českým párům.', 'Our season opener in the men’s category – the national indoor beach volleyball championships against the best Czech pairs.'],
 ['BŘEZEN–SRPEN 2027 • MEZINÁRODNÍ OKRUH', 'MARCH–AUGUST 2027 • INTERNATIONAL TOUR'],
-['Starty na turnajích středoevropské série MEVZA a světové FIVB Beach Pro Tour – sbírání mezinárodních bodů a zkušeností. Chceme zabojovat i o nominaci na Mistrovství Evropy do 22 let (27.–30. května, Duisburg).', 'Competing in the Central European MEVZA series and on the FIVB Beach Pro Tour – collecting international points and experience. We also aim to earn selection for the U22 European Championship (27–30 May, Duisburg).'],
+['Starty na turnajích středoevropské série MEVZA a světové FIVB Beach Pro Tour – sbírání mezinárodních bodů a zkušeností. Chceme si vybojovat i místo na Mistrovství Evropy do 22 let v Duisburgu.', 'Competing in the Central European MEVZA series and on the FIVB Beach Pro Tour – collecting international points and experience. We also want to earn a place at the U22 European Championship in Duisburg.'],
 ['KONEC DUBNA 2027 • 10 DNÍ', 'LATE APRIL 2027 • 10 DAYS'],
 ['TÝMOVÉ SOUSTŘEDĚNÍ – PESCARA (ITÁLIE)', 'TEAM TRAINING CAMP – PESCARA (ITALY)'],
 ['Desetidenní týmový tréninkový blok v italské Pescaře – dvoufázová příprava na písku a kondiční příprava před hlavní venkovní sezónou.', 'A ten-day team training block in Pescara, Italy – two sessions a day on the sand plus conditioning ahead of the main outdoor season.'],
